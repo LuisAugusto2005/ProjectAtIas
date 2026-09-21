@@ -5710,7 +5710,7 @@ GameObject:
   - component: {fileID: 788425697}
   - component: {fileID: 788425696}
   m_Layer: 0
-  m_Name: StarfieldBackground (1)
+  m_Name: StarFallBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5728,14 +5728,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afaa64e43ba77a7449ccdd58f2f806e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootingStarSpawner
-  minInterval: 4
-  maxInterval: 12
+  minInterval: 1
+  maxInterval: 2
   skyCenter: {fileID: 788425699}
   spawnRadius: 60
   minSpeed: 80
   maxSpeed: 150
   lifetime: 1.2
-  size: 0.12
+  size: 0.5
 --- !u!199 &788425697
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -6535,7 +6535,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 80.51
+      value: 54.4
       mode: 0
       spread: 0
       speed:
