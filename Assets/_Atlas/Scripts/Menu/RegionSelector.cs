@@ -26,7 +26,7 @@ public class RegionSelector : MonoBehaviour
     public LayerMask hotspotLayerMask = ~0; // detectando todos os layers
 
     [Header("Transição de foco")]
-    public float focusDistance = 3f; // distância padrão da camera até a região
+    public float focusDistance = 3f; // distância padrão da câmera até a região
     public float transitionDuration = 1f;
     public AnimationCurve transitionCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
@@ -42,7 +42,7 @@ public class RegionSelector : MonoBehaviour
     {
         if (mainCamera == null) mainCamera = Camera.main;
 
-        // Salva a posição inicial da camera como "overview" para o botão Voltar
+        // Salva a posição inicial da camera como "overview" para o botão de voltar
         overviewPosition = mainCamera.transform.position;
         overviewRotation = mainCamera.transform.rotation;
     }
@@ -134,6 +134,7 @@ public class RegionSelector : MonoBehaviour
 
         if (focusing)
         {
+            // Direção do centro do planeta até a região, no espaço do mundo
             Vector3 dirFromCenter = (hotspot.transform.position - planetCenter.position).normalized;
             float dist = hotspot.customFocusDistance > 0f ? hotspot.customFocusDistance : focusDistance;
 
@@ -146,13 +147,33 @@ public class RegionSelector : MonoBehaviour
             endRot = overviewRotation;
         }
 
+        Vector3 center = planetCenter.position;
+        Vector3 startDir = (startPos - center).normalized;
+        Vector3 endDir = (endPos - center).normalized;
+        float startDist = Vector3.Distance(startPos, center);
+        float endDist = Vector3.Distance(endPos, center);
+
+        float startAzimuth = Mathf.Atan2(startDir.x, startDir.z) * Mathf.Rad2Deg;
+        float endAzimuth = Mathf.Atan2(endDir.x, endDir.z) * Mathf.Rad2Deg;
+        float startElevation = Mathf.Asin(Mathf.Clamp(startDir.y, -1f, 1f)) * Mathf.Rad2Deg;
+        float endElevation = Mathf.Asin(Mathf.Clamp(endDir.y, -1f, 1f)) * Mathf.Rad2Deg;
+
         float elapsed = 0f;
         while (elapsed < transitionDuration)
         {
             elapsed += Time.deltaTime;
             float t = transitionCurve.Evaluate(Mathf.Clamp01(elapsed / transitionDuration));
 
-            mainCamera.transform.position = Vector3.Lerp(startPos, endPos, t);
+            float azimuth = Mathf.LerpAngle(startAzimuth, endAzimuth, t) * Mathf.Deg2Rad;
+            float elevation = Mathf.Lerp(startElevation, endElevation, t) * Mathf.Deg2Rad;
+            float dist = Mathf.Lerp(startDist, endDist, t);
+
+            Vector3 dir = new Vector3(
+                Mathf.Cos(elevation) * Mathf.Sin(azimuth),
+                Mathf.Sin(elevation),
+                Mathf.Cos(elevation) * Mathf.Cos(azimuth));
+
+            mainCamera.transform.position = center + dir * dist;
             mainCamera.transform.rotation = Quaternion.Slerp(startRot, endRot, t);
 
             yield return null;

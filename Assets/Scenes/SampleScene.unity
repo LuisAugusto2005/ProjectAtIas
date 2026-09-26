@@ -10613,7 +10613,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionHotspot
   regionName: "Jap\xE3o"
   description: "Descri\xE7\xE3o da regi\xE3o..."
-  sceneToLoad: 
+  sceneToLoad: New Scene
   regionIcon: {fileID: 0}
   customFocusDistance: 1
 --- !u!135 &790100745
@@ -10929,8 +10929,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionHotspot
   regionName: Brasil
   description: "Descri\xE7\xE3o da regi\xE3o..."
-  sceneToLoad: 
-  regionIcon: {fileID: 0}
+  sceneToLoad: New Scene
+  regionIcon: {fileID: 21300000, guid: bdb24df30bc43f742a8853e60f432225, type: 3}
   customFocusDistance: 2
 --- !u!135 &1173495645
 SphereCollider:

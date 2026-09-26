@@ -1,0 +1,181 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Componente central do personagem. Lê o input (novo Input System), calcula
+/// a direção de movimento relativa à câmera, aplica gravidade, e delega toda
+/// a lógica de "o que fazer agora" para o state machine (IdleState, WalkState,
+/// e futuramente outros).
+///
+/// Este script exige um CharacterController e um Animator no mesmo objeto
+/// (a Unity adiciona o CharacterController automaticamente se faltar).
+/// </summary>
+[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(Animator))]
+public class PlayerController : MonoBehaviour
+{
+    [Header("Referências")]
+    [Tooltip("Transform usado como referência de direção para o movimento (geralmente a câmera). Se vazio, usa Camera.main automaticamente.")]
+    public Transform cameraReference;
+
+    [Header("Movimento")]
+    public float walkSpeed = 3.5f;
+    [Tooltip("Quão rápido o personagem ganha velocidade até a velocidade de andar (unidades/seg²)")]
+    public float acceleration = 10f;
+    [Tooltip("Quão rápido o personagem perde velocidade até parar (unidades/seg²)")]
+    public float deceleration = 14f;
+    public float rotationSpeed = 10f;
+    public float gravity = -20f;
+
+    [Header("Animator")]
+    [Tooltip("Nome do parâmetro Float no Animator Controller que representa a velocidade normalizada (0 a 1)")]
+    public string speedParam = "Speed";
+    [Tooltip("Tempo de suavização ao mudar o valor de Speed no Animator")]
+    public float animatorDampTime = 0.1f;
+
+    [Header("Intro cinemática (opcional)")]
+    [Tooltip("Nome do parâmetro Trigger no Animator usado para sair da animação de intro e ir para o Idle")]
+    public string introDoneTrigger = "IntroDone";
+
+    public CharacterController Controller { get; private set; }
+    public Animator Animator { get; private set; }
+    public PlayerStateMachine StateMachine { get; private set; }
+
+    /// <summary>Input bruto do jogador, cada eixo entre -1 e 1.</summary>
+    public Vector2 MoveInput { get; private set; }
+
+    /// <summary>Direção de movimento já convertida para o espaço do mundo, relativa à câmera.</summary>
+    public Vector3 MoveDirectionWorld { get; private set; }
+
+    /// <summary>
+    /// Velocidade atual já suavizada (entre 0 e walkSpeed). O movimento real
+    /// do personagem E o parâmetro Speed do Animator usam sempre este MESMO
+    /// valor — assim eles nunca ficam dessincronizados, o que é a causa mais
+    /// comum do efeito de "deslizar" ao andar.
+    /// </summary>
+    public float CurrentSpeed { get; private set; }
+
+    public float WalkSpeed => walkSpeed;
+
+    private float verticalVelocity;
+
+    void Awake()
+    {
+        Controller = GetComponent<CharacterController>();
+        Animator = GetComponent<Animator>();
+        StateMachine = new PlayerStateMachine();
+    }
+
+    void Start()
+    {
+        if (cameraReference == null && Camera.main != null)
+            cameraReference = Camera.main.transform;
+
+        StateMachine.Initialize(new IdleState(this));
+    }
+
+    void Update()
+    {
+        ReadInput();
+        UpdateCurrentSpeed();
+        UpdateVerticalVelocity();
+        ApplyMovement();
+        Animator.SetFloat(speedParam, walkSpeed > 0f ? CurrentSpeed / walkSpeed : 0f, animatorDampTime, Time.deltaTime);
+        StateMachine.Tick();
+    }
+
+    void FixedUpdate()
+    {
+        StateMachine.FixedTick();
+    }
+
+    private void ReadInput()
+    {
+        Vector2 raw = Vector2.zero;
+
+        if (Keyboard.current != null)
+        {
+            if (Keyboard.current.wKey.isPressed) raw.y += 1f;
+            if (Keyboard.current.sKey.isPressed) raw.y -= 1f;
+            if (Keyboard.current.dKey.isPressed) raw.x += 1f;
+            if (Keyboard.current.aKey.isPressed) raw.x -= 1f;
+        }
+
+        // Se tiver um controle conectado com o stick mais "puxado" que o
+        // teclado, usa o stick (dá pra jogar com os dois sem conflito)
+        if (Gamepad.current != null)
+        {
+            Vector2 stick = Gamepad.current.leftStick.ReadValue();
+            if (stick.sqrMagnitude > raw.sqrMagnitude)
+                raw = stick;
+        }
+
+        MoveInput = Vector2.ClampMagnitude(raw, 1f);
+
+        // Converte o input local (x = lateral, y = frente/trás) para o
+        // espaço do mundo, relativo pra onde a câmera está olhando —
+        // assim "W" sempre anda "pra frente da câmera", como se espera
+        // num jogo de terceira pessoa.
+        Vector3 camForward = cameraReference != null ? cameraReference.forward : Vector3.forward;
+        Vector3 camRight = cameraReference != null ? cameraReference.right : Vector3.right;
+        camForward.y = 0f;
+        camRight.y = 0f;
+        camForward.Normalize();
+        camRight.Normalize();
+
+        MoveDirectionWorld = camForward * MoveInput.y + camRight * MoveInput.x;
+    }
+
+    private void UpdateVerticalVelocity()
+    {
+        if (Controller.isGrounded && verticalVelocity < 0f)
+            verticalVelocity = -2f; // pequena força pra manter "grudado" no chão
+        else
+            verticalVelocity += gravity * Time.deltaTime;
+    }
+
+    /// <summary>
+    /// Chame isso a partir de um Animation Event colocado no frame exato da
+    /// animação de intro em que o jogador deve recuperar o controle. Dispara
+    /// o trigger que leva o Animator de volta pro Idle e reativa este script
+    /// (que começou desabilitado no Inspector durante a cinemática de abertura).
+    /// </summary>
+    public void EndIntro()
+    {
+        if (!string.IsNullOrEmpty(introDoneTrigger))
+            Animator.SetTrigger(introDoneTrigger);
+
+        enabled = true;
+    }
+
+    /// <summary>
+    /// Suaviza a velocidade atual em direção à velocidade desejada (com base
+    /// no quanto o input está "puxado"), usando taxas diferentes para
+    /// acelerar e desacelerar. É essa rampa que dá a sensação de peso e
+    /// evita o personagem sair andando/parando instantaneamente.
+    /// </summary>
+    private void UpdateCurrentSpeed()
+    {
+        float targetSpeed = MoveInput.magnitude * walkSpeed;
+        float rate = targetSpeed > CurrentSpeed ? acceleration : deceleration;
+        CurrentSpeed = Mathf.MoveTowards(CurrentSpeed, targetSpeed, rate * Time.deltaTime);
+    }
+
+    /// <summary>
+    /// Aplica o movimento horizontal (usando a CurrentSpeed já suavizada) e a
+    /// gravidade, e rotaciona o personagem suavemente para encarar a direção
+    /// do movimento. Chamado todo frame, independente do estado atual.
+    /// </summary>
+    private void ApplyMovement()
+    {
+        Vector3 motion = MoveDirectionWorld * CurrentSpeed;
+        motion.y = verticalVelocity;
+        Controller.Move(motion * Time.deltaTime);
+
+        if (MoveDirectionWorld.sqrMagnitude > 0.001f && CurrentSpeed > 0.05f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(MoveDirectionWorld, Vector3.up);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        }
+    }
+}
