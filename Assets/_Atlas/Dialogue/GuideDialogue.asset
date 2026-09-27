@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: GuideDialogue
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Guide
+  nodes:
+  - text: Welcome, explorer. Take your time getting to know this place. What would
+      you like to ask?
+    choices:
+    - text: What can I do here?
+      nextNode: 1
+    - text: How do I explore?
+      nextNode: 2
+    - text: Goodbye.
+      nextNode: -1
+  - text: This is our first exploration area. Walk around, look for people, and talk
+      to them. For now, this small platform is our testing ground.
+    choices:
+    - text: How do I talk to people?
+      nextNode: 3
+    - text: I have another question.
+      nextNode: 0
+  - text: Use WASD or the left stick to move. Use the mouse to look around and the
+      scroll wheel to adjust the camera distance.
+    choices:
+    - text: How do I talk to people?
+      nextNode: 3
+    - text: Thanks. I will explore.
+      nextNode: -1
+  - text: Come close and press E on the keyboard or X on an Xbox controller. Choose
+      a response with the mouse, or use arrows and Enter. Press Escape or B to leave.
+    choices:
+    - text: I have another question.
+      nextNode: 0
+    - text: See you later.
+      nextNode: -1

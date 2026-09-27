@@ -57,6 +57,18 @@ public class PlayerController : MonoBehaviour
 
     public float WalkSpeed => walkSpeed;
 
+    public bool IsDialogueActive { get; private set; }
+
+    public void SetDialogueActive(bool active)
+    {
+        IsDialogueActive = active;
+        MoveInput = Vector2.zero;
+        MoveDirectionWorld = Vector3.zero;
+        CurrentSpeed = 0f;
+        if (Animator != null && Animator.runtimeAnimatorController != null)
+            Animator.SetFloat(speedParam, 0f);
+    }
+
     private float verticalVelocity;
 
     void Awake()
@@ -91,6 +103,13 @@ public class PlayerController : MonoBehaviour
 
     private void ReadInput()
     {
+        if (IsDialogueActive)
+        {
+            MoveInput = Vector2.zero;
+            MoveDirectionWorld = Vector3.zero;
+            return;
+        }
+
         Vector2 raw = Vector2.zero;
 
         if (Keyboard.current != null)

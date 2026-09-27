@@ -1,0 +1,6 @@
+{
+  "name": "Atlas.Dialogue.EditModeTests",
+  "references": ["Atlas.Exploration"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
