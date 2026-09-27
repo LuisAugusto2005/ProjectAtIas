@@ -125,23 +125,23 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 510003157}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.29192
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.594
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.74100006
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.25881907
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: m_LocalRotation.x
@@ -149,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9659259
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: m_LocalRotation.z
@@ -201,7 +201,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: eaf8e204481d3e848919e096e139df7b, type: 2}
     - target: {fileID: 919132149155446097, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: m_Name
-      value: Guide NPC
+      value: Animated Model
       objectReference: {fileID: 0}
     - target: {fileID: 1118629533365233172, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -241,12 +241,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 155472779}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 155472778}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 155472777}
   m_SourcePrefab: {fileID: 100100000, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
 --- !u!1 &155472776 stripped
@@ -276,43 +270,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &155472778
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+--- !u!4 &155472778 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
+  m_PrefabInstance: {fileID: 155472775}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 155472776}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19667d9b973522b4cb57c0aa2791988a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.NpcDialogue
-  dialogue: {fileID: 11400000, guid: d7f3b79a4a398114f8b366e24d2fbed2, type: 2}
-  talkPointOffset: {x: 0, y: 1.2, z: 0}
---- !u!136 &155472779
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 155472776}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.4
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.12, z: 0}
 --- !u!1 &196667588
 GameObject:
   m_ObjectHideFlags: 0
@@ -434,6 +396,79 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 540, y: 300}
   m_Pivot: {x: 0, y: 1}
+--- !u!1 &510003154
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 510003157}
+  - component: {fileID: 510003156}
+  - component: {fileID: 510003155}
+  m_Layer: 0
+  m_Name: Guide NPC
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &510003155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 510003154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19667d9b973522b4cb57c0aa2791988a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.NpcDialogue
+  dialogue: {fileID: 11400000, guid: d7f3b79a4a398114f8b366e24d2fbed2, type: 2}
+  talkPointOffset: {x: 0, y: 1.2, z: 0}
+  speechPointOffset: {x: 0, y: 1.85, z: 0}
+  turnSpeed: 240
+--- !u!136 &510003156
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 510003154}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.4
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 1.12, z: 0}
+--- !u!4 &510003157
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 510003154}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.9659259, z: 0, w: -0.25881907}
+  m_LocalPosition: {x: 2.29192, y: -0.594, z: 0.74100006}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 155472778}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &628221108
 GameObject:
   m_ObjectHideFlags: 0
@@ -1060,6 +1095,7 @@ MonoBehaviour:
   responseViewport: {fileID: 850080531}
   bubbleGroup: {fileID: 264131004}
   bubbleWidth: 540
+  charactersPerSecond: 34
 --- !u!114 &1078342499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2970,6 +3006,6 @@ SceneRoots:
   - {fileID: 1901150863}
   - {fileID: 1483070762}
   - {fileID: 1388366673}
-  - {fileID: 155472775}
+  - {fileID: 510003157}
   - {fileID: 1622111429}
   - {fileID: 1078342502}

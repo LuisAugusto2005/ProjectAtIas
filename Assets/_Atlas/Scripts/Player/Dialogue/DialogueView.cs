@@ -21,6 +21,17 @@ namespace Atlas.Dialogue
         public RectTransform responseViewport;
         public CanvasGroup bubbleGroup;
         [Min(280f)] public float bubbleWidth = 540f;
+        [Min(1f)] public float charactersPerSecond = 34f;
+        [Min(0f)] public float bubbleEntranceDuration = 0.28f;
+        [Min(0f)] public float responseEntranceDuration = 0.3f;
+        public bool IsRevealing => textReveal != null && textReveal.IsRevealing;
+        public bool CanChoose => owner != null && choicesAvailable;
+        private DialogueTextReveal textReveal;
+        private bool choicesAvailable;
+        private CanvasGroup responseGroup;
+        private CanvasGroup closeGroup;
+        private float responseReveal;
+        private bool responsesStarted;
         private readonly List<Button> choices = new List<Button>();
         private PlayerDialogueInteractor owner;
         private float reveal;
@@ -29,12 +40,21 @@ namespace Atlas.Dialogue
         private GameObject lastSelected;
         private RectTransform promptBubble;
         private SpeechBubbleGraphic promptGraphic;
+        private CanvasGroup promptGroup;
+        private float promptReveal;
         private NpcDialogue promptNpc;
         private ThirdPersonCameraController promptCamera;
 
         private void Update()
         {
-            if (owner == null || Keyboard.current == null) return;
+            if (owner == null) return;
+            textReveal.Tick(Time.unscaledDeltaTime, charactersPerSecond);
+            if (textReveal.Progress >= 0.85f) responsesStarted = true;
+            if (responsesStarted)
+                responseReveal = responseEntranceDuration <= 0f ? 1f :
+                    Mathf.MoveTowards(responseReveal, 1f, Time.unscaledDeltaTime / responseEntranceDuration);
+            UpdateResponsePresentation();
+            if (!CanChoose || Keyboard.current == null) return;
             for (int i = 0; i < Mathf.Min(choices.Count, 9); i++)
                 if (Keyboard.current[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame)
                 {
@@ -48,15 +68,14 @@ namespace Atlas.Dialogue
             UpdatePromptPosition();
             if (owner == null || owner.SpeakingNpc == null) return;
             var worldCamera = owner.explorationCamera.GetComponent<Camera>();
-            Vector3 head = owner.SpeakingNpc.transform.position + Vector3.up * 1.85f;
+            Vector3 head = owner.SpeakingNpc.SpeechPoint;
             Vector3 screen = worldCamera.WorldToScreenPoint(head);
-            reveal = Mathf.MoveTowards(reveal, 1f, Time.unscaledDeltaTime / 0.2f);
-            bubbleGroup.alpha = screen.z > 0f ? reveal : 0f;
             bubbleGroup.blocksRaycasts = screen.z > 0f;
             float width = Mathf.Min(bubbleWidth, canvasRect.rect.width - 40f);
             panelRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
             LayoutBubble(width);
             PositionBubble(panelRect, speechSurface.GetComponent<SpeechBubbleGraphic>(), screen);
+            AnimateEntrance(panelRect, bubbleGroup, ref reveal, screen.z > 0f);
 
             var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             if (selected != null && selected != lastSelected && selected.transform.IsChildOf(choiceRoot))
@@ -71,6 +90,24 @@ namespace Atlas.Dialogue
                 choiceRoot.anchoredPosition = new Vector2(0f, Mathf.Max(0f, scrollOffset));
             }
             lastSelected = selected;
+        }
+
+        private static void ResetEntrance(RectTransform rect, CanvasGroup group, ref float progress)
+        {
+            progress = 0f;
+            group.alpha = 0f;
+            rect.localScale = Vector3.one * 0.94f;
+        }
+
+        private void AnimateEntrance(RectTransform rect, CanvasGroup group, ref float progress, bool visible)
+        {
+            progress = bubbleEntranceDuration <= 0f ? 1f :
+                Mathf.MoveTowards(progress, 1f, Time.unscaledDeltaTime / bubbleEntranceDuration);
+            float eased = 1f - Mathf.Pow(1f - progress, 3f);
+            group.alpha = visible ? Mathf.SmoothStep(0f, 1f, progress) : 0f;
+            rect.localScale = Vector3.one * Mathf.Lerp(0.94f, 1f, eased);
+            // PositionBubble supplies a fresh anchor each frame, so the offset never accumulates.
+            rect.anchoredPosition += Vector2.down * (12f * (1f - eased));
         }
 
         private void PositionBubble(RectTransform rect, SpeechBubbleGraphic graphic, Vector3 screen)
@@ -98,7 +135,8 @@ namespace Atlas.Dialogue
             float speechHeight = Mathf.Clamp(bodyText.GetPreferredValues(bodyText.text, width - 44f, 0f).y + 32f, 68f, 210f);
             speechSurface.sizeDelta = new Vector2(0f, speechHeight);
             float responseHeight = Mathf.Min(choices.Count * 46f, 184f);
-            responseViewport.anchoredPosition = new Vector2(0f, -speechHeight - 8f);
+            float entranceOffset = 10f * Mathf.Pow(1f - responseReveal, 3f);
+            responseViewport.anchoredPosition = new Vector2(0f, -speechHeight - 8f - entranceOffset);
             responseViewport.sizeDelta = new Vector2(0f, responseHeight);
             float height = speechHeight + responseHeight + 50f;
             panelRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
@@ -108,6 +146,14 @@ namespace Atlas.Dialogue
         {
             canvasRect = GetComponent<RectTransform>();
             panelRect = panel.GetComponent<RectTransform>();
+            textReveal = new DialogueTextReveal(bodyText);
+            responseGroup = responseViewport.GetComponent<CanvasGroup>();
+            if (responseGroup == null) responseGroup = responseViewport.gameObject.AddComponent<CanvasGroup>();
+            closeGroup = closeButton.GetComponent<CanvasGroup>();
+            if (closeGroup == null) closeGroup = closeButton.gameObject.AddComponent<CanvasGroup>();
+            var closeColors = closeButton.colors;
+            closeColors.disabledColor = closeColors.normalColor;
+            closeButton.colors = closeColors;
             CreatePromptBubble();
             panel.SetActive(false);
             choiceTemplate.gameObject.SetActive(false);
@@ -126,6 +172,9 @@ namespace Atlas.Dialogue
             promptGraphic.color = speechGraphic.color;
             promptGraphic.radius = speechGraphic.radius;
             promptGraphic.raycastTarget = false;
+            promptGroup = promptBubble.gameObject.AddComponent<CanvasGroup>();
+            promptGroup.interactable = false;
+            promptGroup.blocksRaycasts = false;
             promptText.rectTransform.SetParent(promptBubble, false);
             promptText.rectTransform.anchorMin = Vector2.zero;
             promptText.rectTransform.anchorMax = Vector2.one;
@@ -141,9 +190,12 @@ namespace Atlas.Dialogue
 
         public void ShowPrompt(NpcDialogue npc, ThirdPersonCameraController camera = null)
         {
+            if (promptNpc != npc || promptCamera != camera)
+                ResetEntrance(promptBubble, promptGroup, ref promptReveal);
             promptNpc = npc;
             promptCamera = camera;
-            promptBubble.gameObject.SetActive(npc != null && camera != null && owner == null);
+            if (npc == null || camera == null || owner != null)
+                promptBubble.gameObject.SetActive(false);
         }
 
         private void UpdatePromptPosition()
@@ -154,18 +206,26 @@ namespace Atlas.Dialogue
                 return;
             }
             var worldCamera = promptCamera.GetComponent<Camera>();
-            Vector3 head = promptNpc.transform.position + Vector3.up * 1.85f;
+            Vector3 head = promptNpc.SpeechPoint;
             Vector3 viewport = worldCamera.WorldToViewportPoint(head);
             bool visible = viewport.z > 0f && viewport.x >= 0f && viewport.x <= 1f && viewport.y >= 0f && viewport.y <= 1f;
+            if (visible && !promptBubble.gameObject.activeSelf)
+                ResetEntrance(promptBubble, promptGroup, ref promptReveal);
             promptBubble.gameObject.SetActive(visible);
-            if (visible) PositionBubble(promptBubble, promptGraphic, worldCamera.WorldToScreenPoint(head));
+            if (visible)
+            {
+                PositionBubble(promptBubble, promptGraphic, worldCamera.WorldToScreenPoint(head));
+                AnimateEntrance(promptBubble, promptGroup, ref promptReveal, true);
+            }
         }
 
         public void Show(DialogueSession session, PlayerDialogueInteractor interactor)
         {
             owner = interactor;
-            if (!panel.activeSelf) reveal = 0f;
+            if (!panel.activeSelf) ResetEntrance(panelRect, bubbleGroup, ref reveal);
             ClearChoices();
+            responseReveal = 0f;
+            responsesStarted = false;
             panel.SetActive(true);
             speakerText.text = session.Asset.speakerName;
             bodyText.text = session.CurrentNode.text;
@@ -175,6 +235,9 @@ namespace Atlas.Dialogue
                 {
                     int index = i;
                     var button = Instantiate(choiceTemplate, choiceRoot);
+                    var colors = button.colors;
+                    colors.disabledColor = colors.normalColor;
+                    button.colors = colors;
                     button.gameObject.SetActive(true);
                     button.GetComponentInChildren<TMP_Text>().text = $"{i + 1}   {options[i].text}";
                     button.onClick.AddListener(() => owner.Choose(index));
@@ -182,12 +245,52 @@ namespace Atlas.Dialogue
                 }
             LayoutBubble(bubbleWidth);
             choiceRoot.anchoredPosition = Vector2.zero;
+            textReveal.Begin(session.CurrentNode.text);
+            SetChoicesAvailable(false);
+            UpdateResponsePresentation();
+        }
+
+        public void CompleteCurrentLine()
+        {
+            if (owner == null || !IsRevealing) return;
+            textReveal.Complete();
+            responsesStarted = true;
+            UpdateResponsePresentation();
+        }
+
+        private void UpdateResponsePresentation()
+        {
+            responseGroup.alpha = Mathf.SmoothStep(0f, 1f, responseReveal);
+            closeGroup.alpha = responseGroup.alpha;
+            responseViewport.localScale = Vector3.one * Mathf.Lerp(0.97f, 1f,
+                1f - Mathf.Pow(1f - responseReveal, 3f));
+            closeButton.transform.localScale = responseViewport.localScale;
+            bool available = !IsRevealing && responseReveal >= 1f;
+            if (choicesAvailable != available) SetChoicesAvailable(available);
+        }
+
+        private void SetChoicesAvailable(bool available)
+        {
+            choicesAvailable = available;
+            responseGroup.interactable = available;
+            responseGroup.blocksRaycasts = available;
+            closeGroup.interactable = available;
+            closeGroup.blocksRaycasts = available;
+            closeButton.interactable = available;
+            foreach (var button in choices) button.interactable = available;
             if (EventSystem.current != null)
-                EventSystem.current.SetSelectedGameObject(choices.Count > 0 ? choices[0].gameObject : closeButton.gameObject);
+                EventSystem.current.SetSelectedGameObject(available ?
+                    (choices.Count > 0 ? choices[0].gameObject : closeButton.gameObject) : null);
         }
 
         public void Hide()
         {
+            textReveal.Clear();
+            SetChoicesAvailable(false);
+            responseReveal = 0f;
+            responsesStarted = false;
+            responseGroup.alpha = 0f;
+            closeGroup.alpha = 0f;
             ClearChoices();
             panel.SetActive(false);
             owner = null;
@@ -207,6 +310,7 @@ namespace Atlas.Dialogue
         private void OnDisable()
         {
             if (owner != null) owner.EndDialogue();
+            if (promptBubble != null) promptBubble.gameObject.SetActive(false);
         }
     }
 }

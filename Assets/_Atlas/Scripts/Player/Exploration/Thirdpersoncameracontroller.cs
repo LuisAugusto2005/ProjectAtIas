@@ -199,7 +199,8 @@ public class ThirdPersonCameraController : MonoBehaviour
         {
             transitionElapsed += Time.unscaledDeltaTime;
             float blend = Mathf.SmoothStep(0f, 1f, transitionElapsed / dialogueTransitionDuration);
-            transform.SetPositionAndRotation(Vector3.Lerp(transitionPosition, desiredPosition, blend),
+            Vector3 returnPosition = ResolveDialogueCollision(pivot, Vector3.Lerp(transitionPosition, desiredPosition, blend));
+            transform.SetPositionAndRotation(returnPosition,
                 Quaternion.Slerp(transitionRotation, rotation, blend));
             if (blend >= 1f) returningFromDialogue = false;
             return;

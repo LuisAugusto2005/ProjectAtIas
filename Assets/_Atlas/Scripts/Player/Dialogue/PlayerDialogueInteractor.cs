@@ -24,11 +24,18 @@ namespace Atlas.Dialogue
         private void Awake() => player = GetComponent<PlayerController>();
 
         private bool ControlsReady => player != null && player.isActiveAndEnabled &&
-            explorationCamera != null && explorationCamera.isActiveAndEnabled;
+            explorationCamera != null && explorationCamera.isActiveAndEnabled && explorationCamera.target != null;
+
+        private static bool InteractionPressed => Keyboard.current?.eKey.wasPressedThisFrame == true ||
+            Gamepad.current?.buttonWest.wasPressedThisFrame == true;
 
         private void Update()
         {
-            if (view == null) return;
+            if (view == null || !view.isActiveAndEnabled)
+            {
+                EndDialogue();
+                return;
+            }
             if (Session.IsOpen)
             {
                 if (!ControlsReady || speakingNpc == null || !speakingNpc.CanTalk ||
@@ -36,14 +43,18 @@ namespace Atlas.Dialogue
                     Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
                     Gamepad.current?.buttonEast.wasPressedThisFrame == true)
                     EndDialogue();
+                else if (lastActionFrame != Time.frameCount && InteractionPressed && view.IsRevealing)
+                {
+                    lastActionFrame = Time.frameCount;
+                    view.CompleteCurrentLine();
+                }
                 return;
             }
 
             CurrentTarget = ControlsReady ? FindTarget() : null;
             view.ShowPrompt(CurrentTarget, explorationCamera);
             if (lastActionFrame != Time.frameCount && CurrentTarget != null &&
-                (Keyboard.current?.eKey.wasPressedThisFrame == true ||
-                 Gamepad.current?.buttonWest.wasPressedThisFrame == true))
+                InteractionPressed)
                 TryBegin(CurrentTarget);
         }
 
@@ -74,11 +85,12 @@ namespace Atlas.Dialogue
 
         public bool TryBegin(NpcDialogue npc)
         {
-            if (!isActiveAndEnabled || !ControlsReady || view == null || npc == null || !npc.CanTalk ||
+            if (!isActiveAndEnabled || !ControlsReady || view == null || !view.isActiveAndEnabled || npc == null || !npc.CanTalk ||
                 Vector3.Distance(transform.position, npc.transform.position) > interactionRange ||
                 !HasLineOfSight(npc) || !Session.Begin(npc.dialogue)) return false;
 
             speakingNpc = npc;
+            npc.BeginConversation(transform);
             lastActionFrame = Time.frameCount;
             player.SetDialogueActive(true);
             explorationCamera.BeginDialogueShot(npc.transform);
@@ -89,7 +101,7 @@ namespace Atlas.Dialogue
 
         public void Choose(int index)
         {
-            if (lastActionFrame == Time.frameCount || !Session.Choose(index)) return;
+            if (view == null || !view.CanChoose || lastActionFrame == Time.frameCount || !Session.Choose(index)) return;
             lastActionFrame = Time.frameCount;
             if (Session.IsOpen) view.Show(Session, this);
             else EndDialogue();
@@ -99,6 +111,7 @@ namespace Atlas.Dialogue
         {
             if (speakingNpc == null && !Session.IsOpen && (player == null || !player.IsDialogueActive)) return;
             Session.Close();
+            if (speakingNpc != null) speakingNpc.EndConversation();
             speakingNpc = null;
             lastActionFrame = Time.frameCount;
             if (view != null) view.Hide();

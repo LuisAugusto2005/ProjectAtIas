@@ -95,6 +95,7 @@ namespace Atlas.EditorTools
                 renderer.sharedMaterials = materials;
             }
 
+            WrapAnimatedNpc(npc);
             if (Object.FindFirstObjectByType<EventSystem>() == null)
                 new GameObject("Dialogue Event System", typeof(EventSystem), typeof(InputSystemUIInputModule));
             var view = CreateView();
@@ -110,6 +111,42 @@ namespace Atlas.EditorTools
 
         private static DialogueChoice Choice(string text, int target) => new DialogueChoice { text = text, nextNode = target };
         private static DialogueNode Node(string text, params DialogueChoice[] choices) => new DialogueNode { text = text, choices = choices };
+
+        [MenuItem("Atlas/Dialogue/Upgrade NPC Facing")]
+        public static void UpgradeNpcFacing()
+        {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var scene = EditorSceneManager.OpenScene(ScenePath);
+            foreach (var npc in Object.FindObjectsByType<NpcDialogue>(FindObjectsSortMode.None)) WrapAnimatedNpc(npc);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("NPC facing roots saved. Animated models and dialogue content preserved.");
+        }
+
+        private static void WrapAnimatedNpc(NpcDialogue npc)
+        {
+            // Idle.anim contains root rotation keys. Keep those on a visual child.
+            if (npc.GetComponent<Animator>() == null) return;
+            Transform visual = npc.transform;
+            var root = new GameObject(visual.name);
+            root.layer = visual.gameObject.layer;
+            root.transform.SetParent(visual.parent, false);
+            root.transform.localPosition = visual.localPosition;
+            root.transform.localRotation = visual.localRotation;
+            root.transform.localScale = visual.localScale;
+            root.transform.SetSiblingIndex(visual.GetSiblingIndex());
+            var rootNpc = root.AddComponent<NpcDialogue>();
+            EditorUtility.CopySerialized(npc, rootNpc);
+            var capsule = npc.GetComponent<CapsuleCollider>();
+            EditorUtility.CopySerialized(capsule, root.GetComponent<CapsuleCollider>());
+            Object.DestroyImmediate(npc);
+            Object.DestroyImmediate(capsule);
+            visual.name = "Animated Model";
+            visual.SetParent(root.transform, false);
+            visual.localPosition = Vector3.zero;
+            visual.localRotation = Quaternion.identity;
+            visual.localScale = Vector3.one;
+        }
 
         [MenuItem("Atlas/Dialogue/Upgrade Speech Bubble UI")]
         public static void UpgradeSpeechBubble()
