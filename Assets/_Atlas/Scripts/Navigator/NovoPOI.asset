@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: NovoPOI
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: himeji_castle
+  displayName: Castelo de Himeji
+  facts: "Tamb\xE9m chamado de Castelo da Gar\xE7a Branca (Shirasagi-jo) por causa
+    das paredes brancas de gesso.\r\nA torre principal foi conclu\xEDda por volta
+    de 1609.\r\nFoi um dos primeiros locais do Jap\xE3o a virar Patrim\xF4nio Mundial
+    da UNESCO, em 1993.\r\nNunca foi destru\xEDdo por guerras, inc\xEAndios ou terremotos,
+    e sobreviveu aos bombardeios da Segunda Guerra.\r\nOs corredores e port\xF5es
+    formam um labirinto para confundir invasores."
+  fallbackText: "Este \xE9 o Castelo de Himeji, a Gar\xE7a Branca! Quase 400 anos
+    de p\xE9 e nunca foi destru\xEDdo."
+  onlyOnce: 0
