@@ -123,6 +123,6 @@ public class SpeechBubble : MonoBehaviour
     private void Apply(float v)
     {
         group.alpha = v;
-        panel.localScale = Vector3.one * Mathf.Lerp(0.8f, 1f, v);
+        panel.localScale = Vector3.one * Mathf.Lerp(0.02f, 0.2f, v);
     }
 }
