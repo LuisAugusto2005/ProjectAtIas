@@ -23,6 +23,8 @@ public class ThirdPersonCameraController : MonoBehaviour
     public float minDistance = 2f;
     public float maxDistance = 8f;
     public float zoomSpeed = 0.01f;
+    [Min(0f)] public float zoomKeyboardSpeed = 4f;
+    [Min(0f)] public float zoomGamepadSpeed = 4f;
 
     [Header("Colisão da camera")]
     [Tooltip("O que conta como obstáculo capaz de empurrar a câmera pra mais perto")]
@@ -176,8 +178,28 @@ public class ThirdPersonCameraController : MonoBehaviour
             y = ClampAngle(y, yMinLimit, yMaxLimit);
         }
 
-        float scroll = !returningFromDialogue && Mouse.current != null ? Mouse.current.scroll.ReadValue().y : 0f;
-        distance = Mathf.Clamp(distance - scroll * zoomSpeed, minDistance, maxDistance);
+        float zoomDelta = 0f;
+        if (!returningFromDialogue)
+        {
+            if (Mouse.current != null)
+                zoomDelta += Mouse.current.scroll.ReadValue().y * zoomSpeed;
+
+            if (Keyboard.current != null)
+            {
+                float keyboardZoom = (Keyboard.current.pageUpKey.isPressed ? 1f : 0f)
+                    - (Keyboard.current.pageDownKey.isPressed ? 1f : 0f);
+                zoomDelta += keyboardZoom * zoomKeyboardSpeed * Time.unscaledDeltaTime;
+            }
+
+            if (Gamepad.current != null)
+            {
+                float gamepadZoom = (Gamepad.current.rightShoulder.isPressed ? 1f : 0f)
+                    - (Gamepad.current.leftShoulder.isPressed ? 1f : 0f);
+                zoomDelta += gamepadZoom * zoomGamepadSpeed * Time.unscaledDeltaTime;
+            }
+        }
+
+        distance = Mathf.Clamp(distance - zoomDelta, minDistance, maxDistance);
 
         Quaternion rotation = Quaternion.Euler(y, x, 0);
         Vector3 pivot = target.position + Vector3.up * pivotHeight;

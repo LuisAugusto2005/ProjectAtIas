@@ -1,0 +1,6 @@
+{
+  "name": "Atlas.Gemini.EditModeTests",
+  "references": ["Atlas.Gemini"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

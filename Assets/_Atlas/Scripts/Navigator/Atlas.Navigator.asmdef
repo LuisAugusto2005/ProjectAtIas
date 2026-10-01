@@ -1,0 +1,4 @@
+{
+  "name": "Atlas.Navigator",
+  "references": ["Atlas.Gemini", "Unity.TextMeshPro", "Unity.ugui"]
+}

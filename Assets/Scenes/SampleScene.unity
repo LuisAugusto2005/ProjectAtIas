@@ -766,6 +766,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &533660374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 533660376}
+  - component: {fileID: 533660375}
+  m_Layer: 0
+  m_Name: Gemini
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &533660375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533660374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37983f24198bee40b3588d5a9bec52b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Gemini::Atlas.Gemini.GeminiService
+  requestTimeout: 30
+  maxOutputTokens: 512
+  temperature: 0.6
+--- !u!4 &533660376
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533660374}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.96404, y: -0.56575, z: -0.40248}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &587821665
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -830,6 +877,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7063458809175337194, guid: e60537979d4d7e84292902d6f9e5da83, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1d18f2b981f589478f7ee273676bce7, type: 2}
     - target: {fileID: 919132149155446097, guid: e60537979d4d7e84292902d6f9e5da83, type: 3}
       propertyPath: m_Name
       value: CoolEarth
@@ -10613,7 +10664,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionHotspot
   regionName: "Jap\xE3o"
   description: "Descri\xE7\xE3o da regi\xE3o..."
-  sceneToLoad: New Scene
+  sceneToLoad: POIScene
   regionIcon: {fileID: 0}
   customFocusDistance: 1
 --- !u!135 &790100745
@@ -11742,3 +11793,4 @@ SceneRoots:
   - {fileID: 587821665}
   - {fileID: 599976971}
   - {fileID: 788425699}
+  - {fileID: 533660376}
