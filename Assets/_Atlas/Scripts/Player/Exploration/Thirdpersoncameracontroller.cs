@@ -43,6 +43,86 @@ public class ThirdPersonCameraController : MonoBehaviour
     private float x;
     private float y;
     private bool cursorLocked;
+    private bool dialogueActive;
+    private bool cursorLockedBeforeDialogue;
+    private int dialogueClosedFrame = -1;
+
+    public bool IsDialogueActive => dialogueActive;
+
+    [Header("Dialogue framing")]
+    [Min(0.1f)] public float dialogueTransitionDuration = 0.65f;
+    [Min(1.5f)] public float dialogueDistance = 3.6f;
+    private Vector3 shotPosition;
+    private Quaternion shotRotation;
+    private Vector3 transitionPosition;
+    private Quaternion transitionRotation;
+    private float transitionElapsed;
+    private bool returningFromDialogue;
+    private Transform dialogueNpc;
+
+    public void BeginDialogueShot(Transform npc)
+    {
+        dialogueNpc = npc;
+        SetDialogueActive(true);
+        Vector3 axis = Vector3.ProjectOnPlane(npc.position - target.position, Vector3.up).normalized;
+        if (axis.sqrMagnitude < 0.01f) axis = target.forward;
+        Vector3 side = Vector3.Cross(Vector3.up, axis);
+        Vector3 center = (npc.position + target.position) * 0.5f + Vector3.up * 1.35f;
+        Vector3 preferred = center + side * dialogueDistance + Vector3.up * 0.45f;
+        Vector3 alternate = center - side * dialogueDistance + Vector3.up * 0.45f;
+        // Favor a side-on view, keeping free screen space beside the speaker.
+        if (AvailableDistance(center, alternate) > AvailableDistance(center, preferred) + 0.5f)
+            preferred = alternate;
+        shotPosition = ResolveDialogueCollision(center, preferred);
+        Vector3 right = Vector3.Cross(Vector3.up, (center - shotPosition).normalized).normalized;
+        shotRotation = Quaternion.LookRotation(center + right * 0.85f - shotPosition, Vector3.up);
+    }
+
+    private float AvailableDistance(Vector3 origin, Vector3 destination)
+    {
+        Vector3 delta = destination - origin;
+        float available = delta.magnitude;
+        foreach (var hit in Physics.SphereCastAll(origin, collisionRadius, delta.normalized, available,
+            collisionMask, QueryTriggerInteraction.Ignore))
+        {
+            if (hit.transform.IsChildOf(target) || (dialogueNpc != null && hit.transform.IsChildOf(dialogueNpc))) continue;
+            available = Mathf.Min(available, Mathf.Max(0.1f, hit.distance - collisionBuffer));
+        }
+        return available;
+    }
+
+    private Vector3 ResolveDialogueCollision(Vector3 origin, Vector3 destination)
+    {
+        return origin + (destination - origin).normalized * AvailableDistance(origin, destination);
+    }
+
+    private void StartDialogueTransition()
+    {
+        transitionPosition = transform.position;
+        transitionRotation = transform.rotation;
+        transitionElapsed = 0f;
+    }
+
+    public void SetDialogueActive(bool active)
+    {
+        if (dialogueActive == active) return;
+        dialogueActive = active;
+        StartDialogueTransition();
+        if (active)
+        {
+            returningFromDialogue = false;
+            shotPosition = transform.position;
+            shotRotation = transform.rotation;
+            cursorLockedBeforeDialogue = cursorLocked;
+            SetCursorLocked(false);
+        }
+        else
+        {
+            returningFromDialogue = true;
+            dialogueClosedFrame = Time.frameCount;
+            SetCursorLocked(cursorLockedBeforeDialogue);
+        }
+    }
 
     // Distância realmente aplicada a camera
     // Normalmente igual a "distance", mas fica menor temporariamente quando tem um obstáculo no caminho
@@ -60,6 +140,8 @@ public class ThirdPersonCameraController : MonoBehaviour
 
     void Update()
     {
+        if (dialogueActive || returningFromDialogue || dialogueClosedFrame == Time.frameCount) return;
+
         if (Keyboard.current != null && Keyboard.current[toggleCursorKey].wasPressedThisFrame)
         {
             SetCursorLocked(!cursorLocked);
@@ -68,11 +150,25 @@ public class ThirdPersonCameraController : MonoBehaviour
 
     void LateUpdate()
     {
-        if (target == null || Mouse.current == null) return;
+        if (dialogueActive)
+        {
+            transitionElapsed += Time.unscaledDeltaTime;
+            float blend = Mathf.SmoothStep(0f, 1f, transitionElapsed / dialogueTransitionDuration);
+            Vector3 position = Vector3.Lerp(transitionPosition, shotPosition, blend);
+            if (target != null && dialogueNpc != null)
+            {
+                Vector3 center = (target.position + dialogueNpc.position) * 0.5f + Vector3.up * 1.35f;
+                position = ResolveDialogueCollision(center, position);
+            }
+            transform.SetPositionAndRotation(position, Quaternion.Slerp(transitionRotation, shotRotation, blend));
+            return;
+        }
+
+        if (target == null) return;
 
         // Só aplicamos o olhar do mouse quando o cursor está travado
         // Assim, se o jogador destravar (ex: pra um menu de pausa), a camera não fica girando sozinha por causa do cursor livre
-        if (cursorLocked)
+        if (cursorLocked && !returningFromDialogue && Mouse.current != null && dialogueClosedFrame != Time.frameCount)
         {
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();
             x += mouseDelta.x * xSpeed * 0.02f;
@@ -80,7 +176,7 @@ public class ThirdPersonCameraController : MonoBehaviour
             y = ClampAngle(y, yMinLimit, yMaxLimit);
         }
 
-        float scroll = Mouse.current.scroll.ReadValue().y;
+        float scroll = !returningFromDialogue && Mouse.current != null ? Mouse.current.scroll.ReadValue().y : 0f;
         distance = Mathf.Clamp(distance - scroll * zoomSpeed, minDistance, maxDistance);
 
         Quaternion rotation = Quaternion.Euler(y, x, 0);
@@ -98,6 +194,17 @@ public class ThirdPersonCameraController : MonoBehaviour
         currentDistance = Mathf.Lerp(currentDistance, targetDistance, collisionSmoothSpeed * Time.deltaTime);
 
         Vector3 desiredPosition = pivot + backDirection * currentDistance;
+
+        if (returningFromDialogue)
+        {
+            transitionElapsed += Time.unscaledDeltaTime;
+            float blend = Mathf.SmoothStep(0f, 1f, transitionElapsed / dialogueTransitionDuration);
+            Vector3 returnPosition = ResolveDialogueCollision(pivot, Vector3.Lerp(transitionPosition, desiredPosition, blend));
+            transform.SetPositionAndRotation(returnPosition,
+                Quaternion.Slerp(transitionRotation, rotation, blend));
+            if (blend >= 1f) returningFromDialogue = false;
+            return;
+        }
 
         transform.rotation = rotation;
         transform.position = desiredPosition;

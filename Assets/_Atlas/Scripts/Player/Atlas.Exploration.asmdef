@@ -1,0 +1,4 @@
+{
+  "name": "Atlas.Exploration",
+  "references": ["Unity.InputSystem", "Unity.ugui", "Unity.TextMeshPro"]
+}
