@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: mesopotamia_irrigation
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: mesopotamia_irrigation
+  displayName: Canais e Campos de Cevada
+  facts: "No sul da Mesopot\xE2mia chovia pouco, ent\xE3o a agricultura dependia
+    da irriga\xE7\xE3o.\nOs agricultores cavavam canais para levar a \xE1gua dos
+    rios at\xE9 os campos.\nOs canais precisavam ser limpos com frequ\xEAncia, porque
+    acumulavam lama.\nA cevada era o principal cereal, porque tolera o solo salgado
+    melhor do que o trigo.\nCom a cevada se fazia p\xE3o e cerveja, e ela tamb\xE9m
+    era usada para pagar trabalhadores.\nO shaduf, uma vara com um balde numa ponta
+    e um contrapeso na outra, ajudava a erguer a \xE1gua."
+  fallbackText: "Esses canais levam a \xE1gua do rio at\xE9 os campos de cevada.
+    Sem irriga\xE7\xE3o, quase nada cresceria aqui!"
+  onlyOnce: 1

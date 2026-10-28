@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Gate Guard
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Guarda do Port\xE3o"
+  nodes:
+  - text: "Alto l\xE1, viajante! Bem-vindo a Uruk, a cidade das muralhas fortes.
+      Poucas cidades no mundo s\xE3o t\xE3o grandes quanto a nossa."
+    choices:
+    - text: Quem construiu essas muralhas?
+      nextNode: 1
+    - text: "Qual \xE9 o tamanho de Uruk?"
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "As hist\xF3rias dizem que foi o rei Gilgamesh. A epopeia dele convida
+      os visitantes a subir na muralha e admirar seus tijolos. Um rei de verdade
+      chamado Gilgamesh provavelmente governou aqui h\xE1 muito tempo."
+    choices:
+    - text: Me fale de Gilgamesh.
+      nextNode: 3
+    - text: "Qual \xE9 o tamanho de Uruk?"
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "A muralha tem uns nove quil\xF4metros em volta da cidade. L\xE1 dentro
+      vivem dezenas de milhares de pessoas, entre casas, templos, jardins e canais."
+    choices:
+    - text: Quem construiu essas muralhas?
+      nextNode: 1
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "A Epopeia de Gilgamesh \xE9 uma das hist\xF3rias mais antigas j\xE1 escritas.
+      Ela conta a amizade dele com Enkidu e a busca por um jeito de viver para sempre."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: Obrigado, guarda.
+      nextNode: -1

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: uruk_canals
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: uruk_canals
+  displayName: Canais da Cidade
+  facts: "Uruk era cortada por canais que traziam a \xE1gua do Eufrates para dentro
+    da cidade.\nOs canais serviam para transporte, para regar jardins e para levar
+    \xE1gua aos bairros.\nPesquisas com magnet\xF4metros, feitas no come\xE7o dos
+    anos 2000, encontraram vest\xEDgios desses canais sob a areia.\nPor isso Uruk
+    j\xE1 foi comparada a uma Veneza no deserto."
+  fallbackText: "Um canal dentro da cidade! Uruk tinha tantos canais que j\xE1 foi
+    comparada a uma Veneza no deserto."
+  onlyOnce: 1

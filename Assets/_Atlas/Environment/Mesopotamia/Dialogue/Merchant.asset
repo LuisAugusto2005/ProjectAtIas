@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Merchant
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Mercador
+  nodes:
+  - text: "Bem-vindo, bem-vindo! Tecidos, cer\xE2mica, t\xE2maras... e tesouros que
+      v\xEAm de muito longe."
+    choices:
+    - text: De muito longe?
+      nextNode: 1
+    - text: Como as pessoas pagam?
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Nossa terra tem solo f\xE9rtil, mas pouca pedra, madeira e metal. Por
+      isso trocamos gr\xE3os e tecidos por cobre, madeira e pedras preciosas."
+    choices:
+    - text: "Que pedra azul \xE9 essa?"
+      nextNode: 2
+    - text: Como as pessoas pagam?
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "L\xE1pis-laz\xFAli! Ele vem de montanhas muito a leste, onde hoje fica
+      o Afeganist\xE3o. Templos e reis adoram essa pedra."
+    choices:
+    - text: Como as pessoas pagam?
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Com cevada, nas compras pequenas. Nos neg\xF3cios maiores, com prata pesada
+      na balan\xE7a. O siclo \xE9 um peso de prata, n\xE3o uma moeda. As moedas s\xF3
+      surgiram muito depois."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: Obrigado, mercador.
+      nextNode: -1

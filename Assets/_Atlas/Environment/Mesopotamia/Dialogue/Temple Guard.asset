@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Temple Guard
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Guarda do Eanna
+  nodes:
+  - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
+      Inanna."
+    choices:
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 1
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 2
+    - text: "O que tem l\xE1 dentro?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Inanna \xE9 a deusa do amor e da guerra. Uruk a honra aqui h\xE1 muitos
+      s\xE9culos, reconstruindo seus templos de novo e de novo."
+    choices:
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 2
+    - text: "O que tem l\xE1 dentro?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "S\xE3o milhares de cones de argila com as pontas pintadas de vermelho,
+      preto e branco, encaixados na parede formando desenhos. Eles protegem o tijolo
+      de barro e s\xE3o lindos."
+    choices:
+    - text: "O que tem l\xE1 dentro?"
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "O grande p\xE1tio e, depois dele, o zigurate. Mas cuidado: sons estranhos
+      v\xEAm do p\xE1tio nestas noites. Se voc\xEA entrar, esteja preparado."
+    choices:
+    - text: Vou tomar cuidado.
+      nextNode: -1
+    - text: Tenho outra pergunta.
+      nextNode: 0

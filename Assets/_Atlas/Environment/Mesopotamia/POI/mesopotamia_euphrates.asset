@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: mesopotamia_euphrates
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: mesopotamia_euphrates
+  displayName: Rio Eufrates
+  facts: "A Mesopot\xE2mia ficava entre dois grandes rios: o Tigre e o Eufrates.\nO
+    nome Mesopot\xE2mia vem do grego e significa terra entre rios.\nAs cheias dos
+    rios aconteciam na primavera e podiam ser fortes e imprevis\xEDveis.\nOs rios
+    funcionavam como estradas: barcos levavam gr\xE3os, tijolos e pessoas.\nO quffa
+    era um barco redondo de junco ou vime tran\xE7ado, vedado com betume."
+  fallbackText: "Este \xE9 o rio Eufrates! Mesopot\xE2mia quer dizer terra entre
+    rios, e era essa \xE1gua que mantinha as cidades vivas."
+  onlyOnce: 1

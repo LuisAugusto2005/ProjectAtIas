@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: EntradaDaCidade
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: mesopotamia_city_gate
+  displayName: "Port\xE3o Principal da Cidade"
+  facts: "A entrada principal desta cidade da antiga Mesopot\xE2mia era um importante
+    ponto de acesso e defesa. Constru\xEDdo com tijolos de barro e adobe, o port\xE3o
+    faz parte de uma grande muralha que protege os habitantes contra invasores e
+    ajuda a controlar a entrada de comerciantes, viajantes e visitantes.\r\n\r\nAs
+    muralhas possuem torres de vigil\xE2ncia, de onde os guardas observam os arredores
+    e identificam poss\xEDveis amea\xE7as. O port\xE3o tamb\xE9m \xE9 um local importante
+    para o com\xE9rcio, pois por ele passam caravanas transportando tecidos, cer\xE2mica,
+    alimentos, metais e outros produtos.\r\n\r\nA arquitetura reflete a import\xE2ncia
+    das cidades mesopot\xE2micas, que se desenvolveram entre os rios Tigre e Eufrates.
+    Muitas dessas cidades possu\xEDam templos, pal\xE1cios, mercados e grandes muralhas,
+    demonstrando sua organiza\xE7\xE3o pol\xEDtica, religiosa e econ\xF4mica.\r\n\r\nAo
+    entrar, o visitante pode observar as constru\xE7\xF5es de tijolos, as ruas que
+    conduzem ao centro urbano e, ao longe, um grande zigurate, uma constru\xE7\xE3o
+    monumental associada \xE0s pr\xE1ticas religiosas da regi\xE3o."
+  fallbackText: "Voc\xEA est\xE1 diante do port\xE3o principal da cidade! Estas muralhas
+    de tijolos de barro protegem os habitantes e controlam a entrada de viajantes
+    e comerciantes. Por aqui passam mercadorias vindas de terras distantes. Observe
+    as torres de vigil\xE2ncia e olhe para o interior da cidade: o zigurate se destaca
+    acima dos telhados, indicando a import\xE2ncia da religi\xE3o na vida mesopot\xE2mica."
+  onlyOnce: 1

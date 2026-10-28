@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: uruk_eanna
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: uruk_eanna
+  displayName: "Eanna, Santu\xE1rio de Inanna"
+  facts: "Eanna, que significa casa do c\xE9u, era o grande santu\xE1rio da deusa
+    Inanna, deusa do amor e da guerra.\nSeus templos foram reconstru\xEDdos muitas
+    vezes ao longo de milhares de anos.\nAlgumas paredes eram decoradas com mosaicos
+    de cones de argila, com as pontas pintadas de vermelho, preto e branco.\nNo Eanna,
+    arque\xF3logos encontraram algumas das t\xE1buas escritas mais antigas do mundo,
+    de cerca de 3300 a 3100 a.C.\nO zigurate do Eanna foi constru\xEDdo bem depois,
+    por volta de 2100 a.C., pelo rei Ur-Nammu."
+  fallbackText: "Este \xE9 o Eanna, o santu\xE1rio da deusa Inanna. Repare nos mosaicos
+    feitos de milhares de cones de argila coloridos!"
+  onlyOnce: 1

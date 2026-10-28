@@ -38,17 +38,17 @@ namespace Atlas.EditorTools
             if (data == null)
             {
                 data = ScriptableObject.CreateInstance<DialogueAsset>();
-                data.speakerName = "Guide";
+                data.speakerName = "Guia";
                 data.nodes = new[]
                 {
-                    Node("Welcome, explorer. Take your time getting to know this place. What would you like to ask?",
-                        Choice("What can I do here?", 1), Choice("How do I explore?", 2), Choice("Goodbye.", -1)),
-                    Node("This is our first exploration area. Walk around, look for people, and talk to them. For now, this small platform is our testing ground.",
-                        Choice("How do I talk to people?", 3), Choice("I have another question.", 0)),
-                    Node("Use WASD or the left stick to move. Use the mouse to look around and the scroll wheel to adjust the camera distance.",
-                        Choice("How do I talk to people?", 3), Choice("Thanks. I will explore.", -1)),
-                    Node("Come close and press E on the keyboard or X on an Xbox controller. Choose a response with the mouse, or use arrows and Enter. Press Escape or B to leave.",
-                        Choice("I have another question.", 0), Choice("See you later.", -1))
+                    Node("Bem-vindo, explorador. Fique à vontade para conhecer este lugar. O que você gostaria de perguntar?",
+                        Choice("O que posso fazer aqui?", 1), Choice("Como eu exploro?", 2), Choice("Até logo.", -1)),
+                    Node("Esta é a nossa primeira área de exploração. Ande por aí, procure pessoas e converse com elas. Por enquanto, este lugar é o nosso campo de testes.",
+                        Choice("Como converso com as pessoas?", 3), Choice("Tenho outra pergunta.", 0)),
+                    Node("Use WASD ou o analógico esquerdo para andar e segure Shift para correr. Use o mouse para olhar em volta e a rodinha para ajustar a distância da câmera.",
+                        Choice("Como converso com as pessoas?", 3), Choice("Obrigado. Vou explorar.", -1)),
+                    Node("Chegue perto e aperte E no teclado ou X no controle do Xbox. Escolha uma resposta com o mouse, ou use as setas e Enter. Aperte Esc ou B para sair.",
+                        Choice("Tenho outra pergunta.", 0), Choice("Até mais.", -1))
                 };
                 AssetDatabase.CreateAsset(data, DataFolder + "/GuideDialogue.asset");
             }
@@ -218,14 +218,14 @@ namespace Atlas.EditorTools
             view.choiceTemplate = MakeButton("Choice Template", content, Vector2.zero, Vector2.one, "Response");
             view.choiceTemplate.gameObject.AddComponent<LayoutElement>().preferredHeight = 42f;
             view.choiceTemplate.gameObject.SetActive(false);
-            view.closeButton = MakeButton("Close", panel, new Vector2(0f, 0f), new Vector2(1f, 0f), "Esc / B   Leave");
+            view.closeButton = MakeButton("Close", panel, new Vector2(0f, 0f), new Vector2(1f, 0f), "Esc / B   Sair");
             view.closeButton.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0f);
             view.closeButton.GetComponent<RectTransform>().sizeDelta = new Vector2(0f, 34f);
             view.closeButton.GetComponentInChildren<TMP_Text>().fontSize = 19f;
             view.promptText = Label("Talk Prompt", root.transform, new Vector2(0.28f, 0.06f), new Vector2(0.72f, 0.12f), 30f, Color.white);
             view.promptText.alignment = TextAlignmentOptions.Center;
             view.promptText.gameObject.AddComponent<Outline>().effectColor = Color.black;
-            view.promptText.text = "[E / X] Talk to Guide";
+            view.promptText.text = "[E / X] Conversar com o Guia";
             view.promptText.gameObject.SetActive(false);
             panel.gameObject.SetActive(false);
             return view;

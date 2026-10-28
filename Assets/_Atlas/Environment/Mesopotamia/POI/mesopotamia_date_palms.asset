@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: mesopotamia_date_palms
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: mesopotamia_date_palms
+  displayName: Tamareiras
+  facts: "A tamareira era uma das plantas mais importantes da Mesopot\xE2mia.\nAs
+    t\xE2maras eram um alimento doce e nutritivo, f\xE1cil de guardar.\nAs palmeiras
+    cresciam bem perto dos rios e canais, e sua sombra protegia outras plantas do
+    sol forte.\nDo tronco e das folhas se faziam vigas, cestos, esteiras e cordas."
+  fallbackText: "Essas s\xE3o tamareiras! As t\xE2maras eram doces e f\xE1ceis de
+    guardar, e das folhas se faziam cestos e esteiras."
+  onlyOnce: 1

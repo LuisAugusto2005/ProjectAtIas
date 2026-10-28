@@ -20,8 +20,24 @@ public class NavigatorFollower : MonoBehaviour
     [SerializeField] private float visualYawOffset = 90f;
     [SerializeField] private float turnSpeed = 6f;
 
+    [Header("Paredes")]
+    [Tooltip("Impede o Navi de entrar nas paredes: se o lugar ideal estiver bloqueado, ele chega mais perto do jogador.")]
+    [SerializeField] private bool avoidWalls = true;
+    [Tooltip("Camadas que contam como obstáculo. O próprio jogador e triggers são sempre ignorados.")]
+    [SerializeField] private LayerMask obstacleMask = ~((1 << 2) | (1 << 5)); // tudo menos Ignore Raycast e UI
+    [Tooltip("Raio de colisão do Navi, um pouco maior que o modelo (inclui o bob).")]
+    [SerializeField] private float collisionRadius = 0.3f;
+    [Tooltip("Altura, a partir do pivô do jogador, de onde se testa o caminho até o Navi. Precisa ficar DENTRO do corpo do jogador.")]
+    [SerializeField] private float anchorHeight = 1.4f;
+    [Tooltip("Se o ombro atual estiver bloqueado e o outro livre, o Navi troca de lado.")]
+    [SerializeField] private bool switchSides = true;
+    [SerializeField] private float sideSwitchSpeed = 2.5f;
+
     private Vector3 velocity;
     private Camera cam;
+    private float side = 1f;        // 1 = direita, -1 = esquerda
+    private float sideBlend = 1f;   // vai suavemente até "side", para a troca de ombro ser um voo e não um salto
+    private readonly RaycastHit[] hits = new RaycastHit[16];
 
     private void Start() => cam = Camera.main;
 
@@ -36,12 +52,27 @@ public class NavigatorFollower : MonoBehaviour
             ? Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized
             : target.forward;
 
-        Vector3 desired = target.position + right * offset.x + Vector3.up * offset.y + forward * offset.z;
+        Vector3 anchor = target.position + Vector3.up * anchorHeight;
+
+        if (avoidWalls && switchSides) ChooseSide(anchor, right, forward);
+        sideBlend = Mathf.MoveTowards(sideBlend, side, Time.deltaTime * sideSwitchSpeed);
+
+        Vector3 desired = OffsetPoint(right, forward, sideBlend);
+        if (avoidWalls) desired = ClampToFreeSpace(anchor, desired);
 
         if ((desired - transform.position).sqrMagnitude > teleportDistance * teleportDistance)
             transform.position = desired;
 
-        transform.position = Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime);
+        Vector3 next = Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime);
+
+        // A suavização pode cortar caminho por dentro de uma quina; se isso acontecer, puxa para perto do jogador na hora
+        if (avoidWalls)
+        {
+            Vector3 clamped = ClampToFreeSpace(anchor, next);
+            if (clamped != next) velocity = Vector3.zero;
+            next = clamped;
+        }
+        transform.position = next;
 
         if (visual != null)
         {
@@ -60,5 +91,48 @@ public class NavigatorFollower : MonoBehaviour
                 }
             }
         }
+    }
+
+    private Vector3 OffsetPoint(Vector3 right, Vector3 forward, float sideSign) =>
+        target.position + right * (offset.x * sideSign) + Vector3.up * offset.y + forward * offset.z;
+
+    /// <summary>
+    /// Troca de ombro quando o lado atual está bem mais bloqueado que o outro (com folga, para não ficar alternando)
+    /// </summary>
+    private void ChooseSide(Vector3 anchor, Vector3 right, Vector3 forward)
+    {
+        float current = FreeFraction(anchor, OffsetPoint(right, forward, side));
+        if (current > 0.75f) return;
+
+        float other = FreeFraction(anchor, OffsetPoint(right, forward, -side));
+        if (other > current + 0.25f) side = -side;
+    }
+
+    private float FreeFraction(Vector3 anchor, Vector3 point)
+    {
+        float dist = Vector3.Distance(anchor, point);
+        return dist < 0.001f ? 1f : Vector3.Distance(anchor, ClampToFreeSpace(anchor, point)) / dist;
+    }
+
+    /// <summary>
+    /// Igual câmera de terceira pessoa: lança uma esfera do jogador até o ponto e para antes da primeira parede
+    /// </summary>
+    private Vector3 ClampToFreeSpace(Vector3 anchor, Vector3 point)
+    {
+        Vector3 toPoint = point - anchor;
+        float dist = toPoint.magnitude;
+        if (dist < 0.001f) return point;
+        Vector3 dir = toPoint / dist;
+
+        int count = Physics.SphereCastNonAlloc(anchor, collisionRadius, dir, hits, dist, obstacleMask, QueryTriggerInteraction.Ignore);
+        float nearest = dist;
+        for (int i = 0; i < count; i++)
+        {
+            Transform t = hits[i].transform;
+            if (t.IsChildOf(target) || t.IsChildOf(transform)) continue;
+            if (hits[i].distance <= 0f) continue; // esfera já começou encostada (ex.: jogador colado na parede), ignora esse
+            nearest = Mathf.Min(nearest, hits[i].distance);
+        }
+        return nearest < dist ? anchor + dir * nearest : point;
     }
 }
