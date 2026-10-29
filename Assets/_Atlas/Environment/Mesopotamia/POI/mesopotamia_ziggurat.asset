@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: mesopotamia_ziggurat
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: mesopotamia_ziggurat
+  displayName: Grande Zigurate
+  facts: "Zigurates eram grandes torres em degraus constru\xEDdas nas cidades da
+    antiga Mesopot\xE2mia.\nO n\xFAcleo era de tijolos de barro secos ao sol, e a
+    parte de fora era revestida de tijolos cozidos, mais resistentes \xE0 chuva.\nNo
+    topo ficava um templo dedicado ao deus da cidade.\nZigurates n\xE3o eram tumbas:
+    faziam parte do complexo do templo.\nO Grande Zigurate de Ur foi constru\xEDdo
+    por volta de 2100 a.C., no reinado de Ur-Nammu, e era dedicado ao deus da lua
+    Nanna."
+  fallbackText: "Olha s\xF3 o zigurate! Uma torre de degraus feita de tijolos de
+    barro, com um templo l\xE1 no topo para o deus da cidade."
+  onlyOnce: 1

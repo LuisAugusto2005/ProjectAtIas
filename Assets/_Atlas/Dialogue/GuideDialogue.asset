@@ -12,35 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
   m_Name: GuideDialogue
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
-  speakerName: Guide
+  speakerName: Guia
   nodes:
-  - text: Welcome, explorer. Take your time getting to know this place. What would
-      you like to ask?
+  - text: "Bem-vindo, explorador. Fique à vontade para conhecer este lugar. O que você gostaria de perguntar?"
     choices:
-    - text: What can I do here?
+    - text: "O que posso fazer aqui?"
       nextNode: 1
-    - text: How do I explore?
+    - text: "Como eu exploro?"
       nextNode: 2
-    - text: Goodbye.
+    - text: "Até logo."
       nextNode: -1
-  - text: This is our first exploration area. Walk around, look for people, and talk
-      to them. For now, this small platform is our testing ground.
+  - text: "Esta é a nossa primeira área de exploração. Ande por aí, procure pessoas e converse com elas. Por enquanto, este lugar é o nosso campo de testes."
     choices:
-    - text: How do I talk to people?
+    - text: "Como converso com as pessoas?"
       nextNode: 3
-    - text: I have another question.
+    - text: "Tenho outra pergunta."
       nextNode: 0
-  - text: Use WASD or the left stick to move. Use the mouse to look around and the
-      scroll wheel to adjust the camera distance.
+  - text: "Use WASD ou o analógico esquerdo para andar e segure Shift para correr. Use o mouse para olhar em volta e a rodinha para ajustar a distância da câmera."
     choices:
-    - text: How do I talk to people?
+    - text: "Como converso com as pessoas?"
       nextNode: 3
-    - text: Thanks. I will explore.
+    - text: "Obrigado. Vou explorar."
       nextNode: -1
-  - text: Come close and press E on the keyboard or X on an Xbox controller. Choose
-      a response with the mouse, or use arrows and Enter. Press Escape or B to leave.
+  - text: "Chegue perto e aperte E no teclado ou X no controle do Xbox. Escolha uma resposta com o mouse, ou use as setas e Enter. Aperte Esc ou B para sair."
     choices:
-    - text: I have another question.
+    - text: "Tenho outra pergunta."
       nextNode: 0
-    - text: See you later.
+    - text: "Até mais."
       nextNode: -1

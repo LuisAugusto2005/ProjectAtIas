@@ -13,6 +13,11 @@ public abstract class PlayerState
     }
 
     /// <summary>
+    /// Velocidade máxima que o PlayerController pode atingir neste estado
+    /// </summary>
+    public virtual float MaxSpeed => player.WalkSpeed;
+
+    /// <summary>
     /// Chamado uma única vez ao entrar neste estado
     /// </summary>
     public virtual void Enter() { }

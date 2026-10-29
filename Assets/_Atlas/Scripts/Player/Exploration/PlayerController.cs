@@ -2,24 +2,25 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Componente central do personagem. Lê o input (novo Input System), calcula
-/// a direção de movimento relativa à câmera, aplica gravidade, e delega toda
-/// a lógica de "o que fazer agora" para o state machine (IdleState, WalkState,
-/// e futuramente outros).
+/// Componente central do personagem
+/// Lê o input (novo Input System), calcula a direção de movimento relativa a camera, aplica gravidade, 
+/// e "delega" toda a lógica de "o que fazer agora" para o state machine (IdleState, WalkState, e futuramente outros)
 ///
 /// Este script exige um CharacterController e um Animator no mesmo objeto
-/// (a Unity adiciona o CharacterController automaticamente se faltar).
+/// (a Unity adiciona o CharacterController automaticamente se faltar)
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(Animator))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Referências")]
-    [Tooltip("Transform usado como referência de direção para o movimento (geralmente a câmera). Se vazio, usa Camera.main automaticamente.")]
+    [Tooltip("Transform usado como referência de direção para o movimento (geralmente a camera)")]
     public Transform cameraReference;
 
     [Header("Movimento")]
     public float walkSpeed = 3.5f;
+    [Tooltip("Velocidade correndo (segurando Shift / apertando o analógico esquerdo)")]
+    public float runSpeed = 6f;
     [Tooltip("Quão rápido o personagem ganha velocidade até a velocidade de andar (unidades/seg²)")]
     public float acceleration = 10f;
     [Tooltip("Quão rápido o personagem perde velocidade até parar (unidades/seg²)")]
@@ -28,7 +29,7 @@ public class PlayerController : MonoBehaviour
     public float gravity = -20f;
 
     [Header("Animator")]
-    [Tooltip("Nome do parâmetro Float no Animator Controller que representa a velocidade normalizada (0 a 1)")]
+    [Tooltip("Nome do parâmetro Float no Animator Controller com a velocidade relativa à de andar (0 = parado, 1 = andando, runSpeed/walkSpeed = correndo)")]
     public string speedParam = "Speed";
     [Tooltip("Tempo de suavização ao mudar o valor de Speed no Animator")]
     public float animatorDampTime = 0.1f;
@@ -47,15 +48,18 @@ public class PlayerController : MonoBehaviour
     /// <summary>Direção de movimento já convertida para o espaço do mundo, relativa à câmera.</summary>
     public Vector3 MoveDirectionWorld { get; private set; }
 
+    /// <summary>Se o botão de correr está pressionado (os estados decidem se isso vira corrida).</summary>
+    public bool RunHeld { get; private set; }
+
     /// <summary>
-    /// Velocidade atual já suavizada (entre 0 e walkSpeed). O movimento real
-    /// do personagem E o parâmetro Speed do Animator usam sempre este MESMO
-    /// valor — assim eles nunca ficam dessincronizados, o que é a causa mais
-    /// comum do efeito de "deslizar" ao andar.
+    /// Velocidade atual já suavizada (entre 0 e a MaxSpeed do estado atual). O movimento real do personagem
+    /// E o parâmetro Speed do Animator usam sempre este MESMO valor — assim eles nunca ficam dessincronizados,
+    /// o que é a causa mais comum do efeito de "deslizar" ao andar
     /// </summary>
     public float CurrentSpeed { get; private set; }
 
     public float WalkSpeed => walkSpeed;
+    public float RunSpeed => runSpeed;
 
     public bool IsDialogueActive { get; private set; }
 
@@ -63,6 +67,7 @@ public class PlayerController : MonoBehaviour
     {
         IsDialogueActive = active;
         MoveInput = Vector2.zero;
+        RunHeld = false;
         MoveDirectionWorld = Vector3.zero;
         CurrentSpeed = 0f;
         if (Animator != null && Animator.runtimeAnimatorController != null)
@@ -107,10 +112,12 @@ public class PlayerController : MonoBehaviour
         {
             MoveInput = Vector2.zero;
             MoveDirectionWorld = Vector3.zero;
+            RunHeld = false;
             return;
         }
 
         Vector2 raw = Vector2.zero;
+        bool run = false;
 
         if (Keyboard.current != null)
         {
@@ -118,23 +125,24 @@ public class PlayerController : MonoBehaviour
             if (Keyboard.current.sKey.isPressed) raw.y -= 1f;
             if (Keyboard.current.dKey.isPressed) raw.x += 1f;
             if (Keyboard.current.aKey.isPressed) raw.x -= 1f;
+            run |= Keyboard.current.leftShiftKey.isPressed;
         }
 
-        // Se tiver um controle conectado com o stick mais "puxado" que o
-        // teclado, usa o stick (dá pra jogar com os dois sem conflito)
+        // Se tiver um controle conectado com o stick mais "puxado" que o teclado, usa o stick (dá pra jogar com os dois sem conflito)
         if (Gamepad.current != null)
         {
             Vector2 stick = Gamepad.current.leftStick.ReadValue();
             if (stick.sqrMagnitude > raw.sqrMagnitude)
                 raw = stick;
+            run |= Gamepad.current.leftStickButton.isPressed;
         }
+
+        RunHeld = run;
 
         MoveInput = Vector2.ClampMagnitude(raw, 1f);
 
-        // Converte o input local (x = lateral, y = frente/trás) para o
-        // espaço do mundo, relativo pra onde a câmera está olhando —
-        // assim "W" sempre anda "pra frente da câmera", como se espera
-        // num jogo de terceira pessoa.
+        // Converte o input local (x = lateral, y = frente/trás) para o espaço do mundo, relativo pra onde a camera está olhando
+        // assim "W" sempre anda "pra frente da camera"
         Vector3 camForward = cameraReference != null ? cameraReference.forward : Vector3.forward;
         Vector3 camRight = cameraReference != null ? cameraReference.right : Vector3.right;
         camForward.y = 0f;
@@ -153,12 +161,6 @@ public class PlayerController : MonoBehaviour
             verticalVelocity += gravity * Time.deltaTime;
     }
 
-    /// <summary>
-    /// Chame isso a partir de um Animation Event colocado no frame exato da
-    /// animação de intro em que o jogador deve recuperar o controle. Dispara
-    /// o trigger que leva o Animator de volta pro Idle e reativa este script
-    /// (que começou desabilitado no Inspector durante a cinemática de abertura).
-    /// </summary>
     public void EndIntro()
     {
         if (!string.IsNullOrEmpty(introDoneTrigger))
@@ -168,14 +170,14 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// Suaviza a velocidade atual em direção à velocidade desejada (com base
-    /// no quanto o input está "puxado"), usando taxas diferentes para
-    /// acelerar e desacelerar. É essa rampa que dá a sensação de peso e
-    /// evita o personagem sair andando/parando instantaneamente.
+    /// Suaviza a velocidade atual em direção à velocidade desejada (com base no quanto o input está "puxado"),
+    /// usando taxas diferentes para acelerar e desacelerar
+    /// É essa rampa que dá a sensação de peso e evita o personagem sair andando/parando instantaneamente
     /// </summary>
     private void UpdateCurrentSpeed()
     {
-        float targetSpeed = MoveInput.magnitude * walkSpeed;
+        float maxSpeed = StateMachine.CurrentState != null ? StateMachine.CurrentState.MaxSpeed : walkSpeed;
+        float targetSpeed = MoveInput.magnitude * maxSpeed;
         float rate = targetSpeed > CurrentSpeed ? acceleration : deceleration;
         CurrentSpeed = Mathf.MoveTowards(CurrentSpeed, targetSpeed, rate * Time.deltaTime);
     }
@@ -183,7 +185,7 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// Aplica o movimento horizontal (usando a CurrentSpeed já suavizada) e a
     /// gravidade, e rotaciona o personagem suavemente para encarar a direção
-    /// do movimento. Chamado todo frame, independente do estado atual.
+    /// do movimento. Chamado todo frame, independente do estado atual
     /// </summary>
     private void ApplyMovement()
     {

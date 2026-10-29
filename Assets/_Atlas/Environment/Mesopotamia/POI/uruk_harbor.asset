@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: uruk_harbor
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: uruk_harbor
+  displayName: Porto de Uruk
+  facts: "Na Antiguidade, o rio Eufrates e seus canais passavam junto de Uruk.\nBarcos
+    traziam e levavam gr\xE3os, tecidos, cer\xE2mica, tijolos e pessoas.\nHoje as
+    ru\xEDnas de Uruk ficam no deserto, longe do rio, porque o curso do Eufrates
+    mudou ao longo dos s\xE9culos.\nO lugar das ru\xEDnas \xE9 conhecido hoje como
+    Warka, no sul do Iraque."
+  fallbackText: "Este \xE9 o porto de Uruk. Hoje as ru\xEDnas ficam no deserto, porque
+    o rio Eufrates mudou de lugar com o tempo!"
+  onlyOnce: 1

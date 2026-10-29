@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: uruk_ziggurat
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
+  id: uruk_ziggurat
+  displayName: Zigurate do Eanna
+  facts: "Zigurates eram grandes torres em degraus feitas de tijolos de barro.\nO
+    n\xFAcleo era de tijolos secos ao sol, e a parte de fora era revestida de tijolos
+    cozidos, mais resistentes \xE0 chuva.\nNo topo ficava um templo.\nZigurates n\xE3o
+    eram tumbas: faziam parte do complexo do templo.\nO zigurate do Eanna, em Uruk,
+    foi constru\xEDdo pelo rei Ur-Nammu por volta de 2100 a.C."
+  fallbackText: "Olha o zigurate do Eanna! Uma torre de degraus de tijolos de barro,
+    com um templo l\xE1 no topo."
+  onlyOnce: 1

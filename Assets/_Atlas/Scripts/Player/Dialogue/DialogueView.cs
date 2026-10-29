@@ -181,7 +181,7 @@ namespace Atlas.Dialogue
             promptText.rectTransform.offsetMin = new Vector2(22f, 16f);
             promptText.rectTransform.offsetMax = new Vector2(-22f, -16f);
             promptText.fontSize = bodyText.fontSizeMax;
-            promptText.text = "Press E / X to talk";
+            promptText.text = "Aperte E / X para conversar";
             promptText.gameObject.SetActive(true);
             var outline = promptText.GetComponent<Outline>();
             if (outline != null) outline.enabled = false;

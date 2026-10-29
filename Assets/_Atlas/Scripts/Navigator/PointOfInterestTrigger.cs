@@ -10,8 +10,25 @@ public class PointOfInterestTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag(playerTag) || data == null) return;
-        NavigatorBrain.Instance?.OnPointOfInterestEntered(data);
+        if (data == null || !IsPlayer(other)) return;
+
+        if (NavigatorBrain.Instance == null)
+        {
+            Debug.LogWarning($"[POI] '{name}' was triggered, but no NavigatorBrain is active in the scene.", this);
+            return;
+        }
+        NavigatorBrain.Instance.OnPointOfInterestEntered(data);
+    }
+
+    // The player tag is only a scene override on the FBX instance and is easy to lose in new scenes,
+    // so a PlayerController also counts as the player.
+    private bool IsPlayer(Collider other)
+    {
+        if (other.CompareTag(playerTag)) return true;
+        if (other.GetComponentInParent<PlayerController>() == null) return false;
+
+        Debug.LogWarning($"[POI] Player '{other.name}' is missing the '{playerTag}' tag. Matched by PlayerController; fix the tag.", other);
+        return true;
     }
 
     private void OnDrawGizmos()

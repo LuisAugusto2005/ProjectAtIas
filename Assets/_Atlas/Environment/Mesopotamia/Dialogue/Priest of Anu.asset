@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Priest of Anu
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Sacerdote de Anu
+  nodes:
+  - text: "Bem-vindo \xE0 casa de Anu, o deus do c\xE9u. Voc\xEA subiu bem alto para
+      chegar at\xE9 n\xF3s!"
+    choices:
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 1
+    - text: Quantos anos ele tem?
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "As paredes s\xE3o cobertas de gesso branco. Brilhando no alto deste terra\xE7o,
+      o templo pode ser visto de muito longe na plan\xEDcie."
+    choices:
+    - text: Quantos anos ele tem?
+      nextNode: 2
+    - text: "Por que as paredes t\xEAm tantos recortes?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 muito antigo! Foi erguido bem antes do zigurate do Eanna. Os historiadores
+      datam o Templo Branco de cerca de 3500 a 3000 a.C."
+    choices:
+    - text: "Por que as paredes t\xEAm tantos recortes?"
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "S\xE3o reentr\xE2ncias e sali\xEAncias. Os templos sum\xE9rios eram constru\xEDdos
+      com paredes que entram e saem assim, brincando com a luz e a sombra."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: Obrigado, sacerdote.
+      nextNode: -1

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Farmer
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Agricultor
+  nodes:
+  - text: "Que a paz esteja com voc\xEA! O rio alimenta estes campos, mas s\xF3 porque
+      cavamos e limpamos os canais todo ano."
+    choices:
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 1
+    - text: Por que precisam dos canais?
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo.
+      Fazemos p\xE3o e cerveja com ela, e muitos trabalhadores recebem o pagamento
+      em cevada."
+    choices:
+    - text: Por que precisam dos canais?
+      nextNode: 2
+    - text: "Que vara de madeira \xE9 aquela?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Quase n\xE3o chove aqui. Sem os canais, estes campos seriam s\xF3 poeira.
+      O rio enche na primavera, \xE0s vezes com for\xE7a demais, ent\xE3o vigiamos
+      as margens."
+    choices:
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 1
+    - text: "Que vara de madeira \xE9 aquela?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Aquilo \xE9 um shaduf. Um balde fica pendurado numa ponta e um peso na
+      outra, assim uma pessoa sozinha consegue erguer a \xE1gua do canal at\xE9 o
+      campo."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: Boa colheita!
+      nextNode: -1
