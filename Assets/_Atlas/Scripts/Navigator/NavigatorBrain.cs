@@ -15,12 +15,14 @@ public class NavigatorBrain : MonoBehaviour
     [Tooltip("Generate each point of interest response once and reuse it on later visits.")]
     [SerializeField] private bool cacheResponses = true;
 
-    public const string DefaultSystemPrompt =
-        "You are Navin, an upbeat and curious navigator spirit accompanying the player through Japan.\n" +
-        "Speak in Brazilian Portuguese, in first person, with a friendly tone.\n" +
+    public const string NarrationRules =
         "Use only the supplied facts. Never invent dates, names, or numbers.\n" +
         "Write at most two short sentences and at most 200 characters.\n" +
         "Do not use emojis, quotation marks, or lists.";
+
+    public const string DefaultSystemPrompt =
+        "You are Navin, an upbeat and curious navigator spirit accompanying the player through Japan.\n" +
+        "Speak in Brazilian Portuguese, in first person, with a friendly tone.\n" + NarrationRules;
 
     [TextArea(5, 12)]
     [SerializeField] private string systemPrompt = DefaultSystemPrompt;
@@ -73,7 +75,7 @@ public class NavigatorBrain : MonoBehaviour
                 bubble.ShowThinking();
                 var service = GeminiService.EnsureInstance();
                 if (service.IsConfigured)
-                    yield return service.Chat(systemPrompt, BuildUserPrompt(poi), r => text = Sanitize(r));
+                    yield return service.Chat(SystemPrompt, BuildUserPrompt(poi), r => text = Sanitize(r));
 
                 if (string.IsNullOrEmpty(text)) text = poi.fallbackText;
                 else if (cacheResponses) cache[poi.id] = text;
@@ -83,6 +85,18 @@ public class NavigatorBrain : MonoBehaviour
             else yield return bubble.Say(text);
         }
         busy = false;
+    }
+
+    // The level persona wins over the serialized prompt, so each level has its own Navigator.
+    private string SystemPrompt
+    {
+        get
+        {
+            var level = Atlas.Core.LevelSession.Current != null ? Atlas.Core.LevelSession.Current.Definition : null;
+            return level != null && !string.IsNullOrWhiteSpace(level.navigatorPersonaPrompt)
+                ? level.navigatorPersonaPrompt.Trim() + "\n" + NarrationRules
+                : systemPrompt;
+        }
     }
 
     private static string BuildUserPrompt(PointOfInterestData poi) =>

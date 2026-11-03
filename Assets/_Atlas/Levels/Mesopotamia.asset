@@ -1,0 +1,240 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73fc9c2dc6604a55867ab409ecf7e92a, type: 3}
+  m_Name: Mesopotamia
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.LevelDefinition
+  levelId: mesopotamia
+  displayName: "Uruk, Mesopotâmia"
+  navigatorName: Nisaba
+  navigatorPersonaPrompt: "Você é Nisaba, deusa suméria dos grãos e da escrita, e acompanha o jogador como Navegadora pela cidade de Uruk. Fale em português do Brasil, em primeira pessoa, com tom caloroso, curioso e encorajador, para estudantes."
+  baseContext: "Cenário: Uruk, no sul da Mesopotâmia, por volta de 2700 a.C. (data aproximada). A IA da cidade assumiu a forma do rei Gilgamesh. Com medo da morte depois de perder seu amigo Enkidu, ele congelou a cidade para que nada mude nem morra: os canais pararam, as tábuas de argila estão se apagando e o Templo Branco escureceu.\nObjetivo: recuperar os 3 fragmentos da Tábua de Lápis-Lazúli, onde a história da cidade está escrita.\nMapa: o jogador chega numa plataforma fora das muralhas. Fora das muralhas ficam o porto (ao sul), a olaria com tijolos secando (a oeste) e as tamareiras (a leste). O portão da cidade leva ao mercado, no centro. A Casa das Tábuas e os canais ficam a leste; os campos de cevada, a nordeste; a aldeia de junco e o Distrito de Anu, com o Templo Branco, a oeste. Ao norte do mercado fica o Eanna, santuário de Inanna, e atrás dele o grande zigurate.\nO jogo usa a época do rei Gilgamesh como cenário e a Epopeia de Gilgamesh, escrita séculos depois, como enredo."
+  nodes:
+  - id: "start"
+    title: "Despertar em Uruk"
+    lineId: "main"
+    requiredNodes: []
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: ""
+    unlockedContext: "O jogador acordou na plataforma de chegada, fora das muralhas. Nisaba explicou que a cidade está congelada e pediu os 3 fragmentos da tábua."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: ""
+  - id: "explore.harbor"
+    title: "Porto"
+    lineId: "main"
+    requiredNodes:
+    - "start"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "uruk_harbor"
+    unlockedContext: "O jogador visitou o porto, com barcos de junco e quffas, os barcos redondos. O rio funcionava como estrada."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: ""
+  - id: "explore.walls"
+    title: "Muralhas"
+    lineId: "main"
+    requiredNodes:
+    - "start"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "uruk_walls"
+    unlockedContext: "O jogador viu as muralhas de Uruk. Na Epopeia de Gilgamesh, elas são atribuídas ao rei Gilgamesh."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: ""
+  - id: "explore.date_palms"
+    title: "Tamareiras"
+    lineId: "main"
+    requiredNodes:
+    - "start"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "mesopotamia_date_palms"
+    unlockedContext: "O jogador visitou as tamareiras. As tâmaras eram um alimento do dia a dia."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: ""
+  - id: "city_gate"
+    title: "Portão da cidade"
+    lineId: "main"
+    requiredNodes:
+    - "start"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "mesopotamia_market"
+    unlockedContext: "O jogador passou pelo portão da cidade e entrou em Uruk."
+    hintVague: "Antes de entrar, vale a pena conhecer as muralhas e o porto. O guarda gosta de quem conhece a cidade."
+    hintDirect: "O Guarda do Portão vai perguntar do que são feitas as muralhas e quem as construiu. Visite as muralhas para descobrir."
+    objectiveText: "Entre na cidade pelo portão e chegue ao mercado. O Guarda do Portão fica na entrada."
+  - id: "hub"
+    title: "Mercado"
+    lineId: "main"
+    requiredNodes:
+    - "city_gate"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "mesopotamia_market"
+    unlockedContext: "O jogador chegou ao mercado, o centro da cidade. Há três caminhos para os fragmentos, em qualquer ordem: a escrita, com o Escriba na Casa das Tábuas (leste); a cevada, com o Agricultor nos campos (nordeste); e o céu, com o Sacerdote de Anu no Templo Branco (oeste). O mercado mostra trocas com terras distantes."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: ""
+  - id: "line_a.contact"
+    title: "Caminho da escrita"
+    lineId: "line_a"
+    requiredNodes:
+    - "hub"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "mesopotamia_writing"
+    unlockedContext: "O Escriba contou que as tábuas da Casa das Tábuas estão ficando em branco. Para recuperar o fragmento é preciso reconstruir um recibo de cevada escrito com números antigos."
+    hintVague: "O Escriba trabalha na Casa das Tábuas, a leste do mercado."
+    hintDirect: "Siga para leste a partir do mercado, perto dos canais da cidade, e procure a mesa do escriba."
+    objectiveText: "Encontre o Escriba na Casa das Tábuas, a leste do mercado."
+  - id: "line_b.contact"
+    title: "Caminho da cevada"
+    lineId: "line_b"
+    requiredNodes:
+    - "hub"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "mesopotamia_irrigation"
+    unlockedContext: "O Agricultor contou que os canais congelaram e a cevada está secando. Para recuperar o fragmento é preciso fazer a água chegar aos campos de novo, com o shaduf e as comportas."
+    hintVague: "Os campos de cevada ficam a nordeste, depois dos canais."
+    hintDirect: "Saia do mercado para nordeste, siga o canal de irrigação até os campos e procure o Agricultor perto do shaduf."
+    objectiveText: "Encontre o Agricultor nos campos de cevada, a nordeste."
+  - id: "line_c.contact"
+    title: "Caminho do céu"
+    lineId: "line_c"
+    requiredNodes:
+    - "hub"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "uruk_white_temple"
+    unlockedContext: "O Sacerdote de Anu contou que o Templo Branco escureceu. Ele contou que Anu enviou o Touro do Céu contra Gilgamesh a pedido de Inanna. Para recuperar o fragmento é preciso subir o terraço e reacender o templo."
+    hintVague: "O Templo Branco fica no alto do Distrito de Anu, a oeste."
+    hintDirect: "Vá para oeste, passe pela aldeia de junco e suba o terraço do Distrito de Anu."
+    objectiveText: "Encontre o Sacerdote de Anu no terraço do Templo Branco, a oeste."
+  - id: "line_a.complete"
+    title: "Fragmento da escrita"
+    lineId: "line_a"
+    requiredNodes:
+    - "line_a.contact"
+    setsFlags: []
+    grantsItems:
+    - "fragment_a"
+    triggerPoiId: ""
+    unlockedContext: "O jogador recuperou o fragmento da escrita. Aprendeu que a escrita começou para registrar contas, e que os números antigos usavam base 60, que ainda aparece nos 60 minutos de uma hora."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: "Resolva o enigma do recibo de cevada na Casa das Tábuas."
+  - id: "line_b.complete"
+    title: "Fragmento da cevada"
+    lineId: "line_b"
+    requiredNodes:
+    - "line_b.contact"
+    setsFlags: []
+    grantsItems:
+    - "fragment_b"
+    triggerPoiId: ""
+    unlockedContext: "O jogador recuperou o fragmento da cevada. Aprendeu como a irrigação levava a água do rio até os campos."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: "Faça a água voltar aos campos de cevada."
+  - id: "line_c.complete"
+    title: "Fragmento do céu"
+    lineId: "line_c"
+    requiredNodes:
+    - "line_c.contact"
+    setsFlags: []
+    grantsItems:
+    - "fragment_c"
+    triggerPoiId: ""
+    unlockedContext: "O jogador recuperou o fragmento do céu. Aprendeu que os mitos podem ter mais de uma versão."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: "Reacenda o Templo Branco."
+  - id: "eanna_gate"
+    title: "Portão do Eanna"
+    lineId: "main"
+    requiredNodes:
+    - "line_a.complete"
+    - "line_b.complete"
+    - "line_c.complete"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: ""
+    unlockedContext: "O Guarda do Eanna juntou os três fragmentos e abriu o portão do santuário de Inanna."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: "Leve os três fragmentos ao Guarda do Eanna, ao norte do mercado."
+  - id: "courtyard"
+    title: "Pátio do Eanna"
+    lineId: "main"
+    requiredNodes:
+    - "eanna_gate"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: "uruk_eanna"
+    unlockedContext: "A Sacerdotisa contou que, depois de perder Enkidu, Gilgamesh buscou Utnapishtim, o sobrevivente do dilúvio, para escapar da morte, e não conseguiu. O pátio tem um mosaico de cones de argila incompleto."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: "Fale com a Sacerdotisa no pátio do Eanna."
+  - id: "final_puzzle"
+    title: "Mosaico de cones"
+    lineId: "main"
+    requiredNodes:
+    - "courtyard"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: ""
+    unlockedContext: "O jogador completou o mosaico de cones e a tábua foi montada. A arena se fechou para o duelo com Gilgamesh."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: "Complete o mosaico de cones no pátio."
+  - id: "battle"
+    title: "Duelo de memória"
+    lineId: "main"
+    requiredNodes:
+    - "final_puzzle"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: ""
+    unlockedContext: "No duelo, Gilgamesh tem uma barra de Medo. Lembrar usa um fragmento, Perguntar responde uma pergunta sobre o que foi visto, e Item usa tâmaras, tijolos ou o selo cilíndrico."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: "Vença o duelo de memória contra Gilgamesh na arena."
+  - id: "ending"
+    title: "A tábua na muralha"
+    lineId: "main"
+    requiredNodes:
+    - "battle"
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: ""
+    unlockedContext: "Gilgamesh entendeu que sua imortalidade é a cidade, sua escrita e seu povo. A Epopeia chegou até nós em tábuas de argila; a cópia mais completa veio da biblioteca de Assurbanipal, em Nínive."
+    hintVague: ""
+    hintDirect: ""
+    objectiveText: "Suba o zigurate e atravesse o portal."
+  keyItems:
+  - id: fragment_a
+    displayName: "Fragmento da Escrita"
+  - id: fragment_b
+    displayName: "Fragmento da Cevada"
+  - id: fragment_c
+    displayName: "Fragmento do Céu"
+  levelSelectScene: SampleScene
+  quickQuestions:
+  - "O que faço agora?"
+  - "O que está faltando?"
+  - "O que já aprendi?"

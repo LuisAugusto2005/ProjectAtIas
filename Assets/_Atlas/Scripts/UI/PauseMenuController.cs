@@ -1,0 +1,503 @@
+using Atlas.Core;
+using Atlas.Dialogue;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Atlas.UI
+{
+    /// <summary>
+    /// Esc / Start pause menu shown as a hologram over the player's left wrist.
+    /// Builds its own UI at runtime, so a scene only needs this component (plus a LevelSession for the chat).
+    /// </summary>
+    [DefaultExecutionOrder(-100)]
+    public sealed class PauseMenuController : MonoBehaviour
+    {
+        public PlayerController player;
+        public ThirdPersonCameraController cameraController;
+        public PlayerDialogueInteractor dialogueInteractor;
+        [Tooltip("Used when the scene has no LevelSession.")]
+        public string fallbackLevelSelectScene = "SampleScene";
+
+        [Header("Hologram")]
+        public Color holoColor = new Color(0.35f, 0.95f, 1f, 1f);
+        [Tooltip("First-person camera relative to the head bone (character space, meters). Just in front of the face and chest, so the body does not cover the arm.")]
+        public Vector3 cameraOffset = new Vector3(0f, 0.06f, 0.15f);
+        [Tooltip("Screen height (0 bottom, 1 top) where the bracelet appears, so the forearm sits under the panel.")]
+        [Range(0f, 0.5f)] public float braceletScreenHeight = 0.1f;
+        [Tooltip("Share of the screen height the panel fills.")]
+        [Range(0.3f, 1f)] public float screenFill = 0.76f;
+        [Tooltip("Panel center shift above the screen center, as a share of the screen height.")]
+        [Range(-0.5f, 0.5f)] public float screenRaise = 0.08f;
+        [Tooltip("Near clip plane while paused, so the close forearm is not cut.")]
+        [Min(0.001f)] public float pausedNearClip = 0.03f;
+
+        public bool IsOpen { get; private set; }
+
+        private const float Width = 780f, Height = 440f;
+        private readonly NavigatorChat chat = new NavigatorChat();
+        private readonly System.Text.StringBuilder log = new System.Text.StringBuilder();
+
+        private WristPose wrist;
+        private Canvas canvas;
+        private CanvasGroup group;
+        private RawImage scanlines;
+        private LineRenderer beam;
+        private GameObject homePage, chatPage, exitPage;
+        private TextMeshProUGUI objectiveText, chatLog;
+        private TMP_InputField input;
+        private Button continueButton, navigatorButton, sendButton;
+        private Button[] quickButtons;
+        private float openedAt;
+        private float previousTimeScale = 1f;
+        private bool interactorWasEnabled;
+        private bool inputFocusedLastFrame;
+        private Vector3 shotPosition;
+        private Camera shotCamera;
+        private RectTransform panel;
+        private float previousNearClip;
+
+        private LevelSession Session => LevelSession.Current;
+        private string NavigatorName => Session != null && Session.Definition != null ? Session.Definition.navigatorName : "Navegador";
+
+        private void Awake()
+        {
+            if (player == null) player = FindFirstObjectByType<PlayerController>();
+            if (cameraController == null) cameraController = FindFirstObjectByType<ThirdPersonCameraController>();
+            if (dialogueInteractor == null && player != null) dialogueInteractor = player.GetComponent<PlayerDialogueInteractor>();
+            if (player != null && !player.TryGetComponent(out wrist)) wrist = player.gameObject.AddComponent<WristPose>();
+            BuildUi();
+            canvas.gameObject.SetActive(false);
+            beam.enabled = false;
+        }
+
+        private void Update()
+        {
+            bool esc = Keyboard.current?.escapeKey.wasPressedThisFrame == true;
+            bool start = Gamepad.current?.startButton.wasPressedThisFrame == true;
+            bool inputFocused = input.isFocused || inputFocusedLastFrame;
+            inputFocusedLastFrame = input.isFocused;
+
+            if (IsOpen)
+            {
+                if (start || (esc && !inputFocused)) Close();
+                return;
+            }
+            // An open NPC dialogue owns Esc: PlayerDialogueInteractor closes it this frame.
+            if ((esc || start) && (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
+        }
+
+        public void Open()
+        {
+            if (IsOpen) return;
+            IsOpen = true;
+            previousTimeScale = Time.timeScale;
+            Time.timeScale = 0f;
+            AudioListener.pause = true;
+
+            // Disable the interactor before flagging the player, so its OnDisable does not undo the flag.
+            if (dialogueInteractor != null)
+            {
+                interactorWasEnabled = dialogueInteractor.enabled;
+                dialogueInteractor.enabled = false;
+            }
+            if (player != null) player.SetDialogueActive(true);
+            if (wrist != null) wrist.Raise(true);
+
+            Transform root = player != null ? player.transform : transform;
+            Vector3 bracelet = wrist != null ? wrist.BraceletTarget : root.position + Vector3.up * 1.3f;
+            Vector3 eye = wrist != null && wrist.head != null ? wrist.head.position : root.position + Vector3.up * 1.6f;
+            shotPosition = eye + root.rotation * cameraOffset;
+            shotCamera = cameraController != null ? cameraController.GetComponent<Camera>() : Camera.main;
+            // Aim above the bracelet so it lands at braceletScreenHeight; the panel then fills the space above it.
+            float tanHalfFov = Mathf.Tan((shotCamera != null ? shotCamera.fieldOfView : 60f) * 0.5f * Mathf.Deg2Rad);
+            Vector3 toBracelet = (bracelet - shotPosition).normalized;
+            float tilt = Mathf.Atan((1f - 2f * braceletScreenHeight) * tanHalfFov) * Mathf.Rad2Deg;
+            Vector3 right = Vector3.Cross(Vector3.up, toBracelet).normalized;
+            Vector3 lookAt = shotPosition + Quaternion.AngleAxis(-tilt, right) * toBracelet;
+            if (cameraController != null) cameraController.BeginFocusShot(shotPosition, lookAt);
+            if (shotCamera != null)
+            {
+                previousNearClip = shotCamera.nearClipPlane;
+                shotCamera.nearClipPlane = pausedNearClip;
+            }
+
+            navigatorButton.gameObject.SetActive(Session != null && Session.Definition != null);
+            openedAt = Time.unscaledTime;
+            canvas.gameObject.SetActive(true);
+            ShowHome();
+        }
+
+        public void Close()
+        {
+            if (!IsOpen) return;
+            IsOpen = false;
+            canvas.gameObject.SetActive(false);
+            beam.enabled = false;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            if (wrist != null) wrist.Raise(false);
+            if (cameraController != null) cameraController.SetDialogueActive(false);
+            if (shotCamera != null) shotCamera.nearClipPlane = previousNearClip;
+            if (player != null) player.SetDialogueActive(false);
+            if (dialogueInteractor != null) dialogueInteractor.enabled = interactorWasEnabled;
+            Time.timeScale = previousTimeScale;
+            AudioListener.pause = false;
+        }
+
+        public void ExitLevel()
+        {
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+            chat.Clear();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            string scene = Session != null && Session.Definition != null ? Session.Definition.levelSelectScene : fallbackLevelSelectScene;
+            SceneManager.LoadScene(scene);
+        }
+
+        private void OnDestroy()
+        {
+            // Leaving the scene while paused must not leave the game frozen.
+            if (IsOpen) { Time.timeScale = previousTimeScale; AudioListener.pause = false; }
+        }
+
+        private void LateUpdate()
+        {
+            if (!IsOpen) return;
+            float t = Time.unscaledTime - openedAt;
+            // The panel unfolds upward out of the forearm once the arm is raised and the camera has arrived.
+            float pop = Mathf.SmoothStep(0f, 1f, (t - 0.55f) / 0.3f);
+            float canvasHeight = ((RectTransform)canvas.transform).rect.height;
+            panel.anchoredPosition = new Vector2(0f, screenRaise * canvasHeight - Height * 0.5f);
+            panel.localScale = new Vector3(Mathf.Lerp(0.15f, 1f, pop), pop, 1f);
+            float flicker = t < 0.7f ? Random.Range(0.55f, 1f) : 0.93f + 0.05f * Mathf.Sin(t * 9f);
+            group.alpha = pop * flicker;
+            group.interactable = pop >= 1f;
+            scanlines.uvRect = new Rect(0f, -t * 0.15f, 1f, Height / 4f);
+
+            beam.enabled = pop > 0f && wrist != null && wrist.IsReady && shotCamera != null;
+            if (beam.enabled)
+            {
+                // The beam ends where the panel's bottom edge is on screen, at the bracelet's depth.
+                Vector3 bracelet = wrist.BraceletTarget;
+                float depth = shotCamera.WorldToScreenPoint(bracelet).z;
+                var corners = new Vector3[4];
+                panel.GetWorldCorners(corners); // overlay canvas: corners are in screen pixels
+                Vector3 left = shotCamera.ScreenToWorldPoint(new Vector3(corners[0].x, corners[0].y, depth));
+                Vector3 right = shotCamera.ScreenToWorldPoint(new Vector3(corners[3].x, corners[3].y, depth));
+                beam.SetPosition(0, bracelet);
+                beam.SetPosition(1, (left + right) * 0.5f);
+                beam.startWidth = 0.02f * pop;
+                beam.endWidth = Vector3.Distance(left, right) * 0.9f;
+            }
+
+            if (chat.Busy) ShowThinking();
+        }
+
+        private void ShowThinking()
+        {
+            var dots = new System.Text.StringBuilder();
+            for (int i = 0; i < 3; i++)
+            {
+                // Each dot pulses and hops in turn, like a typing indicator.
+                float wave = Mathf.Max(0f, Mathf.Sin((Time.unscaledTime * 2.5f - i * 0.25f) * Mathf.PI * 2f));
+                int alpha = Mathf.RoundToInt(Mathf.Lerp(0.3f, 1f, wave) * 255f);
+                dots.Append($"<voffset={wave * 0.25f:0.00}em><alpha=#{alpha:X2}>.</voffset>");
+            }
+            chatLog.text = log + $"<color=#9FEFFF><b>{NavigatorName}:</b></color> <size=160%><b>{dots}</b></size>";
+        }
+
+        // ---------- pages ----------
+
+        private void ShowHome()
+        {
+            SetPage(homePage);
+            objectiveText.text = Session != null && Session.Definition != null
+                ? $"<b>{Session.Definition.displayName}</b>\n\n<color=#9FEFFF>Objetivo atual</color>\n{ProgressSummary.WhatNow(Session.Definition, Session.State)}"
+                : "Jogo pausado.";
+            Select(continueButton);
+        }
+
+        private void ShowChat()
+        {
+            SetPage(chatPage);
+            if (log.Length == 0) AppendLine(NavigatorName, "Estou aqui. Pergunte o que quiser sobre esta fase.");
+            var questions = Session.Definition.quickQuestions;
+            for (int i = 0; i < quickButtons.Length; i++)
+            {
+                bool has = i < questions.Length;
+                quickButtons[i].gameObject.SetActive(has);
+                if (has) quickButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = questions[i];
+            }
+            RefreshChatControls();
+            input.ActivateInputField();
+        }
+
+        private void ShowExit()
+        {
+            SetPage(exitPage);
+            Select(exitPage.GetComponentInChildren<Button>());
+        }
+
+        private void SetPage(GameObject page)
+        {
+            homePage.SetActive(page == homePage);
+            chatPage.SetActive(page == chatPage);
+            exitPage.SetActive(page == exitPage);
+        }
+
+        private static void Select(Selectable selectable)
+        {
+            if (EventSystem.current != null && selectable != null) EventSystem.current.SetSelectedGameObject(selectable.gameObject);
+        }
+
+        // ---------- chat ----------
+
+        private void Send()
+        {
+            string question = input.text.Trim();
+            if (chat.Busy || question.Length == 0) return;
+            input.text = "";
+            AppendLine("Você", question);
+            StartCoroutine(chat.Ask(Session, question, OnReply));
+            RefreshChatControls();
+        }
+
+        private void AskQuick(int index)
+        {
+            if (chat.Busy || Session == null) return;
+            var level = Session.Definition;
+            string label = level.quickQuestions[index];
+            // shortcut: quick buttons map to answers by position (0 next step, 1 missing, 2 learned); add an enum if levels need other questions.
+            string answer = index == 0 ? ProgressSummary.WhatNow(level, Session.State)
+                : index == 1 ? ProgressSummary.WhatsMissing(level, Session.State)
+                : ProgressSummary.WhatLearned(level, Session.State);
+            AppendLine("Você", label);
+            StartCoroutine(chat.AskQuick(Session, label, answer, OnReply));
+            RefreshChatControls();
+        }
+
+        private void OnReply(string reply)
+        {
+            AppendLine(NavigatorName, reply);
+            RefreshChatControls();
+            if (IsOpen && chatPage.activeSelf) input.ActivateInputField();
+        }
+
+        private void AppendLine(string speaker, string text)
+        {
+            string color = speaker == "Você" ? "#FFFFFF" : "#9FEFFF";
+            log.Append($"<color={color}><b>{speaker}:</b></color> <noparse>{text}</noparse>\n\n");
+            chatLog.text = log.ToString();
+        }
+
+        private void RefreshChatControls()
+        {
+            sendButton.interactable = !chat.Busy;
+            foreach (var b in quickButtons) b.interactable = !chat.Busy;
+            if (!chat.Busy) chatLog.text = log.ToString();
+        }
+
+        // ---------- UI construction ----------
+
+        private void BuildUi()
+        {
+            if (EventSystem.current == null && FindFirstObjectByType<EventSystem>() == null)
+                new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+
+            var canvasGo = new GameObject("Pause Hologram", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler),
+                typeof(GraphicRaycaster), typeof(CanvasGroup));
+            canvasGo.transform.SetParent(transform, false);
+            canvas = canvasGo.GetComponent<Canvas>();
+            // Screen overlay, so the hologram always draws over the arm and stays crisp at any distance.
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 100;
+            var scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(Width / 0.95f, Height / screenFill);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand; // the panel always fits the screen
+            group = canvasGo.GetComponent<CanvasGroup>();
+
+            panel = new GameObject("Panel", typeof(RectTransform)).GetComponent<RectTransform>();
+            panel.SetParent(canvasGo.transform, false);
+            panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0.5f);
+            panel.pivot = new Vector2(0.5f, 0f); // grows upward from its bottom edge, above the forearm
+            panel.sizeDelta = new Vector2(Width, Height);
+
+            var frame = Box(panel, "Frame", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.02f, 0.1f, 0.14f, 0.78f));
+            Border(frame, 2f, Tint(0.9f));
+
+            scanlines = new GameObject("Scanlines", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            Stretch(scanlines.rectTransform, frame, Vector2.zero, Vector2.zero);
+            scanlines.texture = ScanlineTexture();
+            scanlines.color = Tint(0.18f);
+            scanlines.raycastTarget = false;
+
+            string title = "ATLAS  //  " + (Session != null && Session.Definition != null ? Session.Definition.displayName.ToUpperInvariant() : "PAUSA");
+            var header = Box(frame, "Header", new Vector2(0f, 1f), Vector2.one, new Vector2(24f, -46f), new Vector2(-24f, -10f), Color.clear);
+            Label(header, title, 20, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero).characterSpacing = 8f;
+            Label(header, "PAUSADO", 16, TextAlignmentOptions.Right, Vector2.zero, Vector2.zero);
+            Box(frame, "Divider", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(16f, -52f), new Vector2(-16f, -50f), Tint(0.6f));
+            Box(frame, "Rail", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(206f, 20f), new Vector2(208f, -66f), Tint(0.4f));
+
+            continueButton = MenuButton(frame, "Continuar", 0, Close);
+            navigatorButton = MenuButton(frame, "Navegador", 1, ShowChat);
+            MenuButton(frame, "Sair do nível", 2, ShowExit);
+
+            homePage = Page(frame, "Home");
+            objectiveText = Label(homePage.transform, "", 20, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+            Label(homePage.transform, "<color=#9FB8C0>Esc para voltar ao jogo</color>", 14, TextAlignmentOptions.BottomLeft, Vector2.zero, Vector2.zero);
+
+            chatPage = Page(frame, "Navigator");
+            var logArea = Box(chatPage.transform, "Log", Vector2.zero, Vector2.one, new Vector2(0f, 96f), Vector2.zero, Tint(0.06f));
+            logArea.gameObject.AddComponent<RectMask2D>();
+            chatLog = Label(logArea, "", 17, TextAlignmentOptions.BottomLeft, new Vector2(10f, 8f), new Vector2(-10f, -8f));
+            chatLog.overflowMode = TextOverflowModes.Overflow; // oldest lines scroll off the top under the mask
+            quickButtons = new Button[3];
+            for (int i = 0; i < quickButtons.Length; i++)
+            {
+                int index = i;
+                float x0 = i / 3f, x1 = (i + 1) / 3f;
+                quickButtons[i] = ButtonAt(chatPage.transform, "", 14, new Vector2(x0, 0f), new Vector2(x1, 0f),
+                    new Vector2(i == 0 ? 0f : 4f, 52f), new Vector2(i == 2 ? 0f : -4f, 88f), () => AskQuick(index));
+            }
+            input = InputField(chatPage.transform);
+            sendButton = ButtonAt(chatPage.transform, "Enviar", 16, new Vector2(1f, 0f), new Vector2(1f, 0f),
+                new Vector2(-92f, 0f), new Vector2(0f, 44f), Send);
+
+            exitPage = Page(frame, "Exit");
+            Label(exitPage.transform, "Sair do nível?\n\n<size=16><color=#9FB8C0>O progresso desta fase será perdido e você volta para a seleção de regiões.</color></size>",
+                22, TextAlignmentOptions.TopLeft, Vector2.zero, new Vector2(0f, 0f));
+            ButtonAt(exitPage.transform, "Sim, sair", 18, Vector2.zero, Vector2.zero, new Vector2(0f, 0f), new Vector2(180f, 48f), ExitLevel);
+            ButtonAt(exitPage.transform, "Cancelar", 18, Vector2.zero, Vector2.zero, new Vector2(196f, 0f), new Vector2(376f, 48f), ShowHome);
+
+            beam = new GameObject("Hologram Beam").AddComponent<LineRenderer>();
+            beam.transform.SetParent(transform, false);
+            beam.positionCount = 2;
+            beam.useWorldSpace = true;
+            beam.material = new Material(Shader.Find("Sprites/Default"));
+            beam.startColor = Tint(0.55f);
+            beam.endColor = Tint(0.05f);
+            beam.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+
+        private Color Tint(float alpha) => new Color(holoColor.r, holoColor.g, holoColor.b, alpha);
+
+        private static void Stretch(RectTransform rt, Transform parent, Vector2 offsetMin, Vector2 offsetMax)
+        {
+            rt.SetParent(parent, false);
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = offsetMin;
+            rt.offsetMax = offsetMax;
+        }
+
+        private static RectTransform Box(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax, Color color)
+        {
+            var image = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            var rt = image.rectTransform;
+            rt.SetParent(parent, false);
+            rt.anchorMin = anchorMin;
+            rt.anchorMax = anchorMax;
+            rt.offsetMin = offsetMin;
+            rt.offsetMax = offsetMax;
+            image.color = color;
+            image.raycastTarget = false;
+            return rt;
+        }
+
+        // uGUI Outline duplicates the whole filled quad, so edges are drawn as four thin boxes instead.
+        private static void Border(Transform parent, float thickness, Color color)
+        {
+            Box(parent, "Edge", new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -thickness), Vector2.zero, color);
+            Box(parent, "Edge", Vector2.zero, new Vector2(1f, 0f), Vector2.zero, new Vector2(0f, thickness), color);
+            Box(parent, "Edge", Vector2.zero, new Vector2(0f, 1f), Vector2.zero, new Vector2(thickness, 0f), color);
+            Box(parent, "Edge", new Vector2(1f, 0f), Vector2.one, new Vector2(-thickness, 0f), Vector2.zero, color);
+        }
+
+        private GameObject Page(Transform frame, string name)
+        {
+            var rt = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            Stretch(rt, frame, new Vector2(226f, 20f), new Vector2(-24f, -66f));
+            return rt.gameObject;
+        }
+
+        private TextMeshProUGUI Label(Transform parent, string text, float size, TextAlignmentOptions align, Vector2 offsetMin, Vector2 offsetMax)
+        {
+            var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+            Stretch(label.rectTransform, parent, offsetMin, offsetMax);
+            label.text = text;
+            label.fontSize = size;
+            label.alignment = align;
+            label.color = Color.white;
+            label.textWrappingMode = TextWrappingModes.Normal;
+            label.raycastTarget = false;
+            return label;
+        }
+
+        private Button MenuButton(Transform frame, string text, int row, UnityEngine.Events.UnityAction onClick)
+        {
+            float top = -70f - row * 60f;
+            return ButtonAt(frame, text, 19, new Vector2(0f, 1f), new Vector2(0f, 1f),
+                new Vector2(20f, top - 48f), new Vector2(190f, top), onClick);
+        }
+
+        private Button ButtonAt(Transform parent, string text, float size, Vector2 anchorMin, Vector2 anchorMax,
+            Vector2 offsetMin, Vector2 offsetMax, UnityEngine.Events.UnityAction onClick)
+        {
+            var rt = Box(parent, "Button", anchorMin, anchorMax, offsetMin, offsetMax, Color.white);
+            var image = rt.GetComponent<Image>();
+            image.raycastTarget = true;
+            Border(rt, 1f, Tint(0.6f));
+            var button = rt.gameObject.AddComponent<Button>();
+            var colors = button.colors;
+            colors.normalColor = Tint(0.12f);
+            colors.highlightedColor = Tint(0.4f);
+            colors.selectedColor = Tint(0.4f);
+            colors.pressedColor = Tint(0.7f);
+            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.1f);
+            colors.fadeDuration = 0.08f;
+            button.colors = colors;
+            button.onClick.AddListener(onClick);
+            Label(rt, text, size, TextAlignmentOptions.Center, new Vector2(6f, 2f), new Vector2(-6f, -2f));
+            return button;
+        }
+
+        private TMP_InputField InputField(Transform parent)
+        {
+            var rt = Box(parent, "Input", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 0f), new Vector2(-100f, 44f), Tint(0.1f));
+            rt.GetComponent<Image>().raycastTarget = true;
+            Border(rt, 1f, Tint(0.6f));
+            var viewport = new GameObject("Text Area", typeof(RectTransform), typeof(RectMask2D)).GetComponent<RectTransform>();
+            Stretch(viewport, rt, new Vector2(10f, 4f), new Vector2(-10f, -4f));
+            var placeholder = Label(viewport, "Pergunte ao Navegador...", 16, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+            placeholder.color = new Color(1f, 1f, 1f, 0.4f);
+            placeholder.fontStyle = FontStyles.Italic;
+            var text = Label(viewport, "", 16, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+
+            var field = rt.gameObject.AddComponent<TMP_InputField>();
+            field.textViewport = viewport;
+            field.textComponent = text;
+            field.placeholder = placeholder;
+            field.characterLimit = NavigatorChat.MaxInputLength;
+            field.lineType = TMP_InputField.LineType.SingleLine;
+            field.richText = false;
+            field.caretColor = holoColor;
+            field.onSubmit.AddListener(_ => Send());
+            return field;
+        }
+
+        private static Texture2D ScanlineTexture()
+        {
+            var texture = new Texture2D(1, 4, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Point };
+            texture.SetPixels(new[] { Color.clear, Color.clear, Color.white, Color.clear });
+            texture.Apply();
+            return texture;
+        }
+    }
+}

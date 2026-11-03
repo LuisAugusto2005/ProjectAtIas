@@ -80,6 +80,15 @@ public class ThirdPersonCameraController : MonoBehaviour
         shotRotation = Quaternion.LookRotation(center + right * 0.85f - shotPosition, Vector3.up);
     }
 
+    /// <summary>Moves to a fixed shot (pause menu) with the dialogue transition; SetDialogueActive(false) returns to orbit.</summary>
+    public void BeginFocusShot(Vector3 position, Vector3 lookAt)
+    {
+        dialogueNpc = null;
+        SetDialogueActive(true);
+        shotPosition = ResolveDialogueCollision(lookAt, position);
+        shotRotation = Quaternion.LookRotation(lookAt - shotPosition, Vector3.up);
+    }
+
     private float AvailableDistance(Vector3 origin, Vector3 destination)
     {
         Vector3 delta = destination - origin;

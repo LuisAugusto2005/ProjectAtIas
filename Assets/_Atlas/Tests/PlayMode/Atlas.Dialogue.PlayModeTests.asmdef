@@ -1,5 +1,5 @@
 {
   "name": "Atlas.Dialogue.PlayModeTests",
-  "references": ["Atlas.Exploration", "Unity.InputSystem", "Unity.ugui", "Unity.TextMeshPro"],
+  "references": ["Atlas.Exploration", "Atlas.UI", "Atlas.Core", "Unity.InputSystem", "Unity.ugui", "Unity.TextMeshPro"],
   "optionalUnityReferences": ["TestAssemblies"]
 }

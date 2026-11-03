@@ -11,6 +11,7 @@ public class PointOfInterestTrigger : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (data == null || !IsPlayer(other)) return;
+        Atlas.Core.LevelSession.Current?.VisitPoi(data.id, data.displayName, data.facts);
 
         if (NavigatorBrain.Instance == null)
         {

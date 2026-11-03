@@ -1,0 +1,5 @@
+{
+  "name": "Atlas.UI",
+  "rootNamespace": "Atlas.UI",
+  "references": ["Atlas.Core", "Atlas.Gemini", "Atlas.Exploration", "Unity.InputSystem", "Unity.ugui", "Unity.TextMeshPro"]
+}
