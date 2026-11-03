@@ -777,7 +777,7 @@ GameObject:
   - component: {fileID: 533660376}
   - component: {fileID: 533660375}
   m_Layer: 0
-  m_Name: Ollama
+  m_Name: Gemini
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -794,17 +794,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b37983f24198bee40b3588d5a9bec52b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OllamaService
-  autoStartServer: 1
-  baseUrl: http://localhost:11434
-  modelName: llama3.2:1b
-  customExecutablePath: 
-  serverStartTimeout: 20
-  keepAlive: 30m
-  maxTokens: 80
-  contextSize: 1024
-  temperature: 0.6
+  m_EditorClassIdentifier: Atlas.Gemini::Atlas.Gemini.GeminiService
   requestTimeout: 30
+  maxOutputTokens: 512
+  temperature: 0.6
 --- !u!4 &533660376
 Transform:
   m_ObjectHideFlags: 0

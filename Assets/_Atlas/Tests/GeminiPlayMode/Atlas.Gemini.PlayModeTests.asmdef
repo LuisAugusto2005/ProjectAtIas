@@ -1,0 +1,5 @@
+{
+  "name": "Atlas.Gemini.PlayModeTests",
+  "references": ["Atlas.Gemini", "Atlas.Navigator", "Atlas.Exploration", "Unity.TextMeshPro", "Unity.ugui"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -374,16 +374,23 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0acde2d0422c6e44b7fb0bede8c8902, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NavigatorBrain
+  m_EditorClassIdentifier: Atlas.Navigator::NavigatorBrain
   bubble: {fileID: 1222540479}
   maxChars: 220
-  maxWaitForOllama: 8
   cacheResponses: 1
-  systemPrompt: "Voce \xE9 Navin, um espirito navegador que acompanha o jogador pelo
-    Jap\xE3o.\nFale em portugu\xEAs do Brasil, em primeira pessoa, com tom energ\xE9tico,
-    curioso e alegre\nRegras:\n- Use SOMENTE os fatos fornecidos. Nunca invente datas,
-    nomes ou n\xFAmeros.\n- No m\xE1ximo 2 frases curtas (at\xE9 200 caracteres).\n-
-    Sem emojis, sem aspas, sem listas."
+  systemPrompt: 'You are Navin, an upbeat and curious navigator spirit accompanying
+    the player through Japan.
+
+    Speak in Brazilian Portuguese, in first person,
+    with a friendly tone.
+
+    Use only the supplied facts. Never invent dates, names,
+    or numbers.
+
+    Write at most two short sentences and at most 200 characters.
+
+    Do
+    not use emojis, quotation marks, or lists.'
 --- !u!114 &445131282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -395,7 +402,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39f005499c50713469115fe8f27ac8df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NavigatorFollower
+  m_EditorClassIdentifier: Atlas.Navigator::NavigatorFollower
   target: {fileID: 1530398976}
   visual: {fileID: 1660377934}
   offset: {x: 0.7, y: 1.9, z: -0.2}
@@ -452,7 +459,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: af87a4281d2ea494d80ad88336cf6fba, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpeechBubble
+  m_EditorClassIdentifier: Atlas.Navigator::SpeechBubble
   panel: {fileID: 438475207}
   group: {fileID: 438475208}
   label: {fileID: 381563992}
@@ -1184,7 +1191,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f0d5ed23a068044b8e9b660dc2eb689, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestTrigger
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestTrigger
   data: {fileID: 11400000, guid: 3d6cc398de291c643908b4977688dccf, type: 2}
   playerTag: Player
 --- !u!136 &1399586682
@@ -1437,7 +1444,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e113d8dbfa2c4334897d94c427f4c0a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  m_EditorClassIdentifier: Atlas.Exploration::PlayerController
   cameraReference: {fileID: 2027459005}
   walkSpeed: 3.5
   acceleration: 10
@@ -1754,7 +1761,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 189c75b580d6bef47bd9ded66cd3fe1c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCameraController
+  m_EditorClassIdentifier: Atlas.Exploration::ThirdPersonCameraController
   target: {fileID: 1530398976}
   pivotHeight: 1.6
   xSpeed: 6
@@ -1773,6 +1780,8 @@ MonoBehaviour:
   collisionSmoothSpeed: 15
   lockCursor: 1
   toggleCursorKey: 60
+  dialogueTransitionDuration: 0.65
+  dialogueDistance: 3.6
 --- !u!95 &2027459008
 Animator:
   serializedVersion: 7

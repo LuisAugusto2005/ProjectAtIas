@@ -5,11 +5,11 @@ using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 /// <summary>
-/// Balão world space: sempre de frente para a camera, com fade e efeito máquina de escrever
+/// A world space bubble that faces the camera and fades with a typewriter reveal.
 /// </summary>
 public class SpeechBubble : MonoBehaviour
 {
-    [SerializeField] private RectTransform panel; // fundo do balão (escala no fade)
+    [SerializeField] private RectTransform panel; // Scale the bubble background while fading.
     [SerializeField] private CanvasGroup group;
     [SerializeField] private TextMeshProUGUI label;
     [SerializeField] private float charsPerSecond = 35f;
@@ -18,29 +18,29 @@ public class SpeechBubble : MonoBehaviour
     [SerializeField] private float fadeSpeed = 6f;
     [SerializeField] private float dotInterval = 0.35f;
 
-    [Header("Posicionamento")]
-    [Tooltip("Objeto que o balão acompanha (o Visual do Navi).")]
+    [Header("Positioning")]
+    [Tooltip("The navigator visual followed by this bubble.")]
     [SerializeField] private Transform followTarget;
-    [Tooltip("X = direita da tela, Y = acima na tela, Z = para frente, mede do Visual até a BASE do balão")]
+    [Tooltip("Offset from the visual to the bubble base, using camera right, up, and forward.")]
     [SerializeField] private Vector3 cameraSpaceOffset = new Vector3(0.1f, 0.3f, 0f);
     [SerializeField] private float followSmoothTime = 0.08f;
 
-    [Header("Legibilidade")]
-    [Tooltip("Mantém o balão sempre do mesmo tamanho na tela, não importa a distância da câmera.")]
+    [Header("Readability")]
+    [Tooltip("Keep the bubble the same size on screen regardless of camera distance.")]
     [SerializeField] private bool constantScreenSize = true;
-    [Tooltip("Altura da fonte na tela, em pixels de uma tela 1080p (acompanha a resolução). Com Auto Size, vale para o tamanho máximo.")]
+    [Tooltip("On screen font height in 1080p pixels, scaled with resolution. With Auto Size, applies to the maximum size.")]
     [SerializeField] private float fontPixelsAt1080p = 32f;
-    [Tooltip("Desenha o balão por cima de paredes e objetos em vez de ser escondido por eles.")]
+    [Tooltip("Draw the bubble on top of walls and objects instead of being hidden by them.")]
     [SerializeField] private bool alwaysOnTop = true;
-    [Tooltip("Contorno escuro no texto, para dar contraste em cima de qualquer fundo. 0 = sem contorno.")]
+    [Tooltip("Dark text outline for contrast on any background. 0 disables it.")]
     [SerializeField, Range(0f, 0.5f)] private float outlineWidth = 0.2f;
     [SerializeField] private Color outlineColor = new Color(0.04f, 0.07f, 0.1f, 1f);
 
     private static readonly int ZTestModeId = Shader.PropertyToID("unity_GUIZTestMode");
 
     private Vector3 followVelocity;
-    private Vector3 panelBaseScale;   // escala "cheia" do painel, definida na cena
-    private float labelToRootScale;   // quanto 1 unidade do texto vale em unidades do Canvas
+    private Vector3 panelBaseScale;   // Full panel scale as set in the scene.
+    private float labelToRootScale;   // Label units per canvas root unit.
 
     private Coroutine thinkingRoutine;
 
@@ -56,7 +56,7 @@ public class SpeechBubble : MonoBehaviour
         Apply(0f);
     }
 
-    private void Start() => SetupReadability(); // no Start para o TMP já ter se inicializado
+    private void Start() => SetupReadability(); // In Start so TMP has initialized.
 
     private void LateUpdate()
     {
@@ -75,7 +75,7 @@ public class SpeechBubble : MonoBehaviour
     }
 
     /// <summary>
-    /// Escala o Canvas pela distância até a câmera, para a fonte ocupar sempre fontPixelsAt1080p na tela
+    /// Scales the canvas by camera distance so the font always covers fontPixelsAt1080p on screen.
     /// </summary>
     private void KeepScreenSize()
     {
@@ -102,7 +102,7 @@ public class SpeechBubble : MonoBehaviour
 
         if (!alwaysOnTop) return;
 
-        // Canvas world space respeita a profundidade por padrão, então paredes cobrem o balão
+        // World space canvases are depth tested by default, so walls would hide the bubble.
         label.fontMaterial.SetInt(ZTestModeId, (int)CompareFunction.Always);
         foreach (Graphic g in GetComponentsInChildren<Graphic>(true))
         {
@@ -116,7 +116,7 @@ public class SpeechBubble : MonoBehaviour
     public void ShowThinking()
     {
         StopThinking();
-        label.text = "..."; // sempre 3 pontos no layout, . .. ...
+        label.text = "..."; // Reserve space for all three dots throughout the thinking animation.
         label.maxVisibleCharacters = 1;
         thinkingRoutine = StartCoroutine(ThinkingRoutine());
         FadeTo(1f);
@@ -144,19 +144,21 @@ public class SpeechBubble : MonoBehaviour
     {
         StopThinking();
         label.text = text;
+        label.ForceMeshUpdate();
+        int characterCount = label.textInfo.characterCount;
         label.maxVisibleCharacters = 0;
         yield return FadeTo(1f);
 
         float shown = 0f;
-        while (shown < text.Length)
+        while (shown < characterCount)
         {
-            shown += Time.deltaTime * charsPerSecond;
+            shown += Time.deltaTime * Mathf.Max(1f, charsPerSecond);
             label.maxVisibleCharacters = Mathf.FloorToInt(shown);
             yield return null;
         }
-        label.maxVisibleCharacters = text.Length;
+        label.maxVisibleCharacters = characterCount;
 
-        yield return new WaitForSeconds(Mathf.Clamp(text.Length * secondsPerChar, holdRange.x, holdRange.y));
+        yield return new WaitForSeconds(Mathf.Clamp(characterCount * secondsPerChar, holdRange.x, holdRange.y));
         yield return FadeTo(0f);
     }
 
@@ -186,6 +188,6 @@ public class SpeechBubble : MonoBehaviour
     private void Apply(float v)
     {
         group.alpha = v;
-        panel.localScale = panelBaseScale * Mathf.Lerp(0.1f, 1f, v); // antes era 0.02→0.2 fixo, ignorando a escala da cena
+        panel.localScale = panelBaseScale * Mathf.Lerp(0.1f, 1f, v);
     }
 }
