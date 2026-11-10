@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: sparta_villages
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: sparta_villages
+  displayName: Esparta
+  facts: "Esparta ficava no vale do rio Eurotas, na regi\xE3o da Lac\xF4nia, no sul
+    da Gr\xE9cia.\nA cidade era formada por um conjunto de vilarejos, e n\xE3o por
+    uma cidade compacta.\nPor muito tempo, Esparta n\xE3o teve muralhas.\nEsparta
+    tinha dois reis ao mesmo tempo.\nO historiador Tuc\xEDdides escreveu que, se
+    Esparta fosse abandonada, quem visse suas ru\xEDnas no futuro n\xE3o imaginaria
+    o poder que ela teve."
+  fallbackText: "Chegamos a Esparta! Repare: n\xE3o h\xE1 muralhas. A cidade era
+    um conjunto de vilarejos no vale do rio Eurotas."
+  onlyOnce: 1

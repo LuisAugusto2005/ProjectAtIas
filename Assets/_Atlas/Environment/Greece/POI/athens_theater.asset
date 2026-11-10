@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: athens_theater
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: athens_theater
+  displayName: Teatro de Dioniso
+  facts: "O Teatro de Dioniso fica na encosta sul da Acr\xF3pole e era dedicado ao
+    deus Dioniso.\nNele eram apresentadas trag\xE9dias e com\xE9dias durante festivais
+    em honra a Dioniso, como as Grandes Dion\xEDsias.\nAutores como \xC9squilo, S\xF3focles,
+    Eur\xEDpides e Arist\xF3fanes tiveram pe\xE7as apresentadas em Atenas.\nOs atores
+    eram homens e usavam m\xE1scaras.\nA plateia se sentava em degraus constru\xEDdos
+    na encosta da colina."
+  fallbackText: "Este \xE9 o teatro! Aqui os atenienses assistiam a trag\xE9dias
+    e com\xE9dias, e os atores usavam m\xE1scaras."
+  onlyOnce: 1

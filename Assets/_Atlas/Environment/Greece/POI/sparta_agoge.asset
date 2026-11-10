@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: sparta_agoge
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: sparta_agoge
+  displayName: Campo de Treino
+  facts: "A agog\xEA era a educa\xE7\xE3o dos meninos espartanos, que come\xE7ava
+    por volta dos sete anos.\nOs meninos treinavam corrida, luta e resist\xEAncia,
+    e viviam em grupos.\nAs meninas espartanas tamb\xE9m praticavam corrida e exerc\xEDcios
+    f\xEDsicos, algo raro em outras cidades gregas.\nOs homens espartanos comiam
+    juntos em refeit\xF3rios comuns, as siss\xEDtias."
+  fallbackText: "Este \xE9 o campo de treino. Em Esparta, meninos e meninas praticavam
+    corrida e exerc\xEDcios desde cedo."
+  onlyOnce: 1
