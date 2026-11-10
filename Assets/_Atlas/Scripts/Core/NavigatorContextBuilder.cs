@@ -19,7 +19,7 @@ namespace Atlas.Core
         public static string Build(LevelDefinition level, QuestState state)
         {
             var sb = new StringBuilder();
-            sb.AppendLine(level.navigatorPersonaPrompt?.Trim());
+            sb.AppendLine(NavigatorPersona.Prompt);
             sb.AppendLine();
             sb.AppendLine(GroundingRules);
             sb.AppendLine();

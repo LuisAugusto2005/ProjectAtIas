@@ -11,7 +11,6 @@ public class NavigatorContextTests
     public void SetUp()
     {
         level = ScriptableObject.CreateInstance<LevelDefinition>();
-        level.navigatorPersonaPrompt = "Você é Nisaba.";
         level.baseContext = "Uruk congelada.";
         level.nodes = new[]
         {
@@ -40,6 +39,7 @@ public class NavigatorContextTests
         state.VisitPoi("walls", "Muralhas", "FACT_WALLS");
         string prompt = NavigatorContextBuilder.Build(level, state);
 
+        StringAssert.StartsWith(NavigatorPersona.Prompt, prompt);
         StringAssert.Contains("CTX_START", prompt);
         StringAssert.Contains("FACT_WALLS", prompt);
         StringAssert.Contains("HINT_HUB", prompt);

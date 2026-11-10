@@ -52,7 +52,7 @@ Scripts under `Scripts/Environment` and `Scripts/Menu` appear to have no asmdef 
 | `Scripts/Player/Dialogue/DialogueAsset.cs` | `DialogueAsset { speakerName, DialogueNode[] nodes }`, `DialogueNode { text, DialogueChoice[] choices }`, `DialogueChoice { text, nextNode }` (-1 ends) with `IsValid` | No flags/conditions/events yet (section 7.3) |
 | `Scripts/Player/Dialogue/DialogueSession.cs` | `Begin(asset)`, `Choose(index)`, `Close()`, `CurrentNode` | Covered by `DialogueSessionTests` |
 | `Scripts/Player/Dialogue/NpcDialogue.cs` | Component with `dialogue` asset, `BeginConversation/EndConversation`, `CanTalk` | |
-| `Scripts/Navigator/NavigatorBrain.cs` | Singleton; POI enter → LLM line in speech bubble, fallback text, cache, `maxChars` | `DefaultSystemPrompt` still describes **Japan** (Navin on `npc_dialogue`, Kaori on `main`). Must become per-level |
+| `Scripts/Navigator/NavigatorBrain.cs` | Singleton; POI enter → LLM line in speech bubble, fallback text, cache, `maxChars` | Prompt = `Atlas.Core.NavigatorPersona.Prompt` (Navin, same in every level) + `NarrationRules` |
 | `Scripts/Navigator/PointOfInterestData.cs` | SO: `id`, `displayName`, `facts` (verified facts), `fallbackText`, `onlyOnce` | Source of truth for facts |
 | `Scripts/Navigator/PointOfInterestTrigger.cs`, `NavigatorFollower.cs`, `SpeechBubble.cs` | Trigger, follow, bubble (`ShowThinking`, `Say`, `Hide`) | `SpeechBubble` uses `WaitForSeconds`, so it freezes at `timeScale = 0` (acceptable) |
 | `Scripts/Gemini/GeminiService.cs` | DontDestroyOnLoad singleton; `Chat(system, user, GeminiMessage[] history, Action<string> onDone)`; returns null on missing key/error; `IsConfigured` | Default model `gemini-3.5-flash-lite`; `maxOutputTokens 512`, `temperature 0.6`, timeout 20 s |
@@ -133,11 +133,11 @@ Per-line quest states: `locked → active → investigated → puzzle_solved →
 
 Setting: Uruk, southern Mesopotamia, around 2700 BC (approximate; see section 10). The city AI took the form of **Gilgamesh**. As in the epic, he lost his friend Enkidu and fears death, so he froze the city so nothing changes or dies: canals stopped, clay tablets are fading, the White Temple went dark. The player recovers the 3 pieces of the **lapis lazuli tablet** on which the city's story is written (the epic's prologue mentions such a tablet). Gilgamesh is defeated by the idea that his immortality is the city, its writing and its people, not by force. Low combat, high learning and cultural diversity.
 
-Navigator persona for this level (proposal, confirm with user): **Nisaba**, Sumerian goddess of grain and the scribal arts.
+Navigator persona: **Navin**, the player's guide in every level (decided 2026-11-09). The persona is written once, in `Atlas.Core.NavigatorPersona`.
 
 | Node | What happens | Player learns | Gives |
 |---|---|---|---|
-| start | Nisaba wakes the player on the platform, explains the frozen city and asks for the 3 tablet pieces | where and when | objective |
+| start | Navin wakes the player on the platform, explains the frozen city and asks for the 3 tablet pieces | where and when | objective |
 | explore.* (optional) | Harbor: reed boats and quffas. Walls: tradition says Gilgamesh built them. Brickworks: sun-dried mud bricks. Date palms: everyday food | materials of a city without stone or timber | gate answer; `item.dates` |
 | city_gate | Guard asks what the walls are made of and who built them | reinforces fact | access |
 | access_quest | Boatman asks for help with a quffa and tells the answer; mentions he once ferried "a sad king to the end of the world and back" (Urshanabi foreshadowing) | the river as a road | gate answer |
@@ -149,7 +149,7 @@ Navigator persona for this level (proposal, confirm with user): **Nisaba**, Sume
 | eanna_gate | Temple Guard joins the 3 pieces; gate opens | | access |
 | courtyard | Priestess: after losing Enkidu, Gilgamesh sought Utnapishtim, the flood survivor, to escape death, and failed. Puzzle: complete the cone mosaic | clay cone mosaics; flood myth | assembled tablet |
 | battle | Memory duel (section 5) | review | |
-| ending | The king climbs the wall and repeats the epic's opening invitation; the tablet goes in its box in the wall; canals flow, roof smoke returns; Nisaba explains how the story reached us on clay tablets; portal on the ziggurat opens | his immortality is the written story | level complete |
+| ending | The king climbs the wall and repeats the epic's opening invitation; the tablet goes in its box in the wall; canals flow, roof smoke returns; Navin explains how the story reached us on clay tablets; portal on the ziggurat opens | his immortality is the written story | level complete |
 
 Avoid the Shamhat episode (sexual context). Bull of Heaven and Humbaba are told, not fought.
 
@@ -200,7 +200,7 @@ Keep `Atlas.Core` free of MonoBehaviours where possible so it is EditMode-testab
 
 `LevelDefinition` fields (suggested):
 - `levelId` (e.g. `mesopotamia`), `displayName`
-- `navigatorName` (e.g. `Nisaba`), `navigatorPersonaPrompt` (TextArea, PT-BR tone rules)
+- No persona fields: the Navigator is Navin in every level (`Atlas.Core.NavigatorPersona`)
 - `baseContext` (TextArea: setting, premise, objective, map zones; only non-spoiler info)
 - `QuestGraph questGraph`
 - `PointOfInterestData[] pois`
@@ -232,7 +232,7 @@ Keep `Atlas.Core` free of MonoBehaviours where possible so it is EditMode-testab
 
 `NavigatorContextBuilder.Build(level, state)` returns, in this order:
 
-1. `navigatorPersonaPrompt` (name, tone, PT-BR, short answers, no emojis or lists)
+1. `NavigatorPersona.Prompt` (Navin: name, tone, PT-BR)
 2. Grounding rules: answer only from the context below; if the answer is not there, say you do not know yet and suggest exploring; never reveal puzzle solutions or battle question answers; give `hintVague` first and `hintDirect` only if the player asks again for the same node.
 3. `baseContext`
 4. `unlockedContext` of every reached node, in tree order
@@ -256,7 +256,7 @@ Never include context from unreached nodes. This limits spoilers and hallucinati
 
 ### 6.7 Fixes needed in existing code
 
-- `NavigatorBrain.DefaultSystemPrompt` describes Japan. Read persona from `LevelSession.Current.Definition` when present; keep the serialized field as fallback.
+- Done: `NavigatorBrain` uses the shared Navin persona (`Atlas.Core.NavigatorPersona`); the serialized prompt field was removed.
 - `NavigatorBrain.OnPointOfInterestEntered` should also mark the POI in `QuestState.visitedPois`.
 - Old `Guide NPC` in Mesopotamia overlaps with the Navigator. Ask the user whether to remove it.
 
@@ -307,9 +307,8 @@ Never include context from unreached nodes. This limits spoilers and hallucinati
 - The epic was written centuries later (Old Babylonian versions c. 1800 BC; standard version attributed to Sîn-lēqi-unninni). The most complete copy is on 12 tablets from Ashurbanipal's library at Nineveh (7th century BC).
 - Epic points used: Enkidu, Bull of Heaven sent by Anu at Ishtar/Inanna's request, Enkidu's death, the search for Utnapishtim (flood survivor), Urshanabi the ferryman, return to Uruk and its walls.
 - To double-check before writing into `facts`: the bread-and-beer episode of Enkidu and the lapis lazuli tablet in the prologue (well known, not confirmed in the sources consulted).
-- Nisaba: Sumerian goddess of grain and the scribal arts (writing, accounting); scribes praised her at the end of texts.
 - The game uses the king's era as setting and the epic as plot; the ending line should say so.
 
-Sources: https://en.wikipedia.org/wiki/Gilgamesh, https://en.wikipedia.org/wiki/Nisaba, https://en.wikipedia.org/wiki/Gilgamesh_and_Aga, https://www.worldhistory.org/Gilgamesh/
+Sources: https://en.wikipedia.org/wiki/Gilgamesh, https://en.wikipedia.org/wiki/Gilgamesh_and_Aga, https://www.worldhistory.org/Gilgamesh/
 
 Design page for humans (same content, PT-BR, with diagrams): https://claude.ai/artifact/3EPfvhKzo1ir8wnw2F94H8

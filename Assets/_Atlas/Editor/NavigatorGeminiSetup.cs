@@ -36,9 +36,6 @@ namespace Atlas.EditorTools
             var scene = EditorSceneManager.OpenScene("Assets/Scenes/POIScene.unity");
             var brain = UnityEngine.Object.FindFirstObjectByType<NavigatorBrain>();
             if (brain == null) throw new InvalidOperationException("The imported Navigator brain is missing.");
-            var serialized = new SerializedObject(brain);
-            serialized.FindProperty("systemPrompt").stringValue = NavigatorBrain.DefaultSystemPrompt;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
             var player = UnityEngine.Object.FindFirstObjectByType<PlayerController>();
             if (player == null) throw new InvalidOperationException("The imported exploration player is missing.");
             // POI triggers filter by tag; the imported FBX instance has no Player tag override.

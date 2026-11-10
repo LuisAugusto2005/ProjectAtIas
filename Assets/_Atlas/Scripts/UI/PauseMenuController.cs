@@ -62,7 +62,7 @@ namespace Atlas.UI
         private float previousNearClip;
 
         private LevelSession Session => LevelSession.Current;
-        private string NavigatorName => Session != null && Session.Definition != null ? Session.Definition.navigatorName : "Navegador";
+        private const string NavigatorName = NavigatorPersona.Name;
 
         private void Awake()
         {

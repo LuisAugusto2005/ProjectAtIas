@@ -36,8 +36,6 @@ namespace Atlas.Core
     {
         public string levelId;
         public string displayName;
-        public string navigatorName = "Navegador";
-        [TextArea(4, 12)] public string navigatorPersonaPrompt;
         [Tooltip("Non-spoiler setting, premise, objective and map zones.")]
         [TextArea(4, 16)] public string baseContext;
         [Tooltip("Reached when the level starts. Nodes are listed in tree order.")]

@@ -20,12 +20,8 @@ public class NavigatorBrain : MonoBehaviour
         "Write at most two short sentences and at most 200 characters.\n" +
         "Do not use emojis, quotation marks, or lists.";
 
-    public const string DefaultSystemPrompt =
-        "You are Navin, an upbeat and curious navigator spirit accompanying the player through Japan.\n" +
-        "Speak in Brazilian Portuguese, in first person, with a friendly tone.\n" + NarrationRules;
-
-    [TextArea(5, 12)]
-    [SerializeField] private string systemPrompt = DefaultSystemPrompt;
+    /// <summary>Same Navin persona as the pause menu chat, plus the rules for a short spoken line.</summary>
+    public const string SystemPrompt = Atlas.Core.NavigatorPersona.Prompt + "\n" + NarrationRules;
 
     private readonly Queue<PointOfInterestData> queue = new Queue<PointOfInterestData>();
     private readonly HashSet<string> visited = new HashSet<string>();
@@ -85,18 +81,6 @@ public class NavigatorBrain : MonoBehaviour
             else yield return bubble.Say(text);
         }
         busy = false;
-    }
-
-    // The level persona wins over the serialized prompt, so each level has its own Navigator.
-    private string SystemPrompt
-    {
-        get
-        {
-            var level = Atlas.Core.LevelSession.Current != null ? Atlas.Core.LevelSession.Current.Definition : null;
-            return level != null && !string.IsNullOrWhiteSpace(level.navigatorPersonaPrompt)
-                ? level.navigatorPersonaPrompt.Trim() + "\n" + NarrationRules
-                : systemPrompt;
-        }
     }
 
     private static string BuildUserPrompt(PointOfInterestData poi) =>

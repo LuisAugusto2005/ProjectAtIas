@@ -14,8 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Core::Atlas.Core.LevelDefinition
   levelId: mesopotamia
   displayName: "Uruk, Mesopotâmia"
-  navigatorName: Nisaba
-  navigatorPersonaPrompt: "Você é Nisaba, deusa suméria dos grãos e da escrita, e acompanha o jogador como Navegadora pela cidade de Uruk. Fale em português do Brasil, em primeira pessoa, com tom caloroso, curioso e encorajador, para estudantes."
   baseContext: "Cenário: Uruk, no sul da Mesopotâmia, por volta de 2700 a.C. (data aproximada). A IA da cidade assumiu a forma do rei Gilgamesh. Com medo da morte depois de perder seu amigo Enkidu, ele congelou a cidade para que nada mude nem morra: os canais pararam, as tábuas de argila estão se apagando e o Templo Branco escureceu.\nObjetivo: recuperar os 3 fragmentos da Tábua de Lápis-Lazúli, onde a história da cidade está escrita.\nMapa: o jogador chega numa plataforma fora das muralhas. Fora das muralhas ficam o porto (ao sul), a olaria com tijolos secando (a oeste) e as tamareiras (a leste). O portão da cidade leva ao mercado, no centro. A Casa das Tábuas e os canais ficam a leste; os campos de cevada, a nordeste; a aldeia de junco e o Distrito de Anu, com o Templo Branco, a oeste. Ao norte do mercado fica o Eanna, santuário de Inanna, e atrás dele o grande zigurate.\nO jogo usa a época do rei Gilgamesh como cenário e a Epopeia de Gilgamesh, escrita séculos depois, como enredo."
   nodes:
   - id: "start"
@@ -25,7 +23,7 @@ MonoBehaviour:
     setsFlags: []
     grantsItems: []
     triggerPoiId: ""
-    unlockedContext: "O jogador acordou na plataforma de chegada, fora das muralhas. Nisaba explicou que a cidade está congelada e pediu os 3 fragmentos da tábua."
+    unlockedContext: "O jogador acordou na plataforma de chegada, fora das muralhas. Navin explicou que a cidade está congelada e pediu os 3 fragmentos da tábua."
     hintVague: ""
     hintDirect: ""
     objectiveText: ""

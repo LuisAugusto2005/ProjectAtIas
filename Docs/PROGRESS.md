@@ -6,7 +6,7 @@ Update this file at the end of every checkpoint (see [WORKFLOW.md](WORKFLOW.md))
 
 | Branch | Base | Content |
 |---|---|---|
-| `feature/pause-menu` | `npc_dialogue` (Gemini stack) | checkpoints 1 to 5 below |
+| `feature/pause-menu` | `main` (includes the Gemini stack) | checkpoints 1 to 5 below |
 
 ## Checkpoints (handoff section 9)
 
@@ -32,12 +32,14 @@ Update this file at the end of every checkpoint (see [WORKFLOW.md](WORKFLOW.md))
 - Without a key or network: quick buttons still work, and free questions about progress get a keyword-matched answer (`ProgressSummary.AnswerOffline`), otherwise a fixed fallback line.
 
 ### 4. Mesopotamia data: done (partial tree)
-- `Assets/_Atlas/Levels/Mesopotamia.asset`: Nisaba persona, base context, 17 nodes, 3 fragments.
+- `Assets/_Atlas/Levels/Mesopotamia.asset`: base context, 17 nodes, 3 fragments. No persona here: levels only add context.
 - Reachable today only through POIs: `start`, `explore.harbor/walls/date_palms`, `city_gate` + `hub` (entering the market, a stand-in until the Gate Guard question exists), `line_a/b/c.contact` (Casa das Tábuas, irrigation fields, White Temple), `courtyard` (Eanna, after `eanna_gate`).
 - Not reachable yet: `*.complete`, `eanna_gate`, `final_puzzle`, `battle`, `ending` (need puzzles, gates and battle). Not created yet: `access_quest`, `explore.brickworks`, `*.investigate/puzzle/decision`, `side.*`.
 
-### 5. NavigatorBrain persona per level: done
-- POI narration uses `LevelDefinition.navigatorPersonaPrompt` when a `LevelSession` exists; the serialized Japan prompt stays as fallback.
+### 5. One Navigator persona: done (changed 2026-11-09)
+- Navin is the guide in every level. `Atlas.Core.NavigatorPersona` (name + prompt) is the only place the persona is written.
+- POI bubble prompt = persona + `NavigatorBrain.NarrationRules`; chat prompt = persona + `NavigatorContextBuilder.GroundingRules` + level context.
+- Removed: the `systemPrompt` field on `NavigatorBrain` and the per-level `navigatorName` / `navigatorPersonaPrompt`. Old `systemPrompt:` lines still in `Navig.prefab` and `POIScene.unity` are ignored by Unity and vanish when those files are next saved.
 - POI entries are recorded in `QuestState` by `PointOfInterestTrigger`.
 
 ## Scene changes
@@ -45,7 +47,7 @@ Update this file at the end of every checkpoint (see [WORKFLOW.md](WORKFLOW.md))
 
 ## Open items / next
 - [ ] Check the pause menu in play mode in the editor (camera framing and arm pose were checked only in batch-mode renders).
-- [ ] Ask the team: remove the old `Guide NPC` in the market (overlaps with Nisaba)?
+- [ ] Ask the team: remove the old `Guide NPC` in the market (overlaps with Navin)?
 - [ ] Checkpoint group 2 (handoff section 7): dialogue flags/events, Gate Guard question, Eanna gate, tracker UI.
 - [ ] `TODO(facts)`: Enkidu bread-and-beer episode and the lapis lazuli tablet in the prologue are not yet confirmed (handoff section 10); left out of the level data.
 - [ ] Save/load of `QuestState` (state resets when leaving the level).

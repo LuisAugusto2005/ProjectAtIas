@@ -17,6 +17,7 @@ Short version of the plan, in order:
 
 - Code, comments, identifiers and commits in English. Player-facing text in Brazilian Portuguese.
 - Do not invent historical facts: use `PointOfInterestData.facts` or section 10 of the handoff; otherwise leave `TODO(facts)`.
+- The Navigator is Navin in every level. His persona lives only in `Atlas.Core.NavigatorPersona`; do not add persona text to scenes, prefabs or level assets.
 - Never commit a Gemini key. It comes from `GEMINI_API_KEY` or `UserSettings/GeminiSettings.json` (git-ignored).
 - Prefer prefabs and editor setup menus over hand edits to `.unity` files; describe any scene change in the PR.
 - Anything that must run while paused uses `Time.unscaledDeltaTime` / `WaitForSecondsRealtime`.
