@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: athens_pnyx
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: athens_pnyx
+  displayName: Pnyx
+  facts: "A Pnyx \xE9 uma colina de Atenas onde se reunia a Assembleia dos cidad\xE3os,
+    a Ecl\xE9sia.\nNa democracia ateniense, os cidad\xE3os votavam diretamente as
+    leis e as decis\xF5es da cidade.\nS\xF3 eram cidad\xE3os os homens adultos filhos
+    de pai e m\xE3e atenienses; mulheres, estrangeiros e escravizados n\xE3o votavam.\nOs
+    oradores falavam de uma plataforma de pedra chamada bema."
+  fallbackText: "Esta \xE9 a Pnyx. Aqui os cidad\xE3os de Atenas se reuniam para
+    votar as decis\xF5es da cidade."
+  onlyOnce: 1

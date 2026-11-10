@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: athens_acropolis
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: athens_acropolis
+  displayName: "Acr\xF3pole e Partenon"
+  facts: "A Acr\xF3pole \xE9 uma colina rochosa no centro de Atenas, onde ficavam
+    os templos mais importantes da cidade.\nO Partenon foi constru\xEDdo entre 447
+    e 432 a.C. e era dedicado \xE0 deusa Atena, protetora da cidade.\nOs arquitetos
+    do Partenon foram Ictino e Cal\xEDcrates, e o escultor F\xEDdias cuidou das esculturas.\nO
+    Partenon foi feito de m\xE1rmore do monte Pent\xE9lico, perto de Atenas.\nOs
+    templos e as est\xE1tuas gregas eram pintados com cores vivas; o branco que vemos
+    hoje \xE9 resultado do tempo."
+  fallbackText: "Chegamos \xE0 Acr\xF3pole! O Partenon, dedicado a Atena, foi constru\xEDdo
+    h\xE1 quase 2.500 anos, todo em m\xE1rmore."
+  onlyOnce: 1

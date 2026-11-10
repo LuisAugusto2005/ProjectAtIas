@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: athens_agora
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: athens_agora
+  displayName: "\xC1gora de Atenas"
+  facts: "A \xE1gora era a pra\xE7a central de Atenas: lugar de com\xE9rcio, de reuni\xF5es,
+    de tribunais e de conversa.\nEm volta dela ficavam as stoas, longas galerias
+    cobertas com colunas, onde as pessoas se protegiam do sol e conversavam.\nO fil\xF3sofo
+    S\xF3crates costumava conversar com as pessoas na \xE1gora.\nNo ostracismo, os
+    cidad\xE3os escreviam em cacos de cer\xE2mica, os \xF3stracos, o nome de quem
+    queriam afastar da cidade por dez anos.\nAtenas era famosa pela cer\xE2mica pintada,
+    com figuras negras ou figuras vermelhas."
+  fallbackText: "Bem-vindo \xE0 \xE1gora, o cora\xE7\xE3o de Atenas! Aqui se comprava,
+    se discutia pol\xEDtica e se conversava sobre tudo."
+  onlyOnce: 1

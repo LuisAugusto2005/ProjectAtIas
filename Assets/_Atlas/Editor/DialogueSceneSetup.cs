@@ -163,7 +163,8 @@ namespace Atlas.EditorTools
             Debug.Log("Speech bubble UI saved. NPC placement and dialogue content preserved.");
         }
 
-        private static DialogueView CreateView()
+        // Internal so other scene builders (Greece) reuse the same speech bubble UI.
+        internal static DialogueView CreateView()
         {
             var root = new GameObject("Dialogue UI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             root.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;

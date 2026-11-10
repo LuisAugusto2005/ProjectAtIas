@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: sparta_acropolis
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: sparta_acropolis
+  displayName: "Acr\xF3pole de Esparta"
+  facts: "A acr\xF3pole de Esparta era uma colina baixa, bem diferente da Acr\xF3pole
+    de Atenas.\nNo alto ficava o templo de Atena Calcieco, que quer dizer \"da Casa
+    de Bronze\", porque suas paredes eram decoradas com placas de bronze."
+  fallbackText: "Esta \xE9 a acr\xF3pole de Esparta, uma colina baixa com o templo
+    de Atena da Casa de Bronze."
+  onlyOnce: 1

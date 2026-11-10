@@ -1,0 +1,197 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73fc9c2dc6604a55867ab409ecf7e92a, type: 3}
+  m_Name: Greece
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.LevelDefinition
+  levelId: greece
+  displayName: "Gr\xE9cia Antiga: Atenas e Esparta"
+  navigatorName: Clio
+  navigatorPersonaPrompt: "Voc\xEA \xE9 Clio, a musa da hist\xF3ria na mitologia
+    grega, e acompanha o jogador como Navegadora pela Gr\xE9cia Antiga. Fale em portugu\xEAs
+    do Brasil, em primeira pessoa, com tom caloroso, curioso e encorajador, para
+    estudantes."
+  baseContext: "Cen\xE1rio: Gr\xE9cia Antiga, no per\xEDodo cl\xE1ssico (por volta
+    do s\xE9culo V a.C., data aproximada). O mapa junta, de forma simplificada, duas
+    cidades que na realidade ficavam a cerca de 150 km uma da outra em linha reta:
+    Atenas, ao norte, e Esparta, ao sul.\nObjetivo atual: explorar as duas cidades,
+    conhecer seus lugares importantes e comparar como atenienses e espartanos viviam.\nMapa:
+    o jogador chega numa plataforma entre oliveirais, no cruzamento das estradas.
+    Ao norte fica Atenas, cercada por muralhas: a colina da Acr\xF3pole com o Partenon
+    (a subida \xE9 pela rampa do lado oeste), o teatro na encosta sul da colina,
+    a Pnyx a oeste, a \xE1gora a noroeste e, a leste, as Longas Muralhas que levam
+    ao porto do Pireu, no mar. Ao sul fica Esparta, sem muralhas, formada por vilarejos
+    no vale do rio Eurotas, com o campo de treino, o refeit\xF3rio comum, a pequena
+    acr\xF3pole a sudoeste e o santu\xE1rio de \xC1rtemis \xD3rtia perto do rio.
+    A oeste de Esparta ficam as montanhas."
+  nodes:
+  - id: start
+    title: "Chegada \xE0 Gr\xE9cia"
+    lineId: main
+    requiredNodes: []
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador chegou na plataforma entre os oliveirais, no cruzamento
+      das estradas para Atenas (norte) e Esparta (sul). Clio explicou que o objetivo
+      \xE9 explorar e comparar as duas cidades."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+  - id: explore.olive_grove
+    title: Oliveirais
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: greece_olive_grove
+    unlockedContext: O jogador visitou os oliveirais perto da plataforma de chegada.
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Conhe\xE7a os oliveirais ao lado da plataforma de chegada."
+  - id: explore.athens
+    title: Muralhas de Atenas
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: athens_walls
+    unlockedContext: "O jogador entrou em Atenas pelo port\xE3o das muralhas."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a estrada para o norte at\xE9 o port\xE3o das muralhas de
+      Atenas."
+  - id: explore.sparta
+    title: Esparta
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: sparta_villages
+    unlockedContext: "O jogador chegou aos vilarejos de Esparta, que n\xE3o t\xEAm
+      muralhas."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a estrada para o sul at\xE9 os vilarejos de Esparta."
+  - id: explore.acropolis
+    title: "Acr\xF3pole e Partenon"
+    lineId: main
+    requiredNodes:
+    - explore.athens
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: athens_acropolis
+    unlockedContext: "O jogador subiu a Acr\xF3pole e viu o Partenon, o Erecteion
+      e a est\xE1tua de Atena."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Suba a Acr\xF3pole pela rampa do lado oeste e visite o Partenon."
+  - id: explore.theater
+    title: Teatro de Dioniso
+    lineId: main
+    requiredNodes:
+    - explore.athens
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: athens_theater
+    unlockedContext: "O jogador visitou o Teatro de Dioniso, na encosta sul da Acr\xF3pole."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Visite o teatro na encosta sul da Acr\xF3pole."
+  - id: explore.agora
+    title: "\xC1gora"
+    lineId: main
+    requiredNodes:
+    - explore.athens
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: athens_agora
+    unlockedContext: "O jogador visitou a \xE1gora, com a stoa, o tholos e as barracas
+      do mercado. O oleiro da \xE1gora fala de cer\xE2mica pintada e de ostracismo."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "V\xE1 at\xE9 a \xE1gora, a noroeste da Acr\xF3pole, e converse
+      com o oleiro."
+  - id: explore.pnyx
+    title: Pnyx
+    lineId: main
+    requiredNodes:
+    - explore.athens
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: athens_pnyx
+    unlockedContext: O jogador visitou a Pnyx, a colina onde a Assembleia de Atenas
+      se reunia.
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Encontre a Pnyx, a colina da Assembleia, a oeste da Acr\xF3pole."
+  - id: explore.piraeus
+    title: Porto do Pireu
+    lineId: main
+    requiredNodes:
+    - explore.athens
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: athens_piraeus
+    unlockedContext: "O jogador seguiu entre as Longas Muralhas at\xE9 o porto do
+      Pireu e viu as trirremes."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga entre as Longas Muralhas, a leste de Atenas, at\xE9 o porto
+      do Pireu."
+  - id: explore.agoge
+    title: Campo de Treino
+    lineId: main
+    requiredNodes:
+    - explore.sparta
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: sparta_agoge
+    unlockedContext: "O jogador visitou o campo de treino de Esparta. A jovem espartana
+      do campo fala da agog\xEA, do treino das meninas e da falta de muralhas."
+    hintVague: 
+    hintDirect: 
+    objectiveText: Visite o campo de treino de Esparta e converse com a jovem espartana.
+  - id: explore.sparta_acropolis
+    title: "Acr\xF3pole de Esparta"
+    lineId: main
+    requiredNodes:
+    - explore.sparta
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: sparta_acropolis
+    unlockedContext: "O jogador subiu a pequena acr\xF3pole de Esparta e viu o templo
+      de Atena da Casa de Bronze."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Suba a pequena acr\xF3pole de Esparta, a sudoeste."
+  - id: explore.artemis_orthia
+    title: "Santu\xE1rio de \xC1rtemis \xD3rtia"
+    lineId: main
+    requiredNodes:
+    - explore.sparta
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: sparta_artemis_orthia
+    unlockedContext: "O jogador visitou o santu\xE1rio de \xC1rtemis \xD3rtia, perto
+      do rio Eurotas."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Visite o santu\xE1rio de \xC1rtemis \xD3rtia, perto do rio Eurotas."
+  keyItems: []
+  levelSelectScene: SampleScene
+  quickQuestions:
+  - "O que fa\xE7o agora?"
+  - "O que est\xE1 faltando?"
+  - "O que j\xE1 aprendi?"

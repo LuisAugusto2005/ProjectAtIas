@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Potter
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Oleiro
+  nodes:
+  - text: "Bem-vindo \xE0 \xE1gora! Aqui se vende de tudo, mas eu prefiro vender
+      vasos. Quer conhecer o meu trabalho?"
+    choices:
+    - text: "O que s\xE3o esses desenhos nos vasos?"
+      nextNode: 1
+    - text: "Para que servem esses cacos de cer\xE2mica?"
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Atenas \xE9 famosa pela cer\xE2mica pintada. Nas figuras negras, pintamos
+      as figuras em preto sobre o barro alaranjado. Nas figuras vermelhas \xE9 o
+      contr\xE1rio: o fundo fica preto e as figuras ficam da cor do barro."
+    choices:
+    - text: E esses cacos?
+      nextNode: 2
+    - text: "Para que servem as \xE2nforas?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Esses cacos se chamam \xF3stracos. No ostracismo, cada cidad\xE3o escreve
+      num caco o nome de quem quer afastar da cidade. Quem recebe mais votos passa
+      dez anos longe de Atenas."
+    choices:
+    - text: Quem pode votar?
+      nextNode: 4
+    - text: Me fale dos vasos.
+      nextNode: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "As \xE2nforas guardam e transportam vinho, azeite e gr\xE3os. Nas Panateneias,
+      a festa de Atena, os vencedores das competi\xE7\xF5es ganham \xE2nforas cheias
+      de azeite."
+    choices:
+    - text: Me fale dos vasos.
+      nextNode: 1
+    - text: E esses cacos?
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "S\xF3 os cidad\xE3os: homens adultos, filhos de pai e m\xE3e atenienses.
+      Mulheres, estrangeiros e escravizados n\xE3o votam. Para as grandes decis\xF5es,
+      a Assembleia se re\xFAne na Pnyx, aquela colina a oeste."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
