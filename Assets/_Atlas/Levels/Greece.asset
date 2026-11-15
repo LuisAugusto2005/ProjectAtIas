@@ -14,11 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Core::Atlas.Core.LevelDefinition
   levelId: greece
   displayName: "Gr\xE9cia Antiga: Atenas e Esparta"
-  navigatorName: Clio
-  navigatorPersonaPrompt: "Voc\xEA \xE9 Clio, a musa da hist\xF3ria na mitologia
-    grega, e acompanha o jogador como Navegadora pela Gr\xE9cia Antiga. Fale em portugu\xEAs
-    do Brasil, em primeira pessoa, com tom caloroso, curioso e encorajador, para
-    estudantes."
   baseContext: "Cen\xE1rio: Gr\xE9cia Antiga, no per\xEDodo cl\xE1ssico (por volta
     do s\xE9culo V a.C., data aproximada). O mapa junta, de forma simplificada, duas
     cidades que na realidade ficavam a cerca de 150 km uma da outra em linha reta:
@@ -26,12 +21,14 @@ MonoBehaviour:
     conhecer seus lugares importantes e comparar como atenienses e espartanos viviam.\nMapa:
     o jogador chega numa plataforma entre oliveirais, no cruzamento das estradas.
     Ao norte fica Atenas, cercada por muralhas: a colina da Acr\xF3pole com o Partenon
-    (a subida \xE9 pela rampa do lado oeste), o teatro na encosta sul da colina,
+    (a subida \xE9 pela escadaria do lado oeste), o teatro na encosta sul da colina,
     a Pnyx a oeste, a \xE1gora a noroeste e, a leste, as Longas Muralhas que levam
     ao porto do Pireu, no mar. Ao sul fica Esparta, sem muralhas, formada por vilarejos
     no vale do rio Eurotas, com o campo de treino, o refeit\xF3rio comum, a pequena
     acr\xF3pole a sudoeste e o santu\xE1rio de \xC1rtemis \xD3rtia perto do rio.
-    A oeste de Esparta ficam as montanhas."
+    A oeste de Esparta ficam as montanhas.\nA oeste do cruzamento, uma estrada leva
+    a uma montanha com as ru\xEDnas de um templo no topo, alcan\xE7adas por uma escadaria
+    em zigue-zague."
   nodes:
   - id: start
     title: "Chegada \xE0 Gr\xE9cia"
@@ -41,7 +38,7 @@ MonoBehaviour:
     grantsItems: []
     triggerPoiId: 
     unlockedContext: "O jogador chegou na plataforma entre os oliveirais, no cruzamento
-      das estradas para Atenas (norte) e Esparta (sul). Clio explicou que o objetivo
+      das estradas para Atenas (norte) e Esparta (sul). Navin explicou que o objetivo
       \xE9 explorar e comparar as duas cidades."
     hintVague: 
     hintDirect: 
@@ -96,7 +93,7 @@ MonoBehaviour:
       e a est\xE1tua de Atena."
     hintVague: 
     hintDirect: 
-    objectiveText: "Suba a Acr\xF3pole pela rampa do lado oeste e visite o Partenon."
+    objectiveText: "Suba a Acr\xF3pole pela escadaria do lado oeste e visite o Partenon."
   - id: explore.theater
     title: Teatro de Dioniso
     lineId: main

@@ -43,6 +43,7 @@ namespace Atlas.UI
         private readonly System.Text.StringBuilder log = new System.Text.StringBuilder();
 
         private WristPose wrist;
+        private Atlas.Exploration.PlayerCharacterVisual outfit;
         private Canvas canvas;
         private CanvasGroup group;
         private RawImage scanlines;
@@ -70,6 +71,7 @@ namespace Atlas.UI
             if (cameraController == null) cameraController = FindFirstObjectByType<ThirdPersonCameraController>();
             if (dialogueInteractor == null && player != null) dialogueInteractor = player.GetComponent<PlayerDialogueInteractor>();
             if (player != null && !player.TryGetComponent(out wrist)) wrist = player.gameObject.AddComponent<WristPose>();
+            if (player != null) outfit = player.GetComponentInChildren<Atlas.Exploration.PlayerCharacterVisual>();
             BuildUi();
             canvas.gameObject.SetActive(false);
             beam.enabled = false;
@@ -107,11 +109,13 @@ namespace Atlas.UI
             }
             if (player != null) player.SetDialogueActive(true);
             if (wrist != null) wrist.Raise(true);
+            if (outfit != null) outfit.SetFirstPerson(true);
 
             Transform root = player != null ? player.transform : transform;
             Vector3 bracelet = wrist != null ? wrist.BraceletTarget : root.position + Vector3.up * 1.3f;
             Vector3 eye = wrist != null && wrist.head != null ? wrist.head.position : root.position + Vector3.up * 1.6f;
-            shotPosition = eye + root.rotation * cameraOffset;
+            // An outfit (PlayerCharacterVisual) knows where its eyes are relative to its head bone.
+            shotPosition = eye + root.rotation * (outfit != null ? outfit.pauseCameraOffset : cameraOffset);
             shotCamera = cameraController != null ? cameraController.GetComponent<Camera>() : Camera.main;
             // Aim above the bracelet so it lands at braceletScreenHeight; the panel then fills the space above it.
             float tanHalfFov = Mathf.Tan((shotCamera != null ? shotCamera.fieldOfView : 60f) * 0.5f * Mathf.Deg2Rad);
@@ -140,6 +144,7 @@ namespace Atlas.UI
             beam.enabled = false;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             if (wrist != null) wrist.Raise(false);
+            if (outfit != null) outfit.SetFirstPerson(false);
             if (cameraController != null) cameraController.SetDialogueActive(false);
             if (shotCamera != null) shotCamera.nearClipPlane = previousNearClip;
             if (player != null) player.SetDialogueActive(false);

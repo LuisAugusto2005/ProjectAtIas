@@ -79,8 +79,23 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         Controller = GetComponent<CharacterController>();
-        Animator = GetComponent<Animator>();
+        Animator = ResolveAnimator();
         StateMachine = new PlayerStateMachine();
+    }
+
+    /// <summary>
+    /// The outfit's Animator (Greek, Meso...) when a PlayerCharacterVisual child exists, otherwise the placeholder's.
+    /// Both expose the same parameters (Speed, IntroDone) and fire EndIntro at the end of the intro.
+    /// </summary>
+    private Animator ResolveAnimator()
+    {
+        var visual = GetComponentInChildren<Atlas.Exploration.PlayerCharacterVisual>();
+        if (visual != null && visual.Animator != null)
+        {
+            if (TryGetComponent(out Animator own) && own != visual.Animator) own.enabled = false;
+            return visual.Animator;
+        }
+        return GetComponent<Animator>();
     }
 
     void Start()
