@@ -45152,6 +45152,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8079500225113555232, guid: 75ac5484f1968f04495c471e15d73d38, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.57
+      objectReference: {fileID: 0}
     - target: {fileID: -7887277295136385088, guid: 75ac5484f1968f04495c471e15d73d38, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
@@ -54204,6 +54208,292 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 45a2438d833c2e547b38512cfd386e0b, type: 3}
   m_PrefabInstance: {fileID: 1727867224}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &305179828
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 305179829}
+  - component: {fileID: 305179831}
+  - component: {fileID: 305179830}
+  m_Layer: 0
+  m_Name: "POI - Casa das T\xE1buas - Recibo"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &305179829
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179828}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 59, y: 1.9853106, z: 95}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1786725184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &305179830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f0d5ed23a068044b8e9b660dc2eb689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestTrigger
+  data: {fileID: 11400000, guid: eff10d4587604ae0973b74ff41f72ae8, type: 2}
+  playerTag: Player
+--- !u!65 &305179831
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179828}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 8, y: 8, z: 8}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &305179840
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 305179841}
+  - component: {fileID: 305179843}
+  - component: {fileID: 305179842}
+  m_Layer: 0
+  m_Name: POI - Comportas do Canal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &305179841
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179840}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 132.62094, y: 1.9639978, z: 180}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1786725184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &305179842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f0d5ed23a068044b8e9b660dc2eb689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestTrigger
+  data: {fileID: 11400000, guid: f5f923d8f64646ad840cfe2911a7cc7e, type: 2}
+  playerTag: Player
+--- !u!65 &305179843
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179840}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12, y: 8, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &305179850
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 305179851}
+  - component: {fileID: 305179853}
+  - component: {fileID: 305179852}
+  m_Layer: 0
+  m_Name: POI - Templo Branco Topo - Quest Templo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &305179851
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179850}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -76.558, y: 12.34, z: 150.142}
+  m_LocalScale: {x: 3.2909, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1786725184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &305179852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f0d5ed23a068044b8e9b660dc2eb689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestTrigger
+  data: {fileID: 11400000, guid: 81c51b4590434c8399e4bd0d89d4d772, type: 2}
+  playerTag: Player
+--- !u!65 &305179853
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305179850}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 8, z: 12}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &305179860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881299488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7690c74d4549678a1a3e6625d207649f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.UI::Atlas.UI.QuestTrackerUI
+  holoColor: {r: 0.35, g: 0.95, b: 1, a: 1}
+  width: 320
+--- !u!114 &305179870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770766903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c288b190060a4ff7a24bd32718d17d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
+  reachesNodes:
+  - line_a.contact
+  - line_a.complete
+  tracksQuestId: 
+  onConversationEnd: 0
+--- !u!114 &305179871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 986464085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c288b190060a4ff7a24bd32718d17d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
+  reachesNodes:
+  - line_b.contact
+  - line_b.complete
+  tracksQuestId: 
+  onConversationEnd: 0
+--- !u!114 &305179872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1454141601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c288b190060a4ff7a24bd32718d17d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
+  reachesNodes:
+  - line_c.contact
+  - line_c.complete
+  tracksQuestId: 
+  onConversationEnd: 0
+--- !u!114 &305179873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 510003154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c288b190060a4ff7a24bd32718d17d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
+  reachesNodes:
+  - city_gate
+  - hub
+  tracksQuestId: fragments
+  onConversationEnd: 0
 --- !u!1 &306218003 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1542761991572386643, guid: 45a2438d833c2e547b38512cfd386e0b, type: 3}
@@ -104593,6 +104883,7 @@ GameObject:
   m_Component:
   - component: {fileID: 510003157}
   - component: {fileID: 510003156}
+  - component: {fileID: 305179873}
   - component: {fileID: 510003155}
   m_Layer: 0
   m_Name: Guide NPC
@@ -184559,6 +184850,7 @@ GameObject:
   m_Component:
   - component: {fileID: 986464086}
   - component: {fileID: 986464088}
+  - component: {fileID: 305179871}
   - component: {fileID: 986464087}
   m_Layer: 0
   m_Name: Agricultor
@@ -253829,6 +254121,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1454141602}
   - component: {fileID: 1454141604}
+  - component: {fileID: 305179872}
   - component: {fileID: 1454141603}
   m_Layer: 0
   m_Name: Sacerdote de Anu
@@ -309413,6 +309706,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1770766904}
   - component: {fileID: 1770766906}
+  - component: {fileID: 305179870}
   - component: {fileID: 1770766905}
   m_Layer: 0
   m_Name: Escriba
@@ -310457,6 +310751,9 @@ Transform:
   - {fileID: 1638872027}
   - {fileID: 354323752}
   - {fileID: 109902462}
+  - {fileID: 305179829}
+  - {fileID: 305179841}
+  - {fileID: 305179851}
   - {fileID: 2022830978}
   m_Father: {fileID: 843628968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -325918,6 +326215,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1881299491}
   - component: {fileID: 1881299490}
+  - component: {fileID: 305179860}
   - component: {fileID: 1881299489}
   m_Layer: 0
   m_Name: Level Session

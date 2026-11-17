@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Atlas.Dialogue
@@ -5,6 +6,10 @@ namespace Atlas.Dialogue
     [RequireComponent(typeof(CapsuleCollider))]
     public sealed class NpcDialogue : MonoBehaviour
     {
+        /// <summary>Raised when the player starts talking to this NPC. Quest code listens; this class stays quest-agnostic.</summary>
+        public event Action ConversationStarted;
+        public event Action ConversationEnded;
+
         public DialogueAsset dialogue;
         public Vector3 talkPointOffset = new Vector3(0f, 1.2f, 0f);
         public Vector3 TalkPoint => transform.TransformPoint(talkPointOffset);
@@ -22,10 +27,17 @@ namespace Atlas.Dialogue
                 restingRotation = transform.rotation;
                 hasRestingRotation = true;
             }
+            bool wasTalking = conversationPartner != null;
             conversationPartner = partner;
+            if (!wasTalking) ConversationStarted?.Invoke();
         }
 
-        public void EndConversation() => conversationPartner = null;
+        public void EndConversation()
+        {
+            bool wasTalking = conversationPartner != null;
+            conversationPartner = null;
+            if (wasTalking) ConversationEnded?.Invoke();
+        }
 
         private void LateUpdate()
         {
