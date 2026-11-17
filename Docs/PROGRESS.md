@@ -7,6 +7,8 @@ Update this file at the end of every checkpoint (see [WORKFLOW.md](WORKFLOW.md))
 | Branch | Base | Content |
 |---|---|---|
 | `feature/pause-menu` | `main` (includes the Gemini stack) | checkpoints 1 to 5 below |
+| `feat--quest` | `main` | first quest system, **also upgraded the editor to 6000.6.3f1**; superseded, do not merge |
+| `feat-quest2` | `main` | checkpoint 6 below: the same quest system on 6000.3.2f1, plus quest UI |
 
 ## Checkpoints (handoff section 9)
 
@@ -42,10 +44,24 @@ Update this file at the end of every checkpoint (see [WORKFLOW.md](WORKFLOW.md))
 - Removed: the `systemPrompt` field on `NavigatorBrain` and the per-level `navigatorName` / `navigatorPersonaPrompt`. Old `systemPrompt:` lines still in `Navig.prefab` and `POIScene.unity` are ignored by Unity and vanish when those files are next saved.
 - POI entries are recorded in `QuestState` by `PointOfInterestTrigger`.
 
+### 6. Quest grouping, tracker and quest POIs: written, not verified (2026-11-17, branch `feat-quest2`)
+- `LevelDefinition.quests[]` groups nodes into quests and subquests; `QuestDefinition` / `SubQuestDefinition` are data only. Status is always derived from `QuestState`, never stored (`Atlas.Core.QuestProgress`).
+- `LevelDefinitionEditor` draws a **Quests** section in the inspector of a level asset.
+- Tracked quest: `QuestState.TrackedQuestId` + `TrackQuest(id)` + `TrackedQuestChanged`, reached through `LevelSession.TrackQuest(id)` — the entry point for NPCs, dialogue and the pause menu. `QuestProgress.Tracked` falls back to the first active quest, so no UI decides this on its own.
+- Walking into a POI that reaches a node also tracks that node's quest (`LevelSession.VisitPoi` → `QuestProgress.QuestContaining`), which is what "the NPC sets the tracker" means until dialogue has its own hooks.
+- `QuestTrackerUI`: top-right HUD with the current subquest of the tracked quest only; builds its own canvas at runtime (`sortingOrder 10`, below the pause hologram).
+- `PauseMenuController`: new **Quests** tab (row 1, between Continuar and Navegador) listing active quests with their current objective and a **Rastrear** button per quest.
+- `mesopotamia_{writing,irrigation,sky}_quest` POI assets exist and `Mesopotamia.asset` points `line_*.complete` at them, so the lines still complete by walking to a place — no puzzle system yet.
+- EditMode tests: `Tests/CoreEditMode/QuestProgressTests.cs` (subquest/quest status, current node, active quests, tracked-quest fallback, `QuestContaining`, `ReachNodesTriggeredBy` return).
+
 ## Scene changes
+- `Mesopotamia.unity`, pending: **Atlas > Quest > Setup Mesopotamia Quest POIs** adds three trigger objects under the POI container — `POI - Casa das Tábuas - Recibo` (59, 1.985, 95), `POI - Comportas do Canal` (132.62, 1.964, 180) and `POI - Templo Branco Topo - Quest Templo` (-76.558, 12.34, 150.142). Each one is deliberately clear of its line's contact POI: overlapping boxes would reach the contact node and the fragment node in a single walk-through. The writing and irrigation positions were derived from the Mesa do Escriba and the Shaduf, not seen in the editor — check the gizmos. **Atlas > Quest Tracker > Add To Current Scene** adds `QuestTrackerUI` to `Level Session`; it has not been run yet either.
 - `Mesopotamia.unity`: one new root object `Level Session` (`LevelSession` + `PauseMenuController`), added with **Atlas > Pause Menu > Add To Current Scene**. Same menu works for other scenes; it assigns the `LevelDefinition` named like the scene.
 
 ## Open items / next
+- [ ] `feat-quest2` has not been compiled or tested yet: the EditMode run failed before compiling, with `ETIMEDOUT` against `packages.unity.com` while reverting the packages to the `main` versions (the `Library/` in the working copy was built by 6000.6.3f1). Needs network, or delete `Library/` and let 6000.3.2f1 rebuild.
+- [ ] Run the two editor menus listed under "Scene changes" and check the three POI gizmos in the Scene view.
+- [ ] `line_*.complete` still fires by walking into a POI. The real completion is handoff section 7 item 4 (`PuzzleBase` with a `Solved` event calling `LevelSession.ReachNode`); the quest POIs are the stand-in until then.
 - [ ] Check the pause menu in play mode in the editor (camera framing and arm pose were checked only in batch-mode renders).
 - [ ] Ask the team: remove the old `Guide NPC` in the market (overlaps with Navin)?
 - [ ] Checkpoint group 2 (handoff section 7): dialogue flags/events, Gate Guard question, Eanna gate, tracker UI.

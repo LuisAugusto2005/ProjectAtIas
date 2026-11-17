@@ -107,4 +107,96 @@ public class QuestProgressTests
         state.Reach(level.FindNode("b2"));
         CollectionAssert.DoesNotContain(QuestProgress.ActiveQuests(level, state), quest);
     }
+
+    // ---------- tracked quest ----------
+
+    /// <summary>Splits the fixture into two one-line quests, so tracking has something to choose from.</summary>
+    private (QuestDefinition a, QuestDefinition b) SplitIntoTwoQuests()
+    {
+        var questA = new QuestDefinition
+        {
+            id = "quest_a",
+            title = "Quest A",
+            subQuests = new[] { new SubQuestDefinition { id = "line_a", title = "Linha A", nodeIds = new[] { "a1", "a2" } } }
+        };
+        var questB = new QuestDefinition
+        {
+            id = "quest_b",
+            title = "Quest B",
+            subQuests = new[] { new SubQuestDefinition { id = "line_b", title = "Linha B", nodeIds = new[] { "b1", "b2" } } }
+        };
+        level.quests = new[] { questA, questB };
+        return (questA, questB);
+    }
+
+    [Test]
+    public void Tracked_FallsBackToFirstActiveQuest_WhenNothingIsTracked()
+    {
+        var (questA, _) = SplitIntoTwoQuests();
+        Assert.IsNull(state.TrackedQuestId);
+        Assert.AreEqual(questA, QuestProgress.Tracked(level, state));
+    }
+
+    [Test]
+    public void Tracked_FollowsTrackQuest()
+    {
+        var (_, questB) = SplitIntoTwoQuests();
+        state.TrackQuest("quest_b");
+        Assert.AreEqual(questB, QuestProgress.Tracked(level, state));
+    }
+
+    [Test]
+    public void Tracked_FallsBackToAnotherActiveQuest_WhenTheTrackedOneCompletes()
+    {
+        var (questA, _) = SplitIntoTwoQuests();
+        state.TrackQuest("quest_b");
+
+        state.Reach(level.FindNode("b1"));
+        state.Reach(level.FindNode("b2"));
+        Assert.AreEqual(questA, QuestProgress.Tracked(level, state));
+    }
+
+    [Test]
+    public void Tracked_IsNullWhenNoQuestIsActive()
+    {
+        SplitIntoTwoQuests();
+        foreach (var id in new[] { "a1", "a2", "b1", "b2" }) state.Reach(level.FindNode(id));
+        Assert.IsNull(QuestProgress.Tracked(level, state));
+    }
+
+    [Test]
+    public void TrackQuest_RaisesTheEventOnlyWhenTheQuestChanges()
+    {
+        int changes = 0;
+        state.TrackedQuestChanged += _ => changes++;
+
+        state.TrackQuest("fragments");
+        state.TrackQuest("fragments");
+        Assert.AreEqual(1, changes);
+        Assert.AreEqual("fragments", state.TrackedQuestId);
+
+        state.TrackQuest(null);
+        Assert.AreEqual(1, changes, "An empty id never clears the tracked quest.");
+    }
+
+    [Test]
+    public void QuestContaining_FindsTheQuestThatOwnsANode()
+    {
+        var (_, questB) = SplitIntoTwoQuests();
+        Assert.AreEqual(questB, QuestProgress.QuestContaining(level, "b2"));
+        Assert.IsNull(QuestProgress.QuestContaining(level, "start"));
+        Assert.IsNull(QuestProgress.QuestContaining(level, null));
+    }
+
+    [Test]
+    public void ReachNodesTriggeredBy_ReturnsTheNodesItReached()
+    {
+        level.nodes[1].triggerPoiId = "poi_a"; // a1
+        level.nodes[2].triggerPoiId = "poi_a"; // a2, chained behind a1
+
+        var reached = state.ReachNodesTriggeredBy(level, "poi_a");
+
+        CollectionAssert.AreEqual(new[] { "a1", "a2" }, reached);
+        CollectionAssert.IsEmpty(state.ReachNodesTriggeredBy(level, "poi_a"));
+    }
 }

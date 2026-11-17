@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -60,5 +61,22 @@ namespace Atlas.Core
 
         public static List<QuestDefinition> ActiveQuests(LevelDefinition level, QuestState state) =>
             level.quests.Where(q => Status(level, state, q) == QuestStageStatus.Active).ToList();
+
+        /// <summary>
+        /// Quest the tracker should show: the tracked one while it is still active, otherwise the
+        /// first active quest, otherwise null. Single source of truth for the HUD and the pause tab.
+        /// </summary>
+        public static QuestDefinition Tracked(LevelDefinition level, QuestState state)
+        {
+            var tracked = level.FindQuest(state.TrackedQuestId);
+            if (tracked != null && Status(level, state, tracked) == QuestStageStatus.Active) return tracked;
+            return level.quests.FirstOrDefault(q => Status(level, state, q) == QuestStageStatus.Active);
+        }
+
+        /// <summary>Quest that owns this node, through one of its subquests.</summary>
+        public static QuestDefinition QuestContaining(LevelDefinition level, string nodeId) =>
+            string.IsNullOrEmpty(nodeId)
+                ? null
+                : level.quests.FirstOrDefault(q => q.subQuests.Any(s => Array.IndexOf(s.nodeIds, nodeId) >= 0));
     }
 }

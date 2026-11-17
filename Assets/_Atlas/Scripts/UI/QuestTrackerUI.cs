@@ -1,4 +1,3 @@
-using System.Linq;
 using Atlas.Core;
 using TMPro;
 using UnityEngine;
@@ -6,13 +5,13 @@ using UnityEngine.UI;
 
 namespace Atlas.UI
 {
-    /// <summary>HUD simples que mostra as quests ativas e o objetivo atual.</summary>
+    /// <summary>Top-right HUD showing the current step of the tracked quest.</summary>
     [DefaultExecutionOrder(-90)]
     public sealed class QuestTrackerUI : MonoBehaviour
     {
         public Color holoColor = new Color(0.35f, 0.95f, 1f, 1f);
         [Tooltip("Largura do painel, em pixels de referência do Canvas.")]
-        public float width = 360f;
+        public float width = 320f;
 
         private Canvas canvas;
         private TextMeshProUGUI label;
@@ -29,28 +28,31 @@ namespace Atlas.UI
             }
             session.State.NodeReached += OnNodeReached;
             session.State.FlagChanged += OnFlagChanged;
+            session.State.TrackedQuestChanged += OnTrackedQuestChanged;
             Refresh();
         }
 
         private void OnDestroy()
         {
-            if (session != null)
-            {
-                session.State.NodeReached -= OnNodeReached;
-                session.State.FlagChanged -= OnFlagChanged;
-            }
+            if (session == null) return;
+            session.State.NodeReached -= OnNodeReached;
+            session.State.FlagChanged -= OnFlagChanged;
+            session.State.TrackedQuestChanged -= OnTrackedQuestChanged;
         }
 
         private void OnNodeReached(string nodeId) => Refresh();
         private void OnFlagChanged(string flag, bool value) => Refresh();
+        private void OnTrackedQuestChanged(string questId) => Refresh();
 
-        private void Refresh()
+        /// <summary>Redraws the panel. Public so whoever changes the tracked quest can force an update.</summary>
+        public void Refresh()
         {
             var level = session.Definition;
             var state = session.State;
-            var active = QuestProgress.ActiveQuests(level, state);
+            var quest = QuestProgress.Tracked(level, state);
+            var subQuest = quest != null ? QuestProgress.CurrentSubQuest(level, state, quest) : null;
 
-            if (active.Count == 0)
+            if (subQuest == null)
             {
                 label.text = "";
                 canvas.gameObject.SetActive(false);
@@ -58,13 +60,11 @@ namespace Atlas.UI
             }
 
             canvas.gameObject.SetActive(true);
-            label.text = string.Join("\n\n", active.Select(quest =>
-            {
-                var subQuest = QuestProgress.CurrentSubQuest(level, state, quest);
-                var node = subQuest != null ? QuestProgress.CurrentNode(level, state, subQuest) : null;
-                string objective = node != null && !string.IsNullOrWhiteSpace(node.objectiveText) ? node.objectiveText : subQuest?.title ?? "";
-                return $"<b>{quest.title}</b>\n{objective}";
-            }));
+            var node = QuestProgress.CurrentNode(level, state, subQuest);
+            string objective = node != null && !string.IsNullOrWhiteSpace(node.objectiveText)
+                ? node.objectiveText
+                : subQuest.title;
+            label.text = $"<b>{subQuest.title}</b>\n{objective}";
         }
 
         private void BuildUi()
@@ -80,9 +80,8 @@ namespace Atlas.UI
 
             var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
             panel.SetParent(canvasGo.transform, false);
-            panel.anchorMin = panel.anchorMax = new Vector2(0f, 1f);
-            panel.pivot = new Vector2(0f, 1f);
-            panel.anchoredPosition = new Vector2(16f, -16f);
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 1f);
+            panel.anchoredPosition = new Vector2(-16f, -16f);
             panel.sizeDelta = new Vector2(width, 0f);
             var background = panel.GetComponent<Image>();
             background.color = new Color(0.02f, 0.1f, 0.14f, 0.6f);
@@ -98,6 +97,7 @@ namespace Atlas.UI
             label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
             label.transform.SetParent(panel, false);
             label.fontSize = 16f;
+            label.alignment = TextAlignmentOptions.TopRight;
             label.color = new Color(holoColor.r, holoColor.g, holoColor.b, 0.95f);
             label.textWrappingMode = TextWrappingModes.Normal;
             label.raycastTarget = false;
