@@ -8,7 +8,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 public sealed class NavigatorGeminiIntegrationTests
@@ -37,7 +36,7 @@ public sealed class NavigatorGeminiIntegrationTests
         Assert.NotNull(brain);
         Assert.NotNull(bubble);
         Assert.NotNull(player);
-        label = bubble.GetComponentInChildren<TMP_Text>();
+        label = bubble.Label;
         SetField(bubble, "charsPerSecond", 10000f);
         SetField(bubble, "fadeSpeed", 1000f);
         SetField(bubble, "holdRange", new Vector2(0.05f, 0.05f));
@@ -71,9 +70,9 @@ public sealed class NavigatorGeminiIntegrationTests
         Assert.AreEqual(1, Object.FindObjectsByType<GeminiService>(FindObjectsSortMode.None).Length);
         Assert.NotNull(Object.FindFirstObjectByType<NavigatorFollower>());
         Assert.Greater(brain.GetComponentsInChildren<Renderer>().Length, 0, "Navigator model must be present.");
-        var image = bubble.GetComponentInChildren<Image>();
-        Assert.NotNull(image);
-        Assert.NotNull(image.sprite, "The imported Navigator textbox sprite must be assigned.");
+        Assert.NotNull(bubble.GetComponentInChildren<NavigatorBubbleGraphic>(true), "The Navigator bubble panel must be built.");
+        Assert.NotNull(bubble.Label, "The Navigator bubble must have its text label wired.");
+        Assert.AreEqual(RenderMode.ScreenSpaceOverlay, bubble.GetComponent<Canvas>().renderMode);
         Assert.AreEqual("Player", player.tag);
         Assert.IsFalse(GeminiService.Instance.IsConfigured);
         foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())

@@ -78,7 +78,7 @@ public class NavigatorBrain : MonoBehaviour
             }
 
             if (string.IsNullOrEmpty(text)) bubble.Hide();
-            else yield return bubble.Say(text);
+            else yield return bubble.Say(text, poi.displayName); // The location name is highlighted, Zelda style.
         }
         busy = false;
     }
