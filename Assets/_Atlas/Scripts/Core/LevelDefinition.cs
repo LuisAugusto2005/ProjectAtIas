@@ -42,12 +42,9 @@ namespace Atlas.Core
         public QuestNodeDefinition[] nodes = Array.Empty<QuestNodeDefinition>();
         [Tooltip("Items the level objective needs (for example the tablet fragments).")]
         public KeyItem[] keyItems = Array.Empty<KeyItem>();
-        [Tooltip("Quests agrupam nós em subquests para o tracker; o status é sempre calculado a partir do QuestState, nunca guardado.")]
-        public QuestDefinition[] quests = Array.Empty<QuestDefinition>();
         public string levelSelectScene = "SampleScene";
         public string[] quickQuestions = { "O que faço agora?", "O que está faltando?", "O que já aprendi?" };
 
         public QuestNodeDefinition FindNode(string id) => Array.Find(nodes, n => n.id == id);
-        public QuestDefinition FindQuest(string id) => Array.Find(quests, q => q.id == id);
     }
 }

@@ -131,7 +131,7 @@ MonoBehaviour:
     setsFlags: []
     grantsItems:
     - "fragment_a"
-    triggerPoiId: "mesopotamia_writing_quest"
+    triggerPoiId: ""
     unlockedContext: "O jogador recuperou o fragmento da escrita. Aprendeu que a escrita começou para registrar contas, e que os números antigos usavam base 60, que ainda aparece nos 60 minutos de uma hora."
     hintVague: ""
     hintDirect: ""
@@ -144,7 +144,7 @@ MonoBehaviour:
     setsFlags: []
     grantsItems:
     - "fragment_b"
-    triggerPoiId: "mesopotamia_irrigation_quest"
+    triggerPoiId: ""
     unlockedContext: "O jogador recuperou o fragmento da cevada. Aprendeu como a irrigação levava a água do rio até os campos."
     hintVague: ""
     hintDirect: ""
@@ -157,7 +157,7 @@ MonoBehaviour:
     setsFlags: []
     grantsItems:
     - "fragment_c"
-    triggerPoiId: "mesopotamia_sky_quest"
+    triggerPoiId: ""
     unlockedContext: "O jogador recuperou o fragmento do céu. Aprendeu que os mitos podem ter mais de uma versão."
     hintVague: ""
     hintDirect: ""
@@ -231,25 +231,6 @@ MonoBehaviour:
     displayName: "Fragmento da Cevada"
   - id: fragment_c
     displayName: "Fragmento do Céu"
-  quests:
-  - id: "fragments"
-    title: "Os três fragmentos"
-    subQuests:
-    - id: "line_a"
-      title: "Caminho da escrita"
-      nodeIds:
-      - "line_a.contact"
-      - "line_a.complete"
-    - id: "line_b"
-      title: "Caminho da cevada"
-      nodeIds:
-      - "line_b.contact"
-      - "line_b.complete"
-    - id: "line_c"
-      title: "Caminho do céu"
-      nodeIds:
-      - "line_c.contact"
-      - "line_c.complete"
   levelSelectScene: SampleScene
   quickQuestions:
   - "O que faço agora?"
