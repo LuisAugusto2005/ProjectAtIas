@@ -1,26 +1,39 @@
 using UnityEngine;
 
 /// <summary>
-/// Componente que vai estar em cada GameObject que representa uma região clicável no globo
-/// Ele precisa ter um Collider (Sphere ou Box costuma bastar) para o Raycast do RegionSelector conseguir detectar
-///
-/// OBS: este objeto deve ser "FILHO" do planeta na hierarquia para girar junto com ele
+/// Uma região do globo. Precisa ser FILHA do planeta na hierarquia para girar junto com ele.
+/// A posição vem de latitude/longitude reais: Atlas > Globe Menu > Setup Regions coloca o objeto
+/// no ponto da malha do globo onde a textura mostra essas coordenadas.
 /// </summary>
 public class RegionHotspot : MonoBehaviour
 {
     [Header("Dados da região")]
     public string regionName = "Nome da Região";
 
+    [Tooltip("Época e lugar, mostrado abaixo do nome")]
+    public string subtitle;
+
     [TextArea(3, 6)]
     public string description = "Descrição da região...";
 
-    [Tooltip("Nome da cena que será carregada ao clicar em 'Entrar'")]
+    [Tooltip("Nome da cena carregada ao clicar em 'Entrar'")]
     public string sceneToLoad;
 
-    [Tooltip("Ícone opcional para mostrar no painel de UI")]
+    [Tooltip("Ícone opcional (não usado pelo painel atual)")]
     public Sprite regionIcon;
 
-    [Header("Ajuste fino de câmera (opcional)")] // Legal para tipo, lugares que tem diferentes tamanhos para ajustar no foco dele
-    [Tooltip("Distância da câmera até este ponto específico durante o foco, se 0, usa o valor padrão do RegionSelector")]
+    [Tooltip("Região ainda não implementada: aparece no globo como 'Em breve' e não pode ser acessada")]
+    public bool locked;
+
+    [Header("Posição real")]
+    [Tooltip("Latitude em graus, norte positivo")]
+    public float latitude;
+    [Tooltip("Longitude em graus, leste positivo")]
+    public float longitude;
+
+    [Header("Ajuste fino de câmera (opcional)")]
+    [Tooltip("Distância da câmera até este ponto durante o foco; se 0, usa o valor padrão do RegionSelector")]
     public float customFocusDistance = 0f;
+
+    public bool CanEnter => !locked && !string.IsNullOrEmpty(sceneToLoad);
 }

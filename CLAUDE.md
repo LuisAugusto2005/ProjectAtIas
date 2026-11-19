@@ -5,6 +5,7 @@ Unity 6000.3.2f1, URP, new Input System only (code reads `Keyboard.current` / `G
 ## Current plan: Mesopotamia level flow
 
 The full spec lives in [Docs/HANDOFF_MESOPOTAMIA.md](Docs/HANDOFF_MESOPOTAMIA.md) (story, decision tree, node ids, pause menu, battle, historical notes).
+Design of every level (Mesopotamia, Japan, Greece), same template, PT-BR: [Docs/design/README.md](Docs/design/README.md).
 Every agent working on this follows [Docs/WORKFLOW.md](Docs/WORKFLOW.md) and updates [Docs/PROGRESS.md](Docs/PROGRESS.md) at the end of each checkpoint.
 
 Short version of the plan, in order:

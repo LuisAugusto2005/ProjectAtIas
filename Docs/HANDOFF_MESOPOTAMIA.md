@@ -1,5 +1,7 @@
 # Handoff: Mesopotamia level flow, quest system and pause menu with Navigator chat
 
+> Design docs for all levels (same template, PT-BR, with GDD images): `Docs/design/README.md`. Japan and Greece follow the same flow, node pattern and systems.
+
 This document gives a coding agent the full context needed to implement the Mesopotamia (Uruk) level flow and a reusable pause menu with a Navigator chatbot in **ProjectAtIas** (Unity). It was produced from a read of the repository on 2026-11-03 and from design decisions agreed with the team.
 
 **Ground rules for the agent**
@@ -143,7 +145,7 @@ Navigator persona: **Navin**, the player's guide in every level (decided 2026-11
 | access_quest | Boatman asks for help with a quffa and tells the answer; mentions he once ferried "a sad king to the end of the world and back" (Urshanabi foreshadowing) | the river as a road | gate answer |
 | hub | Merchant shows lapis lazuli from far-away mountains and copper from abroad; tracker shows 3 lines | trade, contact with other peoples | tracker |
 | line_a (writing) | Scribe's tablets are going blank. Puzzle: rebuild a barley receipt with ancient numerals (vertical wedge = 1, corner wedge = 10, base 60). Decision: the king ordered "he will never die" to be written. Copy the truth or what the king wants? | writing began in Uruk for accounting; base 60 survives in 60 minutes / 360 degrees | `fragment_a`, flag `memoria_fiel` (true/false) |
-| line_b (barley) | Canals froze, barley dries. Puzzle: route water with the shaduf and sluices. Farmer tells that in the epic Enkidu, raised in the steppe, joins human life after eating bread and drinking beer, both from barley. Decision: water city fields first or share with the reed village of the marshes? | irrigation; barley as staple; different peoples sharing a river | `fragment_b`, flag `partilha` |
+| line_b (barley) | Canals froze, barley dries. Puzzle: route water with the shaduf and sluices. Farmer tells that in the epic Enkidu, raised in the steppe, joins human life after eating bread and drinking beer, both from barley. Decision: water city fields first or share with the reed village of the marshes? | irrigation; barley as staple; different peoples sharing a river | `fragment_b` + `item.scimitar` (weapon), flag `partilha` |
 | line_c (sky) | White Temple is dark. Priest of Anu tells (no fight) that Anu sent the Bull of Heaven against Gilgamesh at Inanna's request. Puzzle: climb the terrace and relight the temple. Decision: the priest blames Inanna's shrine; accept his version or hear the Priestess first? | Anu, Inanna, temple as city center, myths have more than one version | `fragment_c`, flag `ouviu_os_dois` |
 | side.* | Apprentice: an edubba lesson. Brickworks: mold a brick. Residents: daily life (bread and beer in rations). Merchant: trade for a cylinder seal | daily life | `item.brick`, `item.cylinder_seal` |
 | eanna_gate | Temple Guard joins the 3 pieces; gate opens | | access |
@@ -155,10 +157,24 @@ Avoid the Shamhat episode (sexual context). Bull of Heaven and Humbaba are told,
 
 ---
 
+### Main-quest rewards (lean version, decided 2026-11-19)
+
+Each level gives **3 fragments + 1 weapon**, nothing else from the main lines. Puzzle tools are scene props, not inventory items. The line's decision changes what its fragment does in the duel (the `Lembrar` move). Side quests may still give optional consumables (dates, brick, cylinder seal). Full Blender descriptions: `Docs/design/MESOPOTAMIA.md`, section 4.
+
+| Line | Reward | Decision effect in the duel |
+|---|---|---|
+| A (writing) | `fragment_a` | `memoria_fiel = true`: strong Lembrar. `false`: weak Lembrar, and Gilgamesh uses the lie against the player once |
+| B (barley) | `fragment_b` + `item.scimitar` (player weapon) | `partilha`: the reed village helps for one turn when this fragment is used |
+| C (sky) | `fragment_c` | `ouviu_os_dois`: this fragment's Lembrar also restores Determinação |
+
+Scene props for the puzzles: tablets and stylus on the Scribe's desk, the shaduf and canal sluices, the Eanna braziers.
+
+The scimitar is an anachronism the team chose to keep (scimitars appear in the 9th century AD). Navin comments on it in-world: the recreated city is glitching and the blade "came from many centuries later". The player outfit (`PlayerMeso.fbx`) has no weapon, so the scimitar is a new model and shows on the player only after line B. Same rule in every level: one weapon per level, earned in a line, always weak against the boss (Japan: katana from line A; Greece: spear and shield from line B).
+
 ## 5. Battle (turn-based, Pokémon-like; implement after the pause menu)
 
 - Gilgamesh has a **Medo** (fear) bar instead of HP; player has **Determinação**.
-- Player actions: **Lembrar** (use a fragment: writing, barley or sky; lowers fear), **Perguntar** (answer a question generated from POI `facts`; correct = critical), **Item** (dates heal, brick blocks one turn, seal boosts next Lembrar), optional **Ouvir**.
+- Player actions: **Atacar** (scimitar; always available, lowers fear only a little), **Lembrar** (use a fragment: writing, barley or sky; lowers fear), **Perguntar** (answer a question generated from POI `facts`; correct = critical), **Item** (optional side-quest consumables: dates heal, brick blocks one turn, seal boosts next Lembrar), optional **Ouvir**.
 - King moves: "Muralha eterna", "Lamento por Enkidu", "Busca pelo dilúvio".
 - Flags: `memoria_fiel` strengthens writing Lembrar (if false, the king uses it once against the player); `partilha` brings reed villagers for one assist turn; `ouviu_os_dois` makes priest and priestess heal together.
 - `BossArena.onFightStarted` opens the battle UI; win calls `Clear()`, loss calls `ResetArena()` and returns to the courtyard.
