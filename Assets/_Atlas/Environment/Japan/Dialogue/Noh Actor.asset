@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Noh Actor
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Ator de N\xF4"
+  nodes:
+  - text: "Ah, um visitante! Logo mais teremos uma apresenta\xE7\xE3o de N\xF4 neste
+      palco."
+    choices:
+    - text: "O que \xE9 o N\xF4?"
+      nextNode: 1
+    - text: "Por que voc\xEAs usam m\xE1scaras?"
+      nextNode: 2
+    - text: "Por que h\xE1 um pinheiro pintado?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 um teatro muito antigo, com dan\xE7a, canto e m\xFAsica de flautas
+      e tambores. Foi criado no s\xE9culo XIV por Kan'ami e seu filho Zeami, que
+      tamb\xE9m escreveu muitas pe\xE7as e textos sobre a arte de atuar."
+    choices:
+    - text: "Por que voc\xEAs usam m\xE1scaras?"
+      nextNode: 2
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "As m\xE1scaras de madeira mostram deuses, dem\xF4nios, mulheres, velhos...
+      H\xE1 cerca de 250 tipos. Com uma pequena inclina\xE7\xE3o da cabe\xE7a, a
+      mesma m\xE1scara parece sorrir ou chorar."
+    choices:
+    - text: "Por que h\xE1 um pinheiro pintado?"
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "O pinheiro pintado no fundo est\xE1 em todo palco de N\xF4. Fora ele,
+      quase n\xE3o h\xE1 cen\xE1rio: os gestos dos atores e a imagina\xE7\xE3o do
+      p\xFAblico fazem o resto."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

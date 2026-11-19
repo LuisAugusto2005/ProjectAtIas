@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_noh
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_noh
+  displayName: "Palco de N\xF4"
+  facts: "O N\xF4 \xE9 um teatro japon\xEAs com m\xFAsica, dan\xE7a e m\xE1scaras.
+    Ele foi desenvolvido no s\xE9culo XIV por Kan'ami e seu filho Zeami.\nOs atores
+    usam m\xE1scaras de madeira; existem cerca de 250 tipos.\nTradicionalmente, todos
+    os pap\xE9is eram feitos por homens.\nNo fundo de todo palco de N\xF4 h\xE1 um
+    pinheiro pintado; fora isso, quase n\xE3o h\xE1 cen\xE1rio.\nO N\xF4 (n\u014Dgaku)
+    faz parte da lista de Patrim\xF4nio Cultural Imaterial da UNESCO."
+  fallbackText: "Este \xE9 um palco de N\xF4, um teatro com m\xE1scaras criado no
+    s\xE9culo XIV. Repare no pinheiro pintado no fundo do palco!"
+  onlyOnce: 1

@@ -19,6 +19,7 @@ namespace Atlas.EditorTools
     {
         public const string GreeceScene = "Assets/_Atlas/CulturalScenes/Greece.unity";
         public const string MesopotamiaScene = "Assets/_Atlas/CulturalScenes/Mesopotamia.unity";
+        public const string JapanScene = "Assets/_Atlas/CulturalScenes/Japan.unity";
         private const string VisualSuffix = " Visual";
         // The CharacterController (skin width 0.08, capsule bottom 0.12 above the origin) rests the origin ~4 cm
         // under the ground; this puts the soles on it.
@@ -30,6 +31,9 @@ namespace Atlas.EditorTools
         [MenuItem("Atlas/Player/Use Meso Model In Open Scene")]
         public static void UseMesoModel() => UseOutfit(PlayerCharacterAssets.Meso);
 
+        [MenuItem("Atlas/Player/Use Japan Model In Open Scene")]
+        public static void UseJapanModel() => UseOutfit(PlayerCharacterAssets.Japan);
+
         [MenuItem("Atlas/Player/Restore Placeholder Model In Open Scene")]
         public static void RestorePlaceholder()
         {
@@ -40,12 +44,18 @@ namespace Atlas.EditorTools
             EditorSceneManager.MarkSceneDirty(player.gameObject.scene);
         }
 
-        /// <summary>Rebuilds the shared assets, then Greek outfit in Greece and Meso outfit in Mesopotamia; saves both.</summary>
+        /// <summary>Rebuilds the shared assets, then puts each level's outfit in its scene (Greek in Greece, Meso in
+        /// Mesopotamia, Japan in Japan when that scene exists) and saves them.</summary>
         public static void SetUpLevelsBatch()
         {
             PlayerCharacterAssets.EnsureAll(true);
-            foreach (var (scene, outfit) in new[] { (GreeceScene, PlayerCharacterAssets.Greek), (MesopotamiaScene, PlayerCharacterAssets.Meso) })
+            foreach (var (scene, outfit) in new[]
+                     {
+                         (GreeceScene, PlayerCharacterAssets.Greek), (MesopotamiaScene, PlayerCharacterAssets.Meso),
+                         (JapanScene, PlayerCharacterAssets.Japan),
+                     })
             {
+                if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scene) == null) continue;
                 var opened = EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
                 if (UseOutfit(outfit) == null) throw new Exception($"[PlayerVisual] Could not set up {outfit.name} in {scene}.");
                 EditorSceneManager.SaveScene(opened);

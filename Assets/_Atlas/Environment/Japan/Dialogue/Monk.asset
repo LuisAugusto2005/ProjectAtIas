@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Monk
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Monge
+  nodes:
+  - text: "Paz, viajante. Este \xE9 um templo budista. Quer saber mais sobre ele?"
+    choices:
+    - text: "Como o budismo chegou ao Jap\xE3o?"
+      nextNode: 1
+    - text: Para que serve o pagode?
+      nextNode: 2
+    - text: E esse sino enorme?
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Ele veio do continente. No s\xE9culo VI, o reino de Baekje, na Coreia,
+      enviou \xE0 corte japonesa imagens de Buda e textos sagrados. Desde ent\xE3o,
+      o budismo convive com os kami do xinto\xEDsmo."
+    choices:
+    - text: Para que serve o pagode?
+      nextNode: 2
+    - text: E o jardim de pedras?
+      nextNode: 4
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "O pagode tem origem nas estupas da \xCDndia, feitas para guardar rel\xEDquias
+      de Buda. Seus andares de madeira s\xE3o encaixados com muita t\xE9cnica. O
+      pagode do templo H\u014Dry\u016B-ji est\xE1 entre os pr\xE9dios de madeira
+      mais antigos do mundo."
+    choices:
+    - text: E esse sino enorme?
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 o bonsh\u014D, o grande sino do templo. Ele n\xE3o tem badalo por
+      dentro: n\xF3s o tocamos com aquele tronco pendurado. Na \xFAltima noite do
+      ano, ele soa 108 vezes."
+    choices:
+    - text: Por que 108?
+      nextNode: 5
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 um karesansui, um jardim seco. As pedras s\xE3o montanhas ou ilhas,
+      e o cascalho rastelado \xE9 a \xE1gua. Contemplar o jardim ajuda a acalmar
+      a mente, como na medita\xE7\xE3o zen."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Segundo a tradi\xE7\xE3o budista, s\xE3o 108 os desejos e as paix\xF5es
+      que perturbam as pessoas. Cada badalada ajuda a deixar um deles para tr\xE1s."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Farmer
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Agricultora
+  nodes:
+  - text: "Bom dia! O arroz est\xE1 crescendo bem nestes campos alagados. J\xE1 viu
+      um arrozal de perto?"
+    choices:
+    - text: Por que o campo fica alagado?
+      nextNode: 1
+    - text: Para que tanto arroz?
+      nextNode: 2
+    - text: "Por que h\xE1 um torii pequeno na vila?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "O arroz gosta de \xE1gua. Alagamos os campos e plantamos as mudas uma
+      a uma, em fileiras. Os canais trazem \xE1gua do rio, e a roda d'\xE1gua ajuda
+      a levar a \xE1gua para os campos."
+    choices:
+    - text: Para que tanto arroz?
+      nextNode: 2
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Arroz \xE9 comida, mas tamb\xE9m \xE9 imposto e riqueza! Uma parte da
+      colheita vai para o senhor do dom\xEDnio. A riqueza dos dom\xEDnios \xE9 medida
+      em koku: um koku \xE9 mais ou menos o arroz que uma pessoa come em um ano."
+    choices:
+    - text: "Por que h\xE1 um torii pequeno na vila?"
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 o nosso pequeno santu\xE1rio de Inari, o kami do arroz. Pedimos uma
+      boa colheita e agradecemos quando ela vem. E aquele boneco no campo \xE9 o
+      kakashi, o espantalho, que espanta os p\xE1ssaros."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_sakura
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_sakura
+  displayName: Cerejeiras (Sakura)
+  facts: "A cerejeira (sakura) \xE9 uma das \xE1rvores mais queridas do Jap\xE3o.
+    Suas flores duram poucos dias na primavera.\nHanami, que quer dizer \"ver as
+    flores\", \xE9 o costume de se reunir sob as cerejeiras floridas para comer,
+    conversar e apreciar as flores.\nNo come\xE7o o hanami era um passatempo da corte;
+    no per\xEDodo Edo ele se espalhou entre o povo.\nComo florescem e caem muito
+    r\xE1pido, as flores de cerejeira s\xE3o vistas como um s\xEDmbolo de que a vida
+    \xE9 passageira."
+  fallbackText: "Olha as cerejeiras floridas! No Jap\xE3o existe o hanami: o costume
+    de se reunir embaixo delas para apreciar as flores, que duram poucos dias."
+  onlyOnce: 1

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_temple
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_temple
+  displayName: Templo Budista
+  facts: "O budismo chegou ao Jap\xE3o no s\xE9culo VI, vindo do reino de Baekje,
+    na Coreia.\nO pagode tem origem nas estupas da \xCDndia, constru\xE7\xF5es feitas
+    para guardar rel\xEDquias de Buda.\nO templo H\u014Dry\u016B-ji, perto de Nara,
+    tem alguns dos pr\xE9dios de madeira mais antigos do mundo, entre eles um pagode
+    de cinco andares.\nNa \xFAltima noite do ano, o grande sino de muitos templos
+    \xE9 tocado 108 vezes (joya no kane).\nNo Jap\xE3o, xinto\xEDsmo e budismo convivem:
+    muita gente visita tanto santu\xE1rios quanto templos."
+  fallbackText: "Chegamos ao templo budista. O budismo chegou ao Jap\xE3o no s\xE9culo
+    VI, e o pagode de cinco andares \xE9 um s\xEDmbolo dos templos."
+  onlyOnce: 1

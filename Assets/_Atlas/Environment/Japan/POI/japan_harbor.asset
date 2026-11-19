@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_harbor
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_harbor
+  displayName: Vila de Pescadores
+  facts: "O Jap\xE3o \xE9 um arquip\xE9lago com milhares de ilhas, e o mar sempre
+    foi uma fonte de alimento.\nPeixe e arroz eram a base da alimenta\xE7\xE3o de
+    muita gente.\nNo per\xEDodo Edo, o com\xE9rcio com estrangeiros foi muito limitado:
+    os holandeses, por exemplo, s\xF3 podiam negociar na pequena ilha artificial
+    de Dejima, em Nagasaki.\nAs lanternas de pedra nos portos (t\u014Dmy\u014Ddai)
+    serviam de farol para os barcos \xE0 noite."
+  fallbackText: "Esta \xE9 a vila dos pescadores. O Jap\xE3o \xE9 um arquip\xE9lago
+    de milhares de ilhas, e o mar sempre foi fonte de comida."
+  onlyOnce: 1

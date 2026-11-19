@@ -57,7 +57,19 @@ namespace Atlas.EditorTools
                 position = new Vector3(0.02f, 1.12f, -0.19f), rotation = new Vector3(0f, 0f, 142f) } },
         };
 
-        public static readonly Outfit[] Outfits = { Greek, Meso };
+        public static readonly Outfit Japan = new Outfit
+        {
+            name = "Japan",
+            model = PlayerFolder + "/Japanese/Body/PlayerJapan.fbx",
+            materialFolder = PlayerFolder + "/Japanese/Materials",
+            // Worn as samurai did: the katana (the Blender build adds a scabbard to the bare blade) thrust through the
+            // obi on the left hip, hilt forward and up, the scabbard sloping down behind (on the back it would also
+            // cut through the wide straw hat).
+            props = new[] { new PlayerCharacterVisual.Prop { name = "Katana", bone = HumanBodyBones.Hips,
+                position = new Vector3(-0.27f, 0.76f, -0.25f), rotation = new Vector3(-120f, 10f, 0f) } },
+        };
+
+        public static readonly Outfit[] Outfits = { Greek, Meso, Japan };
 
         /// <summary>Humanoid bone -> transform name on the shared outfit skeleton.</summary>
         private static readonly (HumanBodyBones bone, string name)[] OutfitBones = BuildOutfitBoneMap();

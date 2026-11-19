@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_tea_house
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_tea_house
+  displayName: "Casa de Ch\xE1"
+  facts: "A cerim\xF4nia do ch\xE1 (chanoyu ou sad\u014D) \xE9 o preparo e o servi\xE7o
+    do matcha, ch\xE1 verde em p\xF3 batido com um batedor de bambu.\nSen no Riky\u016B
+    (1522\u20131591) aperfei\xE7oou o estilo wabi-cha, que valoriza a simplicidade.\nMuitas
+    casas de ch\xE1 t\xEAm uma porta bem pequena, a nijiriguchi, com uns 66 cm de
+    lado. Todos, at\xE9 os samurais, precisavam se abaixar para entrar.\nO jardim
+    que leva \xE0 casa de ch\xE1 se chama roji; o visitante lava as m\xE3os num tsukubai,
+    uma bacia de pedra baixa."
+  fallbackText: "Esta \xE9 a casa de ch\xE1. Repare na porta pequenininha: todo mundo,
+    at\xE9 um samurai, precisava se abaixar para entrar."
+  onlyOnce: 1

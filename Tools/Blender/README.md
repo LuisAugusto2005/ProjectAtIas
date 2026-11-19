@@ -8,6 +8,7 @@ input changes.
 ```bash
 BLENDER="C:/Program Files/Blender Foundation/Blender 4.2/blender.exe"
 "$BLENDER" -b --factory-startup -P Tools/Blender/build_player_outfits.py      # outfits
+"$BLENDER" -b --factory-startup -P Tools/Blender/build_player_outfits.py -- --only Japan   # one outfit, others untouched
 "$BLENDER" -b --factory-startup -P Tools/Blender/build_player_animations.py   # clips
 # preview contact sheets instead of exporting the clips:
 "$BLENDER" -b --factory-startup -P Tools/Blender/build_player_animations.py -- --preview <folder> [--only Run,Sprint]
@@ -21,7 +22,7 @@ Then, with Unity closed: `Unity.exe -batchmode -projectPath . -executeMethod Atl
 | Script | Does |
 |---|---|
 | `player_rig.py` | Shared helpers: import, normalize to game units (metres, facing Unity +Z, soles on the origin, transforms applied, mirrored parts fixed), weight cleanup and transfer, FBX export. |
-| `build_player_outfits.py` | `Greek/Body/Greece.fbx` -> `Greek/Body/PlayerGreek.fbx`; `Meso/Meso.glb` (no rig) -> `Meso/Body/PlayerMeso.fbx` + textures. |
+| `build_player_outfits.py` | `Greek/Body/Greece.fbx` -> `Greek/Body/PlayerGreek.fbx`; `Meso/Meso.glb` (no rig) -> `Meso/Body/PlayerMeso.fbx` + textures; `Japanese/Japan.glb` (rigged on the same skeleton) -> `Japanese/Body/PlayerJapan.fbx` + textures. `--only <Name>` writes just that outfit. |
 | `player_pose.py` | Roll-independent pose solver (world-space joint rotations, two-bone leg IK). |
 | `build_player_animations.py` | Procedural Idle / Walk / Run / Sprint on the shared rig -> `Animations/PlayerLocomotion.fbx`. |
 | `preview_render.py` | Contact sheets (side / front / three-quarter, checker floor, character moving at clip speed). |
@@ -34,6 +35,13 @@ Then, with Unity closed: `Unity.exe -batchmode -projectPath . -executeMethod Atl
 - Tablet and strap are skinned to the left forearm; spear and sword become loose props (Unity mounts them on the back).
 - The Meso GLB had no armature: it gets the Greek skeleton, body weights copied from the identical Greek body, and
   kilt weights from the Greek skirt.
+- The Japan GLB came rigged on the shared skeleton: its armatures are dropped and the clothes keep their own weights
+  (leaks cleaned); the body takes the Greek body weights. Its tablet and strap were 32 cm too far down the arm (over
+  the hand) and are moved to the Greek position. The hakama follows each leg like wide trousers, with a
+  narrow 3 cm blend down the middle (a wide one uncovers the shin when the heel kicks up). The body faces it hides
+  become `LegsJ`, a mesh in the hakama's shaded colour, so the gap between the two halves shows "inside of the
+  trousers", not skin. Hat and mask are rigid on the head; the katana (a bare blade in the source) gets a simple
+  black scabbard and becomes a prop (Unity mounts it at the left hip).
 
 ## Clips (keep in sync with Unity)
 

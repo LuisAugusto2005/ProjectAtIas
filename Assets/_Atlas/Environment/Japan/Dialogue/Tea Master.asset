@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Tea Master
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Mestre do Ch\xE1"
+  nodes:
+  - text: "Seja bem-vindo \xE0 minha casa de ch\xE1. Aceita uma tigela de matcha?"
+    choices:
+    - text: "O que \xE9 matcha?"
+      nextNode: 1
+    - text: "Por que a porta \xE9 t\xE3o pequena?"
+      nextNode: 2
+    - text: "Quem criou essa cerim\xF4nia?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 ch\xE1 verde mo\xEDdo at\xE9 virar p\xF3. Ponho o p\xF3 na tigela,
+      despejo \xE1gua quente e bato com um batedor de bambu, o chasen, at\xE9 fazer
+      espuma."
+    choices:
+    - text: "Por que a porta \xE9 t\xE3o pequena?"
+      nextNode: 2
+    - text: "Quem criou essa cerim\xF4nia?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 a nijiriguchi. Para entrar, todos precisam se abaixar: o mercador
+      e tamb\xE9m o samurai, que deixa as espadas do lado de fora. Aqui dentro, todos
+      s\xE3o iguais diante de uma tigela de ch\xE1."
+    choices:
+    - text: "Quem criou essa cerim\xF4nia?"
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "O ch\xE1 veio da China h\xE1 muitos s\xE9culos, mas foi o mestre Sen no
+      Riky\u016B, no s\xE9culo XVI, quem aperfei\xE7oou o estilo wabi: simples e
+      tranquilo, que encontra beleza nas coisas modestas."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Samurai
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Samurai
+  nodes:
+  - text: "Alto l\xE1, viajante! Este \xE9 o castelo do nosso senhor, o daimy\u014D.
+      Veio admirar a Gar\xE7a Branca?"
+    choices:
+    - text: "O que \xE9 um daimy\u014D?"
+      nextNode: 1
+    - text: "Por que as paredes s\xE3o brancas?"
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "O daimy\u014D \xE9 um senhor feudal. Ele governa um dom\xEDnio e deve
+      lealdade ao xogum, que governa o pa\xEDs a partir de Edo. A riqueza de cada
+      dom\xEDnio \xE9 medida em koku de arroz."
+    choices:
+    - text: "E voc\xEA, o que faz aqui?"
+      nextNode: 3
+    - text: Me fale do castelo.
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "As paredes s\xE3o cobertas de gesso branco, que tamb\xE9m ajuda a proteger
+      a madeira do fogo. A base de pedra, o ishigaki, \xE9 inclinada e dif\xEDcil
+      de escalar. E os peixes dourados l\xE1 no alto, os shachihoko, dizem que protegem
+      o castelo contra inc\xEAndios."
+    choices:
+    - text: "E voc\xEA, o que faz aqui?"
+      nextNode: 3
+    - text: "O que \xE9 um daimy\u014D?"
+      nextNode: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Sou um samurai a servi\xE7o do daimy\u014D. Desde que os Tokugawa trouxeram
+      a paz ao pa\xEDs, muitos samurais trabalham como guardas e funcion\xE1rios.
+      Repare nas minhas duas espadas: a longa \xE9 a katana e a curta, a wakizashi.
+      Esse par se chama daish\u014D."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

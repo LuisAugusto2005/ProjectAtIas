@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_sea_torii
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_sea_torii
+  displayName: Torii do Mar
+  facts: "No santu\xE1rio de Itsukushima, na ilha de Miyajima, um grande torii fica
+    dentro do mar e parece flutuar na mar\xE9 alta.\nItsukushima \xE9 dedicado a
+    tr\xEAs deusas ligadas ao mar, contadas pela tradi\xE7\xE3o como filhas de Susanoo.\nSegundo
+    o Kojiki, essas tr\xEAs deusas nasceram da espada de Susanoo, numa prova entre
+    ele e sua irm\xE3 Amaterasu.\nO santu\xE1rio de Itsukushima \xE9 Patrim\xF4nio
+    Mundial da UNESCO."
+  fallbackText: "Um torii dentro do mar! Ele lembra o de Itsukushima, um santu\xE1rio
+    dedicado a tr\xEAs deusas do mar, filhas de Susanoo."
+  onlyOnce: 1

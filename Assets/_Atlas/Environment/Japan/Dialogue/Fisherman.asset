@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Fisherman
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Pescador
+  nodes:
+  - text: "Ei, cuidado com as redes! O mar est\xE1 calmo aqui, mas olhe aquela ilha
+      l\xE1 longe, no meio das nuvens..."
+    choices:
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 1
+    - text: "Como \xE9 a vida de pescador?"
+      nextNode: 2
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Ali as tempestades nunca param. Os mais velhos dizem que \xE9 a ilha de
+      Susanoo, o kami das tempestades e do mar. No alto h\xE1 um palco de pedra cercado
+      por oito port\xF5es, cada um com uma tina de saqu\xEA, como na lenda da serpente
+      de oito cabe\xE7as."
+    choices:
+    - text: "Quem \xE9 Susanoo?"
+      nextNode: 4
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Sa\xEDmos cedo nos barcos e voltamos com peixe para a cidade. Peixe e
+      arroz s\xE3o a base da nossa comida. As redes secam nos varais, e a lanterna
+      de pedra no fim do cais guia os barcos \xE0 noite."
+    choices:
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 1
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Em Itsukushima, na ilha de Miyajima, existe um torii assim, dentro do
+      mar. Na mar\xE9 alta, ele parece flutuar! Aquele santu\xE1rio \xE9 dedicado
+      a tr\xEAs deusas do mar, que as hist\xF3rias contam como filhas de Susanoo."
+    choices:
+    - text: "Quem \xE9 Susanoo?"
+      nextNode: 4
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 o irm\xE3o de Amaterasu, a deusa do sol. As hist\xF3rias dele est\xE3o
+      no Kojiki e no Nihon Shoki, livros escritos h\xE1 quase mil anos. \xC9 um kami
+      forte e impetuoso, mas tamb\xE9m um her\xF3i: venceu a serpente Yamata no Orochi."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

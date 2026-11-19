@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Swordsmith
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Ferreiro
+  nodes:
+  - text: "Bem-vindo \xE0 minha forja! Ouviu o martelo? Estou dobrando o a\xE7o de
+      uma nova katana."
+    choices:
+    - text: Como se faz uma katana?
+      nextNode: 1
+    - text: "O que \xE9 aquela linha na l\xE2mina?"
+      nextNode: 2
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Tudo come\xE7a com o tamahagane, um a\xE7o feito de areia de ferro num
+      grande forno de barro, o tatara. Eu aque\xE7o, martelo e dobro o a\xE7o muitas
+      vezes para tirar as impurezas. Depois dou forma \xE0 l\xE2mina."
+    choices:
+    - text: "O que \xE9 aquela linha na l\xE2mina?"
+      nextNode: 2
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 o hamon! Antes de mergulhar a l\xE2mina quente na \xE1gua, eu a cubro
+      com argila, grossa nas costas e fina no fio. O fio fica duro e afiado, as costas
+      ficam flex\xEDveis, e entre os dois aparece essa linha."
+    choices:
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "A mais famosa \xE9 a Kusanagi! Conta o Kojiki que Susanoo a encontrou
+      dentro da cauda da serpente de oito cabe\xE7as. Ela \xE9 um dos tr\xEAs tesouros
+      sagrados do imperador, junto com um espelho e uma joia."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

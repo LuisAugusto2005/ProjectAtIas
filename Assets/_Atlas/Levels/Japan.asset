@@ -1,0 +1,274 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73fc9c2dc6604a55867ab409ecf7e92a, type: 3}
+  m_Name: Japan
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.LevelDefinition
+  levelId: japan
+  displayName: "Jap\xE3o Feudal: Per\xEDodo Edo"
+  baseContext: "Cen\xE1rio: Jap\xE3o feudal, no come\xE7o do per\xEDodo Edo (por
+    volta de 1600 a 1650, data aproximada), quando o xogunato Tokugawa trouxe uma
+    longa \xE9poca de paz depois de muitas guerras. O mapa junta, de forma simplificada,
+    lugares que na realidade ficavam longe uns dos outros: uma cidade-castelo, um
+    santu\xE1rio xinto\xEDsta, um templo budista, uma casa de ch\xE1, uma vila de
+    arrozais, uma vila de pescadores e, ao longe, o Monte Fuji.\nObjetivo atual:
+    explorar a regi\xE3o, conhecer seus lugares e conversar com as pessoas para aprender
+    sobre a cultura do Jap\xE3o feudal.\nMapa: o jogador chega numa plataforma de
+    pedra num cruzamento de estradas, entre cerejeiras floridas, com uma pequena
+    est\xE1tua de Jiz\u014D. Ao norte fica a cidade-castelo: a rua principal com
+    as casas de mercadores, o mercado, a forja de espadas e, no alto da colina cercada
+    por um fosso, o castelo de paredes brancas (a subida \xE9 pela escadaria do lado
+    leste). A noroeste, do outro lado do rio, um caminho de torii vermelhos sobe
+    a colina at\xE9 o santu\xE1rio Inari, que tem um palco de N\xF4; de l\xE1 se
+    v\xEA o Monte Fuji. A oeste, atravessando a ponte vermelha, fica o templo budista
+    com o pagode de cinco andares e o jardim zen. A sudoeste ficam a casa de ch\xE1,
+    com seu lago e sua ponte, e o bambuzal. Ao sul ficam os arrozais e a vila dos
+    agricultores. A leste, a estrada leva \xE0 vila de pescadores, no mar.\nNo mar,
+    a sudeste, uma longa ponte passa por um grande torii dentro da \xE1gua e chega
+    a uma ilha rochosa coberta de nuvens de tempestade: a ilha de Susanoo, com uma
+    escadaria em zigue-zague at\xE9 um palco de pedra no topo."
+  nodes:
+  - id: start
+    title: "Chegada ao Jap\xE3o"
+    lineId: main
+    requiredNodes: []
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador chegou na plataforma de pedra do cruzamento, entre
+      cerejeiras floridas. Navin explicou que o objetivo \xE9 explorar o Jap\xE3o
+      feudal e conversar com as pessoas."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+  - id: explore.sakura
+    title: Cerejeiras
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_sakura
+    unlockedContext: O jogador viu as cerejeiras floridas perto do cruzamento e aprendeu
+      sobre o hanami.
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Conhe\xE7a as cerejeiras floridas ao redor da plataforma de chegada."
+  - id: explore.castle_town
+    title: Cidade-Castelo
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_castle_town
+    unlockedContext: "O jogador entrou na cidade-castelo, com as casas de mercadores
+      (machiya), o mercado e a torre de vigia de inc\xEAndio."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a estrada para o norte at\xE9 a cidade-castelo."
+  - id: explore.castle
+    title: Castelo
+    lineId: main
+    requiredNodes:
+    - explore.castle_town
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_castle
+    unlockedContext: "O jogador subiu ao p\xE1tio do castelo e viu a torre principal
+      (tenshu), a base de pedra (ishigaki) e os shachihoko dourados. O samurai do
+      port\xE3o fala de daimy\u014D, xogum e do daish\u014D."
+    hintVague: 
+    hintDirect: 
+    objectiveText: Atravesse o fosso pela passagem ao sul, contorne a colina e suba
+      a escadaria do lado leste do castelo.
+  - id: explore.forge
+    title: Forja de Espadas
+    lineId: main
+    requiredNodes:
+    - explore.castle_town
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_forge
+    unlockedContext: "O jogador visitou a forja de espadas. O ferreiro fala do tamahagane,
+      do hamon e da espada lend\xE1ria Kusanagi."
+    hintVague: 
+    hintDirect: 
+    objectiveText: Procure a forja de espadas no lado leste da rua principal e converse
+      com o ferreiro.
+  - id: explore.shrine
+    title: "Santu\xE1rio Inari"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_inari_shrine
+    unlockedContext: "O jogador subiu o caminho de torii at\xE9 o santu\xE1rio Inari.
+      A miko fala da purifica\xE7\xE3o, das raposas de Inari e do mito de Susanoo
+      e Amaterasu."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Atravesse o rio a noroeste e suba o caminho de torii vermelhos
+      at\xE9 o santu\xE1rio Inari."
+  - id: explore.noh
+    title: "Palco de N\xF4"
+    lineId: main
+    requiredNodes:
+    - explore.shrine
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_noh
+    unlockedContext: "O jogador viu o palco de N\xF4 do santu\xE1rio. O ator fala
+      de Kan'ami, Zeami e das m\xE1scaras."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "No santu\xE1rio Inari, procure o palco de N\xF4 e converse com
+      o ator."
+  - id: explore.fuji
+    title: Monte Fuji
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_fuji
+    unlockedContext: "O jogador olhou o Monte Fuji do mirante do santu\xE1rio."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "V\xE1 at\xE9 o mirante na beirada norte do santu\xE1rio Inari
+      para ver o Monte Fuji."
+  - id: explore.temple
+    title: Templo Budista
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_temple
+    unlockedContext: O jogador visitou o templo budista, com o pagode de cinco andares
+      e o grande sino. O monge fala da chegada do budismo e das 108 badaladas.
+    hintVague: 
+    hintDirect: 
+    objectiveText: Atravesse a ponte vermelha a oeste e entre no templo budista.
+  - id: explore.zen_garden
+    title: Jardim Zen
+    lineId: main
+    requiredNodes:
+    - explore.temple
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_zen_garden
+    unlockedContext: O jogador viu o jardim seco (karesansui) do templo, com quinze
+      pedras em cinco grupos.
+    hintVague: 
+    hintDirect: 
+    objectiveText: "No templo, procure o jardim de pedras e cascalho atr\xE1s do
+      sal\xE3o principal."
+  - id: explore.tea_house
+    title: "Casa de Ch\xE1"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_tea_house
+    unlockedContext: "O jogador visitou a casa de ch\xE1 e seu jardim. O mestre do
+      ch\xE1 fala do matcha, de Sen no Riky\u016B e da porta nijiriguchi."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "V\xE1 para o sudoeste at\xE9 o jardim com lago e converse com
+      o mestre do ch\xE1."
+  - id: explore.bamboo
+    title: Bambuzal
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_bamboo
+    unlockedContext: O jogador caminhou pelo bambuzal.
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga o caminho a oeste da casa de ch\xE1 at\xE9 o bambuzal."
+  - id: explore.rice
+    title: Arrozais
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_rice
+    unlockedContext: O jogador viu os arrozais alagados e aprendeu sobre o koku.
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a estrada para o sul at\xE9 os arrozais."
+  - id: explore.village
+    title: Vila dos Agricultores
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_village
+    unlockedContext: "O jogador visitou a vila dos agricultores. A agricultora fala
+      dos campos alagados, do koku e do pequeno santu\xE1rio de Inari."
+    hintVague: 
+    hintDirect: 
+    objectiveText: Entre na vila no meio dos arrozais e converse com a agricultora.
+  - id: explore.harbor
+    title: Vila de Pescadores
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_harbor
+    unlockedContext: "O jogador chegou \xE0 vila de pescadores. O pescador fala do
+      mar, do torii de Itsukushima e da ilha de Susanoo."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a estrada para o leste at\xE9 a vila de pescadores e converse
+      com o pescador."
+  - id: explore.sea_torii
+    title: Torii do Mar
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_sea_torii
+    unlockedContext: O jogador atravessou a ponte e passou pelo grande torii dentro
+      do mar.
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a praia para o sul a partir da vila de pescadores at\xE9
+      a longa ponte que entra no mar."
+  - id: explore.storm_island
+    title: Ilha de Susanoo
+    lineId: main
+    requiredNodes:
+    - explore.sea_torii
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: japan_storm_island
+    unlockedContext: "O jogador chegou \xE0 ilha de Susanoo, coberta de nuvens de
+      tempestade, e viu a escadaria que sobe at\xE9 o palco de pedra cercado por
+      oito port\xF5es com tinas de saqu\xEA."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Atravesse a ponte at\xE9 o fim e chegue \xE0 ilha das tempestades."
+  keyItems: []
+  levelSelectScene: SampleScene
+  quickQuestions:
+  - "O que fa\xE7o agora?"
+  - "O que est\xE1 faltando?"
+  - "O que j\xE1 aprendi?"
