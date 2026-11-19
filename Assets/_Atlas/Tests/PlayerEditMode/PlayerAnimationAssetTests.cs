@@ -14,7 +14,10 @@ public sealed class PlayerAnimationAssetTests
     private const string Locomotion = Folder + "/Animations/PlayerLocomotion.fbx";
     private const string Controller = Folder + "/Animations/AtlasPlayer.controller";
     private const string Intro = Folder + "/Animations/PlayerIntro.anim";
-    private static readonly string[] Models = { Folder + "/Greek/Body/PlayerGreek.fbx", Folder + "/Meso/Body/PlayerMeso.fbx" };
+    private static readonly string[] Models =
+    {
+        Folder + "/Greek/Body/PlayerGreek.fbx", Folder + "/Meso/Body/PlayerMeso.fbx", Folder + "/Japanese/Body/PlayerJapan.fbx",
+    };
 
     // name, cycle seconds, ground speed (m/s): Tools/Blender/build_player_animations.py
     private static readonly object[] Cycles =

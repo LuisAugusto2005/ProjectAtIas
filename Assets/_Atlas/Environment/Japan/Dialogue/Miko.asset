@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Miko
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Miko
+  nodes:
+  - text: "Seja bem-vindo ao santu\xE1rio de Inari! Eu sou uma miko e ajudo nos rituais
+      do santu\xE1rio. J\xE1 se purificou no ch\u014Dzuya?"
+    choices:
+    - text: "Como se faz a purifica\xE7\xE3o?"
+      nextNode: 1
+    - text: "Quem \xE9 Inari?"
+      nextNode: 2
+    - text: "Conhece hist\xF3rias dos kami?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Com a concha de madeira, lave a m\xE3o esquerda e depois a direita. Despeje
+      um pouco de \xE1gua na m\xE3o e enx\xE1gue a boca, sem encostar a boca na concha.
+      Assim voc\xEA chega puro diante do kami."
+    choices:
+    - text: "Quem \xE9 Inari?"
+      nextNode: 2
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 4
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Inari \xE9 o kami do arroz e da prosperidade. As raposas de pedra s\xE3o
+      suas mensageiras. Muitas delas seguram uma chave na boca: a chave do celeiro
+      de arroz."
+    choices:
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 4
+    - text: "Conhece hist\xF3rias dos kami?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "A mais famosa \xE9 a de Susanoo, o kami das tempestades. Ele aprontou
+      tanto no c\xE9u que sua irm\xE3 Amaterasu, a deusa do sol, se escondeu numa
+      caverna, e o mundo ficou escuro. Os deuses fizeram uma festa na entrada, ela
+      espiou, curiosa, e foi puxada para fora. Susanoo foi expulso do c\xE9u... Dizem
+      que as tempestades daquela ilha no mar s\xE3o obra dele."
+    choices:
+    - text: O que aconteceu com Susanoo depois?
+      nextNode: 5
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Cada torii vermelho foi doado por algu\xE9m, como agradecimento ou pedido
+      de prosperidade. No grande santu\xE1rio de Fushimi Inari, em Quioto, s\xE3o
+      milhares, formando t\xFAneis pela montanha."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Na terra de Izumo, ele protegeu a jovem Kushinada de Yamata no Orochi,
+      uma serpente de oito cabe\xE7as. Mandou cercar o lugar com oito port\xF5es
+      e deixar uma tina de saqu\xEA bem forte em cada um. A serpente bebeu tudo,
+      adormeceu, e Susanoo a venceu. Dentro da cauda dela, encontrou a espada Kusanagi."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

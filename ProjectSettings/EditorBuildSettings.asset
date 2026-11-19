@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Atlas/CulturalScenes/Greece.unity
     guid: 2a0b237f6ec0b104c977d7fa801fa977
+  - enabled: 1
+    path: Assets/_Atlas/CulturalScenes/Japan.unity
+    guid: fb75f51025f633148b0aa80045966e02
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

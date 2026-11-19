@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_rice
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_rice
+  displayName: Arrozais
+  facts: "O arroz \xE9 plantado em campos alagados, os arrozais.\nNo Jap\xE3o feudal,
+    a riqueza era medida em koku de arroz. Um koku tinha cerca de 180 litros, mais
+    ou menos o que uma pessoa comia em um ano.\nO tamanho dos dom\xEDnios dos senhores
+    feudais (daimy\u014D) era calculado em koku, e os impostos eram cobrados sobre
+    essa produ\xE7\xE3o.\nInari, o kami do arroz, \xE9 honrado em pequenos santu\xE1rios
+    nas vilas."
+  fallbackText: "Estes s\xE3o os arrozais. No Jap\xE3o feudal, a riqueza era medida
+    em koku de arroz: mais ou menos o que uma pessoa comia em um ano!"
+  onlyOnce: 1

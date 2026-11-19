@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_castle
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_castle
+  displayName: Castelo
+  facts: "Os castelos japoneses tinham bases altas de pedra inclinada (ishigaki)
+    e uma torre principal de v\xE1rios andares, a tenshu.\nEste castelo lembra o
+    Castelo de Himeji, chamado de \"Castelo da Gar\xE7a Branca\" por causa das paredes
+    brancas de gesso. A torre principal de Himeji ficou pronta em 1609.\nHimeji nunca
+    foi atacado em batalha e chegou inteiro at\xE9 hoje. Em 1993 foi um dos primeiros
+    lugares do Jap\xE3o declarados Patrim\xF4nio Mundial pela UNESCO.\nDepois da
+    batalha de Sekigahara, em 1600, Tokugawa Ieyasu se tornou xogum em 1603. Come\xE7ou
+    o per\xEDodo Edo, que durou at\xE9 1868, com uma longa \xE9poca de paz.\nOs peixes
+    dourados no alto do telhado se chamam shachihoko. Acreditava-se que eles protegiam
+    o castelo contra inc\xEAndios."
+  fallbackText: "Que castelo! Repare na base de pedra e nas paredes brancas: ele
+    lembra o Castelo de Himeji, a \"Gar\xE7a Branca\", cuja torre ficou pronta em
+    1609."
+  onlyOnce: 1

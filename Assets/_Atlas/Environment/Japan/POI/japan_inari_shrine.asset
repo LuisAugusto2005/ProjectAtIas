@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_inari_shrine
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_inari_shrine
+  displayName: "Santu\xE1rio Inari"
+  facts: "O xinto\xEDsmo \xE9 a religi\xE3o tradicional do Jap\xE3o. Os kami s\xE3o
+    esp\xEDritos e divindades ligados \xE0 natureza, a lugares e aos antepassados.\nO
+    torii \xE9 o port\xE3o que marca a entrada no espa\xE7o sagrado de um santu\xE1rio.\nInari
+    \xE9 o kami do arroz e da prosperidade. As raposas (kitsune) s\xE3o vistas como
+    suas mensageiras.\nNo santu\xE1rio Fushimi Inari, em Quioto, milhares de torii
+    vermelhos formam t\xFAneis pela montanha. Cada um foi doado por uma pessoa ou
+    empresa.\nAntes de rezar, os visitantes lavam as m\xE3os e a boca no ch\u014Dzuya,
+    a fonte de purifica\xE7\xE3o.\nA shimenawa, uma corda tran\xE7ada de palha de
+    arroz, marca um lugar ou objeto como sagrado."
+  fallbackText: "Bem-vindo ao santu\xE1rio Inari! O torii marca a entrada do espa\xE7o
+    sagrado, e as raposas s\xE3o as mensageiras de Inari, o kami do arroz."
+  onlyOnce: 1

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: japan_storm_island
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: japan_storm_island
+  displayName: Ilha de Susanoo
+  facts: "Susanoo \xE9 o kami das tempestades e do mar na mitologia japonesa. Ele
+    \xE9 irm\xE3o de Amaterasu, a deusa do sol, e de Tsukuyomi, o deus da lua.\nSuas
+    hist\xF3rias est\xE3o no Kojiki (712) e no Nihon Shoki (720), os livros mais
+    antigos sobre os mitos e a hist\xF3ria do Jap\xE3o.\nConta o mito que, por causa
+    das bagun\xE7as de Susanoo no c\xE9u, Amaterasu se escondeu numa caverna e o
+    mundo ficou escuro. Os deuses a convenceram a sair, e Susanoo foi expulso do
+    c\xE9u.\nEm Izumo, Susanoo enfrentou Yamata no Orochi, uma serpente de oito cabe\xE7as:
+    mandou fazer uma cerca com oito port\xF5es e p\xF4r uma tina de saqu\xEA forte
+    em cada um. A serpente bebeu, adormeceu e foi vencida.\nDentro da cauda da serpente,
+    Susanoo encontrou a espada Kusanagi, que depois deu a Amaterasu. Ela \xE9 um
+    dos tr\xEAs tesouros sagrados do imperador do Jap\xE3o.\nSegundo a tradi\xE7\xE3o,
+    Susanoo comp\xF4s em Izumo o primeiro poema waka, sobre nuvens e cercas de oito
+    camadas."
+  fallbackText: "Esta ilha \xE9 de Susanoo, o kami das tempestades e do mar. As oito
+    tinas de saqu\xEA lembram a lenda da serpente de oito cabe\xE7as."
+  onlyOnce: 1

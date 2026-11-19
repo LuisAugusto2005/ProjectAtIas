@@ -10667,7 +10667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionHotspot
   regionName: "Jap\xE3o"
   description: "Descri\xE7\xE3o da regi\xE3o..."
-  sceneToLoad: POIScene
+  sceneToLoad: Japan
   regionIcon: {fileID: 0}
   customFocusDistance: 1
 --- !u!135 &790100745
