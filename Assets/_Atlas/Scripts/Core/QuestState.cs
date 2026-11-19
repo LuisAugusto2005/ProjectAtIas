@@ -25,6 +25,17 @@ namespace Atlas.Core
         public event Action<string, bool> FlagChanged;
         public event Action<string> ItemAdded;
         public event Action<VisitedPoi> PoiVisited;
+        public event Action<string> TrackedQuestChanged;
+
+        /// <summary>Quest the tracker follows. NPCs, dialogue and the pause menu set it; the HUD only reads it.</summary>
+        public string TrackedQuestId { get; private set; }
+
+        public void TrackQuest(string questId)
+        {
+            if (string.IsNullOrEmpty(questId) || questId == TrackedQuestId) return;
+            TrackedQuestId = questId;
+            TrackedQuestChanged?.Invoke(questId);
+        }
 
         public bool HasReached(string nodeId) => reachedNodes.Contains(nodeId);
 
@@ -66,16 +77,25 @@ namespace Atlas.Core
             return true;
         }
 
-        /// <summary>Reaches every node triggered by this POI, repeating so chained nodes resolve in one visit.</summary>
-        public void ReachNodesTriggeredBy(LevelDefinition level, string poiId)
+        /// <summary>
+        /// Reaches every node triggered by this POI, repeating so chained nodes resolve in one visit.
+        /// Returns the ids reached by this call, in order, so callers can react to what just happened.
+        /// </summary>
+        public List<string> ReachNodesTriggeredBy(LevelDefinition level, string poiId)
         {
+            var reached = new List<string>();
             bool progressed = true;
             while (progressed)
             {
                 progressed = false;
                 foreach (var node in level.nodes)
-                    if (node.triggerPoiId == poiId && CanReach(node)) progressed |= Reach(node);
+                {
+                    if (node.triggerPoiId != poiId || !CanReach(node) || !Reach(node)) continue;
+                    reached.Add(node.id);
+                    progressed = true;
+                }
             }
+            return reached;
         }
     }
 }

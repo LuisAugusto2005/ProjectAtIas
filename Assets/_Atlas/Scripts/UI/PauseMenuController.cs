@@ -39,6 +39,7 @@ namespace Atlas.UI
         public bool IsOpen { get; private set; }
 
         private const float Width = 780f, Height = 440f;
+        private const float RowHeight = 92f; // quest rows in the Quests page
         private readonly NavigatorChat chat = new NavigatorChat();
         private readonly System.Text.StringBuilder log = new System.Text.StringBuilder();
 
@@ -48,7 +49,7 @@ namespace Atlas.UI
         private CanvasGroup group;
         private RawImage scanlines;
         private LineRenderer beam;
-        private GameObject homePage, chatPage, exitPage;
+        private GameObject homePage, questsPage, chatPage, exitPage;
         private TextMeshProUGUI objectiveText, chatLog;
         private TMP_InputField input;
         private Button continueButton, navigatorButton, sendButton;
@@ -227,6 +228,63 @@ namespace Atlas.UI
             Select(continueButton);
         }
 
+        private void ShowQuests()
+        {
+            SetPage(questsPage);
+            foreach (Transform child in questsPage.transform)
+            {
+                child.gameObject.SetActive(false); // Destroy only lands at the end of the frame
+                Destroy(child.gameObject);
+            }
+
+            if (Session == null || Session.Definition == null)
+            {
+                Label(questsPage.transform, "Jogo pausado.", 18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+                Select(continueButton);
+                return;
+            }
+
+            var level = Session.Definition;
+            var state = Session.State;
+            var active = QuestProgress.ActiveQuests(level, state);
+            if (active.Count == 0)
+            {
+                Label(questsPage.transform, "<color=#9FB8C0>Nenhuma quest ativa agora. Explore a cidade e converse com as pessoas.</color>",
+                    18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+                Select(continueButton);
+                return;
+            }
+
+            var tracked = QuestProgress.Tracked(level, state);
+            Button firstButton = null;
+            for (int i = 0; i < active.Count; i++)
+            {
+                var quest = active[i];
+                bool isTracked = quest == tracked;
+                float top = -i * RowHeight;
+                var row = Box(questsPage.transform, "Quest", new Vector2(0f, 1f), new Vector2(1f, 1f),
+                    new Vector2(0f, top - RowHeight + 8f), new Vector2(0f, top), Tint(isTracked ? 0.12f : 0.05f));
+
+                var subQuest = QuestProgress.CurrentSubQuest(level, state, quest);
+                var node = subQuest != null ? QuestProgress.CurrentNode(level, state, subQuest) : null;
+                string objective = node != null && !string.IsNullOrWhiteSpace(node.objectiveText)
+                    ? node.objectiveText
+                    : subQuest != null ? subQuest.title : "";
+                string marker = isTracked ? "► " : "";
+                string color = isTracked ? "#FFFFFF" : "#9FB8C0";
+                Label(row, $"<color={color}><b>{marker}{quest.title}</b>\n<size=15>{objective}</size></color>",
+                    17, TextAlignmentOptions.TopLeft, new Vector2(10f, 6f), new Vector2(-124f, -6f));
+
+                var questId = quest.id;
+                var button = ButtonAt(row, isTracked ? "Rastreando" : "Rastrear", 14,
+                    new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-114f, -16f), new Vector2(-10f, 16f),
+                    () => { Session.TrackQuest(questId); ShowQuests(); });
+                button.interactable = !isTracked;
+                if (firstButton == null && button.interactable) firstButton = button;
+            }
+            Select(firstButton != null ? firstButton : continueButton);
+        }
+
         private void ShowChat()
         {
             SetPage(chatPage);
@@ -251,6 +309,7 @@ namespace Atlas.UI
         private void SetPage(GameObject page)
         {
             homePage.SetActive(page == homePage);
+            questsPage.SetActive(page == questsPage);
             chatPage.SetActive(page == chatPage);
             exitPage.SetActive(page == exitPage);
         }
@@ -350,12 +409,15 @@ namespace Atlas.UI
             Box(frame, "Rail", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(206f, 20f), new Vector2(208f, -66f), Tint(0.4f));
 
             continueButton = MenuButton(frame, "Continuar", 0, Close);
-            navigatorButton = MenuButton(frame, "Navegador", 1, ShowChat);
-            MenuButton(frame, "Sair do nível", 2, ShowExit);
+            MenuButton(frame, "Quests", 1, ShowQuests);
+            navigatorButton = MenuButton(frame, "Navegador", 2, ShowChat);
+            MenuButton(frame, "Sair do nível", 3, ShowExit);
 
             homePage = Page(frame, "Home");
             objectiveText = Label(homePage.transform, "", 20, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
             Label(homePage.transform, "<color=#9FB8C0>Esc para voltar ao jogo</color>", 14, TextAlignmentOptions.BottomLeft, Vector2.zero, Vector2.zero);
+
+            questsPage = Page(frame, "Quests");
 
             chatPage = Page(frame, "Navigator");
             var logArea = Box(chatPage.transform, "Log", Vector2.zero, Vector2.one, new Vector2(0f, 96f), Vector2.zero, Tint(0.06f));
