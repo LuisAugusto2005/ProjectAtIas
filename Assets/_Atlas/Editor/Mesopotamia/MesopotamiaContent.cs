@@ -244,19 +244,51 @@ namespace Atlas.EditorTools.Mesopotamia
             Node("É muito antigo! Foi erguido bem antes do zigurate do Eanna. Os historiadores datam o Templo Branco de cerca de 3500 a 3000 a.C.",
                 Choice("Por que as paredes têm tantos recortes?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
             Node("São reentrâncias e saliências. Os templos sumérios eram construídos com paredes que entram e saem assim, brincando com a luz e a sombra.",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, sacerdote.", -1))
+                Choice("Tenho outra pergunta.", 0), Choice("Por que o fogo apagou?", 4), Choice("Obrigado, sacerdote.", -1)),
+            // Decisão da linha C. O sinal da estrela vem do nó; o feixe é o extra de quem ouve os dois.
+            Node("O fogo de Anu apagou, e eu sei de quem é a culpa: do santuário de Inanna, lá embaixo. " +
+                 "Eles tomaram para si o que era do céu. É a minha versão, e eu a defendo. Você aceita?",
+                Choice("Aceito a sua versão.", 5,
+                    setsFlags: new[] { "ouviu_os_dois=false" },
+                    reachesNodes: new[] { "line_c.complete" }),
+                Choice("Quero ouvir a Sacerdotisa também.", 6,
+                    setsFlags: new[] { "ouviu_os_dois" },
+                    reachesNodes: new[] { "line_c.complete" })),
+            Node("Bom. Reacenda o fogo lá em cima e leve este sinal: uma estrela de oito pontas, " +
+                 "a marca que a escrita usa para o nome de um deus.",
+                Choice("Obrigado, sacerdote.", -1)),
+            Node("Vá ouvi-la, então. Um mito tem mais de uma versão, e talvez a dela explique o que a " +
+                 "minha não explica. Leve o sinal da estrela, e traga um feixe de juncos do pátio dela: " +
+                 "carregar os dois diz que você escutou os dois lados.",
+                Choice("Obrigado, sacerdote.", -1))
         };
 
         public static DialogueNode[] ScribeDialogue() => new[]
         {
             Node("Cuidado, essa tábua ainda está molhada! Eu sou escriba. Aprendi a escrever na edubba, a casa das tábuas.",
-                Choice("O que você está escrevendo?", 1), Choice("Como se escreve na argila?", 2), Choice("Até logo.", -1)),
+                Choice("O que você está escrevendo?", 1), Choice("Como se escreve na argila?", 2),
+                Choice("Você parece preocupado.", 4), Choice("Até logo.", -1)),
             Node("Recibos, quase sempre. Cevada entregue ao templo, ovelhas contadas, trabalhadores pagos. A escrita aqui começou como um jeito de fazer contas.",
                 Choice("Como se escreve na argila?", 2), Choice("Quem aprende a escrever?", 3), Choice("Até logo.", -1)),
             Node("Eu pressiono um junco cortado na argila mole. Cada toque deixa uma marca em forma de cunha. Muito tempo depois, essa escrita ganhou o nome de cuneiforme, da palavra latina para cunha.",
                 Choice("O que você está escrevendo?", 1), Choice("Quem aprende a escrever?", 3), Choice("Até logo.", -1)),
             Node("Pouquíssimas pessoas. Os alunos passam anos copiando sinais e longas listas de palavras. São centenas de sinais para aprender!",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, escriba.", -1))
+                Choice("Tenho outra pergunta.", 0), Choice("Você parece preocupado.", 4), Choice("Obrigado, escriba.", -1)),
+            // Decisão da linha A. A recompensa não está no nó: cada ramo concede a sua.
+            Node("Estou. O rei mandou gravar nesta tábua que ele nunca vai morrer. Mas o meu ofício é " +
+                 "registrar o que aconteceu, não o que alguém queria que tivesse acontecido. O que eu escrevo?",
+                Choice("Escreva a verdade.", 5,
+                    setsFlags: new[] { "memoria_fiel" },
+                    reachesNodes: new[] { "line_a.complete" }),
+                Choice("Escreva o que o rei mandou.", 6,
+                    setsFlags: new[] { "memoria_fiel=false" },
+                    reachesNodes: new[] { "line_a.complete" })),
+            Node("Então fica registrado o que aconteceu, e a tábua vai durar mais que nós dois. " +
+                 "Leve estas fichas de argila: era com elas que se contava antes de existirem sinais.",
+                Choice("Obrigado, escriba.", -1)),
+            Node("Que seja. Olhe os sinais: saíram tortos, e a argila rachou no meio enquanto eu escrevia. " +
+                 "Leve a tábua, se quiser. Eu não consigo mais olhar para ela.",
+                Choice("Até logo.", -1))
         };
 
         public static DialogueNode[] FarmerDialogue() => new[]
@@ -268,7 +300,22 @@ namespace Atlas.EditorTools.Mesopotamia
             Node("Quase não chove aqui. Sem os canais, estes campos seriam só poeira. O rio enche na primavera, às vezes com força demais, então vigiamos as margens.",
                 Choice("O que vocês plantam?", 1), Choice("Que vara de madeira é aquela?", 3), Choice("Até logo.", -1)),
             Node("Aquilo é um shaduf. Um balde fica pendurado numa ponta e um peso na outra, assim uma pessoa sozinha consegue erguer a água do canal até o campo.",
-                Choice("Tenho outra pergunta.", 0), Choice("Boa colheita!", -1))
+                Choice("Tenho outra pergunta.", 0), Choice("Posso ajudar com a água?", 4), Choice("Boa colheita!", -1)),
+            // Decisão da linha B. A cimitarra vem do nó e sai nos dois ramos; a esteira é o extra.
+            Node("Pode, e logo. A comporta emperrou e só abre para um lado. Os campos da cidade estão " +
+                 "pedindo água, mas a aldeia de junco, rio abaixo, está seca faz dias. Para onde eu mando?",
+                Choice("Primeiro os campos da cidade.", 5,
+                    setsFlags: new[] { "partilha=false" },
+                    reachesNodes: new[] { "line_b.complete" }),
+                Choice("Divida a água com a aldeia.", 6,
+                    setsFlags: new[] { "partilha" },
+                    reachesNodes: new[] { "line_b.complete" })),
+            Node("Assim será: a cidade come primeiro. É o que quase todo mundo responde. " +
+                 "Leve esta lâmina, viajante, você vai precisar dela mais que eu.",
+                Choice("Boa colheita!", -1)),
+            Node("A água desce para os dois lados, então. Eles vão lembrar disso. " +
+                 "Leve esta lâmina, e leve também uma esteira que eles trançaram lá na aldeia.",
+                Choice("Boa colheita!", -1))
         };
 
         public static DialogueNode[] MerchantDialogue() => new[]
@@ -308,6 +355,23 @@ namespace Atlas.EditorTools.Mesopotamia
         };
 
         private static DialogueChoice Choice(string text, int target) => new DialogueChoice { text = text, nextNode = target };
+
+        /// <summary>
+        /// Uma escolha que decide algo: grava flags, concede itens e alcança nós de quest.
+        /// Em setsFlags, "partilha" grava true e "memoria_fiel=false" grava false — uma decisão
+        /// tomada contra ainda é uma decisão, e a batalha depois lê as duas.
+        /// </summary>
+        private static DialogueChoice Choice(string text, int target, string[] setsFlags = null,
+            string[] grantsItems = null, string[] reachesNodes = null,
+            string[] removesItems = null) => new DialogueChoice
+        {
+            text = text,
+            nextNode = target,
+            setsFlags = setsFlags ?? new string[0],
+            grantsItems = grantsItems ?? new string[0],
+            removesItems = removesItems ?? new string[0],
+            reachesNodes = reachesNodes ?? new string[0]
+        };
 
         private static DialogueNode Node(string text, params DialogueChoice[] choices) => new DialogueNode { text = text, choices = choices };
     }

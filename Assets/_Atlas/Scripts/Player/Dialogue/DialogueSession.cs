@@ -13,14 +13,22 @@ namespace Atlas.Dialogue
             if (IsOpen || asset == null || !asset.IsValid(out _)) return false;
             Asset = asset;
             NodeIndex = 0;
+            LastChoice = null; // a fresh conversation must not report the previous one's choice
             return true;
         }
+
+        /// <summary>
+        /// The option the player picked last, belonging to the node they were on. Survives Close(),
+        /// so a choice that ends the conversation can still be reported.
+        /// </summary>
+        public DialogueChoice LastChoice { get; private set; }
 
         public bool Choose(int index)
         {
             var choices = CurrentNode?.choices;
             if (choices == null || index < 0 || index >= choices.Length) return false;
-            int destination = choices[index].nextNode;
+            LastChoice = choices[index];
+            int destination = LastChoice.nextNode;
             if (destination == -1) Close();
             else NodeIndex = destination;
             return true;

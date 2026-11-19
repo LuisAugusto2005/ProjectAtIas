@@ -19,33 +19,77 @@ MonoBehaviour:
     choices:
     - text: Me fale do rio.
       nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "Que barco redondo \xE9 aquele?"
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo
       depois, os gregos a chamaram de Mesopot\xE2mia, a terra entre rios."
     choices:
     - text: "Que barco redondo \xE9 aquele?"
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: O que os barcos levam?
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "Um quffa. Junco tran\xE7ado e vedado com betume, para a \xE1gua n\xE3o
       entrar. Barcos redondos s\xE3o lentos e dif\xEDceis de guiar, mas carregam
       muito peso."
     choices:
     - text: O que os barcos levam?
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: Tenho outra pergunta.
       nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "Gr\xE3os, tijolos, cer\xE2mica, gente! Levar carga pesada pelo rio \xE9
       muito mais f\xE1cil do que carregar por terra."
     choices:
     - text: Tenho outra pergunta.
       nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: Boa viagem!
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []

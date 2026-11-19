@@ -89,6 +89,49 @@ public sealed class DialogueSessionTests
     }
 
     [Test]
+    public void LastChoiceIsTheOptionOfTheNodeWeWereOn()
+    {
+        var session = new DialogueSession();
+        session.Begin(asset);
+        session.Choose(0);
+
+        Assert.AreEqual("Ask", session.LastChoice.text, "Not the destination node's option.");
+    }
+
+    [Test]
+    public void LastChoiceSurvivesAChoiceThatEndsTheConversation()
+    {
+        var session = new DialogueSession();
+        session.Begin(asset);
+        session.Choose(1); // nextNode == -1, so the session closes
+
+        Assert.IsFalse(session.IsOpen);
+        Assert.IsNotNull(session.LastChoice, "The interactor reports the choice after the session closed.");
+        Assert.AreEqual("Leave", session.LastChoice.text);
+    }
+
+    [Test]
+    public void BeginClearsThePreviousConversationsChoice()
+    {
+        var session = new DialogueSession();
+        session.Begin(asset);
+        session.Choose(1);
+        session.Begin(asset);
+
+        Assert.IsNull(session.LastChoice);
+    }
+
+    [Test]
+    public void AnInvalidChoiceDoesNotRecordAnything()
+    {
+        var session = new DialogueSession();
+        session.Begin(asset);
+        session.Choose(20);
+
+        Assert.IsNull(session.LastChoice);
+    }
+
+    [Test]
     public void TerminalNodeWithoutChoicesCanBeClosed()
     {
         asset.nodes = new[] { new DialogueNode { text = "Goodbye" } };

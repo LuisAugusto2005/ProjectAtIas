@@ -19,32 +19,122 @@ MonoBehaviour:
     choices:
     - text: "Por que o templo \xE9 branco?"
       nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: Quantos anos ele tem?
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "As paredes s\xE3o cobertas de gesso branco. Brilhando no alto deste terra\xE7o,
       o templo pode ser visto de muito longe na plan\xEDcie."
     choices:
     - text: Quantos anos ele tem?
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "Por que as paredes t\xEAm tantos recortes?"
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "\xC9 muito antigo! Foi erguido bem antes do zigurate do Eanna. Os historiadores
       datam o Templo Branco de cerca de 3500 a 3000 a.C."
     choices:
     - text: "Por que as paredes t\xEAm tantos recortes?"
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: Tenho outra pergunta.
       nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "S\xE3o reentr\xE2ncias e sali\xEAncias. Os templos sum\xE9rios eram constru\xEDdos
       com paredes que entram e saem assim, brincando com a luz e a sombra."
     choices:
     - text: Tenho outra pergunta.
       nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
+    - text: Por que o fogo apagou?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: Obrigado, sacerdote.
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
+  - text: "O fogo de Anu apagou, e eu sei de quem \xE9 a culpa: do santu\xE1rio de
+      Inanna, l\xE1 embaixo. Eles tomaram para si o que era do c\xE9u. \xC9 a minha
+      vers\xE3o, e eu a defendo. Voc\xEA aceita?"
+    choices:
+    - text: "Aceito a sua vers\xE3o."
+      nextNode: 5
+      setsFlags:
+      - ouviu_os_dois=false
+      grantsItems: []
+      removesItems: []
+      reachesNodes:
+      - line_c.complete
+    - text: "Quero ouvir a Sacerdotisa tamb\xE9m."
+      nextNode: 6
+      setsFlags:
+      - ouviu_os_dois
+      grantsItems: []
+      removesItems: []
+      reachesNodes:
+      - line_c.complete
+  - text: "Bom. Reacenda o fogo l\xE1 em cima e leve este sinal: uma estrela de oito
+      pontas, a marca que a escrita usa para o nome de um deus."
+    choices:
+    - text: Obrigado, sacerdote.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
+  - text: "V\xE1 ouvi-la, ent\xE3o. Um mito tem mais de uma vers\xE3o, e talvez a
+      dela explique o que a minha n\xE3o explica. Leve o sinal da estrela, e traga
+      um feixe de juncos do p\xE1tio dela: carregar os dois diz que voc\xEA escutou
+      os dois lados."
+    choices:
+    - text: Obrigado, sacerdote.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []

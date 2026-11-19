@@ -3,12 +3,25 @@ using UnityEngine;
 
 namespace Atlas.Dialogue
 {
+    /// <summary>
+    /// One option on a dialogue node. The quest ids below are opaque here on purpose: Atlas.Exploration
+    /// does not reference Atlas.Core, so dialogue carries the strings and quest code interprets them
+    /// (see QuestNpcTrigger). A decision the player takes is therefore authored next to its words.
+    /// </summary>
     [Serializable]
     public sealed class DialogueChoice
     {
         public string text;
         [Tooltip("Node index to visit. Use -1 to end the conversation.")]
         public int nextNode = -1;
+        [Tooltip("Flags gravadas ao escolher. \"partilha\" grava true; \"memoria_fiel=false\" grava false.")]
+        public string[] setsFlags = Array.Empty<string>();
+        [Tooltip("Ids de item concedidos ao escolher.")]
+        public string[] grantsItems = Array.Empty<string>();
+        [Tooltip("Ids de item retirados ao escolher — entregar a encomenda devolve as mãos.")]
+        public string[] removesItems = Array.Empty<string>();
+        [Tooltip("Ids de QuestNodeDefinition alcançados ao escolher, em ordem.")]
+        public string[] reachesNodes = Array.Empty<string>();
     }
 
     [Serializable]

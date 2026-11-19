@@ -19,35 +19,124 @@ MonoBehaviour:
     choices:
     - text: "O que voc\xEAs plantam?"
       nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: Por que precisam dos canais?
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo.
       Fazemos p\xE3o e cerveja com ela, e muitos trabalhadores recebem o pagamento
       em cevada."
     choices:
     - text: Por que precisam dos canais?
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "Que vara de madeira \xE9 aquela?"
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "Quase n\xE3o chove aqui. Sem os canais, estes campos seriam s\xF3 poeira.
       O rio enche na primavera, \xE0s vezes com for\xE7a demais, ent\xE3o vigiamos
       as margens."
     choices:
     - text: "O que voc\xEAs plantam?"
       nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "Que vara de madeira \xE9 aquela?"
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
   - text: "Aquilo \xE9 um shaduf. Um balde fica pendurado numa ponta e um peso na
       outra, assim uma pessoa sozinha consegue erguer a \xE1gua do canal at\xE9 o
       campo."
     choices:
     - text: Tenho outra pergunta.
       nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
+    - text: "Posso ajudar com a \xE1gua?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
     - text: Boa colheita!
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
+  - text: "Pode, e logo. A comporta emperrou e s\xF3 abre para um lado. Os campos
+      da cidade est\xE3o pedindo \xE1gua, mas a aldeia de junco, rio abaixo, est\xE1
+      seca faz dias. Para onde eu mando?"
+    choices:
+    - text: Primeiro os campos da cidade.
+      nextNode: 5
+      setsFlags:
+      - partilha=false
+      grantsItems: []
+      removesItems: []
+      reachesNodes:
+      - line_b.complete
+    - text: "Divida a \xE1gua com a aldeia."
+      nextNode: 6
+      setsFlags:
+      - partilha
+      grantsItems: []
+      removesItems: []
+      reachesNodes:
+      - line_b.complete
+  - text: "Assim ser\xE1: a cidade come primeiro. \xC9 o que quase todo mundo responde.
+      Leve esta l\xE2mina, viajante, voc\xEA vai precisar dela mais que eu."
+    choices:
+    - text: Boa colheita!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
+  - text: "A \xE1gua desce para os dois lados, ent\xE3o. Eles v\xE3o lembrar disso.
+      Leve esta l\xE2mina, e leve tamb\xE9m uma esteira que eles tran\xE7aram l\xE1
+      na aldeia."
+    choices:
+    - text: Boa colheita!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      reachesNodes: []
