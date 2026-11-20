@@ -20,6 +20,9 @@ namespace Atlas.Dialogue
         public string[] grantsItems = Array.Empty<string>();
         [Tooltip("Ids de item retirados ao escolher — entregar a encomenda devolve as mãos.")]
         public string[] removesItems = Array.Empty<string>();
+        [Tooltip("A opção só aparece se o jogador tiver estes itens. Todo nó precisa de pelo menos " +
+                 "uma saída sem condição, ou o jogador fica sem opção nenhuma.")]
+        public string[] requiresItems = Array.Empty<string>();
         [Tooltip("Ids de QuestNodeDefinition alcançados ao escolher, em ordem.")]
         public string[] reachesNodes = Array.Empty<string>();
     }

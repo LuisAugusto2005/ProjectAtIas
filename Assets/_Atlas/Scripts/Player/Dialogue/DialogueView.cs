@@ -235,7 +235,7 @@ namespace Atlas.Dialogue
             panel.SetActive(true);
             speakerText.text = session.Asset.speakerName;
             bodyText.text = session.CurrentNode.text;
-            var options = session.CurrentNode.choices;
+            var options = session.VisibleChoices();
             if (options != null)
                 for (int i = 0; i < options.Length; i++)
                 {

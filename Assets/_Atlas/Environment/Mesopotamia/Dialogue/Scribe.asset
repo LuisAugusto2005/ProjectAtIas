@@ -22,24 +22,28 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: Como se escreve na argila?
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "Voc\xEA parece preocupado."
       nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
   - text: "Recibos, quase sempre. Cevada entregue ao templo, ovelhas contadas, trabalhadores
       pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
@@ -49,18 +53,21 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: Quem aprende a escrever?
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
   - text: Eu pressiono um junco cortado na argila mole. Cada toque deixa uma marca
       em forma de cunha. Muito tempo depois, essa escrita ganhou o nome de cuneiforme,
@@ -71,18 +78,21 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: Quem aprende a escrever?
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
   - text: "Pouqu\xEDssimas pessoas. Os alunos passam anos copiando sinais e longas
       listas de palavras. S\xE3o centenas de sinais para aprender!"
@@ -92,18 +102,21 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "Voc\xEA parece preocupado."
       nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: Obrigado, escriba.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
   - text: "Estou. O rei mandou gravar nesta t\xE1bua que ele nunca vai morrer. Mas
       o meu of\xEDcio \xE9 registrar o que aconteceu, n\xE3o o que algu\xE9m queria
@@ -115,6 +128,7 @@ MonoBehaviour:
       - memoria_fiel
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes:
       - line_a.complete
     - text: Escreva o que o rei mandou.
@@ -123,6 +137,7 @@ MonoBehaviour:
       - memoria_fiel=false
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes:
       - line_a.complete
   - text: "Ent\xE3o fica registrado o que aconteceu, e a t\xE1bua vai durar mais
@@ -134,6 +149,7 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
   - text: "Que seja. Olhe os sinais: sa\xEDram tortos, e a argila rachou no meio
       enquanto eu escrevia. Leve a t\xE1bua, se quiser. Eu n\xE3o consigo mais olhar
@@ -144,4 +160,5 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []

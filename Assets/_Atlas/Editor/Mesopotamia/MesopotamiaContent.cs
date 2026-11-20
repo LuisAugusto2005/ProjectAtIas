@@ -208,7 +208,10 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Farmer", "Agricultor", FarmerDialogue),
             ("Merchant", "Mercador", MerchantDialogue),
             ("Boatman", "Barqueiro", BoatmanDialogue),
-            ("Priestess", "Sacerdotisa", PriestessDialogue)
+            ("Priestess", "Sacerdotisa", PriestessDialogue),
+            // Coisas, não pessoas: o jogador aperta E nelas igual. Ver PropInteractable.
+            ("Eanna Brazier", "Braseiro do Eanna", EannaBrazierDialogue),
+            ("Anu Altar", "Altar de Anu", AnuAltarDialogue)
         };
 
         public static DialogueNode[] GateGuardDialogue() => new[]
@@ -363,14 +366,46 @@ namespace Atlas.EditorTools.Mesopotamia
         /// </summary>
         private static DialogueChoice Choice(string text, int target, string[] setsFlags = null,
             string[] grantsItems = null, string[] reachesNodes = null,
-            string[] removesItems = null) => new DialogueChoice
+            string[] removesItems = null, string[] requiresItems = null) => new DialogueChoice
         {
             text = text,
             nextNode = target,
             setsFlags = setsFlags ?? new string[0],
             grantsItems = grantsItems ?? new string[0],
             removesItems = removesItems ?? new string[0],
+            requiresItems = requiresItems ?? new string[0],
             reachesNodes = reachesNodes ?? new string[0]
+        };
+
+        /// <summary>
+        /// O braseiro do Eanna: a única chama viva que sobrou na cidade, e por isso o começo da
+        /// linha C. O Sacerdote lá em cima não tem fogo nenhum para dar.
+        /// </summary>
+        public static DialogueNode[] EannaBrazierDialogue() => new[]
+        {
+            Node("As brasas do braseiro do Eanna ainda queimam, vermelhas sob a cinza. " +
+                 "Um pote de boca larga caberia bem aqui.",
+                Choice("Encher o pote de brasas.", -1, grantsItems: new[] { "item.eanna_ember" }),
+                Choice("Deixar como está.", -1))
+        };
+
+        /// <summary>
+        /// O altar do Templo Branco. A opção de acender só aparece com a brasa na mão — quem
+        /// esconde é o QuestChoiceGate, porque o diálogo não sabe o que é um item.
+        /// </summary>
+        public static DialogueNode[] AnuAltarDialogue() => new[]
+        {
+            Node("O altar de Anu está frio. Resta cinza velha, e o vento do terraço passa por ela " +
+                 "sem acender nada.",
+                Choice("Despejar as brasas no altar.", 1,
+                    requiresItems: new[] { "item.eanna_ember" },
+                    removesItems: new[] { "item.eanna_ember" },
+                    setsFlags: new[] { "fogo_aceso" },
+                    reachesNodes: new[] { "line_c.lit" }),
+                Choice("Voltar.", -1)),
+            Node("A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das paredes " +
+                 "devolve a luz: lá da planície, dá para ver o templo de novo.",
+                Choice("Falar com o Sacerdote.", -1))
         };
 
         private static DialogueNode Node(string text, params DialogueChoice[] choices) => new DialogueNode { text = text, choices = choices };

@@ -22,24 +22,28 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "O que tem l\xE1 dentro?"
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
   - text: "Inanna \xE9 a deusa do amor e da guerra. Uruk a honra aqui h\xE1 muitos
       s\xE9culos, reconstruindo seus templos de novo e de novo."
@@ -49,18 +53,21 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "O que tem l\xE1 dentro?"
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
   - text: "S\xE3o milhares de cones de argila com as pontas pintadas de vermelho,
       preto e branco, encaixados na parede formando desenhos. Eles protegem o tijolo
@@ -71,18 +78,21 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: Tenho outra pergunta.
       nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
   - text: "O grande p\xE1tio e, depois dele, o zigurate. Mas cuidado: sons estranhos
       v\xEAm do p\xE1tio nestas noites. Se voc\xEA entrar, esteja preparado."
@@ -92,10 +102,12 @@ MonoBehaviour:
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []
     - text: Tenho outra pergunta.
       nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []
+      requiresItems: []
       reachesNodes: []

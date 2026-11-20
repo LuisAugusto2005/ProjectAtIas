@@ -147,6 +147,20 @@ public class QuestItemTests
     }
 
     [Test]
+    public void TheBurnFractionResetsOnEveryHandover()
+    {
+        state.Reach(Node("line_a.contact"));
+        state.CarriedRemaining01 = 0.2f; // como se o relógio tivesse queimado quase tudo
+
+        state.Reach(Node("line_a.complete")); // devolve a ferramenta
+        Assert.AreEqual(1f, state.CarriedRemaining01, "Mão vazia não queima.");
+
+        state.CarriedRemaining01 = 0.2f;
+        state.GrantItem("item.eanna_ember");
+        Assert.AreEqual(1f, state.CarriedRemaining01, "Item novo começa inteiro.");
+    }
+
+    [Test]
     public void RemoveItem_ReturnsFalseWhenNothingChanged()
     {
         Assert.IsFalse(state.RemoveItem("item.stylus"));

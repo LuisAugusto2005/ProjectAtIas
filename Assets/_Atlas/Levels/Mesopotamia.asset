@@ -156,8 +156,7 @@ MonoBehaviour:
     requiredNodes:
     - hub
     setsFlags: []
-    grantsItems:
-    - item.eanna_ember
+    grantsItems: []
     removesItems: []
     triggerPoiId: uruk_white_temple
     unlockedContext: "O Sacerdote de Anu contou que o Templo Branco escureceu. Ele
@@ -168,6 +167,23 @@ MonoBehaviour:
       do Distrito de Anu."
     objectiveText: "Encontre o Sacerdote de Anu no terra\xE7o do Templo Branco, a
       oeste."
+  - id: line_c.lit
+    title: O fogo de Anu
+    lineId: line_c
+    requiredNodes:
+    - line_c.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.eanna_ember
+    triggerPoiId: 
+    unlockedContext: O jogador trouxe brasas do Eanna e reacendeu o fogo do Templo
+      Branco.
+    hintVague: "O \xFAnico fogo que restou na cidade queima no p\xE1tio do Eanna."
+    hintDirect: "Des\xE7a o terra\xE7o, encha o pote no braseiro do Eanna e volte
+      andando."
+    objectiveText: "Leve brasas vivas do Eanna at\xE9 o Templo Branco \u2014 e n\xE3o
+      corra, ou elas apagam."
   - id: line_a.complete
     title: Fragmento da escrita
     lineId: line_a
@@ -206,6 +222,7 @@ MonoBehaviour:
     lineId: line_c
     requiredNodes:
     - line_c.contact
+    - line_c.lit
     setsFlags: []
     grantsItems:
     - fragment_c

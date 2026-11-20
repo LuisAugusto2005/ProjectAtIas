@@ -90,7 +90,19 @@ Checkpoint 7 was tested and the verdict was "ainda bem cru": nothing to do, no f
 - **`InteractableTarget`**, the verb the game did not have. `NpcDialogue` is now a subclass of it (keeping the body-turning, which a brazier must not do) and `PropInteractable` is the other, so a brazier, a sluice or a pile of bricks can be an E target with a one-node dialogue. `PlayerDialogueInteractor`, `DialogueView` and `QuestNpcTrigger` are retyped to the base; the prompt bubble now asks the target what it says ("conversar" vs "usar"). `Atlas.Exploration` still does not reference `Atlas.Core`, so the targets stay quest-agnostic.
 - EditMode 91/91, run against the open Editor.
 
-### 7. Items and decision flags: superseded by checkpoint 8 (2026-11-19, branch `feat-items`)
+### 9. Line C, the ember: the first puzzle made of walking (2026-11-20, branch `feat-items`)
+
+The first line that is not "talk to an NPC, then talk again". The route is the puzzle and the item is the reason to walk it.
+
+- **The Sacerdote de Anu grants nothing.** That is the point: there is no fire left in his district, and the only live coals in Uruk are in the Eanna courtyard, 95 m down the terrace. `line_c.contact` no longer has `item.eanna_ember` in `grantsItems`, and `MesopotamiaItemSetup.Tools` deliberately lists only lines A and B — the menu used to re-add the ember on every run.
+- `PropInteractable` on the Eanna brazier → "Encher o pote de brasas" grants the ember. `Altar de Anu`, a new object beside the priest, takes it: `removesItems` + `setsFlags: fogo_aceso` + reaches the new node **`line_c.lit`**, which `line_c.complete` now requires. Without it the player could decide about a temple that is still dark.
+- **`CarriedItemClock`** (Atlas.Navigator) burns the carried item down — 75 s walking, **3× while running**, because air kills a coal. On expiry it removes the item and sets `brasa_apagou`; the player walks back to the brazier. This is what turns 190 m of empty ground into the content: the right way to cross Uruk is to walk and look at it.
+- **Conditional choices.** `DialogueChoice.requiresItems` plus `DialogueSession.VisibleChoices()`, and `Choose(index)` now indexes the *visible* list — a hidden option can never be selected. `QuestChoiceGate` (Atlas.Navigator) installs the predicate, because `Atlas.Exploration` still cannot see `QuestState`. Rule for authors: **every node needs one unconditional exit**, or the player is stranded.
+- `QuestState.CarriedRemaining01` carries the burn fraction from the clock (Atlas.Navigator) to the HUD (Atlas.UI). It lives on the shared state instead of making Atlas.UI depend on Atlas.Navigator for one float. The bottom-right icon cools to grey and pulses under 25%.
+- New menu **Atlas > Mesopotamia > Setup Line C Puzzle**: wires the brazier, creates the altar beside the priest, and adds the clock and the gate to `Level Session`. Idempotent. The altar lives under a root `Puzzles (Setup)` so it survives **Build Map**; the brazier is generated geometry, so a rebuild drops its components and this menu has to run again.
+- EditMode **95/95** and PlayMode **22/22**, both against the open Editor. New tests: a hidden choice is not visible, `Choose` indexes the visible list (not the raw one), an index past the visible ones is rejected, and the burn fraction resets on every handover.
+
+### 7-8. Items, HUDs and the interaction verb: see above (2026-11-19, branch `feat-items`)
 
 ## Scene changes
 - `Mesopotamia.unity`, done by hand in the `.unity` file (the editor could not be opened: package resolution fails offline): three quest POI triggers under the POI container, `QuestTrackerUI` on `Level Session`, and a `QuestNpcTrigger` on `Escriba`, `Agricultor` and `Sacerdote de Anu`. The script `QuestNpcTrigger.cs.meta` carries a hand-written guid (`c288b190...`), which is what the scene references.

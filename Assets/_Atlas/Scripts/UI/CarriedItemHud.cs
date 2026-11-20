@@ -75,6 +75,19 @@ namespace Atlas.UI
 
             if (refusalLabel != null && refusalLabel.gameObject.activeSelf && Time.unscaledTime > refusalUntil)
                 refusalLabel.gameObject.SetActive(false);
+
+            // A brasa esfria na tela antes de apagar no mundo: o ícone perde o fogo e começa a
+            // pulsar quando resta pouco, para o aviso chegar enquanto ainda dá para voltar.
+            if (icon == null || !icon.enabled) return;
+            float t = session.State.CarriedRemaining01;
+            if (t >= 1f)
+            {
+                icon.color = Color.white;
+                return;
+            }
+            var cold = new Color(0.45f, 0.47f, 0.5f);
+            float urgency = t < 0.25f ? 0.75f + 0.25f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 6f)) : 1f;
+            icon.color = Color.Lerp(cold, Color.white, t) * urgency;
         }
 
         public void Refresh()

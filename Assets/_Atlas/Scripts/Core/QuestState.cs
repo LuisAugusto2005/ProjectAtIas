@@ -42,6 +42,18 @@ namespace Atlas.Core
         /// <summary>The one mission item in hand, or null. Objective items never land here.</summary>
         public string CarriedItem { get; private set; }
 
+        /// <summary>
+        /// How much of the carried item is left, 1 to 0, for the things that do not wait — the
+        /// ember going out, the clay drying. Written by whatever is counting it down (see
+        /// <c>CarriedItemClock</c>) and read by the HUD. It is 1 when nothing is burning.
+        /// <para>
+        /// It lives here because the clock is gameplay (Atlas.Navigator) and the HUD is Atlas.UI,
+        /// and the quest state is the one thing both already share — cheaper than making the UI
+        /// assembly depend on the other for a single float.
+        /// </para>
+        /// </summary>
+        public float CarriedRemaining01 { get; set; } = 1f;
+
         public bool IsMissionItem(string id)
         {
             if (Level == null || string.IsNullOrEmpty(id)) return false;
@@ -136,6 +148,7 @@ namespace Atlas.Core
                 return false;
             }
             CarriedItem = id;
+            CarriedRemaining01 = 1f;
             ItemCarried?.Invoke(id);
             return true;
         }
@@ -147,6 +160,7 @@ namespace Atlas.Core
             if (CarriedItem == id)
             {
                 CarriedItem = null;
+                CarriedRemaining01 = 1f;
                 ItemDropped?.Invoke(id);
                 return true;
             }

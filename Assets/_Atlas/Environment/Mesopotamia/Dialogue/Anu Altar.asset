@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Anu Altar
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Altar de Anu
+  nodes:
+  - text: "O altar de Anu est\xE1 frio. Resta cinza velha, e o vento do terra\xE7o
+      passa por ela sem acender nada."
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 1
+      setsFlags:
+      - fogo_aceso
+      grantsItems: []
+      removesItems:
+      - item.eanna_ember
+      requiresItems:
+      - item.eanna_ember
+      reachesNodes:
+      - line_c.lit
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das
+      paredes devolve a luz: l\xE1 da plan\xEDcie, d\xE1 para ver o templo de novo."
+    choices:
+    - text: Falar com o Sacerdote.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []

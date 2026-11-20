@@ -46,12 +46,47 @@ namespace Atlas.EditorTools.Mesopotamia
             "item.reed_mat", "item.star_sign", "item.inanna_bundle"
         };
 
-        /// <summary>Ferramenta recebida ao iniciar cada missão, e devolvida ao fechá-la.</summary>
-        private static readonly (string contact, string complete, string item)[] Missions =
+        /// <summary>
+        /// Ferramenta entregue pelo NPC ao iniciar a missão.
+        /// <para>
+        /// A linha C não está aqui de propósito: o Sacerdote de Anu não tem fogo nenhum para dar —
+        /// é esse o problema dele. A brasa vem do braseiro do Eanna, 95 m morro abaixo, e é essa
+        /// ida que transforma a linha num puzzle em vez de duas conversas.
+        /// </para>
+        /// </summary>
+        private static readonly (string node, string item)[] Tools =
         {
-            ("line_a.contact", "line_a.complete", "item.stylus"),
-            ("line_b.contact", "line_b.complete", "item.shaduf_bucket"),
-            ("line_c.contact", "line_c.complete", "item.eanna_ember")
+            ("line_a.contact", "item.stylus"),
+            ("line_b.contact", "item.shaduf_bucket")
+        };
+
+        /// <summary>Fim da missão: o material volta.</summary>
+        private static readonly (string node, string item)[] Revokes =
+        {
+            ("line_a.complete", "item.stylus"),
+            ("line_b.complete", "item.shaduf_bucket"),
+            ("line_c.complete", "item.eanna_ember")
+        };
+
+        /// <summary>
+        /// Nós que este checkpoint acrescenta. <c>line_c.lit</c> é o que o altar alcança ao receber
+        /// a brasa, e é o que a decisão do Sacerdote passa a exigir — sem ele, dava para decidir
+        /// sobre um templo que continua apagado.
+        /// </summary>
+        private static readonly QuestNodeDefinition[] NewNodes =
+        {
+            new QuestNodeDefinition
+            {
+                id = "line_c.lit",
+                title = "O fogo de Anu",
+                lineId = "line_c",
+                requiredNodes = new[] { "line_c.contact" },
+                removesItems = new[] { "item.eanna_ember" },
+                unlockedContext = "O jogador trouxe brasas do Eanna e reacendeu o fogo do Templo Branco.",
+                objectiveText = "Leve brasas vivas do Eanna até o Templo Branco — e não corra, ou elas apagam.",
+                hintVague = "O único fogo que restou na cidade queima no pátio do Eanna.",
+                hintDirect = "Desça o terraço, encha o pote no braseiro do Eanna e volte andando."
+            }
         };
 
         [MenuItem("Atlas/Mesopotamia/Setup Items")]
@@ -84,20 +119,34 @@ namespace Atlas.EditorTools.Mesopotamia
             ordered.AddRange(Items.Select(i => byId[i.id]));
             level.keyItems = ordered.ToArray();
 
-            // 2. Cada missão concede no contato e devolve na conclusão.
-            int wired = 0;
-            foreach (var (contact, complete, item) in Missions)
+            // 2. Nós novos, antes de ligar qualquer coisa neles.
+            int added = 0;
+            foreach (var node in NewNodes)
             {
-                if (Grant(level, contact, item)) wired++;
-                if (Revoke(level, complete, item)) wired++;
+                if (level.FindNode(node.id) != null) continue;
+                var nodes = new List<QuestNodeDefinition>(level.nodes);
+                // Logo depois do contato da sua linha, para a árvore continuar legível.
+                int at = nodes.FindIndex(n => n.id == node.requiredNodes[0]);
+                nodes.Insert(at >= 0 ? at + 1 : nodes.Count, node);
+                level.nodes = nodes.ToArray();
+                added++;
             }
+            // A decisão do Sacerdote passa a exigir o templo aceso.
+            Require(level, "line_c.complete", "line_c.lit");
 
-            // 3. Limpa dos nós qualquer concessão de item aposentado.
+            // 3. Ferramentas no contato, devolução na conclusão.
+            int wired = 0;
+            foreach (var (node, item) in Tools) if (Grant(level, node, item)) wired++;
+            foreach (var (node, item) in Revokes) if (Revoke(level, node, item)) wired++;
+            // A brasa não vem mais do contato: ela é tirada do braseiro do Eanna.
+            if (Ungrant(level, "line_c.contact", "item.eanna_ember")) wired++;
+
+            // 4. Limpa dos nós qualquer concessão de item aposentado.
             int purged = level.nodes.Sum(n => Purge(n));
 
-            // 4. Os POIs de quest fechavam a linha sem passar pela decisão. Viram narração pura.
+            // 5. Os POIs de quest fechavam a linha sem passar pela decisão. Viram narração pura.
             int unhooked = 0;
-            foreach (var (_, complete, _) in Missions)
+            foreach (var (complete, _) in Revokes)
             {
                 var node = level.FindNode(complete);
                 if (node == null || string.IsNullOrEmpty(node.triggerPoiId)) continue;
@@ -108,7 +157,7 @@ namespace Atlas.EditorTools.Mesopotamia
             EditorUtility.SetDirty(level);
             AssetDatabase.SaveAssets();
             Debug.Log($"[Itens] {level.keyItems.Length} itens ({Items.Length} de missão), " +
-                      $"{wired} ligações, {purged} concessões aposentadas removidas, " +
+                      $"{added} nós novos, {wired} ligações, {purged} concessões aposentadas removidas, " +
                       $"{unhooked} POIs de conclusão desligados.");
         }
 
@@ -132,6 +181,26 @@ namespace Atlas.EditorTools.Mesopotamia
             removes.Add(itemId);
             node.removesItems = removes.ToArray();
             return true;
+        }
+
+        private static bool Ungrant(LevelDefinition level, string nodeId, string itemId)
+        {
+            var node = level.FindNode(nodeId);
+            if (node?.grantsItems == null) return false;
+            var kept = node.grantsItems.Where(id => id != itemId).ToArray();
+            if (kept.Length == node.grantsItems.Length) return false;
+            node.grantsItems = kept;
+            return true;
+        }
+
+        private static void Require(LevelDefinition level, string nodeId, string requiredId)
+        {
+            var node = level.FindNode(nodeId);
+            if (node == null) return;
+            var required = new List<string>(node.requiredNodes ?? Array.Empty<string>());
+            if (required.Contains(requiredId)) return;
+            required.Add(requiredId);
+            node.requiredNodes = required.ToArray();
         }
 
         private static int Purge(QuestNodeDefinition node)
