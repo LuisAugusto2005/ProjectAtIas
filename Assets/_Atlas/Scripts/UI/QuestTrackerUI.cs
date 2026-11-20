@@ -29,7 +29,15 @@ namespace Atlas.UI
             session.State.NodeReached += OnNodeReached;
             session.State.FlagChanged += OnFlagChanged;
             session.State.TrackedQuestChanged += OnTrackedQuestChanged;
+            BattleStatus.Changed += OnBattleChanged;
+            OnBattleChanged(BattleStatus.InBattle);
             Refresh();
+        }
+
+        // The boss fight has its own HUD; the tracker steps aside meanwhile.
+        private void OnBattleChanged(bool inBattle)
+        {
+            if (canvas != null) canvas.enabled = !inBattle;
         }
 
         private void OnDestroy()
@@ -38,6 +46,7 @@ namespace Atlas.UI
             session.State.NodeReached -= OnNodeReached;
             session.State.FlagChanged -= OnFlagChanged;
             session.State.TrackedQuestChanged -= OnTrackedQuestChanged;
+            BattleStatus.Changed -= OnBattleChanged;
         }
 
         private void OnNodeReached(string nodeId) => Refresh();

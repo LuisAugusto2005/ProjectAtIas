@@ -69,6 +69,12 @@ namespace Atlas.Exploration
         public Animator Animator => animator;
         public float Lean { get; private set; }
 
+        /// <summary>
+        /// Ground speed (m/s) set by a script that moves the character itself (the boss fight's run to the boss).
+        /// Negative = read the speed from PlayerController / CharacterController as usual.
+        /// </summary>
+        public float ScriptedSpeed { get; set; } = -1f;
+
         private PlayerController player;
         private CharacterController body;
         private Animator placeholder;
@@ -204,6 +210,7 @@ namespace Atlas.Exploration
         /// <summary>Horizontal speed the player actually moved at (walls and slopes included).</summary>
         private float GroundSpeed()
         {
+            if (ScriptedSpeed >= 0f) return ScriptedSpeed;
             if (body != null && body.enabled)
             {
                 Vector3 v = body.velocity;

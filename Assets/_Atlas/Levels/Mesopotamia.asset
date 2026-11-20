@@ -208,7 +208,7 @@ MonoBehaviour:
     setsFlags: []
     grantsItems: []
     triggerPoiId: ""
-    unlockedContext: "No duelo, Gilgamesh tem uma barra de Medo. Lembrar usa um fragmento, Perguntar responde uma pergunta sobre o que foi visto, e Item usa tâmaras, tijolos ou o selo cilíndrico."
+    unlockedContext: "O jogador venceu o duelo de memória contra Gilgamesh. No duelo, o Medo do rei caía pouco com ataques e muito com os fragmentos (Lembrar); entre as fases, Gilgamesh fazia perguntas sobre Uruk, e cada resposta certa era um golpe forte."
     hintVague: ""
     hintDirect: ""
     objectiveText: "Vença o duelo de memória contra Gilgamesh na arena."

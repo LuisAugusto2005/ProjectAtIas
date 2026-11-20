@@ -16364,6 +16364,16 @@ MonoBehaviour:
     bone: 8
     position: {x: 0.02, y: 1.12, z: -0.19}
     rotation: {x: 0, y: 0, z: 142}
+  wristUpperArm: {x: -0.05, y: -0.3, z: 1}
+  wristForeArm: {x: 1, y: 0.08, z: 0.3}
+  pauseCameraOffset: {x: 0, y: 0.1, z: 0.14}
+  hideInFirstPerson:
+  - Helmet
+  - Crown
+  - Headwear
+  - Tape
+  - Hat
+  - Mask
 --- !u!1001 &67842440
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36097,7 +36107,19 @@ MonoBehaviour:
   onlyOnce: 1
   onFightStarted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1774394581}
+        m_TargetAssemblyTypeName: Atlas.Battle.BattleController, Atlas.Battle
+        m_MethodName: Begin
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onArenaCleared:
     m_PersistentCalls:
       m_Calls: []
@@ -36302,6 +36324,79 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 188688021}
   m_Mesh: {fileID: 4300000, guid: 2d3cde73e285aff4d865bca93beb1ba6, type: 2}
+--- !u!1001 &194146888
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098044759}
+    m_Modifications:
+    - target: {fileID: 684316726567894316, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_Name
+      value: Gilgamesh (Placeholder)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 37.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+--- !u!4 &194146889 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8696079805248401608, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+  m_PrefabInstance: {fileID: 194146888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &194146890 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2502629997767470943, guid: dac15628a6986394eaccffc6c224f8bc, type: 3}
+  m_PrefabInstance: {fileID: 194146888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 379e4ea7a8e3542448776332ce14bb00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Battle::Atlas.Battle.BossPuppet
 --- !u!1 &195385258
 GameObject:
   m_ObjectHideFlags: 0
@@ -207864,6 +207959,8 @@ Transform:
   - {fileID: 1489032571}
   - {fileID: 2036530600}
   - {fileID: 185898377}
+  - {fileID: 1774394580}
+  - {fileID: 194146889}
   m_Father: {fileID: 843628968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1100161204
@@ -310294,6 +310391,110 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1772279937}
   m_Mesh: {fileID: 4300000, guid: 6a6d639891872b944945f5b983d0264a, type: 2}
+--- !u!1 &1774394579
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1774394580}
+  - component: {fileID: 1774394581}
+  m_Layer: 0
+  m_Name: "Duelo de Mem\xF3ria"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1774394580
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1774394579}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 5, z: 26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1098044759}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1774394581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1774394579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9200bab6cb9470e4dad43ec4400a55be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Battle::Atlas.Battle.BattleController
+  definition: {fileID: 11400000, guid: 66aab98bc13c4ce438eb4da65a778441, type: 2}
+  boss: {fileID: 194146890}
+  bossPoint: {fileID: 1489032571}
+  respawnPoint: {fileID: 2036530600}
+  duelDistance: 9
+  titleFont: {fileID: 11400000, guid: 2771527f2ff3ea04bb58aa0ced84c3ac, type: 2}
+  bodyFont: {fileID: 11400000, guid: 15716d9113dc47448a1ed8a47ce5ec61, type: 2}
+  battleNode: battle
+  ignoreQuestRequirements: 1
+  startOnPlay: 0
+  grantTestRewards: 1
+  testStartKey: 102
+  onUnlocked:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 185898378}
+        m_TargetAssemblyTypeName: BossArena, Assembly-CSharp
+        m_MethodName: Arm
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onBattleStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onVictory:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 185898378}
+        m_TargetAssemblyTypeName: BossArena, Assembly-CSharp
+        m_MethodName: Clear
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onDefeat:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 185898378}
+        m_TargetAssemblyTypeName: BossArena, Assembly-CSharp
+        m_MethodName: ResetArena
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1774885765
 GameObject:
   m_ObjectHideFlags: 0
@@ -377617,6 +377818,18 @@ PrefabInstance:
     - target: {fileID: 2979538243226958672, guid: 955a85e61e8997c42a49bc967882b790, type: 3}
       propertyPath: m_Name
       value: Navig
+      objectReference: {fileID: 0}
+    - target: {fileID: 3034802005798798635, guid: 955a85e61e8997c42a49bc967882b790, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3034802005798798635, guid: 955a85e61e8997c42a49bc967882b790, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3034802005798798635, guid: 955a85e61e8997c42a49bc967882b790, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5053860900657330521, guid: 955a85e61e8997c42a49bc967882b790, type: 3}
       propertyPath: target

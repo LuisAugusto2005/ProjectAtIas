@@ -1,0 +1,13 @@
+{
+  "name": "Atlas.Battle",
+  "rootNamespace": "Atlas.Battle",
+  "references": [
+    "Atlas.Core",
+    "Atlas.Exploration",
+    "Atlas.UI",
+    "Atlas.Navigator",
+    "Unity.InputSystem",
+    "Unity.ugui",
+    "Unity.TextMeshPro"
+  ]
+}

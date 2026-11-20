@@ -1,0 +1,406 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e99006bf483c5f4db2516a3994de557, type: 3}
+  m_Name: MesopotamiaBattle
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.BattleDefinition
+  bossName: Gilgamesh
+  bossTitle: Rei de Uruk
+  bossBarLabel: Medo
+  bossMax: 240
+  playerBarLabel: "Determina\xE7\xE3o"
+  playerMax: 100
+  attackName: Atacar
+  attackDescription: "Um golpe direto. Est\xE1 sempre \xE0 m\xE3o, mas o Medo do
+    rei quase n\xE3o cede \xE0 for\xE7a."
+  attackMin: 14
+  attackMax: 18
+  memoryCommandName: Lembrar
+  memoryCommandDescription: "Use um fragmento da t\xE1bua de l\xE1pis-laz\xFAli.
+    Cada fragmento \xE9 lembrado uma vez por duelo e abala muito o rei."
+  itemCommandName: Itens
+  itemCommandDescription: Use o que os moradores de Uruk te deram. Cada item serve
+    uma vez.
+  correctAnswerDamage: 30
+  correctAnswerHeal: 10
+  finalQuestion: 1
+  wrongFinalRecovery: 0.15
+  finalQuestionLine: "Uma \xFAltima pergunta. Se voc\xEA lembrar, eu deixo Uruk voltar
+    a viver."
+  correctLine: "Voc\xEA... lembra. Como pode uma lembran\xE7a doer mais que uma l\xE2mina?"
+  wrongLine: "Viu? At\xE9 voc\xEA esquece. S\xF3 eu posso guardar Uruk, parada para
+    sempre."
+  introLine: "Voc\xEA juntou os peda\xE7os da t\xE1bua. Mas Uruk vai ficar como est\xE1:
+    nada muda, nada morre. Nem eu."
+  victoryLine: "Minha cidade... \xE9 ela que lembra de mim. As muralhas, as t\xE1buas,
+    as pessoas."
+  navigatorVictoryLine: "Conseguimos! Ele entendeu: o que fica para sempre \xE9 a
+    hist\xF3ria escrita e a cidade que a guarda."
+  defeatLine: "Viu? Tudo para. Tudo fica como est\xE1."
+  navigatorDefeatLine: "Respira. O que voc\xEA aprendeu em Uruk \xE9 a sua melhor
+    arma. Vamos tentar de novo."
+  phases:
+  - name: A muralha
+    startsAt: 1
+    questionCount: 0
+    quizLine: 
+    openingLine: 
+    auraColor: {r: 1, g: 0.76, b: 0.38, a: 1}
+    moves:
+    - name: Muralha eterna
+      line: "Minhas muralhas nunca v\xE3o cair!"
+      minDamage: 7
+      maxDamage: 11
+      guardPercent: 50
+      visual: 1
+      weight: 1
+    - name: Golpe do rei
+      line: 
+      minDamage: 9
+      maxDamage: 13
+      guardPercent: 0
+      visual: 0
+      weight: 1
+  - name: O lamento
+    startsAt: 0.66
+    questionCount: 2
+    quizLine: "Voc\xEA diz que conhece a minha cidade? Ent\xE3o responda, viajante."
+    openingLine: "Enkidu, meu amigo, tamb\xE9m se foi. Por isso nada pode mudar!"
+    auraColor: {r: 0.35, g: 0.5, b: 1, a: 1}
+    moves:
+    - name: Lamento por Enkidu
+      line: "Enkidu... at\xE9 ele se foi."
+      minDamage: 10
+      maxDamage: 14
+      guardPercent: 0
+      visual: 2
+      weight: 1.4
+    - name: Muralha eterna
+      line: "Minhas muralhas nunca v\xE3o cair!"
+      minDamage: 7
+      maxDamage: 11
+      guardPercent: 50
+      visual: 1
+      weight: 1
+  - name: "O dil\xFAvio"
+    startsAt: 0.33
+    questionCount: 2
+    quizLine: "Ainda de p\xE9? Vamos ver o quanto voc\xEA lembra de Uruk."
+    openingLine: "Utnapishtim sobreviveu ao dil\xFAvio. Eu tamb\xE9m vou escapar
+      da morte!"
+    auraColor: {r: 0.3, g: 0.85, b: 1, a: 1}
+    moves:
+    - name: "Busca pelo dil\xFAvio"
+      line: "Vou achar o caminho do sobrevivente do dil\xFAvio!"
+      minDamage: 12
+      maxDamage: 16
+      guardPercent: 0
+      visual: 3
+      weight: 1.5
+    - name: Lamento por Enkidu
+      line: "Enkidu... at\xE9 ele se foi."
+      minDamage: 10
+      maxDamage: 14
+      guardPercent: 0
+      visual: 2
+      weight: 1.4
+  memories:
+  - itemId: fragment_a
+    displayName: Fragmento da escrita
+    description: "A escrita nasceu na Mesopot\xE2mia para registrar contas. Lembrar
+      dela abala o rei."
+    power: 45
+    flag: memoria_fiel
+    bonusIfFlagTrue: 1
+    bonusAmount: 15
+    bonusLine: "Voc\xEA copiou a verdade na t\xE1bua, e a verdade pesa mais!"
+    powerIfFlagFalse: 20
+    counterDamageIfFlagFalse: 10
+    counterLine: "Voc\xEA mesmo escreveu o que eu mandei: que eu nunca vou morrer!"
+  - itemId: fragment_b
+    displayName: Fragmento da cevada
+    description: "Os canais levavam a \xE1gua do rio at\xE9 a cevada, o principal
+      cereal. Sem ela, nada de p\xE3o nem cerveja."
+    power: 40
+    flag: partilha
+    bonusIfFlagTrue: 3
+    bonusAmount: 20
+    bonusLine: "Voc\xEA dividiu a \xE1gua, e a aldeia de junco veio ajudar!"
+    powerIfFlagFalse: 40
+    counterDamageIfFlagFalse: 0
+    counterLine: 
+  - itemId: fragment_c
+    displayName: "Fragmento do c\xE9u"
+    description: "Anu, Inanna e os mitos que t\xEAm mais de uma vers\xE3o."
+    power: 40
+    flag: ouviu_os_dois
+    bonusIfFlagTrue: 2
+    bonusAmount: 25
+    bonusLine: "Voc\xEA ouviu os dois lados: Sacerdote e Sacerdotisa renovam sua
+      determina\xE7\xE3o!"
+    powerIfFlagFalse: 40
+    counterDamageIfFlagFalse: 0
+    counterLine: 
+  items:
+  - itemId: item.dates
+    displayName: "T\xE2maras"
+    description: "Doces e nutritivas. Recuperam 30 de Determina\xE7\xE3o."
+    effect: 0
+    amount: 30
+  - itemId: item.brick
+    displayName: Tijolo de barro
+    description: "Um tijolo seco ao sol vira escudo: bloqueia o pr\xF3ximo golpe
+      do rei."
+    effect: 1
+    amount: 0
+  - itemId: item.cylinder_seal
+    displayName: "Selo cil\xEDndrico"
+    description: "Fortalece o pr\xF3ximo Lembrar em 20."
+    effect: 2
+    amount: 20
+  questions:
+  - question: "Na Epopeia de Gilgamesh, a quem s\xE3o atribu\xEDdas as muralhas de
+      Uruk?"
+    answers:
+    - Ao rei Gilgamesh
+    - Ao deus Anu
+    - Ao rei Ur-Nammu
+    - Aos mercadores do porto
+    correctIndex: 0
+    explanation: "Na Epopeia de Gilgamesh, um dos textos liter\xE1rios mais antigos
+      que se conhece, as muralhas de Uruk s\xE3o atribu\xEDdas ao rei Gilgamesh."
+    poiId: uruk_walls
+  - question: Qual era, aproximadamente, o comprimento da muralha de Uruk?
+    answers:
+    - "Cerca de 9 quil\xF4metros"
+    - "Cerca de 1 quil\xF4metro"
+    - "Cerca de 50 quil\xF4metros"
+    - Cerca de 200 metros
+    correctIndex: 0
+    explanation: "A muralha da cidade tinha cerca de 9 quil\xF4metros de comprimento."
+    poiId: uruk_walls
+  - question: De que era feita a maioria das casas?
+    answers:
+    - Tijolos de barro secos ao sol
+    - Blocos de pedra
+    - Troncos de madeira
+    - Placas de metal
+    correctIndex: 0
+    explanation: "A maioria das casas era feita de tijolos de barro secos ao sol,
+      um material barato e f\xE1cil de produzir."
+    poiId: mesopotamia_houses
+  - question: O que os escribas pressionavam na argila mole para escrever?
+    answers:
+    - Um junco cortado
+    - Uma pena com tinta
+    - Um pincel de pelos
+    - Um cinzel de ferro
+    correctIndex: 0
+    explanation: Os escribas pressionavam um junco cortado em placas de argila mole,
+      formando marcas em forma de cunha.
+    poiId: mesopotamia_writing
+  - question: "No come\xE7o, para que servia principalmente a escrita cuneiforme?"
+    answers:
+    - Registrar contas, como entregas de cevada
+    - Escrever poemas de amor
+    - Desenhar mapas
+    - Mandar cartas a outros reis
+    correctIndex: 0
+    explanation: "No come\xE7o, a escrita servia principalmente para registrar contas,
+      como entregas de cevada e animais."
+    poiId: mesopotamia_writing
+  - question: O nome cuneiforme vem do latim cuneus. O que essa palavra significa?
+    answers:
+    - Cunha
+    - Argila
+    - Escriba
+    - Rio
+    correctIndex: 0
+    explanation: 'O nome cuneiforme vem do latim cuneus, que significa cunha: o formato
+      das marcas na argila.'
+    poiId: mesopotamia_writing
+  - question: "Os n\xFAmeros antigos da Mesopot\xE2mia usavam qual base?"
+    answers:
+    - Base 60
+    - Base 10
+    - Base 2
+    - Base 100
+    correctIndex: 0
+    explanation: "Os n\xFAmeros antigos usavam base 60 (sexagesimal), n\xE3o base
+      10."
+    poiId: mesopotamia_writing_quest
+  - question: "Onde a base 60 da Mesopot\xE2mia ainda aparece hoje?"
+    answers:
+    - Nos 60 minutos de uma hora
+    - "Nos 10 dedos das m\xE3os"
+    - Nos 7 dias da semana
+    - Nos 100 centavos de um real
+    correctIndex: 0
+    explanation: "A base 60 ainda aparece nos 60 minutos de uma hora e nos 360 graus
+      de um c\xEDrculo."
+    poiId: mesopotamia_writing_quest
+  - question: "Por que a cevada era o principal cereal no sul da Mesopot\xE2mia?"
+    answers:
+    - Tolera o solo salgado melhor que o trigo
+    - "Cresce sem nenhuma \xE1gua"
+    - "S\xF3 crescia no inverno"
+    - Vinha pronta de outras terras
+    correctIndex: 0
+    explanation: "A cevada tolera o solo salgado melhor do que o trigo. Com ela se
+      fazia p\xE3o e cerveja."
+    poiId: mesopotamia_irrigation
+  - question: Para que servia o shaduf?
+    answers:
+    - "Erguer \xE1gua com balde e contrapeso"
+    - Moer a cevada
+    - Medir o tempo
+    - Pescar no rio
+    correctIndex: 0
+    explanation: "O shaduf, uma vara com um balde numa ponta e um contrapeso na outra,
+      ajudava a erguer a \xE1gua."
+    poiId: mesopotamia_irrigation
+  - question: "O nome Mesopot\xE2mia vem do grego. O que ele significa?"
+    answers:
+    - Terra entre rios
+    - Terra do sol
+    - Cidade das muralhas
+    - Mar de areia
+    correctIndex: 0
+    explanation: "Mesopot\xE2mia significa terra entre rios: ela ficava entre o Tigre
+      e o Eufrates."
+    poiId: mesopotamia_euphrates
+  - question: "Entre quais dois rios ficava a Mesopot\xE2mia?"
+    answers:
+    - Tigre e Eufrates
+    - "Nilo e Jord\xE3o"
+    - Indo e Ganges
+    - Amazonas e Negro
+    correctIndex: 0
+    explanation: "A Mesopot\xE2mia ficava entre dois grandes rios: o Tigre e o Eufrates."
+    poiId: mesopotamia_euphrates
+  - question: "Por que as ru\xEDnas de Uruk hoje ficam no deserto, longe do rio?"
+    answers:
+    - "O curso do Eufrates mudou com os s\xE9culos"
+    - "A cidade foi levada para l\xE1"
+    - O mar secou
+    - Os moradores desviaram o rio
+    correctIndex: 0
+    explanation: "O curso do Eufrates mudou ao longo dos s\xE9culos. O lugar \xE9
+      conhecido hoje como Warka, no sul do Iraque."
+    poiId: uruk_harbor
+  - question: "De onde vinha o l\xE1pis-laz\xFAli, a pedra azul t\xE3o valorizada?"
+    answers:
+    - "Das montanhas do atual Afeganist\xE3o"
+    - Do fundo do Eufrates
+    - Das olarias de Uruk
+    - "Das ilhas da Gr\xE9cia"
+    correctIndex: 0
+    explanation: "O l\xE1pis-laz\xFAli vinha das montanhas do atual Afeganist\xE3o,
+      trocado por cereais e tecidos."
+    poiId: mesopotamia_market
+  - question: "Nos neg\xF3cios maiores, como se pagava?"
+    answers:
+    - "Com prata pesada numa balan\xE7a"
+    - Com moedas de ouro
+    - Com notas de papel
+    - Com conchas do mar
+    correctIndex: 0
+    explanation: "A prata era pesada numa balan\xE7a; o siclo era uma medida de peso,
+      n\xE3o uma moeda. Moedas s\xF3 surgiram muitos s\xE9culos depois."
+    poiId: mesopotamia_market
+  - question: Por que o Templo Branco brilhava ao sol e podia ser visto de longe?
+    answers:
+    - As paredes eram cobertas de gesso branco
+    - Era feito de ouro
+    - Tinha fogueiras acesas o dia todo
+    - Era coberto de espelhos
+    correctIndex: 0
+    explanation: Suas paredes eram cobertas de gesso branco, por isso ele brilhava
+      ao sol.
+    poiId: uruk_white_temple
+  - question: A qual deus era dedicado o Templo Branco?
+    answers:
+    - "Anu, o deus do c\xE9u"
+    - Nanna, o deus da lua
+    - Utnapishtim
+    - Enkidu
+    correctIndex: 0
+    explanation: "O Templo Branco ficava no alto do zigurate de Anu, o deus do c\xE9u."
+    poiId: uruk_white_temple
+  - question: O que significa o nome Eanna?
+    answers:
+    - "Casa do c\xE9u"
+    - "Casa das t\xE1buas"
+    - Porta do rio
+    - Muralha eterna
+    correctIndex: 0
+    explanation: "Eanna significa casa do c\xE9u. Era o grande santu\xE1rio da deusa
+      Inanna."
+    poiId: uruk_eanna
+  - question: Como eram decoradas algumas paredes do Eanna?
+    answers:
+    - Com mosaicos de cones de argila
+    - "Com pinturas a \xF3leo"
+    - Com azulejos de vidro
+    - Com placas de bronze
+    correctIndex: 0
+    explanation: Algumas paredes tinham mosaicos de cones de argila, com as pontas
+      pintadas de vermelho, preto e branco.
+    poiId: uruk_eanna
+  - question: "Por que Uruk j\xE1 foi comparada a uma Veneza no deserto?"
+    answers:
+    - Era cortada por canais
+    - "Tinha g\xF4ndolas de madeira"
+    - Ficava numa ilha
+    - Era cercada pelo mar
+    correctIndex: 0
+    explanation: "Uruk era cortada por canais que traziam a \xE1gua do Eufrates para
+      dentro da cidade."
+    poiId: uruk_canals
+  - question: "Com que material eram feitas as casas dos p\xE2ntanos, como o mudhif?"
+    answers:
+    - Feixes de junco
+    - Tijolos cozidos
+    - Blocos de pedra
+    - Madeira de cedro
+    correctIndex: 0
+    explanation: Feixes de junco eram amarrados e curvados em arcos, formando um
+      teto arredondado.
+    poiId: mesopotamia_reed_house
+  - question: Os zigurates eram tumbas de reis?
+    answers:
+    - "N\xE3o, faziam parte do complexo do templo"
+    - Sim, cada rei tinha o seu
+    - "Sim, s\xF3 para sacerdotes"
+    - "N\xE3o, eram fortalezas"
+    correctIndex: 0
+    explanation: "N\xE3o: zigurates n\xE3o eram tumbas, faziam parte do complexo
+      do templo. No topo ficava um templo."
+    poiId: uruk_ziggurat
+  - question: "Por que as t\xE2maras eram t\xE3o importantes?"
+    answers:
+    - "Eram doces, nutritivas e f\xE1ceis de guardar"
+    - Eram usadas como dinheiro
+    - Serviam para fazer tijolos
+    - "S\xF3 os reis podiam comer"
+    correctIndex: 0
+    explanation: "As t\xE2maras eram um alimento doce e nutritivo, f\xE1cil de guardar."
+    poiId: mesopotamia_date_palms
+  - question: "Na Epopeia, quem envia o Touro do C\xE9u contra Gilgamesh?"
+    answers:
+    - Anu, a pedido de Inanna
+    - Enkidu
+    - Utnapishtim
+    - O Escriba
+    correctIndex: 0
+    explanation: "Na Epopeia de Gilgamesh, Anu envia o Touro do C\xE9u contra Gilgamesh
+      a pedido de Inanna."
+    poiId: mesopotamia_sky_quest

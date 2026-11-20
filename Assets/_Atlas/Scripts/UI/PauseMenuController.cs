@@ -91,7 +91,8 @@ namespace Atlas.UI
                 return;
             }
             // An open NPC dialogue owns Esc: PlayerDialogueInteractor closes it this frame.
-            if ((esc || start) && (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
+            // shortcut: the boss fight owns Esc too (it means "back" in its menus); no pause during a fight yet.
+            if ((esc || start) && !BattleStatus.InBattle && (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
         }
 
         public void Open()

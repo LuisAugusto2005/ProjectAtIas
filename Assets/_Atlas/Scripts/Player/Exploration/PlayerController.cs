@@ -63,6 +63,12 @@ public class PlayerController : MonoBehaviour
 
     public bool IsDialogueActive { get; private set; }
 
+    /// <summary>
+    /// Another script moves the character (the boss fight): input, gravity and movement stop, and the Animator's
+    /// Speed is left alone. Unlike disabling the component, the intro's EndIntro event cannot turn it back on.
+    /// </summary>
+    public bool ScriptedControl { get; set; }
+
     public void SetDialogueActive(bool active)
     {
         IsDialogueActive = active;
@@ -108,6 +114,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (ScriptedControl) return;
         ReadInput();
         UpdateCurrentSpeed();
         UpdateVerticalVelocity();

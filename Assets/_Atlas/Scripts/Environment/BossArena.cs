@@ -55,6 +55,9 @@ public class BossArena : MonoBehaviour
         set => armed = value;
     }
 
+    /// <summary>Liga a arena (o duelo está liberado). BattleController.onUnlocked chama isto.</summary>
+    public void Arm() => armed = true;
+
     private void OnTriggerEnter(Collider other)
     {
         if (!armed || FightActive || (onlyOnce && Cleared)) return;
