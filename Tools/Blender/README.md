@@ -25,6 +25,7 @@ Then, with Unity closed: `Unity.exe -batchmode -projectPath . -executeMethod Atl
 | `build_player_outfits.py` | `Greek/Body/Greece.fbx` -> `Greek/Body/PlayerGreek.fbx`; `Meso/Meso.glb` (no rig) -> `Meso/Body/PlayerMeso.fbx` + textures; `Japanese/Japan.glb` (rigged on the same skeleton) -> `Japanese/Body/PlayerJapan.fbx` + textures. `--only <Name>` writes just that outfit. |
 | `player_pose.py` | Roll-independent pose solver (world-space joint rotations, two-bone leg IK). |
 | `build_player_animations.py` | Procedural Idle / Walk / Run / Sprint on the shared rig -> `Animations/PlayerLocomotion.fbx`. |
+| `build_boss_placeholder.py` | `Models/Bosses/Mesopotamia/Placeholder/GilgameshFate.glb` (rigged, T-pose) -> `GilgameshPlaceholder.fbx` + `Textures/`: arms lowered, pose baked, one static mesh, 1.8 m facing Unity +Z. Then **Atlas > Battle > Rebuild Boss Placeholder Prefab**. Delete it with the placeholder. |
 | `preview_render.py` | Contact sheets (side / front / three-quarter, checker floor, character moving at clip speed). |
 
 ## What the outfit build fixes

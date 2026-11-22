@@ -173,12 +173,15 @@ namespace Atlas.EditorTools.Japan
             "O mapa junta, de forma simplificada, lugares que na realidade ficavam longe uns dos outros: uma cidade-castelo, um santuário xintoísta, um templo budista, uma casa de chá, " +
             "uma vila de arrozais, uma vila de pescadores e, ao longe, o Monte Fuji.\n" +
             "Objetivo atual: explorar a região, conhecer seus lugares e conversar com as pessoas para aprender sobre a cultura do Japão feudal.\n" +
-            "Mapa: o jogador chega numa plataforma de pedra num cruzamento de estradas, entre cerejeiras floridas, com uma pequena estátua de Jizō. " +
-            "Ao norte fica a cidade-castelo: a rua principal com as casas de mercadores, o mercado, a forja de espadas e, no alto da colina cercada por um fosso, o castelo de paredes brancas " +
-            "(a subida é pela escadaria do lado leste). A noroeste, do outro lado do rio, um caminho de torii vermelhos sobe a colina até o santuário Inari, que tem um palco de Nô; de lá se vê o Monte Fuji. " +
-            "A oeste, atravessando a ponte vermelha, fica o templo budista com o pagode de cinco andares e o jardim zen. A sudoeste ficam a casa de chá, com seu lago e sua ponte, e o bambuzal. " +
-            "Ao sul ficam os arrozais e a vila dos agricultores. A leste, a estrada leva à vila de pescadores, no mar.\n" +
-            "No mar, a sudeste, uma longa ponte passa por um grande torii dentro da água e chega a uma ilha rochosa coberta de nuvens de tempestade: a ilha de Susanoo, " +
+            "Mapa: um vale cercado de montanhas a oeste, ao norte e a leste, que se abre para o mar ao sul. O jogador chega numa plataforma de pedra num cruzamento de estradas, " +
+            "entre cerejeiras floridas, com uma pequena estátua de Jizō. Ao longo das estradas há lanternas de pedra, estátuas de Jizō e pequenos santuários. " +
+            "Ao norte fica a cidade-castelo: a rua principal com as casas de mercadores, o mercado, a torre de vigia de incêndio, a forja de espadas e, no alto da colina cercada por um fosso, " +
+            "o castelo de paredes brancas (a subida é pela escadaria do lado leste). A nordeste, saindo da cidade, um caminho de torii vermelhos sobe a colina até o santuário Inari, " +
+            "que tem um palco de Nô; do mirante do santuário se vê o Monte Fuji, ao longe, a noroeste. " +
+            "A noroeste, do outro lado do rio, fica o templo budista com o pagode de cinco andares e o jardim zen; chega-se lá pela ponte vermelha ou pela ponte de madeira ao norte. " +
+            "A leste ficam a casa de chá, com seu lago e sua ponte, e depois dela o bambuzal. " +
+            "A sudoeste, logo depois da ponte vermelha, ficam os arrozais e a vila dos agricultores. A sudeste, a estrada leva à vila de pescadores, no fundo de uma baía.\n" +
+            "Ao sul, uma península fecha a baía; perto da ponta dela, uma longa ponte passa por um grande torii dentro do mar e chega a uma ilha rochosa coberta de nuvens de tempestade: a ilha de Susanoo, " +
             "com uma escadaria em zigue-zague até um palco de pedra no topo.";
 
         public static QuestNodeDefinition[] Nodes() => new[]
@@ -200,37 +203,37 @@ namespace Atlas.EditorTools.Japan
                 "Procure a forja de espadas no lado leste da rua principal e converse com o ferreiro."),
             Node("explore.shrine", "Santuário Inari", new[] { "start" }, "japan_inari_shrine",
                 "O jogador subiu o caminho de torii até o santuário Inari. A miko fala da purificação, das raposas de Inari e do mito de Susanoo e Amaterasu.",
-                "Atravesse o rio a noroeste e suba o caminho de torii vermelhos até o santuário Inari."),
+                "Saindo da cidade-castelo, siga a estrada para o nordeste e suba o caminho de torii vermelhos até o santuário Inari."),
             Node("explore.noh", "Palco de Nô", new[] { "explore.shrine" }, "japan_noh",
                 "O jogador viu o palco de Nô do santuário. O ator fala de Kan'ami, Zeami e das máscaras.",
                 "No santuário Inari, procure o palco de Nô e converse com o ator."),
             Node("explore.fuji", "Monte Fuji", new[] { "start" }, "japan_fuji",
                 "O jogador olhou o Monte Fuji do mirante do santuário.",
-                "Vá até o mirante na beirada norte do santuário Inari para ver o Monte Fuji."),
+                "Vá até o mirante na beirada noroeste do santuário Inari para ver o Monte Fuji."),
             Node("explore.temple", "Templo Budista", new[] { "start" }, "japan_temple",
                 "O jogador visitou o templo budista, com o pagode de cinco andares e o grande sino. O monge fala da chegada do budismo e das 108 badaladas.",
-                "Atravesse a ponte vermelha a oeste e entre no templo budista."),
+                "Atravesse a ponte vermelha a oeste e siga a estrada para o norte até o templo budista."),
             Node("explore.zen_garden", "Jardim Zen", new[] { "explore.temple" }, "japan_zen_garden",
                 "O jogador viu o jardim seco (karesansui) do templo, com quinze pedras em cinco grupos.",
-                "No templo, procure o jardim de pedras e cascalho atrás do salão principal."),
+                "No templo, procure o jardim de pedras e cascalho ao lado do salão principal."),
             Node("explore.tea_house", "Casa de Chá", new[] { "start" }, "japan_tea_house",
                 "O jogador visitou a casa de chá e seu jardim. O mestre do chá fala do matcha, de Sen no Rikyū e da porta nijiriguchi.",
-                "Vá para o sudoeste até o jardim com lago e converse com o mestre do chá."),
+                "Siga a estrada para o leste até o jardim com lago e converse com o mestre do chá."),
             Node("explore.bamboo", "Bambuzal", new[] { "start" }, "japan_bamboo",
                 "O jogador caminhou pelo bambuzal.",
-                "Siga o caminho a oeste da casa de chá até o bambuzal."),
+                "Siga o caminho a leste da casa de chá até o bambuzal."),
             Node("explore.rice", "Arrozais", new[] { "start" }, "japan_rice",
                 "O jogador viu os arrozais alagados e aprendeu sobre o koku.",
-                "Siga a estrada para o sul até os arrozais."),
+                "Atravesse a ponte vermelha a oeste e siga a estrada para o sudoeste até os arrozais."),
             Node("explore.village", "Vila dos Agricultores", new[] { "start" }, "japan_village",
                 "O jogador visitou a vila dos agricultores. A agricultora fala dos campos alagados, do koku e do pequeno santuário de Inari.",
                 "Entre na vila no meio dos arrozais e converse com a agricultora."),
             Node("explore.harbor", "Vila de Pescadores", new[] { "start" }, "japan_harbor",
                 "O jogador chegou à vila de pescadores. O pescador fala do mar, do torii de Itsukushima e da ilha de Susanoo.",
-                "Siga a estrada para o leste até a vila de pescadores e converse com o pescador."),
+                "Siga a estrada para o sudeste até a vila de pescadores, no fundo da baía, e converse com o pescador."),
             Node("explore.sea_torii", "Torii do Mar", new[] { "start" }, "japan_sea_torii",
                 "O jogador atravessou a ponte e passou pelo grande torii dentro do mar.",
-                "Siga a praia para o sul a partir da vila de pescadores até a longa ponte que entra no mar."),
+                "Siga a estrada para o sul pela península até a longa ponte que entra no mar."),
             Node("explore.storm_island", "Ilha de Susanoo", new[] { "explore.sea_torii" }, "japan_storm_island",
                 "O jogador chegou à ilha de Susanoo, coberta de nuvens de tempestade, e viu a escadaria que sobe até o palco de pedra cercado por oito portões com tinas de saquê.",
                 "Atravesse a ponte até o fim e chegue à ilha das tempestades."),

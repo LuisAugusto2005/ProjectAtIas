@@ -19,16 +19,18 @@ MonoBehaviour:
     cidades que na realidade ficavam a cerca de 150 km uma da outra em linha reta:
     Atenas, ao norte, e Esparta, ao sul.\nObjetivo atual: explorar as duas cidades,
     conhecer seus lugares importantes e comparar como atenienses e espartanos viviam.\nMapa:
-    o jogador chega numa plataforma entre oliveirais, no cruzamento das estradas.
-    Ao norte fica Atenas, cercada por muralhas: a colina da Acr\xF3pole com o Partenon
-    (a subida \xE9 pela escadaria do lado oeste), o teatro na encosta sul da colina,
-    a Pnyx a oeste, a \xE1gora a noroeste e, a leste, as Longas Muralhas que levam
-    ao porto do Pireu, no mar. Ao sul fica Esparta, sem muralhas, formada por vilarejos
+    o jogador chega numa plataforma entre oliveirais, no cruzamento das estradas,
+    numa faixa estreita de terra entre o mar (um golfo, a oeste) e as montanhas (a
+    leste). Ao norte fica Atenas, cercada por muralhas: a colina rochosa da Acr\xF3pole
+    com o Partenon (a subida \xE9 pela escadaria do lado oeste), o teatro na encosta
+    sul da colina, a Pnyx a sudoeste da Acr\xF3pole e a \xE1gora a noroeste. Do port\xE3o
+    sudoeste de Atenas, as Longas Muralhas descem at\xE9 o porto do Pireu, no golfo,
+    a oeste do cruzamento. Ao sul fica Esparta, sem muralhas, formada por vilarejos
     no vale do rio Eurotas, com o campo de treino, o refeit\xF3rio comum, a pequena
-    acr\xF3pole a sudoeste e o santu\xE1rio de \xC1rtemis \xD3rtia perto do rio.
-    A oeste de Esparta ficam as montanhas.\nA oeste do cruzamento, uma estrada leva
-    a uma montanha com as ru\xEDnas de um templo no topo, alcan\xE7adas por uma escadaria
-    em zigue-zague."
+    acr\xF3pole a sudoeste e o santu\xE1rio de \xC1rtemis \xD3rtia a leste, na beira
+    do rio. A oeste de Esparta ficam as montanhas do Ta\xEDgeto.\nA leste do cruzamento,
+    uma estrada leva a um monte de topo plano com as ru\xEDnas de um templo, alcan\xE7adas
+    por uma escadaria em zigue-zague."
   nodes:
   - id: start
     title: "Chegada \xE0 Gr\xE9cia"
@@ -132,7 +134,7 @@ MonoBehaviour:
       se reunia.
     hintVague: 
     hintDirect: 
-    objectiveText: "Encontre a Pnyx, a colina da Assembleia, a oeste da Acr\xF3pole."
+    objectiveText: "Encontre a Pnyx, a colina da Assembleia, a sudoeste da Acr\xF3pole."
   - id: explore.piraeus
     title: Porto do Pireu
     lineId: main
@@ -145,8 +147,8 @@ MonoBehaviour:
       Pireu e viu as trirremes."
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga entre as Longas Muralhas, a leste de Atenas, at\xE9 o porto
-      do Pireu."
+    objectiveText: "Saia pelo port\xE3o sudoeste de Atenas e siga entre as Longas
+      Muralhas at\xE9 o porto do Pireu."
   - id: explore.agoge
     title: Campo de Treino
     lineId: main
@@ -185,8 +187,10 @@ MonoBehaviour:
       do rio Eurotas."
     hintVague: 
     hintDirect: 
-    objectiveText: "Visite o santu\xE1rio de \xC1rtemis \xD3rtia, perto do rio Eurotas."
+    objectiveText: "Visite o santu\xE1rio de \xC1rtemis \xD3rtia, a leste de Esparta,
+      na beira do rio Eurotas."
   keyItems: []
+  quests: []
   levelSelectScene: SampleScene
   quickQuestions:
   - "O que fa\xE7o agora?"

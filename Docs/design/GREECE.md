@@ -6,15 +6,17 @@ Versão visual: [artefato em modo escuro](https://claude.ai/artifact/NrLuNTiztvu
 
 ## 1. Mapa: zonas da cena
 
+Mapa refeito em 2026-11-22: uma faixa de terra em forma de ampulheta entre um golfo (oeste) e montanhas (leste), com o cruzamento na parte estreita. Área jogável de 500 x 560 m (antes 800 x 800).
+
 | Zona | Coordenadas | O que tem na cena | NPC com diálogo | POI (Navin) | Papel na árvore |
 |---|---|---|---|---|---|
-| Cruzamento | x 0 · z 0 | Plataforma entre oliveirais, estradas pra Atenas (norte), Esparta (sul) e a montanha (oeste) | — | Oliveirais (leste e oeste) | Início, portão de entrada e hub |
-| Atenas | x −10 · z 158 | Muralhas com portões sul e leste, Pnyx, ágora com stoa, tholos e barracas, teatro na encosta sul | Oleiro; cidadãos sem diálogo | Portão Sul, Pnyx, Ágora, Teatro de Dioniso | Linha A · Voto |
-| Acrópole de Atenas | x 0 · z 175 | Colina com escadaria monumental a oeste, Propileus, Partenon, Erecteion e estátua de Atena | — (precisa da Sacerdotisa de Atena) | Acrópole | Linha C · Deuses de todos |
-| Pireu | x 218 · z 115 | Porto no mar, Longas Muralhas até a cidade, trirremes | — (precisa do Marinheiro) | Porto do Pireu, Portão Leste | Linha C (decisão) |
-| Esparta | x 0 · z −62 a −250 | Quatro vilarejos sem muralha no vale do Eurotas, campo de treino, refeitório comum | Jovem Espartana; espartanos sem diálogo | Esparta, Campo de Treino | Linha B · Treino |
-| Santuários de Esparta | x 40 · z −202 e x −90 · z −250 | Santuário de Ártemis Órtia perto do rio; acrópole baixa com o templo de Atena Calcieco | — | Ártemis Órtia, Acrópole de Esparta | Linha C · Deuses de todos |
-| Montanha da arena | x −171 a −265 · z −30 | Escadaria em zigue-zague de 6 lances, plataforma de templo em ruínas, tambores de coluna caídos (desligada) | — | — | Portão final, antecâmara e duelo |
+| Cruzamento | x 0 · z 0 | Plataforma entre oliveirais, fonte, herma e marcos; estradas pra Atenas (norte), Esparta (sul), Pireu (oeste) e a arena (leste) | — | Oliveirais (oeste, leste e sul) | Início, portão de entrada e hub |
+| Atenas | x 5 · z 168 | Muralhas com portão sul e portão sudoeste (Longas Muralhas), bairros de casas com pátio, Pnyx, ágora com stoa, tholos, fonte, barracas e fornos de oleiro, teatro encaixado na encosta sul da Acrópole | Oleiro; cidadãos sem diálogo | Portão Sul, Portão das Longas Muralhas, Pnyx, Ágora, Teatro de Dioniso | Linha A · Voto |
+| Acrópole de Atenas | x 22 · z 170 | Rochedo com penhascos e muralha, escadaria monumental a oeste, Propileu, templo de Atena Nike, Partenon, Erecteion, estátua de Atena, altar | — (precisa da Sacerdotisa de Atena) | Acrópole | Linha C · Deuses de todos |
+| Pireu | x −110 · z −16 | Porto no golfo a oeste do cruzamento: cais com muro de pedra, stoa do mercado, estaleiros com trirremes, armazéns, ruas em grade; as Longas Muralhas sobem até o portão sudoeste de Atenas | — (precisa do Marinheiro) | Porto do Pireu, Portão das Longas Muralhas | Linha C (decisão) |
+| Esparta | x −95 a 52 · z −95 a −232 | Quatro vilarejos sem muralha no vale do Eurotas, praça, campo de treino, refeitório comum, trigais e sítios | Jovem Espartana; espartanos sem diálogo | Esparta, Campo de Treino | Linha B · Treino |
+| Santuários de Esparta | x 58 · z −172 e x −52 · z −196 | Santuário de Ártemis Órtia na beira do rio (leste); acrópole baixa com o templo de Atena Calcieco (sudoeste) | — | Ártemis Órtia, Acrópole de Esparta | Linha C · Deuses de todos |
+| Montanha da arena | x 78 a 224 · z −6 (leste) | Escadaria reta de 6 lances subindo uma crista, monte de topo plano com a plataforma de templo em ruínas, tambores de coluna caídos (desligada) | — | — | Portão final, antecâmara e duelo |
 
 ## 2. Árvore de decisão
 
@@ -140,7 +142,7 @@ A IA que recria a região assumiu a forma de Zeus. Cansado de ver as cidades bri
 | Linha B · Treino `line_b.*` | O treino parou. A Jovem Espartana conta da agogê e do treino das meninas e entrega a lança e o escudo. Puzzle: montar a falange, cada escudo protegendo o vizinho. Decisão: na corrida pelos vilarejos, um espartano cai. Voltar pra ajudar ou seguir sozinho? | Agogê, refeitório comum, dois reis, cidade sem muralhas e a falange. | Ramo B, lança e escudo, flag `falange` |
 | Linha C · Deuses de todos `line_c.*` | Os templos apagaram. A Sacerdotisa de Atena mostra que Atena é honrada nas duas cidades: no Partenon e no templo de Atena Calcieco, em Esparta; Ártemis Órtia também. Puzzle: devolver a cada deus o seu símbolo (oliveira e coruja de Atena, tridente de Poseidon, raio de Zeus, arco de Ártemis). Decisão: a Sacerdotisa conta a vitória de Atena sobre Poseidon. Ouvir também o Marinheiro do Pireu, pra quem o mar fez Atenas forte? | Os deuses em comum, o Partenon, as trirremes e mitos com mais de um lado. | Ramo C, flag `ouviu_os_dois` |
 | Side quests `side.*` | **Teatro:** máscaras e as Grandes Dionísias. **Refeitório:** a refeição comum dos espartanos. **Oliveirais:** colher azeitonas. **Pireu:** conhecer uma trirreme. | Cotidiano e arte. | Itens de batalha |
-| Pé da escadaria `stair_gate` | Os três ramos afastam os raios da escadaria em zigue-zague. | — | Acesso ao templo |
+| Pé da escadaria `stair_gate` | Os três ramos afastam os raios da escadaria da arena. | — | Acesso ao templo |
 | Templo em ruínas `summit` | Na plataforma, os ramos se trançam na coroa. Puzzle final: erguer de novo as colunas do templo com os tambores caídos. | Colunas dóricas e templos gregos. | Coroa refeita |
 | Duelo `battle` | Zeus tranca a plataforma. Duelo de coragem (seção 6). | Revisa a fase. | — |
 | Desfecho `ending` | Zeus recebe a coroa e a trégua volta. Navin conta que os Jogos honravam Zeus em Olímpia, onde ficava a estátua dele feita por Fídias, o mesmo escultor do Partenon, e que a trégua protegia os viajantes, mas não acabou com as guerras: Atenas e Esparta lutaram na Guerra do Peloponeso. O portal se abre no templo. | O que une povos diferentes, e por que é difícil. | Fim da fase |

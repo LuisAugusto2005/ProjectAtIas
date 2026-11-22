@@ -21,19 +21,24 @@ MonoBehaviour:
     santu\xE1rio xinto\xEDsta, um templo budista, uma casa de ch\xE1, uma vila de
     arrozais, uma vila de pescadores e, ao longe, o Monte Fuji.\nObjetivo atual:
     explorar a regi\xE3o, conhecer seus lugares e conversar com as pessoas para aprender
-    sobre a cultura do Jap\xE3o feudal.\nMapa: o jogador chega numa plataforma de
-    pedra num cruzamento de estradas, entre cerejeiras floridas, com uma pequena
-    est\xE1tua de Jiz\u014D. Ao norte fica a cidade-castelo: a rua principal com
-    as casas de mercadores, o mercado, a forja de espadas e, no alto da colina cercada
-    por um fosso, o castelo de paredes brancas (a subida \xE9 pela escadaria do lado
-    leste). A noroeste, do outro lado do rio, um caminho de torii vermelhos sobe
-    a colina at\xE9 o santu\xE1rio Inari, que tem um palco de N\xF4; de l\xE1 se
-    v\xEA o Monte Fuji. A oeste, atravessando a ponte vermelha, fica o templo budista
-    com o pagode de cinco andares e o jardim zen. A sudoeste ficam a casa de ch\xE1,
-    com seu lago e sua ponte, e o bambuzal. Ao sul ficam os arrozais e a vila dos
-    agricultores. A leste, a estrada leva \xE0 vila de pescadores, no mar.\nNo mar,
-    a sudeste, uma longa ponte passa por um grande torii dentro da \xE1gua e chega
-    a uma ilha rochosa coberta de nuvens de tempestade: a ilha de Susanoo, com uma
+    sobre a cultura do Jap\xE3o feudal.\nMapa: um vale cercado de montanhas a oeste,
+    ao norte e a leste, que se abre para o mar ao sul. O jogador chega numa plataforma
+    de pedra num cruzamento de estradas, entre cerejeiras floridas, com uma pequena
+    est\xE1tua de Jiz\u014D. Ao longo das estradas h\xE1 lanternas de pedra, est\xE1tuas
+    de Jiz\u014D e pequenos santu\xE1rios. Ao norte fica a cidade-castelo: a rua
+    principal com as casas de mercadores, o mercado, a torre de vigia de inc\xEAndio,
+    a forja de espadas e, no alto da colina cercada por um fosso, o castelo de paredes
+    brancas (a subida \xE9 pela escadaria do lado leste). A nordeste, saindo da cidade,
+    um caminho de torii vermelhos sobe a colina at\xE9 o santu\xE1rio Inari, que
+    tem um palco de N\xF4; do mirante do santu\xE1rio se v\xEA o Monte Fuji, ao longe,
+    a noroeste. A noroeste, do outro lado do rio, fica o templo budista com o pagode
+    de cinco andares e o jardim zen; chega-se l\xE1 pela ponte vermelha ou pela ponte
+    de madeira ao norte. A leste ficam a casa de ch\xE1, com seu lago e sua ponte,
+    e depois dela o bambuzal. A sudoeste, logo depois da ponte vermelha, ficam os
+    arrozais e a vila dos agricultores. A sudeste, a estrada leva \xE0 vila de pescadores,
+    no fundo de uma ba\xEDa.\nAo sul, uma pen\xEDnsula fecha a ba\xEDa; perto da
+    ponta dela, uma longa ponte passa por um grande torii dentro do mar e chega a
+    uma ilha rochosa coberta de nuvens de tempestade: a ilha de Susanoo, com uma
     escadaria em zigue-zague at\xE9 um palco de pedra no topo."
   nodes:
   - id: start
@@ -117,8 +122,8 @@ MonoBehaviour:
       e Amaterasu."
     hintVague: 
     hintDirect: 
-    objectiveText: "Atravesse o rio a noroeste e suba o caminho de torii vermelhos
-      at\xE9 o santu\xE1rio Inari."
+    objectiveText: "Saindo da cidade-castelo, siga a estrada para o nordeste e suba
+      o caminho de torii vermelhos at\xE9 o santu\xE1rio Inari."
   - id: explore.noh
     title: "Palco de N\xF4"
     lineId: main
@@ -144,7 +149,7 @@ MonoBehaviour:
     unlockedContext: "O jogador olhou o Monte Fuji do mirante do santu\xE1rio."
     hintVague: 
     hintDirect: 
-    objectiveText: "V\xE1 at\xE9 o mirante na beirada norte do santu\xE1rio Inari
+    objectiveText: "V\xE1 at\xE9 o mirante na beirada noroeste do santu\xE1rio Inari
       para ver o Monte Fuji."
   - id: explore.temple
     title: Templo Budista
@@ -158,7 +163,8 @@ MonoBehaviour:
       e o grande sino. O monge fala da chegada do budismo e das 108 badaladas.
     hintVague: 
     hintDirect: 
-    objectiveText: Atravesse a ponte vermelha a oeste e entre no templo budista.
+    objectiveText: "Atravesse a ponte vermelha a oeste e siga a estrada para o norte
+      at\xE9 o templo budista."
   - id: explore.zen_garden
     title: Jardim Zen
     lineId: main
@@ -171,8 +177,8 @@ MonoBehaviour:
       pedras em cinco grupos.
     hintVague: 
     hintDirect: 
-    objectiveText: "No templo, procure o jardim de pedras e cascalho atr\xE1s do
-      sal\xE3o principal."
+    objectiveText: "No templo, procure o jardim de pedras e cascalho ao lado do sal\xE3o
+      principal."
   - id: explore.tea_house
     title: "Casa de Ch\xE1"
     lineId: main
@@ -185,8 +191,8 @@ MonoBehaviour:
       ch\xE1 fala do matcha, de Sen no Riky\u016B e da porta nijiriguchi."
     hintVague: 
     hintDirect: 
-    objectiveText: "V\xE1 para o sudoeste at\xE9 o jardim com lago e converse com
-      o mestre do ch\xE1."
+    objectiveText: "Siga a estrada para o leste at\xE9 o jardim com lago e converse
+      com o mestre do ch\xE1."
   - id: explore.bamboo
     title: Bambuzal
     lineId: main
@@ -198,7 +204,7 @@ MonoBehaviour:
     unlockedContext: O jogador caminhou pelo bambuzal.
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga o caminho a oeste da casa de ch\xE1 at\xE9 o bambuzal."
+    objectiveText: "Siga o caminho a leste da casa de ch\xE1 at\xE9 o bambuzal."
   - id: explore.rice
     title: Arrozais
     lineId: main
@@ -210,7 +216,8 @@ MonoBehaviour:
     unlockedContext: O jogador viu os arrozais alagados e aprendeu sobre o koku.
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga a estrada para o sul at\xE9 os arrozais."
+    objectiveText: "Atravesse a ponte vermelha a oeste e siga a estrada para o sudoeste
+      at\xE9 os arrozais."
   - id: explore.village
     title: Vila dos Agricultores
     lineId: main
@@ -236,8 +243,8 @@ MonoBehaviour:
       mar, do torii de Itsukushima e da ilha de Susanoo."
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga a estrada para o leste at\xE9 a vila de pescadores e converse
-      com o pescador."
+    objectiveText: "Siga a estrada para o sudeste at\xE9 a vila de pescadores, no
+      fundo da ba\xEDa, e converse com o pescador."
   - id: explore.sea_torii
     title: Torii do Mar
     lineId: main
@@ -250,8 +257,8 @@ MonoBehaviour:
       do mar.
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga a praia para o sul a partir da vila de pescadores at\xE9
-      a longa ponte que entra no mar."
+    objectiveText: "Siga a estrada para o sul pela pen\xEDnsula at\xE9 a longa ponte
+      que entra no mar."
   - id: explore.storm_island
     title: Ilha de Susanoo
     lineId: main
@@ -267,6 +274,7 @@ MonoBehaviour:
     hintDirect: 
     objectiveText: "Atravesse a ponte at\xE9 o fim e chegue \xE0 ilha das tempestades."
   keyItems: []
+  quests: []
   levelSelectScene: SampleScene
   quickQuestions:
   - "O que fa\xE7o agora?"

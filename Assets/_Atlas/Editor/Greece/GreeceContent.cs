@@ -31,7 +31,7 @@ namespace Atlas.EditorTools.Greece
                 facts = "Atenas era cercada por muralhas.\n" +
                         "Depois das guerras contra os persas, os atenienses reconstruíram as muralhas da cidade, no tempo do político Temístocles.\n" +
                         "As Longas Muralhas ligavam Atenas ao seu porto, o Pireu, protegendo o caminho até o mar.",
-                fallback = "Estas são as muralhas de Atenas. Repare nas Longas Muralhas a leste: elas protegiam o caminho até o porto."
+                fallback = "Estas são as muralhas de Atenas. Repare nas Longas Muralhas a sudoeste: elas protegiam o caminho até o porto."
             },
             new Poi
             {
@@ -120,12 +120,13 @@ namespace Atlas.EditorTools.Greece
             "Cenário: Grécia Antiga, no período clássico (por volta do século V a.C., data aproximada). " +
             "O mapa junta, de forma simplificada, duas cidades que na realidade ficavam a cerca de 150 km uma da outra em linha reta: Atenas, ao norte, e Esparta, ao sul.\n" +
             "Objetivo atual: explorar as duas cidades, conhecer seus lugares importantes e comparar como atenienses e espartanos viviam.\n" +
-            "Mapa: o jogador chega numa plataforma entre oliveirais, no cruzamento das estradas. Ao norte fica Atenas, cercada por muralhas: " +
-            "a colina da Acrópole com o Partenon (a subida é pela escadaria do lado oeste), o teatro na encosta sul da colina, a Pnyx a oeste, " +
-            "a ágora a noroeste e, a leste, as Longas Muralhas que levam ao porto do Pireu, no mar. " +
+            "Mapa: o jogador chega numa plataforma entre oliveirais, no cruzamento das estradas, numa faixa estreita de terra entre o mar (um golfo, a oeste) " +
+            "e as montanhas (a leste). Ao norte fica Atenas, cercada por muralhas: a colina rochosa da Acrópole com o Partenon " +
+            "(a subida é pela escadaria do lado oeste), o teatro na encosta sul da colina, a Pnyx a sudoeste da Acrópole e a ágora a noroeste. " +
+            "Do portão sudoeste de Atenas, as Longas Muralhas descem até o porto do Pireu, no golfo, a oeste do cruzamento. " +
             "Ao sul fica Esparta, sem muralhas, formada por vilarejos no vale do rio Eurotas, com o campo de treino, o refeitório comum, " +
-            "a pequena acrópole a sudoeste e o santuário de Ártemis Órtia perto do rio. A oeste de Esparta ficam as montanhas.\n" +
-            "A oeste do cruzamento, uma estrada leva a uma montanha com as ruínas de um templo no topo, alcançadas por uma escadaria em zigue-zague.";
+            "a pequena acrópole a sudoeste e o santuário de Ártemis Órtia a leste, na beira do rio. A oeste de Esparta ficam as montanhas do Taígeto.\n" +
+            "A leste do cruzamento, uma estrada leva a um monte de topo plano com as ruínas de um templo, alcançadas por uma escadaria em zigue-zague.";
 
         public static QuestNodeDefinition[] Nodes() => new[]
         {
@@ -152,10 +153,10 @@ namespace Atlas.EditorTools.Greece
                 "Vá até a ágora, a noroeste da Acrópole, e converse com o oleiro."),
             Node("explore.pnyx", "Pnyx", new[] { "explore.athens" }, "athens_pnyx",
                 "O jogador visitou a Pnyx, a colina onde a Assembleia de Atenas se reunia.",
-                "Encontre a Pnyx, a colina da Assembleia, a oeste da Acrópole."),
+                "Encontre a Pnyx, a colina da Assembleia, a sudoeste da Acrópole."),
             Node("explore.piraeus", "Porto do Pireu", new[] { "explore.athens" }, "athens_piraeus",
                 "O jogador seguiu entre as Longas Muralhas até o porto do Pireu e viu as trirremes.",
-                "Siga entre as Longas Muralhas, a leste de Atenas, até o porto do Pireu."),
+                "Saia pelo portão sudoeste de Atenas e siga entre as Longas Muralhas até o porto do Pireu."),
             Node("explore.agoge", "Campo de Treino", new[] { "explore.sparta" }, "sparta_agoge",
                 "O jogador visitou o campo de treino de Esparta. A jovem espartana do campo fala da agogê, do treino das meninas e da falta de muralhas.",
                 "Visite o campo de treino de Esparta e converse com a jovem espartana."),
@@ -164,7 +165,7 @@ namespace Atlas.EditorTools.Greece
                 "Suba a pequena acrópole de Esparta, a sudoeste."),
             Node("explore.artemis_orthia", "Santuário de Ártemis Órtia", new[] { "explore.sparta" }, "sparta_artemis_orthia",
                 "O jogador visitou o santuário de Ártemis Órtia, perto do rio Eurotas.",
-                "Visite o santuário de Ártemis Órtia, perto do rio Eurotas."),
+                "Visite o santuário de Ártemis Órtia, a leste de Esparta, na beira do rio Eurotas."),
         };
 
         private static QuestNodeDefinition Node(string id, string title, string[] required, string poi, string context, string objective) =>
@@ -192,7 +193,7 @@ namespace Atlas.EditorTools.Greece
                     Choice("Quem pode votar?", 4), Choice("Me fale dos vasos.", 1), Choice("Até logo.", -1)),
                 Line("As ânforas guardam e transportam vinho, azeite e grãos. Nas Panateneias, a festa de Atena, os vencedores das competições ganham ânforas cheias de azeite.",
                     Choice("Me fale dos vasos.", 1), Choice("E esses cacos?", 2), Choice("Até logo.", -1)),
-                Line("Só os cidadãos: homens adultos, filhos de pai e mãe atenienses. Mulheres, estrangeiros e escravizados não votam. Para as grandes decisões, a Assembleia se reúne na Pnyx, aquela colina a oeste.",
+                Line("Só os cidadãos: homens adultos, filhos de pai e mãe atenienses. Mulheres, estrangeiros e escravizados não votam. Para as grandes decisões, a Assembleia se reúne na Pnyx, aquela colina ao sul daqui.",
                     Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
             };
             return asset;

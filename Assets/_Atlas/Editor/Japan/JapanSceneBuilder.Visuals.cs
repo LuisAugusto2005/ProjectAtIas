@@ -147,8 +147,8 @@ namespace Atlas.EditorTools.Japan
             foreach (var (center, size, rate) in new[]
                      {
                          (V(Spawn.x, Spawn.z), new Vector3(48f, 4f, 48f), 26f), (V(0f, 24f), new Vector3(20f, 4f, 30f), 10f),
-                         (V(-45f, 5f), new Vector3(40f, 4f, 24f), 12f), (V(-165f, 158f), new Vector3(46f, 4f, 46f), 14f),
-                         (V(-185f, -25f), new Vector3(70f, 4f, 56f), 12f), (V(-102f, -104f), new Vector3(40f, 4f, 34f), 10f),
+                         (V(-35f, 5f), new Vector3(36f, 4f, 22f), 12f), (ShrineCenter, new Vector3(46f, 4f, 46f), 14f),
+                         (TempleCenter, new Vector3(76f, 4f, 60f), 12f), (TeaGarden.center, new Vector3(44f, 4f, 38f), 10f),
                          (CastleCenter + V(0f, -42f), new Vector3(70f, 4f, 16f), 10f),
                      })
             {
@@ -175,7 +175,7 @@ namespace Atlas.EditorTools.Japan
         private static void Birds(Transform root, Material material)
         {
             var group = Group("Pássaros", root);
-            foreach (var (center, height, radius) in new[] { (CastleCenter, 48f, 60f), (V(35f, -190f), 30f, 55f), (V(185f, 10f), 34f, 50f) })
+            foreach (var (center, height, radius) in new[] { (CastleCenter, 48f, 60f), (V(115f, -110f), 30f, 55f), (V(-140f, -90f), 26f, 50f) })
             {
                 var ps = Particles("Bando", group, new Vector3(center.x, GroundY + height, center.y), material, 40, 32f);
                 var main = ps.main;
@@ -220,12 +220,12 @@ namespace Atlas.EditorTools.Japan
             var wind = new Vector3(0.8f, 0f, 0.35f);
             var sources = new[]
             {
-                (Ground(V(StreetX(64f) + 12.5f, 66.3f)) + Vector3.up * 5.2f, 1.2f, 0.75f),     // forge chimney
-                (Ground(V(-8f, -168f)) + Vector3.up * 7f, 1f, 0.45f),
-                (Ground(V(30f, -202f)) + Vector3.up * 7f, 1f, 0.45f),
-                (Ground(V(36f, -186f)) + Vector3.up * 7f, 1f, 0.45f),
-                (Ground(V(178f, 52f)) + Vector3.up * 4f, 0.8f, 0.4f),
-                (Ground(V(-184f, TempleCenter.y)) + Vector3.up * 1.4f, 0.35f, 0.3f),            // incense
+                (Ground(V(StreetX(ForgeZ) + 12.5f, ForgeZ + 2.3f)) + Vector3.up * 5.2f, 1.2f, 0.75f),     // forge chimney
+                (Ground(VillageCenter + V(-17f, 15f)) + Vector3.up * 7f, 1f, 0.45f),
+                (Ground(VillageCenter + V(15f, -15f)) + Vector3.up * 7f, 1f, 0.45f),
+                (Ground(VillageCenter + V(20f, -1f)) + Vector3.up * 7f, 1f, 0.45f),
+                (Ground(HarborCenter + V(-6f, 14f)) + Vector3.up * 4f, 0.8f, 0.4f),
+                (Ground(TempleCenter + V(1f, 0f)) + Vector3.up * 1.4f, 0.35f, 0.3f),            // incense
             };
             foreach (var (position, size, opacity) in sources)
             {

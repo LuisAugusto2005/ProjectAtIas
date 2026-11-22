@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Atlas.Dialogue;
 using UnityEditor;
 using UnityEngine;
@@ -11,6 +12,13 @@ namespace Atlas.EditorTools.Japan
     public static partial class JapanSceneBuilder
     {
         private static Vector2 ArenaCenter => new Vector2(IslandCenter.x, BridgeZ);
+        private const float ForgeZ = 78f;
+        private static Vector2 PagodaOffset => V(17f, -20f);
+        private static Vector2 BellOffset => V(17f, 20f);
+        private static Vector2 ZenOffset => V(-17f, 20f);
+        private static Vector2 TeaGate => V(TeaGarden.xMin, TeaGarden.center.y + 13f);
+        private static Vector2 TeaHouseOffset => V(11f, 11f);
+        private static float PondBridgeX => PondCenter.x - 2f;
 
         // ------------------------------------------------------------------ crossroads
 
@@ -90,7 +98,7 @@ namespace Atlas.EditorTools.Japan
 
             var keep = new MeshBuilder();
             A.Tenshu(keep);
-            Emit(keep, "Torre Principal (Tenshu)", "CastleKeep", group, new Vector3(CastleCenter.x - 6f, top, CastleCenter.y + 6f), Quaternion.identity);
+            Emit(keep, "Torre Principal (Tenshu)", "CastleKeep", group, new Vector3(CastleCenter.x - 5f, top, CastleCenter.y + 5f), Quaternion.identity);
             var turret = new MeshBuilder();
             A.Yagura(turret);
             var turretMesh = SaveMesh(turret.ToMesh("CastleTurret", out int[] turretSlots), "CastleTurret");
@@ -116,7 +124,7 @@ namespace Atlas.EditorTools.Japan
             Emit(stair, "Escadaria do Castelo", "CastleStair", group, Vector3.zero, Quaternion.identity);
 
             var props = new MeshBuilder();
-            foreach (var p in new[] { V(CastleCenter.x + 24f, CastleStairZ - 5f), V(CastleCenter.x + 24f, CastleStairZ + 5f) })
+            foreach (var p in new[] { V(CastleCenter.x + CastlePlateau.x - 5f, CastleStairZ - 5f), V(CastleCenter.x + CastlePlateau.x - 5f, CastleStairZ + 5f) })
                 A.StoneLantern(props, Ground(p), 1.1f);
             Emit(props, "Lanternas do Pátio", "CastleLanterns", group, Vector3.zero, Quaternion.identity);
         }
@@ -125,7 +133,7 @@ namespace Atlas.EditorTools.Japan
         private static Vector2[] turrets;
         private static Vector2[] Turrets => turrets ??= new[]
         {
-            CastleCenter + new Vector2(-25f, -19f), CastleCenter + new Vector2(25f, -19f), CastleCenter + new Vector2(25f, 19f),
+            CastleCenter + new Vector2(-21f, -15f), CastleCenter + new Vector2(21f, -15f), CastleCenter + new Vector2(21f, 15f),
         };
 
         private static bool NearTurret(Vector2 p, float radius)
@@ -154,50 +162,49 @@ namespace Atlas.EditorTools.Japan
             int[] curtains = { JSlot.ClothIndigo, JSlot.ClothIndigo, JSlot.ClothBrown, JSlot.ClothWhite, JSlot.ClothRed };
             var west = new MeshBuilder();
             var east = new MeshBuilder();
-            for (float z = 58f; z <= 140f; z += 6.6f)
+            void Shop(MeshBuilder row, float x, float z, float yaw)
             {
-                float x = StreetX(z);
-                west.Push(new Vector3(x - 10.6f, MinGround(V(x - 10.6f, z), 4f), z), Quaternion.Euler(0f, 90f, 0f));
-                A.Machiya(west, rng, 6.2f, 11f, curtains[rng.Next(curtains.Length)]);
-                west.Pop();
+                row.Push(new Vector3(x, MinGround(V(x, z), 4f), z), Quaternion.Euler(0f, yaw, 0f));
+                A.Machiya(row, rng, 6.2f, 11f, curtains[rng.Next(curtains.Length)]);
+                row.Pop();
             }
-            for (float z = 38f; z <= 140f; z += 6.6f)
+            for (float z = 27f; z <= 87f; z += 6.6f)
             {
-                if (z > 56f && z < 72f) continue;  // forge
-                if (z > 86f && z < 116f) continue; // market square
-                float x = StreetX(z);
-                east.Push(new Vector3(x + 11.4f, MinGround(V(x + 11.4f, z), 4f), z), Quaternion.Euler(0f, -90f, 0f));
-                A.Machiya(east, rng, 6.2f, 11f, curtains[rng.Next(curtains.Length)]);
-                east.Pop();
+                if (z > 66f && z < 78f) continue; // road west to the temple
+                Shop(west, StreetX(z) - 10.6f, z, 90f);
+            }
+            for (float z = 27f; z <= 87f; z += 6.6f)
+            {
+                if (z > MarketCenter.y - 13f && z < MarketCenter.y + 13f) continue; // market square
+                if (z > 54f && z < 66f) continue;                                 // road to the shrine
+                if (z > 72f && z < 84f) continue;                                 // forge
+                Shop(east, StreetX(z) + 11.4f, z, -90f);
             }
             // Shops closing the east side of the market square.
-            foreach (float z in new[] { 91.5f, 98.1f, 104.7f })
-            {
-                east.Push(new Vector3(41f, MinGround(V(41f, z), 4f), z), Quaternion.Euler(0f, -90f, 0f));
-                A.Machiya(east, rng, 6.2f, 11f, curtains[rng.Next(curtains.Length)]);
-                east.Pop();
-            }
+            foreach (float dz in new[] { -6.6f, 0f, 6.6f })
+                Shop(east, MarketCenter.x + 21f, MarketCenter.y + dz, -90f);
             Emit(west, "Casas de Mercadores (Oeste)", "MachiyaWest", group, Vector3.zero, Quaternion.identity);
             Emit(east, "Casas de Mercadores (Leste)", "MachiyaEast", group, Vector3.zero, Quaternion.identity);
 
             var market = new MeshBuilder();
             int[] awnings = { JSlot.ClothIndigo, JSlot.ClothRed, JSlot.ClothWhite, JSlot.ClothBrown, JSlot.ClothIndigo, JSlot.ClothRed };
-            Vector2[] stalls = { V(12f, 96f), V(12f, 103f), V(19f, 108f), V(26f, 108f), V(27f, 96f), V(20f, 94f) };
+            Vector2[] stalls = { V(-7f, -5f), V(-7f, 2f), V(0f, 7f), V(7f, 7f), V(8f, -5f), V(1f, -7f) };
             for (int i = 0; i < stalls.Length; i++)
             {
                 int cloth = awnings[i];
-                AddProp(market, stalls[i], YawTo(stalls[i], V(19f, 101f)), b => A.Stall(b, rng, cloth));
+                var p = MarketCenter + stalls[i];
+                AddProp(market, p, YawTo(p, MarketCenter), b => A.Stall(b, rng, cloth));
             }
-            AddProp(market, V(31f, 111f), 0f, A.FireTower);
-            AddProp(market, V(8.5f, 90f), -90f, A.NoticeBoard);
-            AddProp(market, V(19.5f, 101.5f), 0f, A.Well);
-            for (int i = 0; i < 4; i++) A.RiceBag(market, Ground(V(24f + i * 0.8f, 113f)), 1f);
+            AddProp(market, MarketCenter + V(12f, 10f), 0f, A.FireTower);
+            AddProp(market, MarketCenter + V(-10.5f, -11f), -90f, A.NoticeBoard);
+            AddProp(market, MarketCenter + V(0.5f, 0.5f), 0f, A.Well);
+            for (int i = 0; i < 4; i++) A.RiceBag(market, Ground(MarketCenter + V(4f + i * 0.8f, 12f)), 1f);
             Emit(market, "Mercado", "TownMarket", group, Vector3.zero, Quaternion.identity);
 
-            Place(A.Forge, "Forja de Espadas", "SwordForge", group, Ground(V(StreetX(64f) + 12.5f, 64f)), -90f);
+            Place(A.Forge, "Forja de Espadas", "SwordForge", group, Ground(V(StreetX(ForgeZ) + 12.5f, ForgeZ)), -90f);
 
             var samurai = new MeshBuilder();
-            foreach (var (p, seed) in new[] { (V(-36f, 130f), 21), (V(-38f, 102f), 22) })
+            foreach (var (p, seed) in new[] { (V(-36f, 56f), 21), (V(-36f, 34f), 22) })
             {
                 samurai.Push(new Vector3(p.x, MinGround(p, 9f), p.y), Quaternion.Euler(0f, 90f, 0f));
                 A.SamuraiHouse(samurai, new System.Random(seed), 22f, 18f);
@@ -206,7 +213,7 @@ namespace Atlas.EditorTools.Japan
             Emit(samurai, "Residências de Samurai", "SamuraiHouses", group, Vector3.zero, Quaternion.identity);
 
             var lanterns = new MeshBuilder();
-            for (float z = 44f; z <= 140f; z += 24f)
+            for (float z = 31f; z <= 87f; z += 14f)
             {
                 float x = StreetX(z);
                 A.StoneLantern(lanterns, Ground(V(x - 4.6f, z + 3f)), 0.8f);
@@ -261,22 +268,30 @@ namespace Atlas.EditorTools.Japan
             Vector2 foot = ShrinePath[0], footDir = (ShrinePath[1] - ShrinePath[0]).normalized;
             Place(b => A.Torii(b, 7f, 6.2f, JSlot.Vermilion), "Grande Torii", "ShrineGreatTorii", group, Ground(foot - footDir * 2f), Mathf.Atan2(footDir.x, footDir.y) * Mathf.Rad2Deg);
 
-            Place(A.Haiden, "Salão de Oração (Haiden)", "ShrineHaiden", group, new Vector3(-183f, plateau, 158f), 90f);
-            Place(b => A.Honden(b, 1.25f), "Salão Principal (Honden)", "ShrineHonden", group, new Vector3(-197f, plateau, 158f), 90f);
-            Place(A.Chozuya, "Fonte de Purificação (Chōzuya)", "ShrineChozuya", group, new Vector3(-167f, plateau, 149f), 0f);
-            Place(A.NohStage, "Palco de Nô", "NohStage", group, new Vector3(-176f, plateau, 172f), 180f);
-            Place(A.EmaRack, "Placas de Oração (Ema)", "EmaRack", group, new Vector3(-173f, plateau, 146.5f), 0f);
+            Vector3 At(float dx, float dz) => new Vector3(ShrineCenter.x + dx, plateau, ShrineCenter.y + dz);
+            Place(A.Haiden, "Salão de Oração (Haiden)", "ShrineHaiden", group, At(5f, -2f), -90f);
+            Place(b => A.Honden(b, 1.25f), "Salão Principal (Honden)", "ShrineHonden", group, At(19f, -2f), -90f);
+            Place(A.Chozuya, "Fonte de Purificação (Chōzuya)", "ShrineChozuya", group, At(-11f, -11f), 0f);
+            Place(A.NohStage, "Palco de Nô", "NohStage", group, At(-2f, 12f), 180f);
+            Place(A.EmaRack, "Placas de Oração (Ema)", "EmaRack", group, At(-5f, -13.5f), 0f);
             var props = new MeshBuilder();
-            A.Kitsune(props, new Vector3(-163.5f, plateau, 152.2f), 90f);
-            A.Kitsune(props, new Vector3(-163.5f, plateau, 158.6f), 90f);
-            foreach (var p in new[] { V(-170f, 152.5f), V(-170f, 163.5f), V(-177f, 152.5f), V(-177f, 163.5f) })
-                A.StoneLantern(props, new Vector3(p.x, plateau, p.y), 1f);
-            // Lookout deck at the north edge, facing Mount Fuji.
-            props.Push(new Vector3(-186f, plateau, 180f), Quaternion.Euler(0f, -8f, 0f));
+            // The pair of foxes greets visitors where the torii path reaches the top.
+            Vector2 end = ShrinePath[ShrinePath.Length - 1], inDir = (end - ShrinePath[ShrinePath.Length - 2]).normalized;
+            Vector2 side = new Vector2(-inDir.y, inDir.x);
+            float faceYaw = Mathf.Atan2(-inDir.x, -inDir.y) * Mathf.Rad2Deg;
+            foreach (int s in new[] { -1, 1 })
+            {
+                Vector2 f = end + inDir * 2.5f + side * (3.2f * s);
+                A.Kitsune(props, new Vector3(f.x, plateau, f.y), faceYaw);
+            }
+            foreach (var (dx, dz) in new[] { (-8f, -7.5f), (-8f, 3.5f), (-1f, -7.5f), (-1f, 3.5f) })
+                A.StoneLantern(props, At(dx, dz), 1f);
+            // Lookout deck at the north-west edge, facing Mount Fuji.
+            props.Push(new Vector3(LookoutPoint.x, plateau, LookoutPoint.y), Quaternion.Euler(0f, -22f, 0f));
             A.Veranda(props, Vector3.zero, 3f, 1.5f, 0.35f, 0.4f, true, JSlot.Wood);
             props.Pop();
             Emit(props, "Raposas, Lanternas e Mirante", "ShrineProps", group, Vector3.zero, Quaternion.identity);
-            Plant(VegetationMesh("SacredTree", 1, A.SacredTree), "Árvore Sagrada (Shinboku)", group, new Vector3(-193f, plateau, 142f), 20f, 1f, 1.1f, 5f);
+            Plant(VegetationMesh("SacredTree", 1, A.SacredTree), "Árvore Sagrada (Shinboku)", group, At(15f, -18f), 20f, 1f, 1.1f, 5f);
         }
 
         // ------------------------------------------------------------------ Buddhist temple
@@ -304,19 +319,19 @@ namespace Atlas.EditorTools.Japan
             Emit(walls, "Muro de Barro (Tsuiji-bei)", "TempleWalls", group, Vector3.zero, Quaternion.identity);
 
             Place(A.TempleGate, "Portão do Templo (Sanmon)", "TempleGate", group, Ground(V(x1, TempleCenter.y)), 90f);
-            Place(A.Hondo, "Salão Principal (Hondō)", "TempleHondo", group, Ground(V(-204f, TempleCenter.y)), 90f);
-            Place(b => A.Pagoda(b), "Pagode de Cinco Andares", "FiveStoryPagoda", group, Ground(V(-166f, -48f)), 90f);
-            Place(A.BellTower, "Torre do Sino (Shōrō)", "BellTower", group, Ground(V(-165f, -2f)), 90f);
+            Place(A.Hondo, "Salão Principal (Hondō)", "TempleHondo", group, Ground(TempleCenter + V(-18f, 0f)), 90f);
+            Place(b => A.Pagoda(b), "Pagode de Cinco Andares", "FiveStoryPagoda", group, Ground(TempleCenter + PagodaOffset), 90f);
+            Place(A.BellTower, "Torre do Sino (Shōrō)", "BellTower", group, Ground(TempleCenter + BellOffset), 90f);
             var garden = new MeshBuilder();
             A.ZenGarden(garden, 24f, 9f, new System.Random(15));
-            Emit(garden, "Jardim Zen (Karesansui)", "ZenGarden", group, Ground(V(-206f, 1.5f)) + Vector3.up * 0.1f, Quaternion.identity);
+            Emit(garden, "Jardim Zen (Karesansui)", "ZenGarden", group, Ground(TempleCenter + ZenOffset) + Vector3.up * 0.1f, Quaternion.identity);
             var deck = new MeshBuilder();
             A.Veranda(deck, Vector3.zero, 12f, 0.6f, 0.45f, 0.4f, false, JSlot.Wood);
-            Emit(deck, "Varanda do Jardim", "ZenGardenDeck", group, Ground(V(-206f, -4.4f)), Quaternion.identity);
+            Emit(deck, "Varanda do Jardim", "ZenGardenDeck", group, Ground(TempleCenter + ZenOffset + V(0f, -5.9f)), Quaternion.identity);
 
             var props = new MeshBuilder();
             // Incense burner (jokoro) in front of the main hall.
-            props.Push(Ground(V(-184f, TempleCenter.y)), Quaternion.identity);
+            props.Push(Ground(TempleCenter + V(1f, 0f)), Quaternion.identity);
             for (int i = 0; i < 3; i++)
             {
                 float a = i * Mathf.PI * 2f / 3f;
@@ -327,10 +342,10 @@ namespace Atlas.EditorTools.Japan
             for (int s = -1; s <= 1; s += 2) props.Block(new Vector3(0f, 1.2f, s * 0.35f), new Vector3(0.06f, 1.3f, 0.06f), JSlot.Bronze);
             A.Roof(props, new Vector3(0f, 2.5f, 0f), 0.85f, 0.85f, 0f, 0f, 0.6f, 1.4f, 0.15f, 0.06f, JSlot.Bronze, JSlot.Bronze, 3, 2);
             props.Pop();
-            foreach (float x in new[] { -151f, -161f, -175f, -190f })
+            foreach (float dx in new[] { 32f, 23f, 10f, -4f })
             {
-                A.StoneLantern(props, Ground(V(x, TempleCenter.y - 5f)), 1f);
-                A.StoneLantern(props, Ground(V(x, TempleCenter.y + 5f)), 1f);
+                A.StoneLantern(props, Ground(TempleCenter + V(dx, -5f)), 1f);
+                A.StoneLantern(props, Ground(TempleCenter + V(dx, 5f)), 1f);
             }
             Emit(props, "Incensário e Lanternas", "TempleProps", group, Vector3.zero, Quaternion.identity);
         }
@@ -349,28 +364,29 @@ namespace Atlas.EditorTools.Japan
             }
             Run(a, b);
             Run(d, c);
-            Run(a, d);
-            Run(b, V(TeaGarden.xMax, -96.5f));
-            Run(V(TeaGarden.xMax, -87.5f), c);
+            Run(b, c);
+            Run(a, V(TeaGarden.xMin, TeaGate.y - 4.5f));
+            Run(V(TeaGarden.xMin, TeaGate.y + 4.5f), d);
             Emit(fence, "Cerca de Bambu", "TeaGardenFence", group, Vector3.zero, Quaternion.identity);
 
-            Place(A.TeaHouse, "Casa de Chá (Chashitsu)", "TeaHouse", group, Ground(V(-114f, -94f)), 90f);
+            Vector2 tc = TeaGarden.center;
+            Place(A.TeaHouse, "Casa de Chá (Chashitsu)", "TeaHouse", group, Ground(tc + TeaHouseOffset), -90f);
             var props = new MeshBuilder();
-            AddProp(props, V(-108.5f, -97.5f), 0f, A.Tsukubai);
-            A.StoneLantern(props, Ground(V(-86f, -113f)), 0.9f);
-            A.StoneLantern(props, Ground(V(-109f, -116f)), 0.9f);
-            A.StoneLantern(props, Ground(V(-107.5f, -99.5f)), 0.75f);
+            AddProp(props, tc + V(5.5f, 7.5f), 0f, A.Tsukubai);
+            A.StoneLantern(props, Ground(tc + V(-17f, -8f)), 0.9f);
+            A.StoneLantern(props, Ground(tc + V(6f, -11f)), 0.9f);
+            A.StoneLantern(props, Ground(tc + V(4.5f, 5.5f)), 0.75f);
             // Stepping stones from the gate to the tea house.
             for (int i = 0; i <= 14; i++)
             {
                 float t = i / 14f;
-                var p = Vector2.Lerp(V(-83f, -92f), V(-110f, -94f), t) + V(0f, Mathf.Sin(t * Mathf.PI * 2f) * 1.6f);
+                var p = Vector2.Lerp(TeaGate + V(2f, 0f), tc + TeaHouseOffset + V(-4f, 0f), t) + V(0f, Mathf.Sin(t * Mathf.PI * 2f) * 1.6f);
                 props.Blob(Ground(p) + Vector3.down * 0.05f, new Vector3(0.45f, 0.1f, 0.38f), 0.15f, 60 + i, JSlot.Stone, 2, 7);
             }
             Emit(props, "Bacia, Lanternas e Pedras", "TeaGardenProps", group, Vector3.zero, Quaternion.identity);
             var bridge = new MeshBuilder();
             A.ArchedBridge(bridge, 19f, 2.4f, 1.4f, JSlot.Vermilion, JSlot.Wood);
-            Emit(bridge, "Ponte Arqueada do Lago", "PondBridge", group, new Vector3(-94f, GroundY + 0.05f, PondCenter.y), Quaternion.identity);
+            Emit(bridge, "Ponte Arqueada do Lago", "PondBridge", group, new Vector3(PondBridgeX, GroundY + 0.05f, PondCenter.y), Quaternion.identity);
         }
 
         // ------------------------------------------------------------------ village and rice fields
@@ -380,9 +396,10 @@ namespace Atlas.EditorTools.Japan
             var group = Group("Vila dos Agricultores", parent);
             var houses = new MeshBuilder();
             var rng = new System.Random(4040);
-            Vector2[] spots = { V(-8f, -168f), V(8f, -167f), V(30f, -170f), V(36f, -186f), V(30f, -202f), V(12f, -203f), V(-8f, -202f), V(-14f, -186f) };
-            foreach (var p in spots)
+            Vector2[] spots = { V(-17f, 15f), V(-3f, 16f), V(15f, 13f), V(20f, -1f), V(15f, -15f), V(0f, -16f), V(-17f, -15f), V(-21f, -1f) };
+            foreach (var offset in spots)
             {
+                var p = VillageCenter + offset;
                 houses.Push(new Vector3(p.x, MinGround(p, 5f), p.y), Quaternion.Euler(0f, YawTo(p, VillageCenter), 0f));
                 A.Minka(houses, rng);
                 houses.Pop();
@@ -390,13 +407,13 @@ namespace Atlas.EditorTools.Japan
             Emit(houses, "Casas de Fazenda (Minka)", "FarmHouses", group, Vector3.zero, Quaternion.identity);
 
             var props = new MeshBuilder();
-            AddProp(props, V(44f, -172f), -90f, A.Kura);
-            AddProp(props, V(-20f, -196f), 60f, A.Kura);
-            AddProp(props, V(16f, -188f), 0f, A.Well);
-            AddProp(props, V(24f, -160f), 0f, b => A.RiceRack(b, 7f));
-            AddProp(props, V(-4f, -157f), 0f, b => A.RiceRack(b, 6f));
+            AddProp(props, VillageCenter + V(24f, 16f), -90f, A.Kura);
+            AddProp(props, VillageCenter + V(-8f, -21f), 60f, A.Kura);
+            AddProp(props, VillageCenter + V(4f, -3f), 0f, A.Well);
+            AddProp(props, VillageCenter + V(10f, 24f), 0f, b => A.RiceRack(b, 7f));
+            AddProp(props, VillageCenter + V(-10f, 24f), 0f, b => A.RiceRack(b, 6f));
             // Little Inari shrine of the village: a small hall, a red torii and two foxes.
-            var shrine = V(-19f, -172f);
+            var shrine = VillageCenter + V(-24f, 8f);
             float yaw = YawTo(shrine, VillageCenter);
             props.Push(Ground(shrine), Quaternion.Euler(0f, yaw, 0f));
             A.Honden(props, 0.32f);
@@ -410,12 +427,12 @@ namespace Atlas.EditorTools.Japan
                 props.Pop();
             }
             props.Pop();
-            for (int i = 0; i < 6; i++) A.RiceBag(props, Ground(V(40f, -180f + i * 0.7f)), 1f);
+            for (int i = 0; i < 6; i++) A.RiceBag(props, Ground(VillageCenter + V(8f, 4f + i * 0.7f)), 1f);
             Emit(props, "Armazéns, Poço e Santuário da Vila", "VillageProps", group, Vector3.zero, Quaternion.identity);
 
             var wheel = new MeshBuilder();
             A.WaterWheel(wheel);
-            Emit(wheel, "Roda d'Água (Mizuguruma)", "WaterWheel", group, Ground(V(-30f, CanalZ + 2.4f)) + Vector3.down * 0.4f, Quaternion.Euler(0f, 90f, 0f));
+            Emit(wheel, "Roda d'Água (Mizuguruma)", "WaterWheel", group, Ground(V(VillageCenter.x + 12f, CanalZ + 2.4f)) + Vector3.down * 0.4f, Quaternion.Euler(0f, 90f, 0f));
 
             // Rice seedlings in rows in most paddies (vegetation material: they sway a little), and scarecrows.
             var rows = new MeshBuilder();
@@ -462,14 +479,14 @@ namespace Atlas.EditorTools.Japan
         {
             var group = Group("Vila de Pescadores", parent);
             var piers = new MeshBuilder();
-            foreach (float z in PierZ)
+            foreach (float x in PierX)
             {
-                piers.Push(new Vector3(PierStartX, GroundY + 0.25f, z), Quaternion.Euler(0f, 90f, 0f));
+                piers.Push(new Vector3(x, GroundY + 0.25f, PierStartZ), Quaternion.Euler(0f, 180f, 0f));
                 A.Pier(piers, PierLength, 3f);
                 piers.Pop();
             }
             Emit(piers, "Cais", "HarborPiers", group, Vector3.zero, Quaternion.identity);
-            Place(A.Lighthouse, "Lanterna do Porto (Tōmyōdai)", "HarborLighthouse", group, new Vector3(PierStartX + PierLength - 1.6f, GroundY + 0.25f, PierZ[2]), 0f);
+            Place(A.Lighthouse, "Lanterna do Porto (Tōmyōdai)", "HarborLighthouse", group, new Vector3(PierX[2], GroundY + 0.25f, PierStartZ - PierLength + 1.6f), 0f);
 
             var boat = new MeshBuilder();
             A.FishingBoat(boat, false, JSlot.ClothWhite);
@@ -477,14 +494,14 @@ namespace Atlas.EditorTools.Japan
             var sail = new MeshBuilder();
             A.FishingBoat(sail, true, JSlot.ClothWhite);
             var sailMesh = SaveMesh(sail.ToMesh("SailBoat", out int[] sailSlots), "SailBoat");
-            var moored = new[] { V(214f, 31.5f), V(224f, 31.5f), V(212f, 45.5f), V(226f, 38.5f), V(220f, 52.5f), V(230f, 59.5f) };
+            var moored = new[] { V(117f, -57f), V(117f, -69f), V(131f, -61f), V(131f, -72f), V(107f, -64f), V(142f, -66f) };
             for (int i = 0; i < moored.Length; i++)
             {
-                var go = MeshObject("Barco de Pesca", group, boatMesh, boatSlots, new Vector3(moored[i].x, SeaLevel + 0.05f, moored[i].y), Quaternion.Euler(0f, 90f + (i % 2) * 8f, 0f));
+                var go = MeshObject("Barco de Pesca", group, boatMesh, boatSlots, new Vector3(moored[i].x, SeaLevel + 0.05f, moored[i].y), Quaternion.Euler(0f, 180f + (i % 2) * 8f, 0f));
                 GameObjectUtility.SetStaticEditorFlags(go, 0);
                 go.AddComponent<FloatingBob>();
             }
-            foreach (var (p, yaw) in new[] { (V(275f, 20f), 70f), (V(290f, 75f), 110f), (V(262f, -40f), 160f) })
+            foreach (var (p, yaw) in new[] { (V(125f, -112f), 160f), (V(158f, -98f), 200f), (V(15f, -165f), 250f) })
             {
                 var go = MeshObject("Barco a Vela", group, sailMesh, sailSlots, new Vector3(p.x, SeaLevel + 0.05f, p.y), Quaternion.Euler(0f, yaw, 0f));
                 GameObjectUtility.SetStaticEditorFlags(go, 0);
@@ -493,18 +510,22 @@ namespace Atlas.EditorTools.Japan
 
             var houses = new MeshBuilder();
             var rng = new System.Random(77);
-            Vector2[] spots = { V(182f, 22f), V(178f, 52f), V(186f, 68f), V(172f, 36f), V(170f, 66f) };
-            foreach (var p in spots)
+            Vector2[] spots = { V(-20f, 8f), V(-6f, 14f), V(16f, 10f), V(28f, 4f), V(40f, 12f) };
+            foreach (var offset in spots)
             {
-                houses.Push(new Vector3(p.x, MinGround(p, 3.5f), p.y), Quaternion.Euler(0f, YawTo(p, HarborCenter), 0f));
+                var p = HarborCenter + offset;
+                houses.Push(new Vector3(p.x, MinGround(p, 3.5f), p.y), Quaternion.Euler(0f, YawTo(p, HarborCenter + V(0f, -20f)), 0f));
                 A.FishermanHouse(houses, rng);
                 houses.Pop();
             }
-            AddProp(houses, V(197f, 22f), 90f, A.NetRack);
-            AddProp(houses, V(196.5f, 63f), 90f, A.NetRack);
-            AddProp(houses, V(190f, 30f), 0f, b => A.Stall(b, rng, JSlot.ClothIndigo));
+            AddProp(houses, HarborCenter + V(-24f, -8f), 0f, A.NetRack);
+            AddProp(houses, HarborCenter + V(26f, -9f), 0f, A.NetRack);
+            AddProp(houses, HarborCenter + V(12f, 4f), 180f, b => A.Stall(b, rng, JSlot.ClothIndigo));
             for (int i = 0; i < 5; i++)
-                houses.Cylinder(Ground(V(201f + (i % 3) * 0.8f, 47f + (i / 3) * 0.8f)), 0.32f, 0.35f, 0.75f, 8, JSlot.Wood);
+                houses.Cylinder(Ground(HarborCenter + V(4f + (i % 3) * 0.8f, -6f + (i / 3) * 0.8f)), 0.32f, 0.35f, 0.75f, 8, JSlot.Wood);
+            // Boats pulled up on the beach of the cape.
+            foreach (var (p, yaw) in new[] { (V(48f, -150f), 75f), (V(53f, -181f), 95f) })
+                AddProp(houses, p, yaw, b => A.FishingBoat(b, false, JSlot.ClothWhite));
             Emit(houses, "Casas e Redes", "FishingVillage", group, Vector3.zero, Quaternion.identity);
         }
 
@@ -515,14 +536,10 @@ namespace Atlas.EditorTools.Japan
             var group = Group("Pontes", parent);
             var red = new MeshBuilder();
             A.ArchedBridge(red, 24f, 4.2f, 1.7f, JSlot.Vermilion, JSlot.Wood);
-            Emit(red, "Ponte Vermelha (Sorihashi)", "RedArchedBridge", group, new Vector3(RedBridge.x, GroundY + 0.05f, RedBridge.y), Quaternion.Euler(0f, 90f, 0f));
-            foreach (var (point, name) in new[] { (ShrineBridge, "ShrineRoadBridge"), (TeaBridge, "TeaRoadBridge") })
-            {
-                float yaw = RoadYawAt(point);
-                var plank = new MeshBuilder();
-                A.PlankBridge(plank, 24f, 3.6f);
-                Emit(plank, "Ponte de Madeira", name, group, new Vector3(point.x, GroundY + 0.15f, point.y), Quaternion.Euler(0f, yaw, 0f));
-            }
+            Emit(red, "Ponte Vermelha (Sorihashi)", "RedArchedBridge", group, new Vector3(RedBridge.x, GroundY + 0.05f, RedBridge.y), Quaternion.Euler(0f, RoadYawAt(RedBridge), 0f));
+            var plank = new MeshBuilder();
+            A.PlankBridge(plank, 24f, 3.6f);
+            Emit(plank, "Ponte de Madeira", "NorthRoadBridge", group, new Vector3(NorthBridge.x, GroundY + 0.15f, NorthBridge.y), Quaternion.Euler(0f, RoadYawAt(NorthBridge), 0f));
         }
 
         /// <summary>Direction of the road through a point that is one of its vertices.</summary>
@@ -577,7 +594,7 @@ namespace Atlas.EditorTools.Japan
             Emit(stair, "Escadaria em Zigue-zague", "IslandStair", group, Vector3.zero, Quaternion.identity);
             var boulders = new MeshBuilder();
             var boulderRng = new System.Random(3131);
-            foreach (var p in new[] { V(262f, -137f), V(264f, -132f), V(261f, -160f), V(266f, -163f), V(270f, -129f), V(273f, -166f) })
+            foreach (var p in new[] { V(-6f, 9f), V(-4f, 14f), V(-7f, -14f), V(-2f, -17f), V(2f, 17f), V(5f, -20f) }.Select(o => V(IslandStairFootX, IslandStairZ) + o))
                 boulders.Blob(Ground(p) + Vector3.up * 0.8f, new Vector3(A.Range(boulderRng, 2f, 3.4f), A.Range(boulderRng, 1.6f, 3f), A.Range(boulderRng, 2f, 3.2f)), 0.3f, boulderRng.Next(1000), JSlot.StoneDark, 3, 7);
             Emit(boulders, "Rochedos ao Pé da Escada", "IslandBoulders", group, Vector3.zero, Quaternion.identity);
 
@@ -602,7 +619,7 @@ namespace Atlas.EditorTools.Japan
             }
             Emit(props, "Lanternas Quebradas", "IslandLanterns", group, Vector3.zero, Quaternion.identity);
             var pines = new[] { VegetationMesh("WindPine", 71, (b, s) => A.Pine(b, s, Vector3.zero, 1f, 22f)), VegetationMesh("WindPine", 72, (b, s) => A.Pine(b, s, Vector3.zero, 1f, 26f)) };
-            foreach (var (p, k) in new[] { (V(300f, -130f), 0), (V(326f, -140f), 1), (V(318f, -170f), 0), (V(294f, -168f), 1), (V(330f, -158f), 0) })
+            foreach (var (p, k) in new[] { (IslandCenter + V(-10f, 20f), 0), (IslandCenter + V(16f, 10f), 1), (IslandCenter + V(8f, -20f), 0), (IslandCenter + V(-16f, -18f), 1), (IslandCenter + V(20f, -8f), 0) })
             {
                 var go = Plant(pines[k], "Pinheiro Torto", group, Ground(p), A.Range(rng, 0f, 360f), A.Range(rng, 0.9f, 1.2f), 0.3f, 3f);
                 go.transform.rotation = Quaternion.Euler(0f, YawTo(p, IslandCenter) + 90f, 0f);
@@ -701,8 +718,8 @@ namespace Atlas.EditorTools.Japan
             void Tree(Transform g, Mesh[] set, string name, Vector2 p, float scale, float trunk) =>
                 Plant(Pick(set), name, g, Ground(p), A.Range(rng, 0f, 360f), scale * A.Range(rng, 0.88f, 1.12f), trunk, 3f);
 
-            // Cherry trees: around the crossroads, along the first stretch of each road, by the red bridge, on the
-            // castle slopes, in the shrine, temple and tea garden.
+            // Cherry trees: around the crossroads and along every road out of it (every 9 m, both sides, until the
+            // road reaches a built-up place), on the castle slopes, in the shrine, temple and tea garden.
             var cherries = Group("Cerejeiras", group);
             var cherrySpots = new List<Vector2>();
             for (int i = 0; i < 14; i++)
@@ -710,43 +727,54 @@ namespace Atlas.EditorTools.Japan
                 float a = i * Mathf.PI * 2f / 14f + 0.2f;
                 cherrySpots.Add(V(Spawn.x, Spawn.z) + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * A.Range(rng, 15f, 21f));
             }
-            for (float z = 12f; z <= 34f; z += 7f) { cherrySpots.Add(V(-5f, z)); cherrySpots.Add(V(6.5f, z)); }
-            for (float x = -14f; x >= -42f; x -= 8f) { cherrySpots.Add(V(x, 9f)); cherrySpots.Add(V(x, -3f)); }
-            cherrySpots.AddRange(new[] { V(-46f, 14f), V(-46f, -5f), V(-68f, 14f), V(-68f, -6f), V(-70f, 24f) });
-            for (int i = 0; i < 16; i++)
+            foreach (int r in new[] { 0, 2, 4, 6, 7, 8, 10 })
+                cherrySpots.AddRange(AlongRoad(Roads[r], 9f, 6f, 70f));
+            for (int i = 0; i < 18; i++)
             {
-                var p = MoatPoint(i * 12 + 3, 200, (TerraceEnd + SlopeEnd) * 0.5f + A.Range(rng, -4f, 4f));
+                var p = MoatPoint(i * 11 + 3, 200, (TerraceEnd + SlopeEnd) * 0.5f + A.Range(rng, -3f, 3f));
                 if (RoadDistance(p) > 5f) cherrySpots.Add(p);
             }
-            cherrySpots.AddRange(new[] { V(-160f, 168f), V(-168f, 140f), V(-190f, 175f), V(-150f, 130f), V(-124f, 150f), V(-112f, 128f) });
-            cherrySpots.AddRange(new[] { V(-150f, -12f), V(-150f, -38f), V(-215f, -45f), V(-222f, 2f), V(-188f, -52f) });
-            cherrySpots.AddRange(new[] { V(-120f, -88f), V(-88f, -120f), V(15f, 101f), V(-20f, 40f), V(30f, 40f) });
+            foreach (var o in new[] { V(-15f, 15f), V(-20f, -12f), V(-4f, 22f), V(10f, 19f), V(-26f, 2f) }) cherrySpots.Add(ShrineCenter + o);
+            foreach (var o in new[] { V(30f, -24f), V(-30f, -24f), V(30f, 25f), V(-34f, 10f) }) cherrySpots.Add(TempleCenter + o);
+            foreach (var o in new[] { V(-18f, -12f), V(18f, -14f), V(-16f, 6f) }) cherrySpots.Add(TeaGarden.center + o);
             foreach (var p in cherrySpots)
                 if (!BlockedForTrees(p)) Tree(cherries, sakura, "Cerejeira", p, 1f, 0.3f);
 
             var pineGroup = Group("Pinheiros", group);
             var pineSpots = new List<Vector2>
             {
-                CastleCenter + V(14f, -14f), CastleCenter + V(-20f, -8f), CastleCenter + V(18f, 12f),
-                V(-150f, -28f), V(-200f, -50f), V(-155f, 3f), V(-224f, -14f), V(-196f, 18f),
-                V(-188f, 147f), V(-165f, 177f),
+                CastleCenter + V(14f, -12f), CastleCenter + V(16f, 10f), CastleCenter + V(-22f, 2f),
+                TempleCenter + V(30f, -15f), TempleCenter + V(-34f, -24f), TempleCenter + V(4f, 26f), TempleCenter + V(-34f, 0f),
+                ShrineCenter + V(-14f, 18f), ShrineCenter + V(16f, 14f),
+                V(-36f, 44f), V(-36f, 66f),
             };
-            for (float z = -110f; z <= 120f; z += 12f) // wind-swept black pines along the shore
+            // Wind-swept black pines all along the shore, a few metres inland.
+            for (int i = 0; i < Coast.Length - 1; i++)
             {
-                float x = CoastX(z) - A.Range(rng, 10f, 16f);
-                var p = V(x, z + A.Range(rng, -3f, 3f));
-                if (RoadDistance(p) > 4f && !BlockedForTrees(p)) pineSpots.Add(p);
+                Vector2 a = Coast[i], c = Coast[i + 1], d = (c - a).normalized, land = new Vector2(-d.y, d.x);
+                for (float t = 0f; t < Vector2.Distance(a, c); t += 9f)
+                {
+                    var p = a + d * t + land * A.Range(rng, 8f, 15f);
+                    if (Mathf.Abs(p.x) < MapHalf - 6f && Mathf.Abs(p.y) < MapHalf - 6f && RoadDistance(p) > 4f && !BlockedForTrees(p)) pineSpots.Add(p);
+                }
             }
+            // Black pines also line the road along the cape and the south road down to it.
+            foreach (var p in AlongRoad(Roads[3], 12f, 5.5f, 1000f).Concat(AlongRoad(Roads[7], 12f, 5.5f, 1000f)))
+                if (Vector2.Distance(p, V(Spawn.x, Spawn.z)) > 60f && !BlockedForTrees(p)) pineSpots.Add(p);
             foreach (var p in pineSpots) Tree(pineGroup, pines, "Pinheiro", p, 1.05f, 0.3f);
 
             var mapleGroup = Group("Bordos (Momiji)", group);
-            foreach (var p in new[] { V(-120f, -110f), V(-105f, -88f), V(-88f, -98f), V(-118f, -120f), V(-100f, -120f), V(-84f, -104f),
-                         V(-212f, -40f), V(-176f, 0f), V(-208f, 12f), V(-195f, 168f), V(-170f, 142f), V(-40f, 136f), V(-40f, 96f) })
+            var mapleSpots = new List<Vector2>();
+            foreach (var o in new[] { V(17f, -5f), V(2f, 17f), V(15f, -15f), V(-3f, -15f), V(-19f, 1f), V(19f, 3f) }) mapleSpots.Add(TeaGarden.center + o);
+            foreach (var o in new[] { V(-30f, -15f), V(8f, 24f), V(-6f, -24f) }) mapleSpots.Add(TempleCenter + o);
+            foreach (var o in new[] { V(-17f, 12f), V(8f, -18f) }) mapleSpots.Add(ShrineCenter + o);
+            mapleSpots.AddRange(new[] { V(-48f, 46f), V(-24f, 46f) });
+            foreach (var p in mapleSpots)
                 if (!BlockedForTrees(p)) Tree(mapleGroup, maples, "Bordo", p, 1f, 0.25f);
 
             var bambooGroup = Group("Bambuzal", group);
-            for (float x = BambooGrove.xMin + 2f; x < BambooGrove.xMax - 2f; x += 4.2f)
-            for (float z = BambooGrove.yMin + 2f; z < BambooGrove.yMax - 2f; z += 4.2f)
+            for (float x = BambooGrove.xMin + 2f; x < BambooGrove.xMax - 2f; x += 4f)
+            for (float z = BambooGrove.yMin + 2f; z < BambooGrove.yMax - 2f; z += 4f)
             {
                 var p = V(x + A.Range(rng, -1.2f, 1.2f), z + A.Range(rng, -1.2f, 1.2f));
                 if (RoadDistance(p) < 3.6f) continue;
@@ -755,39 +783,61 @@ namespace Atlas.EditorTools.Japan
 
             var cedarGroup = Group("Cedros (Sugi)", group);
             int cedars0 = 0;
-            for (int i = 0; i < 9000 && cedars0 < 420; i++)
+            float terrainHalf = TerrainSize * 0.5f;
+            for (int i = 0; i < 24000 && cedars0 < 950; i++)
             {
-                var p = V(A.Range(rng, -390f, 190f), A.Range(rng, -390f, 390f));
+                var p = V(A.Range(rng, -terrainHalf + 4f, terrainHalf - 4f), A.Range(rng, -150f, terrainHalf - 4f));
                 float h = GroundAt(p) - GroundY;
                 bool hillside = Vector2.Distance(p, ShrineCenter) > ShrineRadius + 6f && Vector2.Distance(p, ShrineCenter) < ShrineFalloff;
                 if (hillside) { ShrinePathInfo(p, out float d, out _); if (d < ShrinePathHalf + 4f) continue; }
-                if (!(h > 5f && h < 70f) && !hillside) continue;
+                if (!(h > 4f && h < 95f) && !hillside) continue;
                 if (BlockedForTrees(p)) continue;
-                Plant(Pick(cedars), "Cedro", cedarGroup, Ground(p) - Vector3.up * 0.2f, A.Range(rng, 0f, 360f), A.Range(rng, 0.8f, 1.25f), 0.35f, 4f);
+                // Past the barriers the trees are only scenery: bigger, so the far slopes read as forest.
+                float outside = Mathf.Max(Mathf.Abs(p.x) - MapHalf, p.y - MapHalf, 0f);
+                Plant(Pick(cedars), "Cedro", cedarGroup, Ground(p) - Vector3.up * 0.2f, A.Range(rng, 0f, 360f), A.Range(rng, 0.8f, 1.25f) * (1f + outside / 160f), 0.35f, 4f);
                 cedars0++;
+            }
+
+            // Small woods on the flat land north of the castle and by the shrine hill, so those meadows are not bare.
+            var groveGroup = Group("Bosques", group);
+            foreach (var (c, r) in new[] { (V(-60f, 228f), 18f), (V(58f, 216f), 16f), (V(170f, 214f), 18f), (V(178f, 110f), 14f) })
+            {
+                int count = Mathf.RoundToInt(r * r / 26f);
+                for (int i = 0; i < count; i++)
+                {
+                    float a = A.Range(rng, 0f, Mathf.PI * 2f), d = r * Mathf.Sqrt(A.Range(rng, 0f, 1f));
+                    var p = c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d;
+                    if (BlockedForTrees(p)) continue;
+                    int kind = rng.Next(10);
+                    if (kind < 6) Plant(Pick(cedars), "Cedro", groveGroup, Ground(p) - Vector3.up * 0.2f, A.Range(rng, 0f, 360f), A.Range(rng, 0.85f, 1.2f), 0.35f, 4f);
+                    else if (kind < 8) Tree(groveGroup, maples, "Bordo", p, 1f, 0.25f);
+                    else Tree(groveGroup, sakura, "Cerejeira", p, 1f, 0.3f);
+                }
             }
 
             var bushGroup = Group("Azaleias", group);
             int bushes = 0;
-            for (int i = 0; i < 4000 && bushes < 140; i++)
+            for (int i = 0; i < 5000 && bushes < 170; i++)
             {
-                var p = V(A.Range(rng, -240f, 195f), A.Range(rng, -300f, 300f));
+                var p = V(A.Range(rng, -190f, 205f), A.Range(rng, -125f, 215f));
                 float h = GroundAt(p) - GroundY;
                 if (h < -0.4f || h > 6f || BlockedForTrees(p) || RoadDistance(p) < 4.5f) continue;
                 Plant(Pick(azaleas), "Azaleia", bushGroup, Ground(p), A.Range(rng, 0f, 360f), A.Range(rng, 0.8f, 1.3f), 0f, 0f);
                 bushes++;
             }
-            foreach (var p in new[] { V(-122f, -100f), V(-98f, -96f), V(-90f, -118f), V(-112f, -110f), CastleCenter + V(28f, 8f) })
+            foreach (var p in new[] { TeaGarden.center + V(19f, 5f), TeaGarden.center + V(-2f, 9f), TeaGarden.center + V(-10f, -13f), TeaGarden.center + V(9f, -5f), CastleCenter + V(22f, 8f) })
                 Plant(Pick(azaleas), "Azaleia", bushGroup, Ground(p), A.Range(rng, 0f, 360f), 1.1f, 0f, 0f);
 
             var rockGroup = Group("Rochas", group);
             int rockCount = 0;
             for (int i = 0; i < 3000 && rockCount < 90; i++)
             {
-                var p = V(A.Range(rng, -390f, 390f), A.Range(rng, -390f, 390f));
+                var p = V(A.Range(rng, -MapHalf + 5f, MapHalf - 5f), A.Range(rng, -MapHalf + 5f, MapHalf - 5f));
                 float h = GroundAt(p) - GroundY;
                 bool island = Vector2.Distance(p, IslandCenter) < IslandFoot && Vector2.Distance(p, IslandCenter) > IslandRadius + 1f && Mathf.Abs(p.y - IslandStairZ) > 16f;
-                if (!island && !(h > 8f && !BlockedForTrees(p))) continue;
+                bool beach = CoastDistanceAt(p) > 1f && CoastDistanceAt(p) < 7f && RectRamp(p, HarborCenter, V(44f, 20f), 0.01f) >= 1f;
+                if (RoadDistance(p) < 5.5f || Vector2.Distance(p, IslandCenter) < IslandFoot + 2f && Mathf.Abs(p.y - BridgeZ) < 6f) continue;
+                if (!island && !beach && !(h > 8f && !BlockedForTrees(p))) continue;
                 var go = Plant(Pick(rocks), "Rocha", rockGroup, Ground(p) - Vector3.up * 0.3f, A.Range(rng, 0f, 360f), A.Range(rng, 0.8f, 2.4f), 0f, 0f);
                 var collider = go.AddComponent<MeshCollider>();
                 collider.sharedMesh = go.GetComponent<MeshFilter>().sharedMesh;
@@ -796,44 +846,165 @@ namespace Atlas.EditorTools.Japan
             }
         }
 
+        /// <summary>Points beside a road, every <paramref name="step"/> m on alternate sides, up to <paramref name="maxLength"/> m from its start.</summary>
+        private static IEnumerable<Vector2> AlongRoad(Vector2[] road, float step, float offset, float maxLength)
+        {
+            float walked = 0f;
+            int k = 0;
+            for (int i = 0; i < road.Length - 1 && walked < maxLength; i++)
+            {
+                Vector2 a = road[i], c = road[i + 1], d = (c - a).normalized, side = new Vector2(-d.y, d.x);
+                for (float t = step * 0.5f; t < Vector2.Distance(a, c) && walked + t < maxLength; t += step)
+                    yield return a + d * t + side * (offset * ((k++ & 1) == 0 ? 1f : -1f));
+                walked += Vector2.Distance(a, c);
+            }
+        }
+
+        /// <summary>
+        /// Things along the roads between the places, so walking from one to the next is never empty: stone lanterns,
+        /// pairs of Jizo, little wayside shrines (hokora) with a red torii, benches.
+        /// </summary>
+        private static void BuildRoadside(Transform parent)
+        {
+            var group = Group("Beira das Estradas", parent);
+            var b = new MeshBuilder();
+            var rng = new System.Random(606);
+            foreach (int r in new[] { 2, 3, 4, 5, 6, 7, 8, 9, 10 })
+            {
+                foreach (var p in AlongRoad(Roads[r], 26f, 3.8f, 1000f))
+                {
+                    if (BlockedForProps(p)) continue;
+                    A.StoneLantern(b, Ground(p), 0.85f);
+                }
+            }
+            foreach (var (p, yaw) in new[] { (V(-70f, 0f), 200f), (V(6f, 64f), 270f), (V(96f, -36f), 60f), (V(55f, -128f), 150f), (V(-104f, -18f), 120f) })
+            {
+                if (BlockedForProps(p)) continue;
+                b.Push(Ground(p), Quaternion.Euler(0f, yaw, 0f));
+                A.Jizo(b, Vector3.zero, 0f);
+                A.Jizo(b, new Vector3(0.75f, 0f, 0.1f), 0f);
+                b.Pop();
+            }
+            foreach (var (p, yaw) in new[] { (V(-52f, 26f), 250f), (V(58f, -150f), 270f), (V(40f, 94f), 220f), (V(-110f, 60f), 90f) })
+            {
+                if (BlockedForProps(p)) continue;
+                b.Push(Ground(p), Quaternion.Euler(0f, yaw, 0f));
+                A.Honden(b, 0.28f);
+                b.Push(new Vector3(0f, 0f, 3.2f), Quaternion.identity);
+                A.Torii(b, 2.3f, 1.6f, JSlot.Vermilion, false, 0.8f);
+                b.Pop();
+                b.Pop();
+            }
+            foreach (var (p, yaw) in new[] { (V(30f, 10f), 160f), (V(-20f, -2f), 5f), (V(82f, -40f), 30f) })
+            {
+                if (BlockedForProps(p)) continue;
+                AddProp(b, p, yaw, x => { x.Block(Vector3.zero, new Vector3(1.8f, 0.45f, 0.5f), JSlot.Wood); });
+            }
+            Emit(b, "Lanternas, Jizō e Pequenos Santuários", "RoadsideProps", group, Vector3.zero, Quaternion.identity);
+        }
+
+        private static readonly Rect TeaField = new Rect(-50f, -104f, 36f, 42f);
+        private static readonly Rect VegetablePlots = new Rect(32f, -58f, 32f, 22f);
+        private const float TeaRowSpacing = 2.8f;
+        private static float TeaPathX(int k) => TeaField.xMin + 1f + TeaRowSpacing * (k + 0.5f); // between rows k and k + 1
+
+        /// <summary>
+        /// Fields that fill the open land between the places: a tea field (chabatake) south of the crossroads, and a
+        /// farmhouse with its vegetable plots beside the road to the harbour.
+        /// </summary>
+        private static void BuildFarmland(Transform parent)
+        {
+            var group = Group("Campos (Chá e Hortas)", parent);
+            var rng = new System.Random(311);
+
+            // Rounded hedges in long rows, trimmed level on top (where the young, lighter leaves grow), with narrow
+            // paths between them.
+            var tea = new MeshBuilder();
+            for (float x = TeaField.xMin + 1f; x < TeaField.xMax; x += TeaRowSpacing)
+            for (float z = TeaField.yMin + 1f; z < TeaField.yMax - 1f; z += 3f)
+            {
+                var p = V(x, z + 1.5f);
+                if (RoadDistance(p) < 3.5f || RiverDistanceAt(p) < 12f || CoastDistanceAt(p) < 8f) continue;
+                var g = Ground(p) - Vector3.up * 0.15f;
+                tea.Block(g, new Vector3(1.45f, 0.75f, 3.05f), JSlot.Moss);
+                tea.Block(g + Vector3.up * 0.75f, new Vector3(1.15f, 0.25f, 3.05f), JSlot.Bamboo);
+            }
+            Emit(tea, "Plantação de Chá (Chabatake)", "TeaField", group, Vector3.zero, Quaternion.identity, false);
+
+            // Ridged soil with young plants, a farmhouse, its well and a scarecrow.
+            var plots = new MeshBuilder();
+            for (float x = VegetablePlots.xMin + 1f; x < VegetablePlots.xMax - 1f; x += 1.6f)
+            for (float z = VegetablePlots.yMin + 1f; z < VegetablePlots.yMax - 1f; z += 2f)
+            {
+                var p = V(x, z + 1f);
+                if (RoadDistance(p) < 3.5f) continue;
+                var g = Ground(p) - Vector3.up * 0.1f;
+                plots.Block(g, new Vector3(0.9f, 0.3f, 2.02f), JSlot.Clay);
+                if (rng.Next(4) > 0) plots.Block(g + Vector3.up * 0.3f, new Vector3(0.45f, 0.35f, 0.45f), JSlot.Bamboo);
+            }
+            Emit(plots, "Hortas", "VegetablePlots", group, Vector3.zero, Quaternion.identity, false);
+
+            var farm = new MeshBuilder();
+            var house = V(VegetablePlots.xMax + 7f, VegetablePlots.center.y);
+            farm.Push(new Vector3(house.x, MinGround(house, 5f), house.y), Quaternion.Euler(0f, YawTo(house, V(60f, -22f)), 0f));
+            A.Minka(farm, rng);
+            farm.Pop();
+            AddProp(farm, V(VegetablePlots.xMax + 4f, VegetablePlots.yMin - 2f), 0f, A.Well);
+            AddProp(farm, V(VegetablePlots.center.x, VegetablePlots.yMax + 1.2f), 30f, A.Scarecrow);
+            Emit(farm, "Casa de Camponês", "Farmstead", group, Vector3.zero, Quaternion.identity);
+        }
+
+        private static bool BlockedForProps(Vector2 p) =>
+            RoadDistance(p) < 2.8f || RiverDistanceAt(p) < 10.5f || CoastDistanceAt(p) < 3f || CastleDistance(p) < MoatOuter + 3f ||
+            RectRamp(p, V(8f, 55f), V(34f, 32f), 0.01f) < 1f || RectRamp(p, TempleCenter, TempleHalf + V(1f, 1f), 0.01f) < 1f ||
+            TeaGarden.Contains(p) || BambooGrove.Contains(p) || VillageRect.Contains(p) || PaddyArea.Contains(p) ||
+            TeaField.Contains(p) || VegetablePlots.Contains(p) || Vector2.Distance(p, V(VegetablePlots.xMax + 7f, VegetablePlots.center.y)) < 9f ||
+            Vector2.Distance(p, ShrineCenter) < ShrineRadius + 2f || Vector2.Distance(p, V(Spawn.x, Spawn.z)) < 10f ||
+            RectRamp(p, HarborCenter, V(40f, 16f), 0.01f) < 1f;
+
         /// <summary>Places where trees must not grow: buildings, plazas, roads, water, the island top.</summary>
         private static bool BlockedForTrees(Vector2 p)
         {
+            if (InFujiSight(p)) return true;
             if (Vector2.Distance(p, V(Spawn.x, Spawn.z)) < 11f) return true;
             if (RoadDistance(p) < 4f || RiverDistanceAt(p) < 12f) return true;
-            if (p.x > CoastX(p.y) - 6f) return true;
+            if (CoastDistanceAt(p) < 6f) return true;
             float castle = CastleDistance(p);
-            if (castle < -2f && Vector2.Distance(p, CastleCenter + V(-6f, 6f)) < 20f) return true; // keep
+            if (castle < -2f && Vector2.Distance(p, CastleCenter + V(-5f, 5f)) < 20f) return true; // keep
             if (castle > MoatInner - 3f && castle < MoatOuter + 3f) return true;
             if (castle > -1.5f && castle < WallRun + 2f) return true;
             if (NearTurret(p, 7f)) return true;
             if (Mathf.Abs(p.y - CastleStairZ) < 8f && p.x > CastleCenter.x + CastlePlateau.x - 8f && p.x < CastleCenter.x + CastlePlateau.x + 22f) return true;
-            if (RectRamp(p, V(10f, 95f), V(37f, 52f), 0.01f) < 1f) return true;     // town
-            if (RectRamp(p, V(-37f, 116f), V(13f, 25f), 0.01f) < 1f) return true;   // samurai houses
+            if (RectRamp(p, V(8f, 55f), V(37f, 32f), 0.01f) < 1f) return true;     // town
+            if (RectRamp(p, V(-36f, 45f), V(13f, 22f), 0.01f) < 1f) return true;   // samurai houses
             if (RectRamp(p, TempleCenter, TempleHalf + V(2f, 2f), 0.01f) < 1f)
             {
                 // Inside the precinct only in the open corners, not on buildings or the garden.
-                if (Mathf.Abs(p.y - TempleCenter.y) < 14f && p.x < -140f) return true;
-                if (Vector2.Distance(p, V(-166f, -48f)) < 9f || Vector2.Distance(p, V(-165f, -2f)) < 6f) return true;
-                if (p.x < -192f && p.x > -220f && p.y > -7f && p.y < 8f) return true;
-                if (Mathf.Abs(Mathf.Abs(p.x - TempleCenter.x) - TempleHalf.x) < 2f || Mathf.Abs(Mathf.Abs(p.y - TempleCenter.y) - TempleHalf.y) < 2f) return true;
+                Vector2 t = p - TempleCenter;
+                if (Mathf.Abs(t.y) < 14f) return true;
+                if (Vector2.Distance(t, PagodaOffset) < 9f || Vector2.Distance(t, BellOffset) < 6f) return true;
+                if (t.x > ZenOffset.x - 14f && t.x < ZenOffset.x + 14f && t.y > ZenOffset.y - 8f && t.y < ZenOffset.y + 7f) return true;
+                if (Mathf.Abs(Mathf.Abs(t.x) - TempleHalf.x) < 2f || Mathf.Abs(Mathf.Abs(t.y) - TempleHalf.y) < 2f) return true;
             }
             if (Vector2.Distance(p, ShrineCenter) < ShrineRadius - 2f)
             {
-                if (p.x > -205f && p.x < -158f && Mathf.Abs(p.y - 158f) < 12f) return true;
-                if (Vector2.Distance(p, V(-176f, 172f)) < 9f || Vector2.Distance(p, V(-167f, 149f)) < 4f) return true;
+                Vector2 t = p - ShrineCenter;
+                if (t.x > -20f && t.x < 27f && Mathf.Abs(t.y + 2f) < 12f) return true;
+                if (Vector2.Distance(t, V(-2f, 12f)) < 9f || Vector2.Distance(t, V(-11f, -11f)) < 4f || Vector2.Distance(t, V(-9f, 20f)) < 4f) return true;
             }
             if (TeaGarden.Contains(p))
             {
-                if (PondDistance(p) < 1.15f || Vector2.Distance(p, V(-114f, -94f)) < 5f || Mathf.Abs(p.x + 94f) < 2.5f) return true;
-                if (DistanceToSegment(p, V(-83f, -92f), V(-110f, -94f)) < 2.5f) return true;
+                Vector2 tc = TeaGarden.center;
+                if (PondDistance(p) < 1.15f || Vector2.Distance(p, tc + TeaHouseOffset) < 5f || Mathf.Abs(p.x - PondBridgeX) < 2.5f) return true;
+                if (DistanceToSegment(p, TeaGate, tc + TeaHouseOffset) < 2.5f) return true;
             }
             if (Mathf.Abs(Mathf.Abs(p.x - TeaGarden.center.x) - TeaGarden.width * 0.5f) < 1.5f && Mathf.Abs(p.y - TeaGarden.center.y) < TeaGarden.height * 0.5f + 1.5f) return true;
             if (BambooGrove.Contains(p)) return true;
             if (VillageRect.Contains(p) || PaddyArea.Contains(p)) return true;
-            if (RectRamp(p, HarborCenter + V(-18f, 0f), V(18f, 32f), 0.01f) < 1f) return true;
+            if (TeaField.Contains(p) || VegetablePlots.Contains(p) || Vector2.Distance(p, V(VegetablePlots.xMax + 7f, VegetablePlots.center.y)) < 9f) return true;
+            if (RectRamp(p, HarborCenter, V(40f, 16f), 0.01f) < 1f) return true;
             if (Vector2.Distance(p, IslandCenter) < IslandFoot + 4f) return true;
-            if (Mathf.Abs(p.y - CanalZ) < 4f && p.x > -62f && p.x < 48f) return true;
+            if (Mathf.Abs(p.y - CanalZ) < 4f && p.x > CanalFromX - 2f && p.x < CanalToX + 2f) return true;
             return false;
         }
 
@@ -842,21 +1013,22 @@ namespace Atlas.EditorTools.Japan
         private static void BuildPoiTriggers(Transform parent, Dictionary<string, PointOfInterestData> pois)
         {
             var group = Group("Pontos de Interesse", parent);
-            float shrineTop = GroundY + ShrineHeight, castleTop = GroundY + CastleTop, islandTop = GroundY + IslandTop;
+            float shrineTop = GroundY + ShrineHeight, castleTop = GroundY + CastleTop;
+            Vector3 OnShrine(float dx, float dz) => new Vector3(ShrineCenter.x + dx, shrineTop + 2f, ShrineCenter.y + dz);
             Trigger(group, "POI - Cerejeiras", pois["japan_sakura"], Ground(V(0.5f, 16f)) + Vector3.up * 2f, new Vector3(24f, 8f, 12f));
-            Trigger(group, "POI - Cidade-Castelo", pois["japan_castle_town"], Ground(V(1f, 54f)) + Vector3.up * 2f, new Vector3(16f, 8f, 10f));
+            Trigger(group, "POI - Cidade-Castelo", pois["japan_castle_town"], Ground(V(1f, 30f)) + Vector3.up * 2f, new Vector3(16f, 8f, 8f));
             Trigger(group, "POI - Castelo", pois["japan_castle"], new Vector3(CastleCenter.x + CastlePlateau.x - 9f, castleTop + 2f, CastleStairZ), new Vector3(12f, 8f, 18f));
-            Trigger(group, "POI - Forja de Espadas", pois["japan_forge"], Ground(V(StreetX(64f) + 6f, 64f)) + Vector3.up * 2f, new Vector3(10f, 8f, 12f));
+            Trigger(group, "POI - Forja de Espadas", pois["japan_forge"], Ground(V(StreetX(ForgeZ) + 6f, ForgeZ)) + Vector3.up * 2f, new Vector3(10f, 8f, 12f));
             Trigger(group, "POI - Santuário Inari", pois["japan_inari_shrine"], Ground(ShrinePath[0]) + Vector3.up * 2f, new Vector3(12f, 8f, 12f));
-            Trigger(group, "POI - Palco de Nô", pois["japan_noh"], new Vector3(-176f, shrineTop + 2f, 165f), new Vector3(14f, 8f, 6f));
-            Trigger(group, "POI - Monte Fuji", pois["japan_fuji"], new Vector3(-186f, shrineTop + 2f, 179f), new Vector3(12f, 8f, 6f));
-            Trigger(group, "POI - Templo Budista", pois["japan_temple"], Ground(V(-148f, TempleCenter.y)) + Vector3.up * 2f, new Vector3(10f, 8f, 12f));
-            Trigger(group, "POI - Jardim Zen", pois["japan_zen_garden"], Ground(V(-206f, -5f)) + Vector3.up * 2f, new Vector3(24f, 8f, 5f));
-            Trigger(group, "POI - Casa de Chá", pois["japan_tea_house"], Ground(V(-86f, -92f)) + Vector3.up * 2f, new Vector3(8f, 8f, 10f));
-            Trigger(group, "POI - Bambuzal", pois["japan_bamboo"], Ground(V(-150f, -146f)) + Vector3.up * 2f, new Vector3(8f, 10f, 10f));
-            Trigger(group, "POI - Arrozais", pois["japan_rice"], Ground(V(5f, -135f)) + Vector3.up * 2f, new Vector3(16f, 8f, 10f));
+            Trigger(group, "POI - Palco de Nô", pois["japan_noh"], OnShrine(-2f, 5f), new Vector3(14f, 8f, 6f));
+            Trigger(group, "POI - Monte Fuji", pois["japan_fuji"], OnShrine(-9f, 19f), new Vector3(12f, 8f, 6f));
+            Trigger(group, "POI - Templo Budista", pois["japan_temple"], Ground(TempleCenter + V(TempleHalf.x - 5f, 0f)) + Vector3.up * 2f, new Vector3(10f, 8f, 12f));
+            Trigger(group, "POI - Jardim Zen", pois["japan_zen_garden"], Ground(TempleCenter + ZenOffset + V(0f, -6f)) + Vector3.up * 2f, new Vector3(24f, 8f, 5f));
+            Trigger(group, "POI - Casa de Chá", pois["japan_tea_house"], Ground(TeaGate + V(4f, 0f)) + Vector3.up * 2f, new Vector3(8f, 8f, 10f));
+            Trigger(group, "POI - Bambuzal", pois["japan_bamboo"], Ground(V(150f, 62f)) + Vector3.up * 2f, new Vector3(8f, 10f, 12f));
+            Trigger(group, "POI - Arrozais", pois["japan_rice"], Ground(V(-102f, -27f)) + Vector3.up * 2f, new Vector3(14f, 8f, 14f));
             Trigger(group, "POI - Vila dos Agricultores", pois["japan_village"], Ground(VillageCenter) + Vector3.up * 2f, new Vector3(20f, 8f, 20f));
-            Trigger(group, "POI - Vila de Pescadores", pois["japan_harbor"], Ground(V(192f, 42f)) + Vector3.up * 2f, new Vector3(14f, 8f, 20f));
+            Trigger(group, "POI - Vila de Pescadores", pois["japan_harbor"], Ground(HarborCenter + V(-8f, 2f)) + Vector3.up * 2f, new Vector3(20f, 8f, 12f));
             Trigger(group, "POI - Torii do Mar", pois["japan_sea_torii"], new Vector3(SeaToriiX - 12f, GroundY + BridgeDeck + 2f, BridgeZ), new Vector3(8f, 6f, 5f));
             Trigger(group, "POI - Ilha de Susanoo", pois["japan_storm_island"], new Vector3(BridgeEndX - 1f, GroundY + BridgeDeck + 2f, BridgeZ), new Vector3(6f, 6f, 5f));
         }
@@ -880,13 +1052,13 @@ namespace Atlas.EditorTools.Japan
             var talkers = new (string name, Vector2 p, float yaw, int cloth, string dialogue, float y)[]
             {
                 ("Samurai", V(CastleCenter.x + CastlePlateau.x - 5f, CastleStairZ - 3f), 90f, JSlot.ClothIndigo, "Samurai", castleTop),
-                ("Miko", V(-168.5f, 161f), 120f, JSlot.ClothRed, "Miko", shrineTop),
-                ("Monge", V(-178f, TempleCenter.y + 3f), 90f, JSlot.ClothBrown, "Monk", float.NaN),
-                ("Mestre do Chá", V(-108f, -92f), 90f, JSlot.ClothBrown, "TeaMaster", float.NaN),
-                ("Agricultora", V(4f, -178f), 20f, JSlot.ClothIndigo, "Farmer", float.NaN),
-                ("Pescador", V(199f, 36f), 250f, JSlot.ClothIndigo, "Fisherman", float.NaN),
-                ("Ferreiro", V(StreetX(64f) + 7.5f, 61f), -90f, JSlot.ClothBrown, "Swordsmith", float.NaN),
-                ("Ator de Nô", V(-170f, 166.5f), 200f, JSlot.ClothWhite, "NohActor", shrineTop),
+                ("Miko", ShrineCenter + V(-9.5f, 1f), 240f, JSlot.ClothRed, "Miko", shrineTop),
+                ("Monge", TempleCenter + V(7f, 3f), 90f, JSlot.ClothBrown, "Monk", float.NaN),
+                ("Mestre do Chá", TeaGarden.center + V(5f, 13f), -90f, JSlot.ClothBrown, "TeaMaster", float.NaN),
+                ("Agricultora", VillageCenter + V(-7f, 6f), 20f, JSlot.ClothIndigo, "Farmer", float.NaN),
+                ("Pescador", HarborCenter + V(-8f, -4f), 300f, JSlot.ClothIndigo, "Fisherman", float.NaN),
+                ("Ferreiro", V(StreetX(ForgeZ) + 7.5f, ForgeZ - 3f), -90f, JSlot.ClothBrown, "Swordsmith", float.NaN),
+                ("Ator de Nô", ShrineCenter + V(-8f, 6.5f), 160f, JSlot.ClothWhite, "NohActor", shrineTop),
             };
             foreach (var t in talkers)
             {
@@ -898,24 +1070,31 @@ namespace Atlas.EditorTools.Japan
             var residents = new (string name, Vector2 p, float yaw, int cloth, float y)[]
             {
                 ("Viajante", V(9f, 8f), 200f, JSlot.ClothBrown, float.NaN),
-                ("Mercador", V(13f, 98f), 90f, JSlot.ClothIndigo, float.NaN),
-                ("Mercadora", V(25f, 104f), 230f, JSlot.ClothRed, float.NaN),
-                ("Cliente", V(17f, 105f), 160f, JSlot.ClothWhite, float.NaN),
-                ("Cliente", V(22f, 97f), 300f, JSlot.ClothBrown, float.NaN),
-                ("Samurai", V(-3f, 76f), 180f, JSlot.ClothIndigo, float.NaN),
-                ("Moradora", V(5f, 118f), 0f, JSlot.ClothRed, float.NaN),
-                ("Guarda", V(CastleCenter.x - 4f, 158f), 180f, JSlot.ClothIndigo, float.NaN),
-                ("Guarda", V(CastleCenter.x + 4f, 158f), 180f, JSlot.ClothIndigo, float.NaN),
+                ("Viajante", V(-28f, 7f), 260f, JSlot.ClothWhite, float.NaN),
+                ("Mercador Ambulante", V(42f, -10f), 110f, JSlot.ClothBrown, float.NaN),
+                ("Mercador", MarketCenter + V(-6f, -3f), 90f, JSlot.ClothIndigo, float.NaN),
+                ("Mercadora", MarketCenter + V(6f, 3f), 230f, JSlot.ClothRed, float.NaN),
+                ("Cliente", MarketCenter + V(-2f, 4f), 160f, JSlot.ClothWhite, float.NaN),
+                ("Cliente", MarketCenter + V(3f, -4f), 300f, JSlot.ClothBrown, float.NaN),
+                ("Samurai", V(-3f, 66f), 180f, JSlot.ClothIndigo, float.NaN),
+                ("Moradora", V(5f, 82f), 0f, JSlot.ClothRed, float.NaN),
+                ("Guarda", V(CastleCenter.x - 4f, 96f), 180f, JSlot.ClothIndigo, float.NaN),
+                ("Guarda", V(CastleCenter.x + 4f, 96f), 180f, JSlot.ClothIndigo, float.NaN),
                 ("Samurai", CastleCenter + V(4f, -6f), 135f, JSlot.ClothIndigo, castleTop),
-                ("Peregrino", V(-150f, 149f), 80f, JSlot.ClothWhite, float.NaN),
-                ("Peregrina", V(-178f, 150f), 0f, JSlot.ClothRed, shrineTop),
-                ("Monge", V(-170f, -44f), 0f, JSlot.ClothBrown, float.NaN),
-                ("Visitante", V(-200f, -7f), 0f, JSlot.ClothWhite, float.NaN),
-                ("Agricultor", V(-12f, -220f), 90f, JSlot.ClothBrown, float.NaN),
-                ("Agricultor", V(46f, -150f), 270f, JSlot.ClothIndigo, float.NaN),
-                ("Criança", V(18f, -182f), 300f, JSlot.ClothRed, float.NaN),
-                ("Pescadora", V(195f, 52f), 120f, JSlot.ClothBrown, float.NaN),
-                ("Pescador", V(PierStartX + 12f, PierZ[0]), 90f, JSlot.ClothIndigo, GroundY + 0.25f),
+                ("Peregrino", ShrinePath[0] + V(-4f, -3f), 70f, JSlot.ClothWhite, float.NaN),
+                ("Peregrina", ShrineCenter + V(0f, -10f), 0f, JSlot.ClothRed, shrineTop),
+                ("Peregrino", V(-86f, 44f), 330f, JSlot.ClothWhite, float.NaN),
+                ("Monge", TempleCenter + V(15f, -17f), 0f, JSlot.ClothBrown, float.NaN),
+                ("Visitante", TempleCenter + ZenOffset + V(5f, -6f), 0f, JSlot.ClothWhite, float.NaN),
+                ("Agricultor", V(-170f, -40f), 90f, JSlot.ClothBrown, float.NaN),
+                ("Agricultor", V(-115f, -108f), 270f, JSlot.ClothIndigo, float.NaN),
+                ("Criança", VillageCenter + V(6f, 3f), 300f, JSlot.ClothRed, float.NaN),
+                ("Pescadora", HarborCenter + V(10f, 8f), 120f, JSlot.ClothBrown, float.NaN),
+                ("Pescador", V(PierX[0], PierStartZ - 12f), 180f, JSlot.ClothIndigo, GroundY + 0.25f),
+                ("Pescador", V(50f, -146f), 120f, JSlot.ClothIndigo, float.NaN),
+                ("Colhedora de Chá", V(TeaPathX(5), TeaField.center.y + 6f), 90f, JSlot.ClothIndigo, float.NaN),
+                ("Colhedora de Chá", V(TeaPathX(8), TeaField.center.y - 8f), 270f, JSlot.ClothRed, float.NaN),
+                ("Camponês", V(VegetablePlots.center.x + 4f, VegetablePlots.center.y), 200f, JSlot.ClothBrown, float.NaN),
             };
             foreach (var r in residents)
             {

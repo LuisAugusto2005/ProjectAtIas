@@ -173,6 +173,8 @@ The scimitar is an anachronism the team chose to keep (scimitars appear in the 9
 
 ## 5. Battle (turn-based, Pokémon-like; implement after the pause menu)
 
+> Built on 2026-11-20 (PROGRESS checkpoint 7). One change from this section: there is no "Perguntar" action. Gilgamesh asks questions between his phases (66% and 33% of the bar) and a final question when the bar empties; a right answer is a heavy hit. Content lives in `Levels/MesopotamiaBattle.asset`.
+
 - Gilgamesh has a **Medo** (fear) bar instead of HP; player has **Determinação**.
 - Player actions: **Atacar** (scimitar; always available, lowers fear only a little), **Lembrar** (use a fragment: writing, barley or sky; lowers fear), **Perguntar** (answer a question generated from POI `facts`; correct = critical), **Item** (optional side-quest consumables: dates heal, brick blocks one turn, seal boosts next Lembrar), optional **Ouvir**.
 - King moves: "Muralha eterna", "Lamento por Enkidu", "Busca pelo dilúvio".

@@ -55,7 +55,7 @@ MonoBehaviour:
       nextNode: -1
   - text: "S\xF3 os cidad\xE3os: homens adultos, filhos de pai e m\xE3e atenienses.
       Mulheres, estrangeiros e escravizados n\xE3o votam. Para as grandes decis\xF5es,
-      a Assembleia se re\xFAne na Pnyx, aquela colina a oeste."
+      a Assembleia se re\xFAne na Pnyx, aquela colina ao sul daqui."
     choices:
     - text: Tenho outra pergunta.
       nextNode: 0

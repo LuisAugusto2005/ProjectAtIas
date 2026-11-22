@@ -23,20 +23,30 @@ valley, and the base context says so.
 
 ## Map (north = +Z, metres; spawn at the origin like the other levels)
 
+Redesigned on 2026-11-22: the first layout (800 m, river down the middle and the sea along the east side) looked too
+much like Greece and felt big and empty. Now it is a **compact valley closed by mountains to the west, north and
+east, opening onto the sea to the south**, with a bay to the south-east and a cape between the bay and the open sea.
+The playable area is 560 x 560 m (invisible barriers at +-280 m); the terrain is 840 m, and the outer 140 m on each
+side is only scenery: tall wooded peaks to the west and east, lower hills to the north (so Mount Fuji shows over
+them), the river coming down a gorge in the north.
+
 | Zone | Where | What is there | Dialogue NPC | POI |
 |---|---|---|---|---|
 | Crossroads | 0, 0 | arrival platform, cherry ring, two Jizo statues under a roof, milestone, roadside tea stall | (Viajante, silent) | `japan_sakura` |
-| Castle town | 0..30, 40..140 | main street of machiya (lattice fronts, noren), market square with stalls, fire lookout tower, notice board, well, two samurai residences, street lanterns | Ferreiro (forge) | `japan_castle_town`, `japan_forge` |
-| Castle | 8, 222 | hill with a moat and a south causeway + outer gate; stone walls (ishigaki, concave "fan" slope) around a plateau 12 m up; white plaster walls; 5-roof keep (tenshu) with dormer gables and golden shachihoko; 3 corner turrets; stair (35 steps) and gatehouse on the **east** side | Samurai (gate) | `japan_castle` |
-| Inari shrine | -178, 160 | hill 16 m; path with a tunnel of ~30 vermilion torii and a great torii at its foot; haiden, honden, chozuya, kitsune pair, lanterns, ema rack, sacred tree with shimenawa, Noh stage, lookout deck facing Fuji | Miko, Ator de Nô | `japan_inari_shrine`, `japan_noh`, `japan_fuji` |
-| Temple | -185, -25 | clay-walled precinct, gate (sanmon), main hall (hondo), five-storey pagoda, bell tower with log striker, karesansui with 15 rocks in 5 groups and a viewing deck, incense burner | Monge | `japan_temple`, `japan_zen_garden` |
-| Tea garden | -103, -105 | bamboo fence, tea house with nijiriguchi, pond with a red arched bridge, tsukubai, stepping stones, lanterns, maples, azaleas | Mestre do Chá | `japan_tea_house` |
-| Bamboo grove | -177, -146 | dense grove with a path through it | | `japan_bamboo` |
-| Rice village | 12, -185 | ~70 flooded paddies (seedling rows in two thirds), canal from the river with a water wheel, thatched minka, two kura, little Inari shrine with torii and foxes, drying racks, scarecrows | Agricultora | `japan_rice`, `japan_village` |
-| Fishing village | 190, 42 | three piers, harbour lantern (tomyodai), moored boats (bobbing) and sail boats at sea, fishermen's houses with stone-weighted roofs, net racks | Pescador | `japan_harbor` |
-| River | NW to SE | red arched bridge on the temple road (seen from the spawn), plank bridges on the shrine and tea-garden roads | | |
-| Mount Fuji | -280, 1250 | backdrop cone (420 m, outside the playable area) behind the castle as seen from the spawn | | |
-| Susanoo's island | 310, -150 | see below | | `japan_sea_torii`, `japan_storm_island` |
+| Castle town | -5..35, 25..90 (north) | main street of machiya (lattice fronts, noren), market square with stalls, fire lookout tower, notice board, well, two samurai residences, street lanterns | Ferreiro (forge) | `japan_castle_town`, `japan_forge` |
+| Castle | 0, 150 (north) | hill with a moat and a south causeway + outer gate; stone walls (ishigaki, concave "fan" slope) around a plateau 12 m up; white plaster walls; 5-roof keep (tenshu) with dormer gables and golden shachihoko; 3 corner turrets; stair and gatehouse on the **east** side | Samurai (gate) | `japan_castle` |
+| Inari shrine | 130, 150 (north-east) | hill 16 m; path with a tunnel of vermilion torii from the shrine road; haiden, honden, chozuya, kitsune pair, lanterns, ema rack, sacred tree with shimenawa, Noh stage, lookout deck facing Fuji (north-west) | Miko, Ator de Nô | `japan_inari_shrine`, `japan_noh`, `japan_fuji` |
+| Temple | -140, 105 (north-west, across the river) | clay-walled precinct, gate (sanmon) facing east, main hall (hondo), five-storey pagoda, bell tower with log striker, karesansui with 15 rocks in 5 groups and a viewing deck, incense burner | Monge | `japan_temple`, `japan_zen_garden` |
+| Tea garden | 100, 45 (east) | bamboo fence with the gate on the west side, tea house with nijiriguchi, pond with a red arched bridge, tsukubai, stepping stones, lanterns, maples, azaleas | Mestre do Chá | `japan_tea_house` |
+| Bamboo grove | 158, 51 (east of the tea garden) | dense grove with a path through it | | `japan_bamboo` |
+| Rice village | -132, -52 (south-west) | flooded paddies from the coast up to the temple road, canal from the river with a water wheel, thatched minka, two kura, little Inari shrine with torii and foxes, drying racks, scarecrows | Agricultora | `japan_rice`, `japan_village` |
+| Fishing village | 124, -40 (head of the bay) | three piers running south, harbour lantern (tomyodai), moored boats (bobbing) and sail boats in the bay, fishermen's houses with stone-weighted roofs, net racks, stall | Pescador | `japan_harbor` |
+| Cape | 35..72, -130..-222 (south) | road along the cape lined with black pines, boats pulled up on the beach, a wayside shrine; the bridge to the island leaves from its east side near the tip | (Pescador, silent) | |
+| Fields | tea field -32, -83; farmstead 60, -47 | tea field (chabatake) with rows of trimmed hedges and two pickers; farmhouse with well, scarecrow and vegetable plots by the harbour road | | |
+| Roads | everywhere | stone lanterns every ~26 m, pairs of Jizo at the forks, four little hokora with a red torii, benches; cherry trees along the first 70 m of each road out of the crossroads; small woods north of the castle | | |
+| River | north to south-west | down a gorge from the north, past the temple, under the plank bridge (north-west road) and the red arched bridge (west road, seen from the spawn), to the sea west of the village | | |
+| Mount Fuji | -420, 1500 | backdrop cone (400 m, far outside the playable area); seen through a saddle in the northern hills from the shrine lookout (no trees grow in that line of sight) and through the river gorge from the west road | | |
+| Susanoo's island | 175, -190 (in the sea, south-east) | see below | | `japan_sea_torii`, `japan_storm_island` |
 
 ## Boss arena: Susanoo's storm island (no battle yet)
 
@@ -152,6 +162,7 @@ builder (manual edits to `Japan.unity` are lost on the next rebuild).
 ## Open items
 
 - [ ] Walk the castle stair, the torii path (about 19 degrees) and the island zigzag in play mode.
+- [ ] Walk the new layout in play mode: barriers along the coast and the bay, the cape road, the north woods.
 - [ ] Susanoo battle, then arm `BossArena`.
 - [ ] Quest flow beyond exploration nodes (like Greece, only `explore.*` nodes for now).
 - [ ] Team review of the facts listed above as not checked.

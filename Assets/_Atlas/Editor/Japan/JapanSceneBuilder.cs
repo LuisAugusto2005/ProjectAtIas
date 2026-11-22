@@ -49,49 +49,66 @@ namespace Atlas.EditorTools.Japan
         private static readonly Vector3 Spawn = new Vector3(0.49192f, GroundY, -1.259f);
         private const float SeaLevel = GroundY - 1.2f;
 
-        // Terrain: 800 x 800 m; the plains sit 26 m above the terrain bottom so the sea, moat and river can be carved.
-        private const float TerrainSize = 800f, TerrainHeight = 200f, TerrainBase = 26f;
+        // Terrain: 560 x 560 m, compact on purpose; the plains sit 26 m above the terrain bottom so the sea, moat and
+        // river can be carved. Shape (unlike Greece's): a valley closed by mountains to the west, north and east that
+        // opens onto the sea to the south, with a bay to the south-east and a cape from which the bridge leaves for
+        // Susanoo's island.
+        // The playable area is the inner 560 m square (barriers at +-MapHalf); the terrain reaches 140 m further on
+        // every side, where the ranges keep rising into a backdrop of tall peaks, so the edge of the world never shows.
+        private const float MapHalf = 280f;
+        private const float TerrainSize = 840f, TerrainHeight = 200f, TerrainBase = 26f;
         private const int HeightRes = 1025, AlphaRes = 512;
-        private static readonly Vector3 TerrainOrigin = new Vector3(-400f, GroundY - TerrainBase, -400f);
+        private static readonly Vector3 TerrainOrigin = new Vector3(-TerrainSize * 0.5f, GroundY - TerrainBase, -TerrainSize * 0.5f);
+
+        // Coastline from west to east, land on its left (north): the south shore, the cape going south and back up,
+        // the bay, then the shore again. Ends reach past the terrain.
+        private static readonly Vector2[] Coast =
+        {
+            V(-460f, -150f), V(-330f, -146f), V(-220f, -140f), V(-150f, -138f), V(-100f, -142f), V(-60f, -132f), V(-20f, -120f), V(10f, -118f),
+            V(35f, -135f), V(45f, -170f), V(50f, -205f), V(58f, -222f), V(68f, -210f), V(72f, -170f), V(70f, -130f),
+            V(78f, -85f), V(95f, -58f), V(125f, -48f), V(155f, -58f), V(180f, -80f), V(195f, -105f), V(215f, -125f),
+            V(250f, -135f), V(330f, -140f), V(460f, -145f),
+        };
 
         // Castle on a hill (like Himeji, a castle on a hill in a plain): walled stone plateau, a terrace ring below
         // the walls, a gentle slope down to a moat crossed by a causeway on the south side. Distances are measured
         // from the edge of the rounded-rectangle plateau.
-        private static readonly Vector2 CastleCenter = new Vector2(8f, 222f), CastlePlateau = new Vector2(30f, 24f);
-        private const float CastleCorner = 6f, CastleTop = 12f, TerraceHeight = 5f, WallRun = 3f, TerraceEnd = 17f, SlopeEnd = 37f;
-        private const float MoatInner = 40f, MoatOuter = 50f, CausewayHalf = 5f, MoatWater = -0.9f;
-        private const float CastleStairZ = 222f, CastleStairHalfWidth = 2.4f;
+        private static readonly Vector2 CastleCenter = new Vector2(0f, 150f), CastlePlateau = new Vector2(26f, 20f);
+        private const float CastleCorner = 5f, CastleTop = 12f, TerraceHeight = 5f, WallRun = 3f, TerraceEnd = 16f, SlopeEnd = 32f;
+        private const float MoatInner = 35f, MoatOuter = 44f, CausewayHalf = 5f, MoatWater = -0.9f;
+        private const float CastleStairZ = 150f, CastleStairHalfWidth = 2.4f;
 
-        // Inari shrine on a round hill; a straight-ish path lined with torii climbs its east side.
-        private static readonly Vector2 ShrineCenter = new Vector2(-178f, 160f);
-        private const float ShrineRadius = 24f, ShrineFalloff = 64f, ShrineHeight = 16f, ShrinePathHalf = 2.4f;
-        private static readonly Vector2[] ShrinePath = { V(-118f, 138f), V(-130f, 141f), V(-142f, 145f), V(-153f, 150f), V(-161f, 155f) };
+        // Inari shrine on a round hill in the north-east foothills; the torii path climbs its west side.
+        private static readonly Vector2 ShrineCenter = new Vector2(130f, 150f);
+        private const float ShrineRadius = 24f, ShrineFalloff = 58f, ShrineHeight = 16f, ShrinePathHalf = 2.4f;
+        private static readonly Vector2[] ShrinePath = { V(75.5f, 130f), V(88f, 135f), V(100f, 140f), V(111f, 144f), V(119f, 147.5f) };
 
-        // Temple precinct, tea garden, bamboo grove.
-        private static readonly Vector2 TempleCenter = new Vector2(-185f, -25f), TempleHalf = new Vector2(42f, 33f);
-        private static readonly Vector2 PondCenter = new Vector2(-96f, -108f), PondRadii = new Vector2(13f, 7.5f);
-        private static readonly Rect TeaGarden = new Rect(-125f, -124f, 44f, 38f);
-        private static readonly Rect BambooGrove = new Rect(-218f, -168f, 82f, 44f);
+        // Temple precinct at the foot of the western mountains; tea garden and bamboo grove east of the town.
+        private static readonly Vector2 TempleCenter = new Vector2(-140f, 105f), TempleHalf = new Vector2(38f, 30f);
+        private static readonly Rect TeaGarden = new Rect(78f, 26f, 44f, 38f);
+        private static readonly Vector2 PondCenter = new Vector2(93f, 42f), PondRadii = new Vector2(13f, 7.5f);
+        private static readonly Rect BambooGrove = new Rect(130f, 26f, 56f, 50f);
 
-        // Rice village and paddies.
-        private static readonly Vector2 VillageCenter = new Vector2(12f, -185f);
-        private static readonly Rect VillageRect = new Rect(-22f, -210f, 64f, 50f);
-        private static readonly Rect PaddyArea = new Rect(-36f, -248f, 150f, 120f);
-        private const float CanalZ = -213f;
+        // Rice village and paddies in the south-west, watered by a canal from the river.
+        private static readonly Vector2 MarketCenter = new Vector2(20f, 36f);
+        private static readonly Vector2 VillageCenter = new Vector2(-132f, -52f);
+        private static readonly Rect VillageRect = new Rect(-157f, -74f, 50f, 44f);
+        private static readonly Rect PaddyArea = new Rect(-192f, -125f, 99f, 170f);
+        private const float CanalZ = -82f, CanalFromX = -168f, CanalToX = -70f;
 
-        // Harbour on the east coast, the storm island out at sea and the long bridge to it.
-        private static readonly Vector2 HarborCenter = new Vector2(205f, 42f);
-        private static readonly float[] PierZ = { 28f, 42f, 56f };
-        private const float PierStartX = 203f, PierLength = 30f;
-        private static readonly Vector2 IslandCenter = new Vector2(310f, -150f);
+        // Fishing harbour at the head of the bay (piers run south), the storm island beyond the cape and the bridge.
+        private static readonly Vector2 HarborCenter = new Vector2(124f, -40f);
+        private static readonly float[] PierX = { 110f, 124f, 138f };
+        private const float PierStartZ = -46f, PierLength = 30f;
+        private static readonly Vector2 IslandCenter = new Vector2(175f, -190f);
         private const float IslandRadius = 24f, IslandFoot = 42f, SeaFloor = -9f;
         private const int IslandFlights = 4, IslandStepsPerFlight = 30;
         private const float IslandStepRise = 0.2f, IslandStepTread = 0.42f, IslandStairHalfWidth = 1.8f, IslandFlightSpacing = 4.4f, IslandLandingDepth = 4f;
         // Zigzag stair on the island's west face: flights along Z centred on IslandStairZ; the entrance landing (and
         // the top landing) lie just south of the flights, so the bridge comes in along their middle.
-        private const float IslandStairFootX = 268f, IslandStairZ = -146f;
+        private const float IslandStairFootX = 133f, IslandStairZ = -186f;
         private const float BridgeZ = IslandStairZ - IslandStepsPerFlight * IslandStepTread * 0.5f - IslandLandingDepth * 0.5f;
-        private const float BridgeDeck = 1.1f, BridgeStartX = 205f, BridgeEndX = 262f, SeaToriiX = 236f;
+        private const float BridgeDeck = 1.1f, BridgeStartX = 66f, BridgeEndX = 127f, SeaToriiX = 97f;
         private static float IslandTop => BridgeDeck + IslandFlights * IslandStepsPerFlight * IslandStepRise; // 25.1
         private static float IslandEdgeX => IslandCenter.x - IslandRadius;
         private static float IslandFlightX(int k) => IslandStairFootX + k * IslandFlightSpacing;
@@ -99,36 +116,40 @@ namespace Atlas.EditorTools.Japan
 
         // Mount Fuji, far beyond the northern hills (a backdrop, not part of the playable terrain): behind the castle,
         // a little to the left, as seen from the spawn.
-        private static readonly Vector3 FujiPosition = new Vector3(-330f, GroundY - 40f, 1650f);
+        private static readonly Vector3 FujiPosition = new Vector3(-420f, GroundY - 40f, 1500f);
         private const float FujiRadius = 700f, FujiHeight = 400f;
 
         private static readonly Vector2[] RiverControl =
         {
-            V(-120f, 410f), V(-115f, 330f), V(-108f, 250f), V(-98f, 185f), V(-85f, 120f), V(-72f, 70f), V(-60f, 25f),
-            V(-57f, 5f), V(-55f, -15f), V(-52f, -60f), V(-62f, -120f), V(-58f, -190f), V(-40f, -270f), V(30f, -315f),
-            V(120f, -340f), V(205f, -350f), V(265f, -355f),
+            V(-152f, 440f), V(-146f, 370f), V(-140f, 300f), V(-125f, 220f), V(-98f, 165f), V(-80f, 115f), V(-66f, 70f), V(-66f, 30f), V(-62f, 8f),
+            V(-62f, -20f), V(-72f, -75f), V(-85f, -115f), V(-92f, -150f), V(-96f, -200f),
         };
 
-        // Bridges where roads cross the river (red arched bridge to the temple; plank bridges elsewhere).
-        private static readonly Vector2 RedBridge = V(-57f, 5f), ShrineBridge = V(-85f, 120f), TeaBridge = V(-52f, -60f);
+        // Bridges where roads cross the river: red arched bridge on the west road, a plank bridge on the town's
+        // northern road to the temple.
+        private static readonly Vector2 RedBridge = V(-62f, 8f), NorthBridge = V(-66f, 70f);
 
         private static readonly Vector2[][] Roads =
         {
-            // Main street north through the castle town to the causeway, the outer gate and up the hill to the stair.
-            new[] { V(0.5f, 4f), V(0.5f, 30f), V(1f, 70f), V(1f, 110f), V(4f, 140f), V(8f, 152f), V(8f, 164f) },
-            new[] { V(8f, 164f), V(30f, 172f), V(48f, 186f), V(56f, 205f), V(56f, 222f) },
-            // East road to the harbour, then south along the beach to the island bridge.
-            new[] { V(5f, 0f), V(60f, 8f), V(120f, 22f), V(170f, 35f), V(196f, 42f) },
-            new[] { V(196f, 42f), V(199f, 0f), V(200f, -60f), V(202f, -120f), V(205f, BridgeZ) },
-            // West road over the red bridge to the temple gate.
-            new[] { V(-5f, 0f), V(-35f, 4f), V(-57f, 5f), V(-90f, 0f), V(-120f, -15f), V(-140f, -25f) },
-            // North-west road over the river to the foot of the torii path.
-            new[] { V(1f, 48f), V(-40f, 80f), V(-85f, 120f), V(-100f, 128f), V(-118f, 138f) },
-            // South road to the village square.
-            new[] { V(0.5f, -6f), V(0f, -60f), V(4f, -110f), V(8f, -150f), V(12f, -185f) },
-            // South-west road over the river to the tea garden, then around it to the bamboo grove.
-            new[] { V(0f, -32f), V(-30f, -50f), V(-52f, -60f), V(-75f, -80f), V(-81f, -92f) },
-            new[] { V(-81f, -92f), V(-79f, -128f), V(-110f, -140f), V(-140f, -146f), V(-218f, -146f) },
+            // Main street north through the castle town to the causeway and the outer gate, then up to the east stair.
+            new[] { V(0.5f, 4f), V(0.5f, 30f), V(1f, 60f), V(1f, 84f), V(0f, 94f), V(0f, 104f) },
+            new[] { V(0f, 104f), V(18f, 110f), V(34f, 122f), V(42f, 136f), V(42f, 150f) },
+            // South-east road to the harbour, then along the bay shore and down the cape to the island bridge.
+            new[] { V(5f, 0f), V(40f, -15f), V(80f, -30f), V(100f, -42f), V(124f, -44f) },
+            new[] { V(100f, -42f), V(84f, -62f), V(70f, -85f), V(62f, -120f), V(60f, -160f), V(62f, -185f), V(66f, BridgeZ) },
+            // West road over the red bridge, up the river's west bank to the temple gate.
+            new[] { V(-5f, 0f), V(-35f, 4f), V(-62f, 8f), V(-82f, 30f), V(-95f, 70f), V(-100f, 100f), V(-102f, 105f) },
+            // From the town west over the plank bridge to the temple road.
+            new[] { V(1f, 72f), V(-40f, 72f), V(-66f, 70f), V(-95f, 70f) },
+            // From the red bridge south-west to the village square.
+            new[] { V(-62f, 8f), V(-75f, -5f), V(-100f, -25f), V(-132f, -52f) },
+            // South to the beach and the cape.
+            new[] { V(0.5f, -6f), V(5f, -50f), V(25f, -95f), V(50f, -125f), V(60f, -160f) },
+            // East to the tea garden gate, then around it to the bamboo grove.
+            new[] { V(6f, 4f), V(45f, 25f), V(70f, 50f), V(78f, 58f) },
+            new[] { V(78f, 58f), V(75f, 72f), V(128f, 66f), V(186f, 55f) },
+            // North-east from the town to the foot of the torii path.
+            new[] { V(1f, 60f), V(50f, 86f), V(72f, 118f), V(75.5f, 130f) },
         };
 
         /// <summary>Axis-aligned stair flight or landing. Heights are meters above GroundY (same model as Greece).</summary>
@@ -216,7 +237,7 @@ namespace Atlas.EditorTools.Japan
         private static Material vegetationMaterial;
         private static Terrain terrain;
         private static List<Vector2> riverPath;
-        private static float[,] riverDistance;
+        private static float[,] riverDistance, coastDistance;
         private static List<Rect> paddies;
         private static readonly HashSet<string> meshNames = new HashSet<string>();
 
@@ -249,9 +270,14 @@ namespace Atlas.EditorTools.Japan
                 Progress("Sculpting terrain", 0.08f);
                 riverPath = Densify(RiverControl, 3f);
                 riverDistance = BuildRiverDistance();
+                coastDistance = BuildCoastDistance();
                 paddies = PlanPaddies();
                 var world = new GameObject("Japão").transform;
                 terrain = BuildTerrain(world);
+                // The player, the Navigator and the camera intro clip use fixed heights around the spawn.
+                float spawnGround = terrain.SampleHeight(Spawn) + TerrainOrigin.y;
+                if (Mathf.Abs(spawnGround - GroundY) > 0.2f)
+                    Debug.LogError($"[Japan] Terrain at the spawn is at {spawnGround:F2} m, expected {GroundY:F2} m.");
 
                 Progress("Sky, light and water", 0.3f);
                 SetupEnvironment();
@@ -275,6 +301,8 @@ namespace Atlas.EditorTools.Japan
                 BuildFuji(world);
                 Progress("Countryside", 0.7f);
                 BuildCountryside(world);
+                BuildRoadside(world);
+                BuildFarmland(world);
                 Progress("Particles", 0.8f);
                 BuildVisuals(world);
 
@@ -312,6 +340,7 @@ namespace Atlas.EditorTools.Japan
                 EditorUtility.ClearProgressBar();
                 terrain = null;
                 riverDistance = null;
+                coastDistance = null;
                 meshNames.Clear();
             }
         }
@@ -336,7 +365,7 @@ namespace Atlas.EditorTools.Japan
             for (int xi = 0; xi < res; xi++)
             {
                 float x = TerrainOrigin.x + xi * cell, z = TerrainOrigin.z + zi * cell;
-                heights[zi, xi] = Mathf.Clamp01((Height(x, z, riverDistance[zi, xi]) + TerrainBase) / TerrainHeight);
+                heights[zi, xi] = Mathf.Clamp01((Height(x, z, riverDistance[zi, xi], coastDistance[zi, xi]) + TerrainBase) / TerrainHeight);
             }
             data.SetHeights(0, 0, heights);
             data.alphamapResolution = AlphaRes;
@@ -359,27 +388,42 @@ namespace Atlas.EditorTools.Japan
         }
 
         /// <summary>Terrain height in meters relative to the plains (GroundY).</summary>
-        private static float Height(float x, float z, float riverD)
+        private static float Height(float x, float z, float riverD, float coastD)
         {
             var p = new Vector2(x, z);
             float noise = (Mathf.PerlinNoise(x * 0.012f + 11.7f, z * 0.012f + 42.3f) - 0.5f) * 1.6f
                           + (Mathf.PerlinNoise(x * 0.045f + 3.1f, z * 0.045f + 17.9f) - 0.5f) * 0.4f;
-            float h = noise * 2.2f;
+            // Gentle ground, never deep enough to dip under the sea plane that spans the whole map.
+            float h = Mathf.Max(noise * 2.2f, -0.6f);
             h *= Ramp(14f, 26f, Vector2.Distance(p, V(Spawn.x, Spawn.z)));
             h *= RectRamp(p, VillageRect.center, VillageRect.size * 0.5f, 10f);
             h *= RectRamp(p, TempleCenter, TempleHalf, 12f);
             h *= RectRamp(p, TeaGarden.center, TeaGarden.size * 0.5f, 10f);
-            h *= RectRamp(p, V(4f, 95f), V(34f, 60f), 12f); // town
+            h *= RectRamp(p, V(8f, 55f), V(37f, 32f), 10f); // town
 
-            // Wooded mountains to the west, north and south (the south range fades out towards the coast).
-            float ridge = Mathf.PerlinNoise(x * 0.008f + 7.3f, z * 0.008f + 2.1f);
-            float ridgeDetail = Mathf.PerlinNoise(x * 0.03f + 21f, z * 0.03f + 8f);
-            float west = Ramp(-255f, -385f, x);
+            // Wooded mountains close the valley to the west, north and east; the east range fades out at the bay.
+            float ridge = Mathf.PerlinNoise(x * 0.01f + 7.3f, z * 0.01f + 2.1f);
+            float ridgeDetail = Mathf.PerlinNoise(x * 0.035f + 21f, z * 0.035f + 8f);
+            float west = Ramp(-190f, -272f, x);
             // Low northern hills: Mount Fuji must show above them from the spawn and from the shrine lookout.
-            float north = Ramp(318f, 395f, z) * 0.42f;
-            float south = Ramp(-292f, -380f, z) * Ramp(170f, 60f, x);
-            float mountain = Mathf.Max(west, Mathf.Max(north, south));
-            h += mountain * (26f + 58f * ridge + 12f * ridgeDetail);
+            float north = Ramp(218f, 276f, z) * 0.45f;
+            // A saddle in the near northern hills along the line of sight from the shrine lookout to Mount Fuji; the
+            // far ridge stays, hiding the foot of the mountain (and the end of the terrain) so its snowy top rises over it.
+            float saddle = 1f - 0.8f * (1f - Ramp(25f, 95f, FujiSightDistance(p))) * (1f - Ramp(170f, 250f, FujiSightAlong(p)));
+            north *= saddle;
+            float east = Ramp(205f, 268f, x) * Ramp(-115f, -55f, z);
+            float mountain = Mathf.Max(west, Mathf.Max(north, east));
+            h += mountain * (24f + 52f * ridge + 12f * ridgeDetail);
+            // Past the barriers: tall peaks to the west and east (fading out before the coast), only a little higher
+            // to the north, where the river comes down a gorge. Slightly lower again at the very edge of the terrain,
+            // so from inside the valley the skyline is always a crest, never the cut edge.
+            // Signed distances past the barriers (negative inside), so the ramps below are exactly zero in the valley.
+            float outX = Mathf.Abs(x) - MapHalf, outZ = z - MapHalf;
+            float peaks = Mathf.PerlinNoise(x * 0.006f + 31f, z * 0.006f + 5f);
+            float sides = Ramp(-10f, 90f, outX) * (x < 0f ? Ramp(-165f, -95f, z) : Ramp(-150f, -75f, z));
+            float back = Ramp(-10f, 90f, outZ) * 0.22f * saddle;
+            float edge = 1f - 0.25f * Ramp(105f, 140f, Mathf.Max(outX, outZ));
+            h += Mathf.Max(sides, back) * (34f + 66f * peaks) * edge;
 
             h = Mathf.Max(h, CastleHill(p));
             h = Mathf.Max(h, ShrineHill(p));
@@ -389,8 +433,7 @@ namespace Atlas.EditorTools.Japan
             h = CarvePaddies(p, h);
             h = CarveCanal(p, h);
 
-            float coast = CoastX(z);
-            h = Mathf.Lerp(h, SeaFloor, Ramp(coast - 4f, coast + 24f, x));
+            h = Mathf.Lerp(h, SeaFloor, Ramp(4f, -24f, coastD));
             h = Mathf.Max(h, BridgeFoot(p));
             h = Mathf.Max(h, IslandTerrain(p));
 
@@ -500,7 +543,7 @@ namespace Atlas.EditorTools.Japan
         private static float CarveCanal(Vector2 p, float h)
         {
             // Irrigation canal from the river along the south edge of the village, into the fields.
-            if (p.x < -60f || p.x > 46f || Mathf.Abs(p.y - CanalZ) > 3f) return h;
+            if (p.x < CanalFromX || p.x > CanalToX || Mathf.Abs(p.y - CanalZ) > 3f) return h;
             float k = 1f - Ramp(1f, 2.6f, Mathf.Abs(p.y - CanalZ));
             return Mathf.Lerp(h, Mathf.Min(h, -1.1f), k);
         }
@@ -551,11 +594,59 @@ namespace Atlas.EditorTools.Japan
             return h;
         }
 
-        private static float CoastX(float z)
+        /// <summary>The lookout deck at the north-west edge of the shrine, facing Mount Fuji.</summary>
+        private static Vector2 LookoutPoint => ShrineCenter + V(-9f, 20f);
+
+        /// <summary>Distance from the line of sight between the shrine lookout and Mount Fuji (infinite behind the lookout).</summary>
+        private static float FujiSightDistance(Vector2 p)
         {
-            float wiggle = 214f + (Mathf.PerlinNoise(z * 0.017f, 7.7f) - 0.5f) * 12f;
-            float cove = 1f - Ramp(0f, 22f, Mathf.Abs(z - HarborCenter.y) - 28f);
-            return Mathf.Lerp(wiggle, 206f, cove);
+            Vector2 dir = (V(FujiPosition.x, FujiPosition.z) - LookoutPoint).normalized, d = p - LookoutPoint;
+            if (Vector2.Dot(d, dir) < -2f) return float.MaxValue;
+            return Mathf.Abs(d.x * dir.y - d.y * dir.x);
+        }
+
+        private static float FujiSightAlong(Vector2 p) => Vector2.Dot(p - LookoutPoint, (V(FujiPosition.x, FujiPosition.z) - LookoutPoint).normalized);
+
+        /// <summary>Inside the cone of view from the lookout to Mount Fuji, where nothing tall may grow.</summary>
+        private static bool InFujiSight(Vector2 p)
+        {
+            Vector2 dir = (V(FujiPosition.x, FujiPosition.z) - LookoutPoint).normalized, d = p - LookoutPoint;
+            float along = Vector2.Dot(d, dir);
+            return along > -4f && along < 360f && FujiSightDistance(p) < 9f + along * 0.12f;
+        }
+
+        /// <summary>Signed distance to the coastline: positive on land, negative at sea.</summary>
+        private static float CoastDistance(Vector2 p)
+        {
+            float best = float.MaxValue;
+            for (int i = 0; i < Coast.Length - 1; i++) best = Mathf.Min(best, DistanceToSegment(p, Coast[i], Coast[i + 1]));
+            return OnLand(p) ? best : -best;
+        }
+
+        /// <summary>Point in the land polygon: the coastline closed far to the north.</summary>
+        private static bool OnLand(Vector2 p)
+        {
+            int n = Coast.Length + 2;
+            Vector2 Vertex(int i) => i < Coast.Length ? Coast[i] : i == Coast.Length ? V(Coast[Coast.Length - 1].x, 2000f) : V(Coast[0].x, 2000f);
+            bool inside = false;
+            for (int i = 0, j = n - 1; i < n; j = i++)
+            {
+                Vector2 a = Vertex(i), b = Vertex(j);
+                if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+            }
+            return inside;
+        }
+
+        private static float CoastDistanceAt(Vector2 p) => coastDistance[GridIndex(p.y, TerrainOrigin.z), GridIndex(p.x, TerrainOrigin.x)];
+
+        private static float[,] BuildCoastDistance()
+        {
+            float cell = TerrainSize / (HeightRes - 1);
+            var field = new float[HeightRes, HeightRes];
+            for (int zi = 0; zi < HeightRes; zi++)
+            for (int xi = 0; xi < HeightRes; xi++)
+                field[zi, xi] = CoastDistance(new Vector2(TerrainOrigin.x + xi * cell, TerrainOrigin.z + zi * cell));
+            return field;
         }
 
         private static List<Rect> PlanPaddies()
@@ -569,7 +660,8 @@ namespace Atlas.EditorTools.Japan
                 var c = r.center;
                 if (Overlaps(r, new Rect(VillageRect.xMin - 4f, VillageRect.yMin - 4f, VillageRect.width + 8f, VillageRect.height + 8f))) continue;
                 if (RoadDistanceRect(r) < 3.2f) continue;
-                if (Mathf.Abs(c.y - CanalZ) < d * 0.5f + 3f && c.x < 50f) continue;
+                if (Mathf.Abs(c.y - CanalZ) < d * 0.5f + 3f) continue;
+                if (CoastDistance(c) < 14f) continue;
                 if (RiverDistanceApprox(c) < 22f) continue;
                 result.Add(r);
             }
@@ -667,8 +759,7 @@ namespace Atlas.EditorTools.Japan
                 bool island = Vector2.Distance(p, IslandCenter) < IslandFoot + 6f;
                 if (island) rock = Mathf.Max(rock, Ramp(20f, 30f, steep));
                 float forest = island ? 0f : Ramp(5f, 16f, h); // plateaus get gravel first, so they stay clear
-                float coast = CoastX(p.y);
-                float sand = Mathf.Max(Ramp(coast - 16f, coast - 6f, p.x), 1f - Ramp(7f, 11f, RiverDistanceAt(p)));
+                float sand = Mathf.Max(1f - Ramp(6f, 15f, CoastDistanceAt(p)), 1f - Ramp(7f, 11f, RiverDistanceAt(p)));
                 sand = Mathf.Max(sand, 1f - Ramp(0.95f, 1.2f, PondDistance(p)));
                 if (island) sand = 0f;
                 float mud = 0f;
@@ -678,7 +769,7 @@ namespace Atlas.EditorTools.Japan
                     foreach (var r in paddies)
                         if (r.Contains(p)) { mud = 1f; break; }
                 }
-                mud = Mathf.Max(mud, (1f - Ramp(1.5f, 3f, Mathf.Abs(p.y - CanalZ))) * (p.x > -60f && p.x < 46f ? 1f : 0f));
+                mud = Mathf.Max(mud, (1f - Ramp(1.5f, 3f, Mathf.Abs(p.y - CanalZ))) * (p.x > CanalFromX && p.x < CanalToX ? 1f : 0f));
                 float gravel = 0f;
                 gravel = Mathf.Max(gravel, 1f - Ramp(-1f, 0.5f, CastleDistance(p)));
                 gravel = Mathf.Max(gravel, 1f - Ramp(ShrineRadius - 2f, ShrineRadius + 1f, Vector2.Distance(p, ShrineCenter)));
@@ -686,12 +777,12 @@ namespace Atlas.EditorTools.Japan
                 gravel = Mathf.Max(gravel, island ? 0.7f * (1f - Ramp(IslandRadius - 4f, IslandRadius, Vector2.Distance(p, IslandCenter))) : 0f);
                 float path = 1f - Ramp(2.6f, 4.4f, RoadDistance(p));
                 path = Mathf.Max(path, 1f - Ramp(8f, 11f, Vector2.Distance(p, V(Spawn.x, Spawn.z))));
-                path = Mathf.Max(path, 1f - RectRamp(p, V(19f, 101f), V(13f, 11f), 3f)); // market square
+                path = Mathf.Max(path, 1f - RectRamp(p, MarketCenter, V(13f, 11f), 3f)); // market square
                 path = Mathf.Max(path, 1f - Ramp(9f, 12f, Vector2.Distance(p, VillageCenter)));
                 path = Mathf.Max(path, 0.8f * (1f - Ramp(TerraceEnd - 2f, TerraceEnd, CastleDistance(p))) * Ramp(WallRun, WallRun + 1f, CastleDistance(p)));
                 ShrinePathInfo(p, out float shrineD, out _);
                 path = Mathf.Max(path, 1f - Ramp(ShrinePathHalf, ShrinePathHalf + 1.5f, shrineD));
-                path = Mathf.Max(path, 0.7f * (1f - RectRamp(p, HarborCenter + V(-12f, 0f), V(10f, 30f), 4f)));
+                path = Mathf.Max(path, 0.7f * (1f - RectRamp(p, HarborCenter + V(0f, 4f), V(30f, 8f), 4f)));
                 float earth = 0.45f * Ramp(0.62f, 0.78f, Mathf.PerlinNoise(p.x * 0.03f + 7f, p.y * 0.03f + 13f));
 
                 float rest = 1f - rock;
@@ -854,8 +945,9 @@ namespace Atlas.EditorTools.Japan
             });
 
             var sea = new MeshBuilder();
-            for (float x = 196f; x < 1900f; x += 60f)
-            for (float z = -1500f; z < 1500f; z += 70f)
+            // One sheet under the whole map (the land stays above it) out to the horizon on the south.
+            for (float x = -1620f; x < 1620f; x += 60f)
+            for (float z = -1600f; z < 1200f; z += 70f)
                 sea.Face(0, new Vector3(x + 30f, -1f, z + 35f), new Vector3(x, 0f, z), new Vector3(x + 60f, 0f, z),
                     new Vector3(x + 60f, 0f, z + 70f), new Vector3(x, 0f, z + 70f));
             WaterObject(sea, "Mar", "JapanSea", group, new Vector3(0f, SeaLevel, 0f), seaMaterial);
@@ -891,12 +983,12 @@ namespace Atlas.EditorTools.Japan
             pond.Face(0, new Vector3(PondCenter.x, -1f, PondCenter.y), rim);
             WaterObject(pond, "Lago da Casa de Chá", "TeaPond", group, new Vector3(0f, GroundY - 0.3f, 0f), stillMaterial);
 
-            var canal = new List<Vector2> { V(-58f, CanalZ), V(46f, CanalZ) };
+            var canal = new List<Vector2> { V(CanalToX + 4f, CanalZ), V(CanalFromX, CanalZ) };
             var canalObject = new GameObject("Canal de Irrigação");
             canalObject.transform.SetParent(group, false);
             canalObject.transform.position = new Vector3(0f, GroundY - 0.55f, 0f);
             canalObject.AddComponent<MeshFilter>().sharedMesh = SaveMesh(RibbonMesh(Densify(canal.ToArray(), 4f), 1.5f, false), "IrrigationCanal");
-            canalObject.AddComponent<MeshRenderer>().sharedMaterial = riverMaterial;
+            canalObject.AddComponent<MeshRenderer>().sharedMaterial = paddyMaterial; // shallow and muddy, like the fields
 
             var paddyWater = new MeshBuilder();
             foreach (var r in paddies)
@@ -947,7 +1039,7 @@ namespace Atlas.EditorTools.Japan
                 vertices.Add(new Vector3(right.x, 0f, right.y));
                 uvs.Add(new Vector2(along, half));
                 uvs.Add(new Vector2(along, -half));
-                if (toSea && p.x > CoastX(p.y) + 8f) break;
+                if (toSea && CoastDistance(p) < -8f) break;
             }
             var triangles = new List<int>();
             for (int i = 0; i < vertices.Count / 2 - 1; i++)
@@ -974,25 +1066,31 @@ namespace Atlas.EditorTools.Japan
         private static void BuildMapLimits(Transform parent)
         {
             var group = Group("Limites do Mapa", parent);
-            // Along the coast, leaving the harbour piers and the island bridge open.
-            for (float z = -405f; z < 405f; z += 20f)
+            // Along the coastline, 3 m out to sea, leaving the harbour piers and the island bridge open.
+            float harborX0 = PierX[0] - 6f, harborX1 = PierX[PierX.Length - 1] + 6f, headZ = PierStartZ - PierLength - 1f;
+            for (int i = 0; i < Coast.Length - 1; i++)
             {
-                float zc = z + 10f;
-                if (zc > 18f && zc < 66f) continue;                       // harbour
-                if (Mathf.Abs(zc - BridgeZ) < 12f) continue;               // bridge
-                Barrier(group, new Vector3(CoastX(zc) + 3f, SeaLevel + 15f, zc), new Vector3(2f, 40f, 20.5f));
+                Vector2 a = Coast[i], c = Coast[i + 1], d = (c - a).normalized, sea = new Vector2(d.y, -d.x);
+                int pieces = Mathf.CeilToInt(Vector2.Distance(a, c) / 16f);
+                float step = Vector2.Distance(a, c) / pieces;
+                for (int k = 0; k < pieces; k++)
+                {
+                    Vector2 q = a + d * ((k + 0.5f) * step) + sea * 3f;
+                    if (Mathf.Abs(q.x) > MapHalf || Mathf.Abs(q.y) > MapHalf) continue;
+                    if (q.x > harborX0 && q.x < harborX1 && q.y > headZ) continue;          // harbour
+                    if (q.x < BridgeStartX + 8f && q.x > 40f && Mathf.Abs(q.y - BridgeZ) < 6f) continue; // bridge
+                    Barrier(group, new Vector3(q.x, SeaLevel + 15f, q.y), new Vector3(2f, 40f, step + 1.5f), Quaternion.LookRotation(new Vector3(d.x, 0f, d.y)));
+                }
             }
-            // Harbour: open water between the piers is fenced at the pier heads and along the cove's edges.
-            float headX = PierStartX + PierLength + 1f;
-            Barrier(group, new Vector3(headX, SeaLevel + 15f, 42f), new Vector3(2f, 40f, 48f));
-            Barrier(group, new Vector3((CoastX(18f) + 3f + headX) * 0.5f, SeaLevel + 15f, 18f), new Vector3(headX - CoastX(18f) - 3f, 40f, 2f));
-            Barrier(group, new Vector3((CoastX(66f) + 3f + headX) * 0.5f, SeaLevel + 15f, 66f), new Vector3(headX - CoastX(66f) - 3f, 40f, 2f));
+            // Harbour: the water between the piers is fenced at the pier heads and on both sides.
+            float shoreZ = HarborCenter.y - 6f;
+            Barrier(group, new Vector3((harborX0 + harborX1) * 0.5f, SeaLevel + 15f, headZ), new Vector3(harborX1 - harborX0, 40f, 2f));
+            Barrier(group, new Vector3(harborX0, SeaLevel + 15f, (headZ + shoreZ) * 0.5f), new Vector3(2f, 40f, shoreZ - headZ));
+            Barrier(group, new Vector3(harborX1, SeaLevel + 15f, (headZ + shoreZ) * 0.5f), new Vector3(2f, 40f, shoreZ - headZ));
             // The gap left for the bridge: walls on both sides of the deck, from the beach to the island landing.
             float bridgeMid = (BridgeStartX + BridgeEndX) * 0.5f, bridgeLength = BridgeEndX - BridgeStartX + 4f;
             Barrier(group, new Vector3(bridgeMid + 1f, SeaLevel + 15f, BridgeZ + 2.6f), new Vector3(bridgeLength, 40f, 1f));
             Barrier(group, new Vector3(bridgeMid + 1f, SeaLevel + 15f, BridgeZ - 2.6f), new Vector3(bridgeLength, 40f, 1f));
-            Barrier(group, new Vector3(CoastX(BridgeZ + 8f) + 3f, SeaLevel + 15f, BridgeZ + 8f), new Vector3(2f, 40f, 10f));
-            Barrier(group, new Vector3(CoastX(BridgeZ - 8f) + 3f, SeaLevel + 15f, BridgeZ - 8f), new Vector3(2f, 40f, 10f));
             // Island: a ring at the edge of the top and around the landing, except where the stair arrives.
             for (int i = 0; i < 32; i++)
             {
@@ -1008,10 +1106,10 @@ namespace Atlas.EditorTools.Japan
             float ravineX = IslandEdgeX + 1.6f, ravineY = GroundY + IslandTop + 2.5f;
             Barrier(group, new Vector3(ravineX, ravineY, (topLanding.max.y + 0.3f + IslandStairZ + 20f) * 0.5f), new Vector3(1f, 6f, IslandStairZ + 20f - topLanding.max.y - 0.3f));
             Barrier(group, new Vector3(ravineX, ravineY, (topLanding.min.y - 0.3f + IslandStairZ - 20f) * 0.5f), new Vector3(1f, 6f, topLanding.min.y - 0.3f - (IslandStairZ - 20f)));
-            Barrier(group, new Vector3(-401f, 50f, 0f), new Vector3(2f, 300f, 804f));
-            Barrier(group, new Vector3(401f, 50f, 0f), new Vector3(2f, 300f, 804f));
-            Barrier(group, new Vector3(0f, 50f, -401f), new Vector3(804f, 300f, 2f));
-            Barrier(group, new Vector3(0f, 50f, 401f), new Vector3(804f, 300f, 2f));
+            Barrier(group, new Vector3(-MapHalf - 1f, 50f, 0f), new Vector3(2f, 300f, MapHalf * 2f + 4f));
+            Barrier(group, new Vector3(MapHalf + 1f, 50f, 0f), new Vector3(2f, 300f, MapHalf * 2f + 4f));
+            Barrier(group, new Vector3(0f, 50f, -MapHalf - 1f), new Vector3(MapHalf * 2f + 4f, 300f, 2f));
+            Barrier(group, new Vector3(0f, 50f, MapHalf + 1f), new Vector3(MapHalf * 2f + 4f, 300f, 2f));
         }
 
         private static void Barrier(Transform parent, Vector3 center, Vector3 size) => Barrier(parent, center, size, Quaternion.identity);
@@ -1262,7 +1360,18 @@ namespace Atlas.EditorTools.Japan
         {
             string path = $"{MaterialFolder}/{name}.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (material != null) return material;
+            if (material != null)
+            {
+                // Dragging one material onto another in the Project window turns it into a variant of that one
+                // (this happened to the sea and the river, which then rendered with the vegetation shader): undo it.
+                if (material.parent == null && material.shader == shader) return material;
+                Debug.LogWarning($"[Japan] Material {path} had another shader or a parent material; restoring it.");
+                material.parent = null;
+                material.shader = shader;
+                setup(material);
+                EditorUtility.SetDirty(material);
+                return material;
+            }
             material = new Material(shader) { enableInstancing = true };
             setup(material);
             AssetDatabase.CreateAsset(material, path);
