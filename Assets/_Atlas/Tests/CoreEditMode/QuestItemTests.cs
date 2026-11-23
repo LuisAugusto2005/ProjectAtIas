@@ -363,4 +363,36 @@ public class QuestItemTests
         Assert.DoesNotThrow(() => state.Apply(level, new QuestEffects(null, null, null)));
         CollectionAssert.IsEmpty(state.Apply(level, new QuestEffects(null, null, new[] { "nao_existe" })));
     }
+
+    // ---- what Navin lists as decisions -------------------------------------
+
+    [Test]
+    public void Decisions_ListOnlyPlayerDecisions_NotMemoryNorWorldState()
+    {
+        state.SetFlag("partilha", true);
+        state.SetFlag("dlg.Escriba.0", true);
+        state.SetFlag("world.agua_corre", true);
+        state.SetFlag("brasa_apagou", true);
+        state.worldFlags.Add("brasa_apagou"); // registered by the clock that sets it
+
+        string block = ProgressSummary.Block(level, state);
+
+        StringAssert.Contains("partilha = sim", block);
+        StringAssert.DoesNotContain("dlg.", block);
+        StringAssert.DoesNotContain("world.", block);
+        StringAssert.DoesNotContain("brasa_apagou", block);
+    }
+
+    [Test]
+    public void ReachedNodesWithoutObjective_AreNotListedAsSteps()
+    {
+        level.nodes[1].objectiveText = "Fale com o escriba.";
+        state.Reach(Node("line_a.contact"));
+        state.Reach(Node("line_c.contact")); // a marker: no objective
+
+        string block = ProgressSummary.Block(level, state);
+
+        StringAssert.Contains("Escriba", block);
+        StringAssert.DoesNotContain("Sacerdote", block);
+    }
 }

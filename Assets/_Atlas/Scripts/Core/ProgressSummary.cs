@@ -67,7 +67,7 @@ namespace Atlas.Core
         public static string Block(LevelDefinition level, QuestState state)
         {
             var sb = new StringBuilder();
-            var reached = level.nodes.Where(n => state.HasReached(n.id)).Select(n => n.title);
+            var reached = level.nodes.Where(n => state.HasReached(n.id) && !string.IsNullOrWhiteSpace(n.objectiveText)).Select(n => n.title);
             sb.AppendLine("Etapas concluídas: " + JoinOrNone(reached));
             sb.AppendLine("Objetivos atuais: " + JoinOrNone(ActiveObjectives(level, state).Select(n => n.objectiveText)));
             if (ObjectiveItems(level).Count > 0)
@@ -79,7 +79,7 @@ namespace Atlas.Core
             // rather than leaked into the prompt.
             sb.AppendLine("Na bolsa: " + JoinOrNone(CarriedItems(level, state).Select(i => i.displayName)));
             sb.AppendLine("Guardados: " + JoinOrNone(KeptItems(level, state).Select(i => i.displayName)));
-            sb.AppendLine("Decisões: " + JoinOrNone(state.flags.Select(f => $"{f.Key} = {(f.Value ? "sim" : "não")}")));
+            sb.AppendLine("Decisões: " + JoinOrNone(state.flags.Where(f => state.IsDecision(f.Key)).Select(f => $"{f.Key} = {(f.Value ? "sim" : "não")}")));
             sb.Append("Lugares visitados: " + JoinOrNone(state.visitedPois.Select(p => p.displayName)));
             return sb.ToString();
         }

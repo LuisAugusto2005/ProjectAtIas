@@ -84,6 +84,14 @@ namespace Atlas.Core
             TrackedChanged?.Invoke(childId);
         }
 
+        /// <summary>Flags written by the world, not by a player decision (e.g. the ember going out). Registered by whatever sets them.</summary>
+        public readonly HashSet<string> worldFlags = new HashSet<string>();
+
+        /// <summary>True for a flag the player decided: not game memory (<c>dlg.</c>), not world state (<c>world.</c> or registered).</summary>
+        public bool IsDecision(string flag) =>
+            !string.IsNullOrEmpty(flag) && !flag.StartsWith("dlg.", StringComparison.Ordinal) &&
+            !flag.StartsWith("world.", StringComparison.Ordinal) && !worldFlags.Contains(flag);
+
         public bool HasReached(string nodeId) => reachedNodes.Contains(nodeId);
 
         public bool CanReach(QuestNodeDefinition node)

@@ -70,6 +70,8 @@ public sealed class CarriedItemClock : MonoBehaviour
         session.State.ItemCarried += OnCarried;
         session.State.ItemRemoved += OnDropped;
         session.State.ItemDiscarded += OnDiscarded;
+        foreach (var burn in burns)
+            if (burn != null && !string.IsNullOrEmpty(burn.expiredFlag)) session.State.worldFlags.Add(burn.expiredFlag);
         foreach (var id in session.State.Carried) OnCarried(id);
     }
 
