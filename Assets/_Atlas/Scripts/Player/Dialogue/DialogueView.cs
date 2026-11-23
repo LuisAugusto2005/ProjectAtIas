@@ -42,7 +42,7 @@ namespace Atlas.Dialogue
         private SpeechBubbleGraphic promptGraphic;
         private CanvasGroup promptGroup;
         private float promptReveal;
-        private NpcDialogue promptNpc;
+        private InteractableTarget promptNpc;
         private ThirdPersonCameraController promptCamera;
 
         private void Update()
@@ -188,12 +188,18 @@ namespace Atlas.Dialogue
             promptBubble.sizeDelta = new Vector2(promptText.GetPreferredValues().x + 44f, 68f);
         }
 
-        public void ShowPrompt(NpcDialogue npc, ThirdPersonCameraController camera = null)
+        public void ShowPrompt(InteractableTarget npc, ThirdPersonCameraController camera = null)
         {
             if (promptNpc != npc || promptCamera != camera)
                 ResetEntrance(promptBubble, promptGroup, ref promptReveal);
             promptNpc = npc;
             promptCamera = camera;
+            // Uma pessoa pede "conversar", um braseiro pede "usar": o alvo diz o que a bolha fala.
+            if (npc != null && promptText != null && promptText.text != npc.PromptText)
+            {
+                promptText.text = npc.PromptText;
+                promptBubble.sizeDelta = new Vector2(promptText.GetPreferredValues().x + 44f, 68f);
+            }
             if (npc == null || camera == null || owner != null)
                 promptBubble.gameObject.SetActive(false);
         }
@@ -229,7 +235,7 @@ namespace Atlas.Dialogue
             panel.SetActive(true);
             speakerText.text = session.Asset.speakerName;
             bodyText.text = session.CurrentNode.text;
-            var options = session.CurrentNode.choices;
+            var options = session.VisibleChoices();
             if (options != null)
                 for (int i = 0; i < options.Length; i++)
                 {

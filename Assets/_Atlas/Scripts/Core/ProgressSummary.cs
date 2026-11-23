@@ -10,11 +10,19 @@ namespace Atlas.Core
         public static List<QuestNodeDefinition> ActiveObjectives(LevelDefinition level, QuestState state) =>
             level.nodes.Where(n => state.CanReach(n) && !string.IsNullOrWhiteSpace(n.objectiveText)).ToList();
 
+        /// <summary>Items the level objective needs. Mission material is not an objective.</summary>
+        public static List<KeyItem> ObjectiveItems(LevelDefinition level) =>
+            level.keyItems.Where(i => !i.missionItem).ToList();
+
         public static List<KeyItem> MissingItems(LevelDefinition level, QuestState state) =>
-            level.keyItems.Where(i => !state.items.Contains(i.id)).ToList();
+            level.keyItems.Where(i => !i.missionItem && !state.items.Contains(i.id)).ToList();
 
         public static List<KeyItem> OwnedItems(LevelDefinition level, QuestState state) =>
-            level.keyItems.Where(i => state.items.Contains(i.id)).ToList();
+            level.keyItems.Where(i => !i.missionItem && state.items.Contains(i.id)).ToList();
+
+        /// <summary>The mission item in hand, or null. One at a time, by design.</summary>
+        public static KeyItem CarriedItem(LevelDefinition level, QuestState state) =>
+            state.CarriedItem == null ? null : level.FindItem(state.CarriedItem);
 
         public static string WhatNow(LevelDefinition level, QuestState state)
         {
@@ -25,12 +33,13 @@ namespace Atlas.Core
 
         public static string WhatsMissing(LevelDefinition level, QuestState state)
         {
-            if (level.keyItems.Length == 0) return WhatNow(level, state);
+            int total = ObjectiveItems(level).Count;
+            if (total == 0) return WhatNow(level, state);
             var missing = MissingItems(level, state);
             if (missing.Count == 0) return "Você já tem tudo o que precisa. Siga em frente!";
             var owned = OwnedItems(level, state);
             string have = owned.Count == 0 ? "Você ainda não tem nenhum." : "Você já tem: " + Names(owned) + ".";
-            return $"Ainda faltam {missing.Count} de {level.keyItems.Length}: {Names(missing)}. {have}";
+            return $"Ainda faltam {missing.Count} de {total}: {Names(missing)}. {have}";
         }
 
         public static string WhatLearned(LevelDefinition level, QuestState state)
@@ -57,13 +66,15 @@ namespace Atlas.Core
             var reached = level.nodes.Where(n => state.HasReached(n.id)).Select(n => n.title);
             sb.AppendLine("Etapas concluídas: " + JoinOrNone(reached));
             sb.AppendLine("Objetivos atuais: " + JoinOrNone(ActiveObjectives(level, state).Select(n => n.objectiveText)));
-            if (level.keyItems.Length > 0)
+            if (ObjectiveItems(level).Count > 0)
             {
                 sb.AppendLine("Itens principais obtidos: " + JoinOrNone(OwnedItems(level, state).Select(i => i.displayName)));
                 sb.AppendLine("Itens principais faltando: " + JoinOrNone(MissingItems(level, state).Select(i => i.displayName)));
             }
-            var otherItems = state.items.Where(id => level.keyItems.All(k => k.id != id));
-            sb.AppendLine("Outros itens: " + JoinOrNone(otherItems));
+            // Display name only: a raw id has no player-facing name, so an unregistered one is dropped
+            // rather than leaked into the prompt.
+            var carried = CarriedItem(level, state);
+            sb.AppendLine("Na mão: " + (carried != null ? carried.displayName : "nada"));
             sb.AppendLine("Decisões: " + JoinOrNone(state.flags.Select(f => $"{f.Key} = {(f.Value ? "sim" : "não")}")));
             sb.Append("Lugares visitados: " + JoinOrNone(state.visitedPois.Select(p => p.displayName)));
             return sb.ToString();

@@ -16,7 +16,7 @@ namespace Atlas.Core
         private void Awake()
         {
             Current = this;
-            State = new QuestState();
+            State = new QuestState { Level = definition }; // tells a mission item from an objective one
             if (definition != null && definition.nodes.Length > 0) State.Reach(definition.nodes[0]);
         }
 

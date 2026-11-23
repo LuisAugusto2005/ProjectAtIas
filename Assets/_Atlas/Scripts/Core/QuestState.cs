@@ -27,6 +27,40 @@ namespace Atlas.Core
         public event Action<VisitedPoi> PoiVisited;
         public event Action<string> TrackedQuestChanged;
 
+        /// <summary>The mission item just picked up, or dropped. The HUD listens.</summary>
+        public event Action<string> ItemCarried;
+        public event Action<string> ItemDropped;
+        /// <summary>Hands already full: the id that was refused. The NPC answers in fiction.</summary>
+        public event Action<string> CarryRefused;
+
+        /// <summary>
+        /// The level this session is playing. Set by <see cref="LevelSession"/>; it is what tells a
+        /// mission item from an objective one, so a state without it keeps every item for good.
+        /// </summary>
+        public LevelDefinition Level { get; set; }
+
+        /// <summary>The one mission item in hand, or null. Objective items never land here.</summary>
+        public string CarriedItem { get; private set; }
+
+        /// <summary>
+        /// How much of the carried item is left, 1 to 0, for the things that do not wait — the
+        /// ember going out, the clay drying. Written by whatever is counting it down (see
+        /// <c>CarriedItemClock</c>) and read by the HUD. It is 1 when nothing is burning.
+        /// <para>
+        /// It lives here because the clock is gameplay (Atlas.Navigator) and the HUD is Atlas.UI,
+        /// and the quest state is the one thing both already share — cheaper than making the UI
+        /// assembly depend on the other for a single float.
+        /// </para>
+        /// </summary>
+        public float CarriedRemaining01 { get; set; } = 1f;
+
+        public bool IsMissionItem(string id)
+        {
+            if (Level == null || string.IsNullOrEmpty(id)) return false;
+            var item = Level.FindItem(id);
+            return item != null && item.missionItem;
+        }
+
         /// <summary>Quest the tracker follows. NPCs, dialogue and the pause menu set it; the HUD only reads it.</summary>
         public string TrackedQuestId { get; private set; }
 
@@ -50,10 +84,44 @@ namespace Atlas.Core
         public bool Reach(QuestNodeDefinition node)
         {
             if (node == null || !reachedNodes.Add(node.id)) return false;
-            foreach (var flag in node.setsFlags) SetFlag(flag, true);
-            foreach (var item in node.grantsItems) AddItem(item);
+            ApplyFlagTokens(node.setsFlags);
+            // Remove before granting: a node that ends one mission and starts the next must free the
+            // hands first, or the grant is refused.
+            RemoveItems(node.removesItems);
+            GrantItems(node.grantsItems);
             NodeReached?.Invoke(node.id);
             return true;
+        }
+
+        /// <summary>
+        /// Applies what a dialogue choice (later: a puzzle or a battle outcome) decided.
+        /// <para>
+        /// Order matters: flags, then items, then nodes. A <see cref="NodeReached"/> listener — the
+        /// tracker, the Navigator context — must already see the decision that caused the node.
+        /// </para>
+        /// Returns the node ids actually reached, in order, like <see cref="ReachNodesTriggeredBy"/>.
+        /// </summary>
+        public List<string> Apply(LevelDefinition level, in QuestEffects effects)
+        {
+            ApplyFlagTokens(effects.setsFlags);
+            RemoveItems(effects.removesItems);
+            GrantItems(effects.grantsItems);
+
+            var reached = new List<string>();
+            if (level == null || effects.reachesNodes == null) return reached;
+            foreach (var id in effects.reachesNodes)
+            {
+                var node = level.FindNode(id);
+                if (node != null && CanReach(node) && Reach(node)) reached.Add(node.id);
+            }
+            return reached;
+        }
+
+        private void ApplyFlagTokens(string[] tokens)
+        {
+            if (tokens == null) return;
+            foreach (var token in tokens)
+                if (FlagToken.TryParse(token, out var name, out var value)) SetFlag(name, value);
         }
 
         public void SetFlag(string flag, bool value)
@@ -63,9 +131,64 @@ namespace Atlas.Core
             FlagChanged?.Invoke(flag, value);
         }
 
-        public void AddItem(string item)
+        /// <summary>
+        /// Gives one item. A mission item goes to the hand and is refused when the hand is full —
+        /// one per mission is the rule, and the refusal is what teaches it. Anything else is kept.
+        /// Returns false when nothing changed.
+        /// </summary>
+        public bool GrantItem(string id)
         {
-            if (!string.IsNullOrEmpty(item) && items.Add(item)) ItemAdded?.Invoke(item);
+            if (string.IsNullOrEmpty(id)) return false;
+            if (!IsMissionItem(id)) return AddItem(id);
+
+            if (CarriedItem == id) return false;
+            if (CarriedItem != null)
+            {
+                CarryRefused?.Invoke(id);
+                return false;
+            }
+            CarriedItem = id;
+            CarriedRemaining01 = 1f;
+            ItemCarried?.Invoke(id);
+            return true;
+        }
+
+        /// <summary>Takes one item back: the carried one, or a kept one.</summary>
+        public bool RemoveItem(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            if (CarriedItem == id)
+            {
+                CarriedItem = null;
+                CarriedRemaining01 = 1f;
+                ItemDropped?.Invoke(id);
+                return true;
+            }
+            if (!items.Remove(id)) return false;
+            ItemDropped?.Invoke(id);
+            return true;
+        }
+
+        /// <summary>True when the player holds this item, whether carried or kept.</summary>
+        public bool Has(string id) => CarriedItem == id || items.Contains(id);
+
+        public bool AddItem(string item)
+        {
+            if (string.IsNullOrEmpty(item) || !items.Add(item)) return false;
+            ItemAdded?.Invoke(item);
+            return true;
+        }
+
+        private void GrantItems(string[] ids)
+        {
+            if (ids == null) return;
+            foreach (var id in ids) GrantItem(id);
+        }
+
+        private void RemoveItems(string[] ids)
+        {
+            if (ids == null) return;
+            foreach (var id in ids) RemoveItem(id);
         }
 
         public bool VisitPoi(string id, string displayName, string facts)
