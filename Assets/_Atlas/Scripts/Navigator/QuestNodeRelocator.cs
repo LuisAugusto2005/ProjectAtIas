@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Moves this object to <see cref="target"/> when a quest node is reached: the Priestess into the courtyard
-/// on <c>eanna_gate</c>, Gilgamesh and the Boatman onto the wall on <c>battle</c>. Keeps the target's yaw only,
+/// on <c>eanna_gate</c>, Gilgamesh and the Boatman onto the ziggurat's top terrace beside the portal on <c>battle</c>. Keeps the target's yaw only,
 /// so a tilted marker never tilts a person. A session loaded past the node starts there.
 /// </summary>
 public sealed class QuestNodeRelocator : MonoBehaviour

@@ -9,7 +9,7 @@ using UnityEngine.TestTools;
 
 /// <summary>
 /// A minigame station only answers when its node can be reached, solving reaches the node, and closing early
-/// loses nothing but the board.
+/// loses no progress.
 /// </summary>
 public sealed class MinigameStationTests
 {
@@ -98,10 +98,15 @@ public sealed class MinigameStationTests
     }
 
     [UnityTest]
-    public IEnumerator ClosingEarly_LeavesTheNodeOpen_AndReopensFresh()
+    public IEnumerator ClosingEarly_LeavesTheNodeOpen_AndKeepsTheProgress()
     {
+        station.lineCounts = new[] { 12, 60 };
         session.ReachNode("line_a.clay");
         station.Open();
+        station.Receipt.Press(CountSign.Circle);
+        station.Receipt.Press(CountSign.SmallNotch);
+        station.Receipt.Press(CountSign.SmallNotch);
+        station.Receipt.Check();
         station.Receipt.Press(CountSign.Circle);
         station.Close();
         yield return null;
@@ -110,8 +115,59 @@ public sealed class MinigameStationTests
         Assert.IsFalse(session.State.HasReached("line_a.puzzle"));
 
         station.Open();
-        Assert.AreEqual(0, station.Receipt.Total);
+        Assert.AreEqual(1, station.Receipt.Line, "the finished line stays finished");
+        Assert.AreEqual(10, station.Receipt.Total, "the signs on the clay stay pressed");
         station.Close();
+    }
+
+    [UnityTest]
+    public IEnumerator ClosingEarly_KeepsThePlacedCones()
+    {
+        station.kind = MinigameKind.Mosaic;
+        station.solvesNode = "final_puzzle";
+        session.ReachNode("courtyard");
+        station.Open();
+        var mosaic = station.Mosaic;
+        int gap = 0;
+        while (!mosaic.IsGap(gap)) gap++;
+        mosaic.Cycle(gap);
+        var placed = mosaic.At(gap);
+        station.Close();
+        yield return null;
+
+        station.Open();
+        Assert.AreSame(mosaic, station.Mosaic);
+        Assert.AreEqual(placed, station.Mosaic.At(gap));
+        station.Close();
+    }
+
+    [UnityTest]
+    public IEnumerator Closing_RestoresTheScriptedStateItFound()
+    {
+        var playerGo = new GameObject("Player");
+        playerGo.SetActive(false);
+        var player = playerGo.AddComponent<PlayerController>();
+        player.ScriptedControl = true; // another system already drives the player
+        playerGo.SetActive(true);
+        try
+        {
+            session.ReachNode("line_a.clay");
+            station.Open();
+            Assert.IsTrue(player.ScriptedControl);
+            station.Close();
+            Assert.IsTrue(player.ScriptedControl, "closing must not free a player someone else froze");
+
+            player.ScriptedControl = false;
+            station.Open();
+            Assert.IsTrue(player.ScriptedControl);
+            station.Close();
+            Assert.IsFalse(player.ScriptedControl);
+        }
+        finally
+        {
+            Object.Destroy(playerGo);
+        }
+        yield return null;
     }
 
     [UnityTest]

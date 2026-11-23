@@ -23,7 +23,7 @@ namespace Atlas.UI
     /// dialogue) and keeps that target switched off until <see cref="solvesNode"/> can be reached, so the player
     /// can neither see a prompt nor solve a puzzle whose result would be dropped. When the conversation ends, the
     /// minigame opens; solving it reaches the node through <see cref="LevelSession"/>. Esc / B closes it at any
-    /// time, and talking again reopens it on a fresh board.
+    /// time and talking again reopens it where the player left it: the puzzle is dropped only once solved.
     /// </para>
     /// </summary>
     [RequireComponent(typeof(InteractableTarget))]
@@ -43,7 +43,7 @@ namespace Atlas.UI
         [Min(0f)] public float solvedHoldSeconds = 1.4f;
 
         public bool IsOpen { get; private set; }
-        /// <summary>The live puzzle while open (one of the two is set), for the boards and for tests.</summary>
+        /// <summary>The puzzle in progress (one of the two is set), kept across close and reopen until solved.</summary>
         public ReceiptPuzzle Receipt { get; private set; }
         public ConeMosaicPuzzle Mosaic { get; private set; }
 
@@ -55,6 +55,7 @@ namespace Atlas.UI
         private IMinigameBoard board;
         private float solvedAt = -1f;
         private int openedFrame;
+        private bool scriptedBefore;
 
         /// <summary>True when solving now would reach the node: its requirements are met and it is not reached yet.</summary>
         public bool Available
@@ -116,18 +117,22 @@ namespace Atlas.UI
             if (IsOpen || !Available) return;
             if (kind == MinigameKind.Receipt)
             {
-                if (lineCounts == null || lineCounts.Length == 0)
+                if (Receipt == null)
                 {
-                    Debug.LogWarning($"[Minigame] '{name}' has no receipt lines.", this);
-                    return;
+                    if (lineCounts == null || lineCounts.Length == 0)
+                    {
+                        Debug.LogWarning($"[Minigame] '{name}' has no receipt lines.", this);
+                        return;
+                    }
+                    Receipt = new ReceiptPuzzle(lineCounts);
                 }
-                Receipt = new ReceiptPuzzle(lineCounts);
                 board = new ReceiptBoard(Receipt, lineLabels, holoColor);
             }
             else
             {
-                Mosaic = new ConeMosaicPuzzle(mosaicSize.x, mosaicSize.y,
-                    ConeMosaicPuzzle.DefaultGaps(mosaicSize.x, mosaicSize.y));
+                if (Mosaic == null)
+                    Mosaic = new ConeMosaicPuzzle(mosaicSize.x, mosaicSize.y,
+                        ConeMosaicPuzzle.DefaultGaps(mosaicSize.x, mosaicSize.y));
                 board = new MosaicBoard(Mosaic, holoColor);
             }
 
@@ -145,9 +150,7 @@ namespace Atlas.UI
             IsOpen = false;
             if (canvasRoot != null) Destroy(canvasRoot);
             canvasRoot = null;
-            board = null;
-            Receipt = null;
-            Mosaic = null;
+            board = null; // the puzzle stays: reopening continues it
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             Freeze(false);
             MinigameStatus.Set(false);
@@ -161,6 +164,8 @@ namespace Atlas.UI
             {
                 if (Time.unscaledTime - solvedAt < solvedHoldSeconds) return;
                 Close();
+                Receipt = null;
+                Mosaic = null;
                 session?.ReachNode(solvesNode);
                 return;
             }
@@ -186,7 +191,9 @@ namespace Atlas.UI
             if (player != null)
             {
                 player.SetDialogueActive(on);
-                player.ScriptedControl = on;
+                // Restore, not clear: a minigame opened under another scripted state must not free the player.
+                if (on) scriptedBefore = player.ScriptedControl;
+                player.ScriptedControl = on || scriptedBefore;
             }
             if (cameraController != null) cameraController.SetDialogueActive(on);
         }
