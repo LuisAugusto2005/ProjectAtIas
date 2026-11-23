@@ -17,7 +17,7 @@ MonoBehaviour:
   - text: "Pois n\xE3o?"
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -28,7 +28,7 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -50,7 +50,7 @@ MonoBehaviour:
       guardar."
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -61,7 +61,7 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -83,7 +83,7 @@ MonoBehaviour:
       est\xE3o cheias."
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -94,7 +94,7 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -116,7 +116,7 @@ MonoBehaviour:
       l\xE1. Fez bem em dividir."
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -127,7 +127,7 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -149,7 +149,7 @@ MonoBehaviour:
       prima mora l\xE1, sabe? Esperamos que o rio ajude."
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -160,7 +160,7 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -182,7 +182,7 @@ MonoBehaviour:
       que se escreve fica mais que a gente."
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -193,7 +193,7 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -215,7 +215,7 @@ MonoBehaviour:
       eu aqui sei que todo mundo morre, e a gente segue.
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -226,7 +226,73 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O Sacerdote de Anu e a Sacerdotisa de Inanna conversaram, dizem! Faz tempo
+      que os dois templos n\xE3o se falavam. Fico contente."
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O Sacerdote de Anu anda contando a hist\xF3ria dele por a\xED, e s\xF3
+      a dele. Cada templo puxa para o seu lado, como sempre."
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -248,7 +314,7 @@ MonoBehaviour:
       dia."
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -259,7 +325,7 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -281,7 +347,7 @@ MonoBehaviour:
       Mas fique \xE0 vontade."
     choices:
     - text: "Aceito as t\xE2maras, obrigado!"
-      nextNode: 9
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -292,7 +358,7 @@ MonoBehaviour:
       reachesNodes:
       - side.residents
     - text: "O que voc\xEAs comem no dia a dia?"
-      nextNode: 10
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []

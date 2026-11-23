@@ -395,8 +395,8 @@ MonoBehaviour:
       port\xE3o do Eanna antes de responder ao Sacerdote."
     objectiveText: "Responda ao Sacerdote de Anu sobre a vers\xE3o dele do Touro
       do C\xE9u."
-    navigatorLine: "Tr\xEAs vers\xF5es de uma hist\xF3ria, e todas verdadeiras do
-      seu lado. J\xE1 tenho um peda\xE7o do c\xE9u guardado."
+    navigatorLine: "Cada templo conta a hist\xF3ria do seu lado. J\xE1 tenho o peda\xE7o
+      do c\xE9u guardado."
   - id: side.apprentice
     title: "A li\xE7\xE3o do Aprendiz"
     lineId: main
@@ -490,7 +490,7 @@ MonoBehaviour:
     title: O rio e os barcos
     lineId: main
     requiredNodes:
-    - access_quest.sealed
+    - start
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -554,7 +554,7 @@ MonoBehaviour:
     title: Para que se escrevia
     lineId: main
     requiredNodes:
-    - line_a.contact
+    - hub
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -570,7 +570,7 @@ MonoBehaviour:
     title: Canais e cevada
     lineId: main
     requiredNodes:
-    - line_b.contact
+    - hub
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -662,6 +662,104 @@ MonoBehaviour:
     hintVague: "H\xE1 outra vers\xE3o da hist\xF3ria do Touro do C\xE9u."
     hintDirect: "Conte \xE0 Sacerdotisa, diante do port\xE3o do Eanna, o que o Sacerdote
       de Anu disse."
+    objectiveText: 
+    navigatorLine: 
+  - id: echo.resident.a
+    title: Eco da moradora (escrita)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    navigatorLine: 
+  - id: echo.resident.b
+    title: "Eco da moradora (\xE1gua)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    navigatorLine: 
+  - id: echo.resident.c
+    title: "Eco da moradora (c\xE9u)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    navigatorLine: 
+  - id: echo.merchant.b
+    title: "Eco do Mercador (\xE1gua)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    navigatorLine: 
+  - id: echo.apprentice.a
+    title: Eco do Aprendiz (escrita)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    navigatorLine: 
+  - id: echo.priest.c
+    title: "Eco do Sacerdote (c\xE9u)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    navigatorLine: 
+  - id: echo.priestess.c
+    title: "Eco da Sacerdotisa (c\xE9u)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
     objectiveText: 
     navigatorLine: 
   - id: decision.a.truth

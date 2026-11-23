@@ -18,7 +18,8 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags: []
+      setsFlags:
+      - brasa_apagou=false
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -54,7 +55,8 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags: []
+      setsFlags:
+      - brasa_apagou=false
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -90,7 +92,8 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags: []
+      setsFlags:
+      - brasa_apagou=false
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -126,7 +129,8 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags: []
+      setsFlags:
+      - brasa_apagou=false
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -162,7 +166,8 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags: []
+      setsFlags:
+      - brasa_apagou=false
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -198,7 +203,8 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags: []
+      setsFlags:
+      - brasa_apagou=false
       grantsItems:
       - item.eanna_ember
       removesItems: []

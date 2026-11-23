@@ -43,13 +43,13 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("gMine", "Bom. Então leve isto: um pedaço azul, estava debaixo da cinza do altar.", Bye("Obrigado, sacerdote."));
             t.Node("gBoth", "Ouviu, é? Então já sabe que a história é a mesma, e o que muda é de quem é a culpa. Talvez um templo sozinho não conte tudo. Leve o que achei sob a cinza.", Bye("Obrigado, sacerdote."));
 
+            t.Echo("both", "echo.priest.c", A("line_c.complete"), A("ouviu_os_dois"));
+            t.Echo("mine", "echo.priest.c", A("line_c.complete"), A("ouviu_os_dois=false"));
             t.Open("after", nodes: A("battle"));
             t.Open("eanna", nodes: A("eanna_gate"));
-            t.Open("both", nodes: A("line_c.complete"), flags: A("ouviu_os_dois"));
-            t.Open("mine", nodes: A("line_c.complete"));
-            t.Open("lit", nodes: A("line_c.lit"));
+            t.Open("lit", nodes: A("line_c.lit", "!line_c.complete"));
             t.Open("ember", nodes: A("line_c.contact", "!line_c.lit"), items: A("item.eanna_ember"));
-            t.OpenCarrying("carry", A("!line_c.lit"), "item.eanna_ember");
+            t.OpenCarrying("carry", A("line_c.contact", "!line_c.lit"), "item.eanna_ember");
             t.Open("waiting", nodes: A("line_c.contact"));
             t.Open("hi");
             return t;
@@ -68,6 +68,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("gave", "Você devolve as brasas ao braseiro, que estala.", Bye());
             t.Open("lit", nodes: A("line_c.lit"));
             t.Open("have", items: A("item.eanna_ember"));
+            t.Open("out", nodes: A("line_c.contact", "!line_c.lit"), flags: A("brasa_apagou"), items: A("!item.eanna_ember"));
             t.Open("take", nodes: A("line_c.contact", "!line_c.lit"));
             t.Open("hi");
             return t;
@@ -76,7 +77,7 @@ namespace Atlas.EditorTools.Mesopotamia
         private static Ch[] BrazierMenu() => new[]
         {
             C("Encher o pote de brasas.", "got", nodes: A("line_c.contact", "!line_c.lit"), items: A("!item.eanna_ember"),
-                grants: A("item.eanna_ember")),
+                grants: A("item.eanna_ember"), sets: A("brasa_apagou=false")),
             C("Devolver as brasas ao braseiro.", "gave", items: A("item.eanna_ember"), removes: A("item.eanna_ember")),
             Bye("Deixar como está.")
         };
@@ -110,7 +111,7 @@ namespace Atlas.EditorTools.Mesopotamia
         private static Ch[] PriestessMenu() => new[]
         {
             C("O Sacerdote de Anu culpa Inanna pelo fogo apagado.", "blame",
-                nodes: A("line_c.contact", "!line_c.priestess"), reaches: A("line_c.priestess")),
+                nodes: A("line_c.contact", "!line_c.priestess", "!line_c.complete"), reaches: A("line_c.priestess")),
             C("Conte o resto da história do rei.", "rest", nodes: A("eanna_gate", "!courtyard"),
                 reaches: A("courtyard")),
             Info("O que é um zigurate?", "zig", "lore.ziggurat"),
@@ -128,7 +129,8 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("hi", "Fale baixo: aqui é a casa de Inanna.", PriestessMenu());
             t.Node("heard", "Já ouviu a minha parte. Se o Sacerdote ainda insiste, leve a ele o que eu disse: o Touro veio do céu.", PriestessMenu());
             t.Node("both", "Você contou ao Sacerdote que me ouviu? Então o céu e a terra falaram na mesma casa. Isso já é mais do que muitos fazem.", PriestessMenu());
-            t.Node("mine", "Você aceitou a versão de Anu sem me ouvir de novo. Que seja, cada templo conta do seu lado. Só lembre que há outro.", PriestessMenu());
+            t.Node("mineHeard", "Você me ouviu e ainda assim ficou com a versão de Anu. Que seja, cada templo conta do seu lado. Só lembre que há outro.", PriestessMenu());
+            t.Node("mineUnheard", "Você aceitou a versão de Anu sem passar por aqui. Que seja, cada templo conta do seu lado. Só lembre que há outro.", PriestessMenu());
             t.Node("courtyard", "Entre, o pátio é seu. Aqui dentro, a luz bate nos cones de outra forma. Quer saber o resto da história do rei?", PriestessMenu());
             t.Node("mosaic", "O mosaico espera, com os cones que faltam. A tábua só fala inteira depois dele.", PriestessMenu());
             t.Node("go", "A tábua falou, e o rei espera na arena. Vá com o que Uruk te ensinou, e sem medo de lembrar.", PriestessMenu());
@@ -141,12 +143,13 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("rest", "Depois que Enkidu morreu, o rei passou a ter medo da morte. Foi procurar Utnapishtim, o homem que sobreviveu ao dilúvio, para aprender a não morrer. Foi até o fim do mundo, e voltou sem o que foi buscar.", C("Por isso ele congelou a cidade?", "rest2"));
             t.Node("rest2", "O que não muda não morre, ele pensa. Olhe o mosaico do pátio: faltam cones. Complete o desenho, e a tábua inteira vai poder falar com ele.", Bye("Vou completar o mosaico."));
 
+            t.Echo("both", "echo.priestess.c", A("line_c.complete"), A("ouviu_os_dois"));
+            t.Echo("mineHeard", "echo.priestess.c", A("line_c.complete", "line_c.priestess"), A("ouviu_os_dois=false"));
+            t.Echo("mineUnheard", "echo.priestess.c", A("line_c.complete"), A("ouviu_os_dois=false"));
             t.Open("after", nodes: A("battle"));
             t.Open("go", nodes: A("final_puzzle"));
             t.Open("mosaic", nodes: A("courtyard"));
             t.Open("courtyard", nodes: A("eanna_gate"));
-            t.Open("both", nodes: A("line_c.complete"), flags: A("ouviu_os_dois"));
-            t.Open("mine", nodes: A("line_c.complete"));
             t.Open("heard", nodes: A("line_c.priestess"));
             t.OpenCarrying("carry", null);
             t.Open("hi");
@@ -226,8 +229,10 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("tCo", "Você ficou com a história de um só templo. É uma voz, não toda a história. Vá, e escute outras vozes.", Bye("Até logo, rei."));
             t.Node("post", "O portal espera, viajante. A cidade, a escrita e o povo ficam. Quem passa por aqui carrega um pouco disso.", Bye("Até logo, rei."));
 
+            t.Node("frozen", "Nada muda. Nada morre. Volte quando a tábua inteira falar, e vamos ver quem lembra mais.", Bye("Até logo."));
             t.Open("post", nodes: A("ending"));
             t.Open("hi", nodes: A("battle"));
+            t.Open("frozen");
             return t;
         }
 

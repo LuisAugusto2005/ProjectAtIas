@@ -17,7 +17,7 @@ MonoBehaviour:
   - text: Psiu. O que foi?
     choices:
     - text: Para que servem os sinais?
-      nextNode: 7
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -27,7 +27,7 @@ MonoBehaviour:
       reachesNodes:
       - side.apprentice
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -48,7 +48,7 @@ MonoBehaviour:
       at\xE9 a m\xE3o decorar."
     choices:
     - text: Para que servem os sinais?
-      nextNode: 7
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -58,7 +58,7 @@ MonoBehaviour:
       reachesNodes:
       - side.apprentice
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -79,7 +79,7 @@ MonoBehaviour:
       lisas. Se voc\xEA ajudar, talvez voltem a falar."
     choices:
     - text: Para que servem os sinais?
-      nextNode: 7
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -89,7 +89,7 @@ MonoBehaviour:
       reachesNodes:
       - side.apprentice
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -110,7 +110,7 @@ MonoBehaviour:
       o que o rei manda e n\xE3o o que aconteceu n\xE3o \xE9 escriba, \xE9 eco."
     choices:
     - text: Para que servem os sinais?
-      nextNode: 7
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -120,7 +120,7 @@ MonoBehaviour:
       reachesNodes:
       - side.apprentice
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -141,7 +141,7 @@ MonoBehaviour:
       passou o dia calado. Acho que ele sabe que n\xE3o devia."
     choices:
     - text: Para que servem os sinais?
-      nextNode: 7
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -151,7 +151,7 @@ MonoBehaviour:
       reachesNodes:
       - side.apprentice
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -172,7 +172,7 @@ MonoBehaviour:
       nenhuma. O mestre at\xE9 sorriu."
     choices:
     - text: Para que servem os sinais?
-      nextNode: 7
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -182,7 +182,38 @@ MonoBehaviour:
       reachesNodes:
       - side.apprentice
     - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Argila fresca! Essa \xE9 para a mesa do mestre, ali ao lado. Ele est\xE1
+      esperando por ela."
+    choices:
+    - text: Para que servem os sinais?
       nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - side.apprentice
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -203,7 +234,7 @@ MonoBehaviour:
       o que quer?"
     choices:
     - text: Para que servem os sinais?
-      nextNode: 7
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -213,7 +244,7 @@ MonoBehaviour:
       reachesNodes:
       - side.apprentice
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -235,7 +266,7 @@ MonoBehaviour:
       v\xEAm do Eanna."
     choices:
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -256,7 +287,7 @@ MonoBehaviour:
       lisas, como se a cidade estivesse esquecendo tudo."
     choices:
     - text: Para que servem os sinais?
-      nextNode: 7
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []

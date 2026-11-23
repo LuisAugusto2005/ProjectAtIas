@@ -88,6 +88,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("through", "Pode passar, você já provou que conhece Uruk. O mercado é logo à frente.", GuardMenu());
             t.Node("thanks", "Aquela água do Mercador foi um alívio, e o selo já é seu. Pode passar quando quiser.", GuardMenu());
             t.Node("carry", "Isso que você carrega não me serve de nada. Diga, o que quer saber?", GuardMenu());
+            t.Node("carryBit", "Esse pote de betume é do Barqueiro, lá no porto, ao sul. Leve a ele, que o casco dele está vazando.", GuardMenu());
             t.Node("eanna", "O Eanna abriu o portão! Em todos estes anos, nunca vi isso. A tábua da cidade está quase inteira.", GuardMenu());
             t.Node("after", "Dizem que o rei está calmo lá em cima, e a cidade voltou a andar. O portão fica aberto hoje.", GuardMenu());
 
@@ -114,7 +115,8 @@ namespace Atlas.EditorTools.Mesopotamia
                 reaches: A("side.merchant"));
             t.Open("after", nodes: A("battle"));
             t.Open("eanna", nodes: A("eanna_gate"));
-            t.OpenCarrying("carry", A("!city_gate"), "item.water_jar");
+            t.Open("carryBit", nodes: A("!city_gate"), items: A("item.bitumen"));
+            t.OpenCarrying("carry", A("!city_gate"), "item.water_jar", "item.bitumen");
             t.Open("thanks", nodes: A("city_gate", "side.merchant"));
             t.Open("through", nodes: A("city_gate"));
             t.Open("back", nodes: A("access_quest.sealed"));
@@ -165,7 +167,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Open("endA", nodes: A("ending"), flags: A("partilha"));
             t.Open("endB", nodes: A("ending"));
             t.Open("topA", nodes: A("battle"));
-            t.OpenCarrying("carry", A("!access_quest.sealed"), "item.bitumen");
+            t.OpenCarrying("carry", A("access_quest", "!access_quest.sealed"), "item.bitumen");
             t.Open("waiting", nodes: A("access_quest", "!access_quest.sealed"));
             t.Open("done", nodes: A("access_quest.sealed", "!city_gate"));
             t.Open("passed", nodes: A("city_gate", "!access_quest.sealed"));
@@ -199,7 +201,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("after", "A cidade respira de novo, e o mercado está cheio. Fico com a pedra azul e com a boa memória deste dia.", MerchantMenu());
 
             t.Node("far", "Nossa terra tem solo fértil, mas pouca pedra, madeira e metal. Por isso trocamos grãos e tecidos por cobre, madeira e pedras preciosas de outras terras.",
-                Info("Que pedra azul é essa?", "lapis"), Bye());
+                Info("Que pedra azul é essa?", "lapis", "lore.lapis"), Bye());
             t.Node("lapis", "Lápis-lazúli! Vem de montanhas distantes, muito a leste. Templos e reis adoram essa pedra.", C("Como as pessoas pagam?", "pay"), Bye());
             t.Node("pay", "Com cevada, nas compras pequenas. Nos negócios maiores, com prata pesada na balança. O siclo é um peso de prata, não uma moeda.", C("Tenho outra pergunta.", "menu"), Bye("Obrigado, mercador."));
             t.Node("task", "Preciso, e as suas pernas são mais novas que as minhas. O Guarda do Portão está no sol desde cedo, e eu deixei um selo com ele. Leve este jarro d'água: ele te entrega o selo, e o selo fica com você.",
@@ -207,12 +209,12 @@ namespace Atlas.EditorTools.Mesopotamia
                 C("Agora não.", null));
             t.Node("again", "Aqui, outro jarro, cheio até a boca. Não derrame no caminho!", Bye("Obrigado."));
 
+            t.Echo("shareA", "echo.merchant.b", A("line_b.complete"), A("partilha"));
+            t.Echo("shareB", "echo.merchant.b", A("line_b.complete"), A("partilha=false"));
             t.Open("after", nodes: A("battle"));
             t.Open("gone", nodes: A("side.merchant.accept", "!side.merchant"), items: A("item.water_jar"));
             t.Open("lost", nodes: A("side.merchant.accept", "!side.merchant"), items: A("!item.water_jar"));
             t.OpenCarrying("carry", A("!side.merchant.accept"), "item.water_jar");
-            t.Open("shareA", nodes: A("line_b.complete"), flags: A("partilha"));
-            t.Open("shareB", nodes: A("line_b.complete"));
             t.Open("done", nodes: A("side.merchant"));
             t.Open("hi");
             return t;
@@ -237,16 +239,20 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("shareB", "A água voltou aos campos, mas a aldeia de junco continua seca. Minha prima mora lá, sabe? Esperamos que o rio ajude.", ResidentMenu());
             t.Node("truth", "O escriba gravou a verdade na tábua, dizem. Meu avô dizia que o que se escreve fica mais que a gente.", ResidentMenu());
             t.Node("order", "O escriba gravou o que o rei mandou, dizem. Que ele nunca vai morrer. Pois eu aqui sei que todo mundo morre, e a gente segue.", ResidentMenu());
+            t.Node("skyBoth", "O Sacerdote de Anu e a Sacerdotisa de Inanna conversaram, dizem! Faz tempo que os dois templos não se falavam. Fico contente.", ResidentMenu());
+            t.Node("skyOne", "O Sacerdote de Anu anda contando a história dele por aí, e só a dele. Cada templo puxa para o seu lado, como sempre.", ResidentMenu());
             t.Node("after", "A cidade voltou a andar! Ontem a água corria, hoje o rei sorri. Que dia.", ResidentMenu());
             t.Node("carry", "Nossa, o que você está carregando? Eu só cuido das minhas tâmaras. Mas fique à vontade.", ResidentMenu());
             t.Node("dates", "Leve. Quem anda pela cidade inteira precisa de força.", Bye("Obrigado!"));
             t.Node("daily", "Pão e cerveja de cevada, todo dia. Muita gente recebe o pagamento em cevada, sabia?", Bye());
 
+            t.Echo("shareA", "echo.resident.b", A("line_b.complete"), A("partilha"));
+            t.Echo("shareB", "echo.resident.b", A("line_b.complete"), A("partilha=false"));
+            t.Echo("truth", "echo.resident.a", A("line_a.complete"), A("memoria_fiel"));
+            t.Echo("order", "echo.resident.a", A("line_a.complete"), A("memoria_fiel=false"));
+            t.Echo("skyBoth", "echo.resident.c", A("line_c.complete"), A("ouviu_os_dois"));
+            t.Echo("skyOne", "echo.resident.c", A("line_c.complete"), A("ouviu_os_dois=false"));
             t.Open("after", nodes: A("battle"));
-            t.Open("shareA", nodes: A("line_b.complete"), flags: A("partilha"));
-            t.Open("shareB", nodes: A("line_b.complete"));
-            t.Open("truth", nodes: A("line_a.complete"), flags: A("memoria_fiel"));
-            t.Open("order", nodes: A("line_a.complete"));
             t.OpenCarrying("carry", A("!side.residents"));
             t.Open("took", nodes: A("side.residents"));
             t.Open("hi");
@@ -271,15 +277,17 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("truth", "O mestre gravou a verdade na tábua! Disse que um escriba que escreve o que o rei manda e não o que aconteceu não é escriba, é eco.", ApprenticeMenu());
             t.Node("order", "O mestre gravou o que o rei mandou. Os sinais saíram tortos, e ele passou o dia calado. Acho que ele sabe que não devia.", ApprenticeMenu());
             t.Node("after", "A escrita voltou às tábuas! Hoje copiei três linhas sem errar nenhuma. O mestre até sorriu.", ApprenticeMenu());
+            t.Node("carryClay", "Argila fresca! Essa é para a mesa do mestre, ali ao lado. Ele está esperando por ela.", ApprenticeMenu());
             t.Node("carry", "Cuidado com isso perto das tábuas, hein? Eu só copio. Mas diga, o que quer?", ApprenticeMenu());
             t.Node("signs", "Para contar! Cevada entregue, ovelhas, trabalhadores. A escrita começou assim, fazendo contas. O mestre diz que as tábuas mais velhas que ele conhece vêm do Eanna.", Info("Faz tempo que você estuda?", "years"), Bye());
             t.Node("years", "Anos. Os escribas estudam por anos. E agora as tábuas estão ficando lisas, como se a cidade estivesse esquecendo tudo.", Info("Para que servem os sinais?", "signs", "side.apprentice"), Bye());
 
+            t.Echo("truth", "echo.apprentice.a", A("line_a.complete"), A("memoria_fiel"));
+            t.Echo("order", "echo.apprentice.a", A("line_a.complete"), A("memoria_fiel=false"));
             t.Open("after", nodes: A("battle"));
-            t.Open("truth", nodes: A("line_a.complete"), flags: A("memoria_fiel"));
-            t.Open("order", nodes: A("line_a.complete"));
+            t.Open("carryClay", items: A("item.clay"));
             t.Open("working", nodes: A("line_a.contact", "!line_a.puzzle"));
-            t.OpenCarrying("carry", null);
+            t.OpenCarrying("carry", null, "item.clay");
             t.Open("hi");
             return t;
         }
@@ -307,7 +315,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("clayDone", "A argila já está na mesa. Falta só refazer o recibo de rações, na tábua ao lado.", ScribeMenu());
             t.Node("puzzleDone", "O recibo ficou certo, conta por conta. Agora falta o que escrever na tábua do rei.", ScribeMenu());
             t.Node("truth", "A tábua guarda a verdade, e a minha mão está mais leve. Obrigado por me ajudar a escolher. Como estão as suas?", ScribeMenu());
-            t.Node("order", "A tábua guarda o que o rei mandou. Os sinais saíram tortos, mas fiz o que pedi. Não me pergunte mais.", ScribeMenu());
+            t.Node("order", "A tábua guarda o que o rei mandou. Os sinais saíram tortos, mas fiz o que o rei mandou. Não me pergunte mais.", ScribeMenu());
             t.Node("eanna", "O Eanna abriu o portão! Se a tábua inteira voltar a falar, vou querer ler cada sinal dela.", ScribeMenu());
             t.Node("after", "O rei sorriu, dizem. Hoje copiei os recibos sem uma mancha. A cidade lembra de si mesma.", ScribeMenu());
             t.Node("carry", "Isso que você leva não é argila, e não é meu. A minha mesa é só de argila e junco. Mas fale.", ScribeMenu());
@@ -333,7 +341,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Open("truth", nodes: A("line_a.complete"), flags: A("memoria_fiel"));
             t.Open("order", nodes: A("line_a.complete"));
             t.Open("clay", nodes: A("line_a.contact", "!line_a.clay"), items: A("item.clay"));
-            t.OpenCarrying("carry", A("!line_a.complete"), "item.clay");
+            t.OpenCarrying("carry", A("line_a.contact", "!line_a.complete"), "item.clay");
             t.Open("puzzleDone", nodes: A("line_a.puzzle"));
             t.Open("clayDone", nodes: A("line_a.clay"));
             t.Open("waiting", nodes: A("line_a.contact"));
@@ -389,7 +397,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Open("shareB", nodes: A("line_b.complete"));
             t.Open("water", nodes: A("line_b.water", "!line_b.complete"));
             t.Open("bucket", nodes: A("line_b.contact", "!line_b.water"), items: A("item.bucket"));
-            t.OpenCarrying("carry", A("!line_b.complete"), "item.bucket");
+            t.OpenCarrying("carry", A("line_b.contact", "!line_b.complete"), "item.bucket");
             t.Open("waiting", nodes: A("line_b.contact"));
             t.Open("hi");
             return t;

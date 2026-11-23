@@ -539,7 +539,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
   - text: "A t\xE1bua guarda o que o rei mandou. Os sinais sa\xEDram tortos, mas
-      fiz o que pedi. N\xE3o me pergunte mais."
+      fiz o que o rei mandou. N\xE3o me pergunte mais."
     choices:
     - text: Como posso ajudar?
       nextNode: 11

@@ -58,6 +58,16 @@ namespace Atlas.EditorTools.Mesopotamia
                 return this;
             }
 
+            /// <summary>
+            /// An opener that plays once: it reaches the marker node and is hidden afterwards. Put echoes above the
+            /// progress openers so a later state never shadows them for good.
+            /// </summary>
+            public Talk Echo(string key, string marker, string[] nodes, string[] flags)
+            {
+                var gate = (nodes ?? new string[0]).Concat(new[] { "!" + marker }).ToArray();
+                return Open(key, nodes: gate, flags: flags, reaches: new[] { marker });
+            }
+
             /// <summary>One opener per mission item the NPC did not ask for: "what is that in your hands?".</summary>
             public Talk OpenCarrying(string key, string[] nodes, params string[] wanted)
             {

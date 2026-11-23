@@ -511,7 +511,8 @@ MonoBehaviour:
       requiresItems: []
       requiresFlags: []
       requiresNodes: []
-      reachesNodes: []
+      reachesNodes:
+      - lore.lapis
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []

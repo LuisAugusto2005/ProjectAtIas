@@ -17,7 +17,7 @@ MonoBehaviour:
   - text: "Pois n\xE3o, viajante?"
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -28,7 +28,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -39,7 +39,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -52,7 +52,7 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -74,7 +74,7 @@ MonoBehaviour:
       vem de fora tem de provar que conhece a cidade."
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -85,7 +85,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -96,7 +96,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -109,7 +109,7 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -131,7 +131,7 @@ MonoBehaviour:
       melhor do que eu. Fale com ele antes de me responder de novo."
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -142,7 +142,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -153,7 +153,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -166,7 +166,7 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -188,7 +188,7 @@ MonoBehaviour:
       de novo?"
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -199,7 +199,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -210,7 +210,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -223,7 +223,7 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -245,7 +245,7 @@ MonoBehaviour:
       \xE0 frente."
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -256,7 +256,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -267,7 +267,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -280,7 +280,7 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -302,7 +302,7 @@ MonoBehaviour:
       Pode passar quando quiser."
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -313,7 +313,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -324,7 +324,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -337,7 +337,7 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -358,7 +358,7 @@ MonoBehaviour:
   - text: "Isso que voc\xEA carrega n\xE3o me serve de nada. Diga, o que quer saber?"
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -369,7 +369,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -380,7 +380,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -393,7 +393,64 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Esse pote de betume \xE9 do Barqueiro, l\xE1 no porto, ao sul. Leve a
+      ele, que o casco dele est\xE1 vazando."
+    choices:
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
+      reachesNodes: []
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
+      reachesNodes: []
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+    - text: Me fale da muralha.
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -415,7 +472,7 @@ MonoBehaviour:
       da cidade est\xE1 quase inteira."
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -426,7 +483,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -437,7 +494,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -450,7 +507,7 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -472,7 +529,7 @@ MonoBehaviour:
       O port\xE3o fica aberto hoje."
     choices:
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -483,7 +540,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes: []
     - text: Quero entrar na cidade.
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -494,7 +551,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
-      nextNode: 14
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -507,7 +564,7 @@ MonoBehaviour:
       reachesNodes:
       - side.merchant
     - text: Me fale da muralha.
-      nextNode: 13
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -529,7 +586,7 @@ MonoBehaviour:
       a ergueu, segundo a tradi\xE7\xE3o?"
     choices:
     - text: "Tijolos de barro secos ao sol. A tradi\xE7\xE3o diz que foi o rei Gilgamesh."
-      nextNode: 10
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -541,7 +598,7 @@ MonoBehaviour:
       - city_gate
     - text: "O Barqueiro me contou: tijolos de barro secos ao sol, e a tradi\xE7\xE3o
         diz que foi Gilgamesh."
-      nextNode: 11
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -552,7 +609,7 @@ MonoBehaviour:
       reachesNodes:
       - city_gate
     - text: Pedras das montanhas, empilhadas pelo deus Anu.
-      nextNode: 12
+      nextNode: 13
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -563,7 +620,7 @@ MonoBehaviour:
       reachesNodes:
       - access_quest
     - text: Troncos de cedro, trazidos pelos pastores.
-      nextNode: 12
+      nextNode: 13
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -574,7 +631,7 @@ MonoBehaviour:
       reachesNodes:
       - access_quest
     - text: "N\xE3o sei."
-      nextNode: 12
+      nextNode: 13
       setsFlags: []
       grantsItems: []
       removesItems: []

@@ -93,8 +93,7 @@ namespace Atlas.EditorTools.Mesopotamia
             },
             {
                 "line_c.complete",
-                "Três versões de uma história, e todas verdadeiras do seu lado. Já tenho um pedaço do céu " +
-                "guardado."
+                "Cada templo conta a história do seu lado. Já tenho o pedaço do céu guardado."
             },
             {
                 "eanna_gate",
@@ -398,17 +397,26 @@ namespace Atlas.EditorTools.Mesopotamia
             },
 
             // Lições contadas só em conversa: um nó cada, alcançado pela fala que as conta (sem objetivo).
-            Lore("lore.boats", "O rio e os barcos", "access_quest.sealed"),
+            Lore("lore.boats", "O rio e os barcos", "start"),
             Lore("lore.lapis", "A pedra azul", "hub"),
             Lore("lore.silver", "Prata na balança", "hub"),
             Lore("lore.daily_barley", "Cevada de cada dia", "hub"),
-            Lore("lore.writing_use", "Para que se escrevia", "line_a.contact"),
-            Lore("lore.barley_canals", "Canais e cevada", "line_b.contact"),
+            Lore("lore.writing_use", "Para que se escrevia", "hub"),
+            Lore("lore.barley_canals", "Canais e cevada", "hub"),
             Lore("lore.enkidu_bread", "Enkidu e o pão", "line_b.water"),
             Lore("lore.white_temple", "O Templo Branco", "hub"),
             Lore("lore.inanna", "Inanna e os cones", "hub"),
             Lore("lore.ziggurat", "O zigurate", "hub"),
             Lore("line_c.priestess", "A versão da Sacerdotisa", "line_c.contact"),
+
+            // Marcadores de eco: "esta fala já foi dita". Sem objetivo e sem diário (ver Echo em Talk.cs).
+            Lore("echo.resident.a", "Eco da moradora (escrita)", "start"),
+            Lore("echo.resident.b", "Eco da moradora (água)", "start"),
+            Lore("echo.resident.c", "Eco da moradora (céu)", "start"),
+            Lore("echo.merchant.b", "Eco do Mercador (água)", "start"),
+            Lore("echo.apprentice.a", "Eco do Aprendiz (escrita)", "start"),
+            Lore("echo.priest.c", "Eco do Sacerdote (céu)", "start"),
+            Lore("echo.priestess.c", "Eco da Sacerdotisa (céu)", "start"),
 
             // O que o jogador decidiu em cada linha: um nó por desfecho (as flags continuam, para o duelo).
             Lore("decision.a.truth", "A tábua diz a verdade", "line_a.puzzle"),
