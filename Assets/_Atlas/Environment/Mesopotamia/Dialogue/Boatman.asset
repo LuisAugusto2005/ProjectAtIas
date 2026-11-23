@@ -332,8 +332,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
-  - text: "Passou pelo guarda sem mim? Tem boa mem\xF3ria. O meu barco ainda faz
-      \xE1gua, mas isso \xE9 problema meu."
+  - text: "J\xE1 entrou, \xE9? Passou pelo guarda sem mim. Mesmo assim, me ajuda
+      com o barco? O meu barco ainda faz \xE1gua: se me trouxer o betume da ponta
+      do cais, eu agrade\xE7o."
     choices:
     - text: "Seu barco est\xE1 vazando. Posso ajudar?"
       nextNode: 7

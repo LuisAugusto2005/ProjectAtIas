@@ -147,7 +147,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("hi", "Cuidado onde pisa, o cais está molhado. Este é o Eufrates, a estrada da cidade inteira.", BoatmanMenu());
             t.Node("waiting", "O pote de betume ficou lá na ponta do cais. Sem ele o casco continua bebendo o rio.", BoatmanMenu());
             t.Node("done", "O barco está firme, graças a você. Já respondeu ao guarda?", BoatmanMenu());
-            t.Node("passed", "Passou pelo guarda sem mim? Tem boa memória. O meu barco ainda faz água, mas isso é problema meu.", BoatmanMenu());
+            t.Node("passed", "Já entrou, é? Passou pelo guarda sem mim. Mesmo assim, me ajuda com o barco? O meu barco ainda faz água: se me trouxer o betume da ponta do cais, eu agradeço.", BoatmanMenu());
             t.Node("carry", "Esse peso que você leva não é para o meu barco. Mas diga, em que posso ajudar?", BoatmanMenu());
             t.Node("topA", "O rei me chamou aqui para cima. Eu, que só conheço o rio! Daqui ele parece uma estrada de prata.", BoatmanMenu());
 

@@ -156,8 +156,7 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
-    removesItems:
-    - item.bitumen
+    removesItems: []
     triggerPoiId: 
     unlockedContext: "O jogador respondeu certo ao Guarda do Port\xE3o: a muralha
       \xE9 de tijolos de barro secos ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh

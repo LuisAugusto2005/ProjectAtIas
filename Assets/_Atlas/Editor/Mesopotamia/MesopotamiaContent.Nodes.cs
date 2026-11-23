@@ -175,7 +175,6 @@ namespace Atlas.EditorTools.Mesopotamia
             {
                 id = "city_gate", title = "Portão da cidade",
                 requiredNodes = new[] { "start" },
-                removesItems = new[] { "item.bitumen" },
                 objectiveText = "Responda à pergunta do Guarda do Portão para entrar na cidade.",
                 hintVague = "O guarda gosta de quem conhece a cidade. Antes de responder, vale olhar a " +
                             "muralha, a olaria e o porto.",
