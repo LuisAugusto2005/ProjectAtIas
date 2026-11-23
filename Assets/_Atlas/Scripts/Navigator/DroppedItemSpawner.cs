@@ -20,6 +20,7 @@ public sealed class DroppedItemSpawner : MonoBehaviour
         if (session == null) return;
         session.State.ItemDiscarded += OnDiscarded;
         session.State.ItemCarried += OnCarried;
+        session.State.NodeReached += OnNodeReached;
     }
 
     private void OnDestroy()
@@ -27,6 +28,15 @@ public sealed class DroppedItemSpawner : MonoBehaviour
         if (session?.State == null) return;
         session.State.ItemDiscarded -= OnDiscarded;
         session.State.ItemCarried -= OnCarried;
+        session.State.NodeReached -= OnNodeReached;
+    }
+
+    // The node that closes a pickup window takes the item back: a dropped copy goes too.
+    private void OnNodeReached(string nodeId)
+    {
+        var node = session.Definition.FindNode(nodeId);
+        if (node?.removesItems == null) return;
+        foreach (var id in node.removesItems) OnCarried(id);
     }
 
     private void OnCarried(string id)
@@ -39,7 +49,8 @@ public sealed class DroppedItemSpawner : MonoBehaviour
     private void OnDiscarded(string id)
     {
         var player = FindFirstObjectByType<PlayerController>();
-        if (player == null) return;
+        // A burning item put down is out: no pickup, or the ember could be relit with a full clock.
+        if (CarriedItemClock.Instance != null && CarriedItemClock.Instance.Burns(id)) return;
         if (drops.TryGetValue(id, out var old) && old != null) Destroy(old);
 
         var item = session.Definition.FindItem(id);
@@ -47,7 +58,8 @@ public sealed class DroppedItemSpawner : MonoBehaviour
         var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
         cube.name = "Dropped " + id;
         cube.transform.localScale = Vector3.one * 0.35f;
-        Vector3 at = player.transform.position + player.transform.forward * 0.8f;
+        Transform feet = player != null ? player.transform : transform; // fallback: this object (tests)
+        Vector3 at = feet.position + feet.forward * 0.8f;
         cube.transform.position = at + Vector3.up * 0.2f;
 
         var prop = cube.AddComponent<PropInteractable>();
