@@ -201,7 +201,9 @@ namespace Atlas.EditorTools.Mesopotamia
             p =>
             {
                 float d = Mathf.Min(Mathf.Min(Edge(p, a, b), Edge(p, b, c)), Edge(p, c, a));
-                bool inside = Side(p, a, b) && Side(p, b, c) && Side(p, c, a);
+                // Either winding: inside when the point is on the same side of all three edges.
+                bool s1 = Side(p, a, b), s2 = Side(p, b, c), s3 = Side(p, c, a);
+                bool inside = s1 == s2 && s2 == s3;
                 return inside ? -d : d;
             };
 
@@ -248,8 +250,10 @@ namespace Atlas.EditorTools.Mesopotamia
         private static Shape BitumenPot() => new Shape()
             .Add(Box(new Vector2(0f, -0.22f), new Vector2(0.52f, 0.40f), 0.20f), Clay)
             .Add(Box(new Vector2(0f, 0.22f), new Vector2(0.60f, 0.10f), 0.07f), PaleClay)
-            .Add(Box(new Vector2(0f, 0.24f), new Vector2(0.48f, 0.06f), 0.04f), Bitumen, false)
-            .Add(Segment(new Vector2(0.30f, 0.20f), new Vector2(0.32f, -0.10f), 0.05f), Bitumen, false);
+            // Piche preto transbordando: a massa escura é o que diferencia este pote do das brasas.
+            .Add(Union(Box(new Vector2(0f, 0.34f), new Vector2(0.50f, 0.16f), 0.15f),
+                Segment(new Vector2(0.28f, 0.30f), new Vector2(0.30f, -0.18f), 0.09f),
+                Segment(new Vector2(-0.30f, 0.30f), new Vector2(-0.32f, 0.02f), 0.07f)), Bitumen);
 
         // ------------------------------------------------------------ Linha A · escrita
 
@@ -348,9 +352,11 @@ namespace Atlas.EditorTools.Mesopotamia
             .Add(Arc(new Vector2(0.52f, 0.06f), 0.24f, 0.05f), Clay)
             .Add(Box(new Vector2(0f, -0.20f), new Vector2(0.46f, 0.42f), 0.18f), Clay)
             .Add(Box(new Vector2(0f, 0.20f), new Vector2(0.54f, 0.10f), 0.07f), PaleClay)
-            .Add(Disc(new Vector2(-0.14f, 0.24f), 0.11f), Ember, false)
-            .Add(Disc(new Vector2(0.12f, 0.26f), 0.08f), Ember, false)
-            .Add(Disc(new Vector2(0f, 0.40f), 0.05f), new Color(1f, 0.78f, 0.35f), false);
+            // Chamas grandes saindo da boca: lidas como fogo mesmo a 48 px.
+            .Add(Union(Triangle(new Vector2(-0.40f, 0.24f), new Vector2(0.04f, 0.24f), new Vector2(-0.16f, 0.86f)),
+                Triangle(new Vector2(-0.08f, 0.24f), new Vector2(0.38f, 0.24f), new Vector2(0.18f, 0.72f))), Ember)
+            .Add(Triangle(new Vector2(-0.24f, 0.26f), new Vector2(0.12f, 0.26f), new Vector2(-0.06f, 0.58f)),
+                new Color(1f, 0.86f, 0.35f), false);
 
         /// <summary>
         /// Sinal da estrela: placa de argila com a estrela de oito pontas em relevo, pintada de

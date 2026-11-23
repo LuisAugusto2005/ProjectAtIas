@@ -65,25 +65,28 @@ namespace Atlas.EditorTools.Mesopotamia
             if (Placeholder(root, "Pote de Betume", "Bitumen Pot", Near("POI - Porto de Uruk", new Vector3(26f, 0f, -6f)),
                     new Vector3(0.6f, 0.6f, 0.6f), "Aperte E / X para pegar o betume")) props++;
             // Linha A: argila na margem do canal da cidade, ~57 m a nordeste da mesa; a mesa gerada recebe a argila.
-            if (Placeholder(root, "Margem de Argila", "Clay Bank", Near("POI - Canais da Cidade", new Vector3(0f, 0f, 0f)),
+            // O POI do canal fica sobre a ponte: procura chão livre na margem leste, um pouco ao longo do canal
+            // (z) para não ficar na saída da ponte.
+            if (Placeholder(root, "Margem de Argila", "Clay Bank", FreeGround(Near("POI - Canais da Cidade", new Vector3(6f, 0f, 3.5f)), 10f),
                     new Vector3(1.2f, 0.4f, 1.2f), "Aperte E / X para pegar argila")) props++;
             if (AttachToExisting("Mesa do Escriba", "Scribe Desk", "Aperte E / X para usar a mesa")) props++;
-            // Linha B: o balde vem da aldeia de junco; as comportas ficam no canal dos campos.
-            if (Placeholder(root, "Balde de Junco", "Reed Bucket", Near("POI - Casa de Junco", new Vector3(4f, 0f, 4f)),
+            // Linha B: o balde vem da aldeia de junco (o mudhif ocupa 9 m em volta do POI, as cabanas ficam
+            // a ~12 m), junto da moradora da aldeia; as comportas ficam no canal dos campos.
+            if (Placeholder(root, "Balde de Junco", "Reed Bucket", FreeGround(Near("POI - Casa de Junco", new Vector3(6.5f, 0f, -10f)), 6f),
                     new Vector3(0.6f, 0.7f, 0.6f), "Aperte E / X para pegar o balde")) props++;
             if (Placeholder(root, "Comportas Assoreadas", "Sluices", Near("POI - Comportas do Canal", Vector3.zero, new Vector2(132.6f, 178f)),
                     new Vector3(2.5f, 1.2f, 0.6f), "Aperte E / X para limpar as comportas")) props++;
-            // Side quest da olaria.
-            if (Placeholder(root, "Forma de Tijolo", "Brick Mould", Ground(BrickYard + new Vector2(2f, -2f)),
+            // Side quest da olaria: fora dos 4,5 m da grade de tijolos (que não tem collider), do lado de quem chega.
+            if (Placeholder(root, "Forma de Tijolo", "Brick Mould", Ground(BrickYard + new Vector2(5.8f, 1.5f)),
                     new Vector3(1f, 0.3f, 0.6f), "Aperte E / X para moldar um tijolo")) props++;
-            // Linha C: brasas de um braseiro DIANTE do portão do Eanna, ao lado do guarda, e o altar no terraço.
-            if (Brazier(root, "Braseiro do Portão", "Eanna Brazier", Near("Guarda do Eanna", new Vector3(2.5f, 0f, 0f)),
-                    "Aperte E / X para pegar fogo")) props++;
+            // Linha C: brasas do braseiro gerado DIANTE do portão do Eanna, ao lado do guarda; sem ele, um novo.
+            var gateBrazier = GateBrazier(root);
+            if (gateBrazier != null) props++;
             // 3 m à frente do sacerdote, no mesmo piso do terraço (sem raio: ele bateria no telhado do templo).
             var priest = FindByName("Sacerdote de Anu");
             if (priest != null && Brazier(root, "Altar de Anu", "Anu Altar",
                     priest.transform.position + priest.transform.forward * 3f, "Aperte E / X para usar o altar")) props++;
-            int cleaned = UnhookCourtyardBraziers();
+            int cleaned = UnhookCourtyardBraziers(gateBrazier);
             MesopotamiaQuestPoiSetup.SetupCurrentScene(); // quest POIs + POI - Olaria
 
             EditorSceneManager.MarkSceneDirty(scene);
@@ -259,16 +262,44 @@ namespace Atlas.EditorTools.Mesopotamia
         }
 
         /// <summary>
-        /// O checkpoint anterior tirava brasa de um braseiro do pátio, que só abre com os 3 fragmentos
-        /// (deadlock). Desliga qualquer braseiro gerado ainda ligado ao diálogo do braseiro.
+        /// The generated "Braseiro" within 6 m of the Guarda do Eanna gets the ember dialogue; the copy an
+        /// earlier run created is removed so only one brazier stands there. Created only if none is generated.
         /// </summary>
-        private static int UnhookCourtyardBraziers()
+        private static GameObject GateBrazier(Transform root)
+        {
+            const string created = "Braseiro do Portão";
+            var guard = FindByName("Guarda do Eanna");
+            if (guard == null)
+            {
+                Debug.LogWarning("[Conteúdo] 'Guarda do Eanna' não está na cena; sem braseiro de brasas.");
+                return null;
+            }
+            var generated = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+                .Where(t => t.name == "Braseiro" && Vector3.Distance(t.position, guard.transform.position) < 6f)
+                .OrderBy(t => Vector3.Distance(t.position, guard.transform.position))
+                .Select(t => t.gameObject).FirstOrDefault();
+            var copy = root.Find(created);
+            if (generated == null)
+            {
+                Brazier(root, created, "Eanna Brazier", Near("Guarda do Eanna", new Vector3(2.5f, 0f, 0f)), "Aperte E / X para pegar fogo");
+                return root.Find(created).gameObject;
+            }
+            if (copy != null) Object.DestroyImmediate(copy.gameObject);
+            Attach(generated, "Eanna Brazier", "Aperte E / X para pegar fogo", new Vector3(1.4f, 1.6f, 1.4f));
+            return generated;
+        }
+
+        /// <summary>
+        /// O checkpoint anterior tirava brasa de um braseiro do pátio, que só abre com os 3 fragmentos
+        /// (deadlock). Desliga qualquer outro braseiro gerado ainda ligado ao diálogo das brasas.
+        /// </summary>
+        private static int UnhookCourtyardBraziers(GameObject keep)
         {
             var ember = Dialogue("Eanna Brazier");
             int cleaned = 0;
             foreach (var prop in Object.FindObjectsByType<PropInteractable>(FindObjectsSortMode.None))
             {
-                if (prop.name != "Braseiro" || prop.dialogue != ember) continue;
+                if (prop.name != "Braseiro" || prop.dialogue != ember || prop.gameObject == keep) continue;
                 if (prop.TryGetComponent(out QuestNpcTrigger trigger)) Object.DestroyImmediate(trigger);
                 if (prop.TryGetComponent(out BoxCollider box)) Object.DestroyImmediate(box);
                 var go = prop.gameObject;
@@ -295,6 +326,32 @@ namespace Atlas.EditorTools.Mesopotamia
             }
             var p = go.transform.position + offset;
             return Ground(new Vector2(p.x, p.z), p.y);
+        }
+
+        /// <summary>
+        /// The free ground spot nearest to <paramref name="seed"/>, within <paramref name="maxRadius"/>: the first
+        /// surface below is the terrain (not a roof, deck or prop), at street level (not a canal bed), and
+        /// nothing solid stands within 0.8 m. Falls back to the seed.
+        /// </summary>
+        private static Vector3? FreeGround(Vector3? seed, float maxRadius)
+        {
+            if (seed == null) return null;
+            var root = GameObject.Find(PuzzleRoot);
+            for (float r = 0f; r <= maxRadius; r += 1.5f)
+            for (int k = 0; k < (r == 0f ? 1 : 12); k++)
+            {
+                float a = k * Mathf.PI / 6f;
+                var p = seed.Value + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * r;
+                var hit = Physics.RaycastAll(new Vector3(p.x, 400f, p.z), Vector3.down, 800f, ~0, QueryTriggerInteraction.Ignore)
+                    .Where(h => root == null || !h.transform.IsChildOf(root.transform))
+                    .OrderBy(h => h.distance).FirstOrDefault();
+                if (!(hit.collider is TerrainCollider) || hit.point.y < seed.Value.y - 0.4f) continue;
+                bool crowded = Physics.OverlapSphere(hit.point + Vector3.up * 0.9f, 0.8f, ~0, QueryTriggerInteraction.Ignore)
+                    .Any(c => !(c is TerrainCollider) && (root == null || !c.transform.IsChildOf(root.transform)));
+                if (!crowded) return hit.point;
+            }
+            Debug.LogWarning($"[Conteúdo] sem chão livre perto de {seed.Value}; usando o ponto original.");
+            return seed;
         }
 
         /// <summary>Altura do chão por raio vindo de cima; sem chão, usa <paramref name="fallbackY"/>.</summary>
