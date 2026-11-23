@@ -122,6 +122,7 @@ public class BattleFlowTests
 
         Assert.IsFalse(battle.InBattle, "the fight ended");
         Assert.IsTrue(won && battle.Won);
+        Assert.IsFalse(battle.boss.gameObject.activeSelf, "the beaten boss leaves the arena");
         Assert.IsFalse(BattleStatus.InBattle);
         Assert.IsFalse(player.ScriptedControl);
         Assert.IsFalse(player.IsDialogueActive);
@@ -145,6 +146,7 @@ public class BattleFlowTests
         Assert.IsFalse(battle.InBattle);
         Assert.IsTrue(lost);
         Assert.IsFalse(battle.Won);
+        Assert.IsTrue(battle.boss.gameObject.activeSelf, "the boss stays for the retry");
         Assert.IsFalse(BattleStatus.InBattle);
         Assert.Less(Vector3.Distance(player.transform.position, respawn.position), 0.5f, "back to the respawn point");
         Assert.IsFalse(player.ScriptedControl);

@@ -600,6 +600,9 @@ namespace Atlas.Battle
             Won = true;
             if (session != null) session.ReachNode(battleNode);
             End();
+            // The beaten king leaves the arena: the one the story meets next (reached `battle`) stands elsewhere,
+            // and two of him in the world at once is wrong. Defeat keeps him here for the retry.
+            boss.gameObject.SetActive(false);
             onVictory?.Invoke();
         }
 
