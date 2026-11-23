@@ -88,16 +88,17 @@ namespace Atlas.UI
             if (kb.backspaceKey.wasPressedThisFrame) Erase();
         }
 
+        // Any new impression makes the last check's answer stale, so it is cleared.
         private void Press(CountSign sign)
         {
             puzzle.Press(sign);
-            Redraw(null);
+            Redraw(string.Empty);
         }
 
         private void Erase()
         {
             puzzle.Erase();
-            Redraw(null);
+            Redraw(string.Empty);
         }
 
         private void Check()
@@ -211,21 +212,27 @@ namespace Atlas.UI
             for (int i = 0; i < puzzle.CellCount; i++)
             {
                 int x = i % puzzle.Width, y = i / puzzle.Width;
-                var cell = HoloStyle.Box(wall, "Cone", new Vector2(0f, 1f), new Vector2(0f, 1f),
-                    new Vector2(8f + x * Cell + 2f, -8f - (y + 1) * Cell + 2f),
-                    new Vector2(8f + (x + 1) * Cell - 2f, -8f - y * Cell - 2f), Color.white);
-                var image = cell.GetComponent<Image>();
+                // A frame behind each cone; on a gap it is the button's target, so the selection shows as a
+                // bright frame whatever the cone's colour (a tint on the cone itself vanishes on black).
+                var cell = HoloStyle.Box(wall, "Cell", new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(8f + x * Cell + 1f, -8f - (y + 1) * Cell + 1f),
+                    new Vector2(8f + (x + 1) * Cell - 1f, -8f - y * Cell - 1f), Color.clear);
+                var image = HoloStyle.Box(cell, "Cone", Vector2.zero, Vector2.one,
+                    new Vector2(3f, 3f), new Vector2(-3f, -3f), Color.white).GetComponent<Image>();
                 cones[i] = image;
                 if (!puzzle.IsGap(i)) continue;
 
                 int index = i;
-                image.raycastTarget = true;
+                var back = cell.GetComponent<Image>();
+                back.color = Color.white;
+                back.raycastTarget = true;
                 var button = cell.gameObject.AddComponent<Button>();
+                button.targetGraphic = back;
                 var colors = button.colors;
-                colors.normalColor = Color.white;
-                colors.highlightedColor = HoloStyle.Tint(accent, 1f);
+                colors.normalColor = HoloStyle.Tint(accent, 0.15f);
+                colors.highlightedColor = HoloStyle.Tint(accent, 0.6f);
                 colors.selectedColor = HoloStyle.Tint(accent, 1f);
-                colors.pressedColor = Color.gray;
+                colors.pressedColor = HoloStyle.Tint(accent, 0.8f);
                 colors.fadeDuration = 0.05f;
                 button.colors = colors;
                 button.onClick.AddListener(() => { puzzle.Cycle(index); Redraw(); });
@@ -247,7 +254,6 @@ namespace Atlas.UI
             {
                 var cone = puzzle.At(pair.Key);
                 pair.Value.sprite = cone == null ? HoloStyle.Ring() : HoloStyle.Disc();
-                // The image colour is the button's tint base for gaps, so the selected one lights up over it.
                 pair.Value.color = cone == null ? HoloStyle.Tint(accent, 0.7f) : ConeColors[(int)cone.Value];
             }
             int left = puzzle.GapsLeft;

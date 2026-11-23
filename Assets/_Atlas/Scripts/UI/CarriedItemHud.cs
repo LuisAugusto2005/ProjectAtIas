@@ -147,7 +147,8 @@ namespace Atlas.UI
             panel.anchoredPosition = new Vector2(-16f, 16f);
             panel.sizeDelta = new Vector2(tileSize, tileSize);
 
-            HoloStyle.Panel(panel, holoColor, 1.5f, out _);
+            HoloStyle.Panel(panel, holoColor, 1.5f, out var scanlines);
+            scanlines.uvRect = new Rect(0f, 0f, 1f, tileSize / 4f); // one lit line every 4 px
             icon = HoloStyle.Box(panel, "Icon", Vector2.zero, Vector2.one,
                 new Vector2(9f, 9f), new Vector2(-9f, -9f), Color.white).GetComponent<Image>();
             icon.preserveAspect = true;

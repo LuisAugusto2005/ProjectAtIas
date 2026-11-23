@@ -138,9 +138,26 @@ namespace Atlas.EditorTools.Mesopotamia
                 Gate(root, $"Portão da Cidade {i + 1}", "city_gate",
                     new Vector3(bounds.center.x, floor, bounds.center.z), alongX ? 0f : 90f, size,
                     new Vector3(span * 0.95f, bounds.max.y - floor, 1.5f));
+                RaisePortcullis(gates[i], floor);
             }
             if (gates.Count == 0) Debug.LogWarning("[Systems] no city gate found (Desert_Gate / Portão). Run Build Map first.");
             return gates.Count > 0;
+        }
+
+        /// <summary>
+        /// Some gate models carry their own portcullis ("Gate" child) hanging about 1.5 m above the ground, with a
+        /// collider that blocks a 2 m player even after our gate opens. Lift it so its lower edge clears 2.6 m.
+        /// </summary>
+        private static void RaisePortcullis(Transform gate, float floor)
+        {
+            foreach (var t in gate.GetComponentsInChildren<Transform>())
+            {
+                if (t.name != "Gate" || t == gate) continue;
+                float lift = floor + 2.6f - RendererBounds(t.gameObject).min.y;
+                if (lift <= 0.01f) continue;
+                t.position += Vector3.up * lift;
+                EditorUtility.SetDirty(t);
+            }
         }
 
         /// <summary>The 6 x 6 m opening between the Eanna gate towers, closed on its outer face.</summary>
@@ -211,17 +228,19 @@ namespace Atlas.EditorTools.Mesopotamia
             capsule.height = 2f;
             capsule.radius = 0.4f;
 
-            if (npc.transform.Find("Model") == null)
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(GilgameshModel);
+            if (model == null) Debug.LogWarning($"[Systems] '{GilgameshModel}' missing; Gilgamesh has no body.");
+            else
             {
-                var model = AssetDatabase.LoadAssetAtPath<GameObject>(GilgameshModel);
-                if (model != null)
+                var visual = npc.transform.Find("Model");
+                if (visual == null)
                 {
-                    var visual = (GameObject)PrefabUtility.InstantiatePrefab(model, npc.transform);
+                    visual = ((GameObject)PrefabUtility.InstantiatePrefab(model, npc.transform)).transform;
                     visual.name = "Model";
-                    visual.transform.localPosition = Vector3.zero;
-                    visual.transform.localRotation = Quaternion.identity;
                 }
-                else Debug.LogWarning($"[Systems] '{GilgameshModel}' missing; Gilgamesh has no body.");
+                visual.localPosition = Vector3.zero;
+                // Keep the FBX root's own rotation: it carries the -90° X axis fix, and identity lays him face down.
+                visual.localRotation = model.transform.localRotation;
             }
 
             if (!npc.TryGetComponent(out NpcDialogue talk)) talk = npc.AddComponent<NpcDialogue>();

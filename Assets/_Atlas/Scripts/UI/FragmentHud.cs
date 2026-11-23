@@ -124,15 +124,15 @@ namespace Atlas.UI
                     new Vector2(x, -tileSize), new Vector2(x + tileSize, 0f), HoloStyle.Tint(holoColor, 0.04f));
                 HoloStyle.Border(tile, 1f, HoloStyle.Tint(holoColor, 0.45f));
 
-                Image icon = null;
-                if (item.icon != null)
-                {
-                    icon = HoloStyle.Box(tile, "Icon", Vector2.zero, Vector2.one,
-                        new Vector2(6f, 6f), new Vector2(-6f, -6f), Color.white).GetComponent<Image>();
-                    icon.sprite = item.icon;
-                    icon.preserveAspect = true;
-                }
-                var locked = HoloStyle.Label(tile, $"<color={HoloStyle.LockedHex}>?</color>", 22f,
+                // A fragment without an icon still needs an owned look: a cyan disc, not an empty tile.
+                bool hasIcon = item.icon != null;
+                float inset = hasIcon ? 6f : 16f;
+                var icon = HoloStyle.Box(tile, "Icon", Vector2.zero, Vector2.one,
+                    new Vector2(inset, inset), new Vector2(-inset, -inset),
+                    hasIcon ? Color.white : HoloStyle.Tint(holoColor, 0.9f)).GetComponent<Image>();
+                icon.sprite = hasIcon ? item.icon : HoloStyle.Disc();
+                icon.preserveAspect = true;
+                var locked = HoloStyle.Label(tile, $"<color={HoloStyle.DimHex}>?</color>", 22f,
                     TMPro.TextAlignmentOptions.Center, Vector2.zero, Vector2.zero).rectTransform;
 
                 slots.Add((item.id, tile, icon, locked));

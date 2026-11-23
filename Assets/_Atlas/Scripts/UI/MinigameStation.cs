@@ -218,7 +218,8 @@ namespace Atlas.UI
             holder.SetParent(canvasRoot.transform, false);
             holder.anchorMin = holder.anchorMax = holder.pivot = new Vector2(0.5f, 0.5f);
             holder.sizeDelta = new Vector2(820f, 470f);
-            var frame = HoloStyle.Panel(holder, holoColor, 1.5f, out _);
+            var frame = HoloStyle.Panel(holder, holoColor, 1.5f, out var scanlines);
+            scanlines.uvRect = new Rect(0f, 0f, 1f, holder.sizeDelta.y / 4f); // one lit line every 4 px
 
             HoloStyle.Label(frame, $"<color={HoloStyle.DimHex}>Esc / B: sair</color>", 13f,
                 TMPro.TextAlignmentOptions.BottomRight, new Vector2(16f, 10f), new Vector2(-16f, -10f));
