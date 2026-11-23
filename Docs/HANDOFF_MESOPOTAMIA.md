@@ -125,9 +125,11 @@ flowchart TD
 
 ### Node ids (use these as `QuestNode.id`)
 
-`start`, `explore.harbor`, `explore.walls`, `explore.brickworks`, `explore.date_palms`, `city_gate`, `access_quest`, `hub`, `line_a.contact`, `line_a.investigate`, `line_a.puzzle`, `line_a.decision`, `line_a.complete`, same for `line_b.*` and `line_c.*`, `side.apprentice`, `side.brickworks`, `side.residents`, `side.merchant`, `eanna_gate`, `courtyard`, `final_puzzle`, `battle`, `ending`.
+> Updated 2026-11-23: the final list is `Docs/MESOPOTAMIA_NARRATIVE_SPEC.md` section 3, which wins over this file. The node data is written by `Editor/Mesopotamia/MesopotamiaContent.cs` (**Atlas > Mesopotamia > Update All Content**).
 
-Per-line quest states: `locked → active → investigated → puzzle_solved → complete`.
+`start`, `explore.harbor`, `explore.walls`, `explore.brickworks`, `explore.date_palms`, `city_gate`, `access_quest`, `hub`, `line_a.contact`, `line_a.clay`, `line_a.puzzle`, `line_a.complete`, `line_b.contact`, `line_b.water`, `line_b.complete`, `line_c.contact`, `line_c.lit`, `line_c.complete`, `side.apprentice`, `side.brickworks`, `side.residents`, `side.merchant`, `eanna_gate`, `courtyard`, `final_puzzle`, `battle`, `ending`.
+
+Each line is a route: contact (talk to the NPC), the route node (bring the thing from where it is), the line's minigame only in line A, then the decision choice reaches `.complete`. The decision is hidden until the route node is reached (`requiresNodes`), and every dialogue node keeps one unconditional exit.
 
 ---
 
@@ -139,19 +141,20 @@ Navigator persona: **Navin**, the player's guide in every level (decided 2026-11
 
 | Node | What happens | Player learns | Gives |
 |---|---|---|---|
-| start | Navin wakes the player on the platform, explains the frozen city and asks for the 3 tablet pieces | where and when | objective |
-| explore.* (optional) | Harbor: reed boats and quffas. Walls: tradition says Gilgamesh built them. Brickworks: sun-dried mud bricks. Date palms: everyday food | materials of a city without stone or timber | gate answer; `item.dates` |
-| city_gate | Guard asks what the walls are made of and who built them | reinforces fact | access |
-| access_quest | Boatman asks for help with a quffa and tells the answer; mentions he once ferried "a sad king to the end of the world and back" (Urshanabi foreshadowing) | the river as a road | gate answer |
-| hub | Merchant shows lapis lazuli from far-away mountains and copper from abroad; tracker shows 3 lines | trade, contact with other peoples | tracker |
-| line_a (writing) | Scribe's tablets are going blank. Puzzle: rebuild a barley receipt with ancient numerals (vertical wedge = 1, corner wedge = 10, base 60). Decision: the king ordered "he will never die" to be written. Copy the truth or what the king wants? | writing began in Uruk for accounting; base 60 survives in 60 minutes / 360 degrees | `fragment_a`, flag `memoria_fiel` (true/false) |
-| line_b (barley) | Canals froze, barley dries. Puzzle: route water with the shaduf and sluices. Farmer tells that in the epic Enkidu, raised in the steppe, joins human life after eating bread and drinking beer, both from barley. Decision: water city fields first or share with the reed village of the marshes? | irrigation; barley as staple; different peoples sharing a river | `fragment_b` + `item.scimitar` (weapon), flag `partilha` |
-| line_c (sky) | White Temple is dark. Priest of Anu tells (no fight) that Anu sent the Bull of Heaven against Gilgamesh at Inanna's request. Puzzle: climb the terrace and relight the temple. Decision: the priest blames Inanna's shrine; accept his version or hear the Priestess first? | Anu, Inanna, temple as city center, myths have more than one version | `fragment_c`, flag `ouviu_os_dois` |
-| side.* | Apprentice: an edubba lesson. Brickworks: mold a brick. Residents: daily life (bread and beer in rations). Merchant: trade for a cylinder seal | daily life | `item.brick`, `item.cylinder_seal` |
-| eanna_gate | Temple Guard joins the 3 pieces; gate opens | | access |
-| courtyard | Priestess: after losing Enkidu, Gilgamesh sought Utnapishtim, the flood survivor, to escape death, and failed. Puzzle: complete the cone mosaic | clay cone mosaics; flood myth | assembled tablet |
-| battle | Memory duel (section 5) | review | |
-| ending | The king climbs the wall and repeats the epic's opening invitation; the tablet goes in its box in the wall; canals flow, roof smoke returns; Navin explains how the story reached us on clay tablets; portal on the ziggurat opens | his immortality is the written story | level complete |
+| start | Navin's fixed intro (`navigatorLine`): Uruk around 2700 BC, the city AI took Gilgamesh's form, lost Enkidu, fears death, froze the city; asks for the 3 tablet pieces | where and when | objective |
+| explore.* (optional) | Harbor: reed boats sealed with bitumen. Walls: sun-dried mud brick; tradition says Gilgamesh built them. Brickworks (Olaria): sun-dried bricks. Date palms: everyday food | materials of a city with little stone or timber | gate answer |
+| city_gate | Gate Guard asks what the wall is made of and who, by tradition, built it. Right answer: "tijolos de barro secos ao sol; a tradição diz que foi Gilgamesh" | reinforces fact | access (city gate opens) |
+| access_quest | Wrong answer or "Não sei": the Boatman's reed boat leaks; fetch the bitumen pot from the east pier, he seals the boat and tells the answer; he once ferried "um rei triste até o fim do mundo, e de volta" (Urshanabi echo, no name) | the river as a road | gate answer |
+| hub | Entering the market after the gate; Merchant: lapis lazuli from distant mountains, copper from abroad | trade | tracker |
+| line_a (writing) | Scribe's tablets go blank. Route: fresh clay from the city canal bank (north-east) to his desk (`line_a.clay`). Minigame: rebuild a ration receipt with proto-cuneiform counting signs (small notch 1, circle 10, large notch 60; discrete counts, system S). Decision: the king ordered "he will never die" written; copy the truth or the order | the oldest proto-cuneiform tablets were found in the Eanna, writing was born for accounting; base 60 survives in minutes and degrees | `fragment_a`, flag `memoria_fiel` |
+| line_b (barley) | Canals stopped, barley dries. Route: a reed bucket sealed with bitumen from the reed village (west) to the silted sluices (`line_b.water`). Farmer tells that Enkidu, raised among animals, joins human life when shepherds give him bread and beer, both from barley (no numbers, no Shamhat). Decision: share the water with the reed village? | irrigation, canals silt up, barley as staple | `fragment_b`, `item.scimitar` (Navin: from many centuries later), flag `partilha` |
+| line_c (sky) | White Temple dark. Priest of Anu tells (no fight) that Anu sent the Bull of Heaven at Inanna's request and blames Inanna's shrine. Route: embers from the brazier outside the Eanna gate to the Anu altar, walking (`line_c.lit`). Decision: accept his version or say you also heard the Priestess (visible only after talking to her outside the gate) | Anu, Inanna, myths have more than one version | `fragment_c`, flag `ouviu_os_dois` |
+| side.* | Apprentice: scribes studied for years. Brickworks: mould a brick. Resident near the market: dates. Merchant: carry his water jar to the Gate Guard, who holds his cylinder seal | daily life | `item.brick`, `item.dates`, `item.cylinder_seal` |
+| eanna_gate | Temple Guard joins the 3 pieces; gate opens; the Priestess moves into the courtyard | | access |
+| courtyard | Priestess: after losing Enkidu, Gilgamesh sought Utnapishtim, the flood survivor, to escape death, and came back without it | flood myth | |
+| final_puzzle | Cone mosaic minigame (red, black, white) | clay cone mosaics | assembled tablet |
+| battle | Memory duel (section 5); Gilgamesh and the Boatman then wait on the ziggurat top beside the portal | review | |
+| ending | Talk to Gilgamesh on the ziggurat top: he points at the city wall and invites the Boatman to go up and walk on it, look at the bricks, gardens and fields (our paraphrase of the epic's last lines); the tablet goes back into its box; Navin closes (clay tablets, Ashurbanipal's library at Nineveh, the king's era as setting and the epic as plot); the portal loads the level select | his immortality is the written story | level complete |
 
 Avoid the Shamhat episode (sexual context). Bull of Heaven and Humbaba are told, not fought.
 
@@ -159,7 +162,7 @@ Avoid the Shamhat episode (sexual context). Bull of Heaven and Humbaba are told,
 
 ### Main-quest rewards (lean version, decided 2026-11-19)
 
-Each level gives **3 fragments + 1 weapon**, nothing else from the main lines. Puzzle tools are scene props, not inventory items. The line's decision changes what its fragment does in the duel (the `Lembrar` move). Side quests may still give optional consumables (dates, brick, cylinder seal). Full Blender descriptions: `Docs/design/MESOPOTAMIA.md`, section 4.
+Each level gives **3 fragments + 1 weapon**, nothing else from the main lines. Route tools are **mission items** (one in hand at a time, taken back when used): `item.bitumen`, `item.clay`, `item.bucket`, `item.eanna_ember`, `item.water_jar`. Weapon and duel consumables are **kept items** (`KeyItem.keptItem`): `item.scimitar`, `item.dates`, `item.brick`, `item.cylinder_seal`. The line's decision changes what its fragment does in the duel (the `Lembrar` move). Side quests may still give optional consumables (dates, brick, cylinder seal). Full Blender descriptions: `Docs/design/MESOPOTAMIA.md`, section 4.
 
 | Line | Reward | Decision effect in the duel |
 |---|---|---|
@@ -167,7 +170,7 @@ Each level gives **3 fragments + 1 weapon**, nothing else from the main lines. P
 | B (barley) | `fragment_b` + `item.scimitar` (player weapon) | `partilha`: the reed village helps for one turn when this fragment is used |
 | C (sky) | `fragment_c` | `ouviu_os_dois`: this fragment's Lembrar also restores Determinação |
 
-Scene props for the puzzles: tablets and stylus on the Scribe's desk, the shaduf and canal sluices, the Eanna braziers.
+Scene objects of the routes (placeholder cubes, per the user, placed by **Atlas > Mesopotamia > Setup Content In Scene**): bitumen pot on the east pier, clay bank on the city canal, the Scribe's desk, reed bucket in the reed village, silted sluices, brick mould at the Olaria, the brazier outside the Eanna gate, the Anu altar.
 
 The scimitar is an anachronism the team chose to keep (scimitars appear in the 9th century AD). Navin comments on it in-world: the recreated city is glitching and the blade "came from many centuries later". The player outfit (`PlayerMeso.fbx`) has no weapon, so the scimitar is a new model and shows on the player only after line B. Same rule in every level: one weapon per level, earned in a line, always weak against the boss (Japan: katana from line A; Greece: spear and shield from line B).
 
