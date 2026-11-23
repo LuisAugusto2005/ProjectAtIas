@@ -17,6 +17,7 @@ public sealed class PlayerAnimationAssetTests
     private static readonly string[] Models =
     {
         Folder + "/Greek/Body/PlayerGreek.fbx", Folder + "/Meso/Body/PlayerMeso.fbx", Folder + "/Japanese/Body/PlayerJapan.fbx",
+        Folder + "/Brazil/Body/PlayerBrazil.fbx",
     };
 
     // name, cycle seconds, ground speed (m/s): Tools/Blender/build_player_animations.py

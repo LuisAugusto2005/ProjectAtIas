@@ -38,6 +38,9 @@ MESO_OUT = os.path.join(MESO_DIR, "PlayerMeso.fbx")
 JAPAN_SOURCE = os.path.join(PLAYER, "Japanese", "Japan.glb")
 JAPAN_DIR = os.path.join(PLAYER, "Japanese", "Body")
 JAPAN_OUT = os.path.join(JAPAN_DIR, "PlayerJapan.fbx")
+BRAZIL_SOURCE = os.path.join(PLAYER, "Brazil", "Brazil.glb")
+BRAZIL_DIR = os.path.join(PLAYER, "Brazil", "Body")
+BRAZIL_OUT = os.path.join(BRAZIL_DIR, "PlayerBrazil.fbx")
 
 _NOT_TORSO = {"leg.L", "leg.R", "foot.L", "foot.R"}
 # Tight clothes take the body's weights (skirt and cape keep their own), limited to the bones they can follow:
@@ -53,6 +56,15 @@ GREEK_COVERING = tuple(GREEK_TIGHT) + ("LegL", "LegR", "FootL", "FootR", "Belt")
 MESO_COVERING = ("Shirt", "Vest", "Sash", "LegWrapL", "LegWrapR", "ShoesL", "ShoesR", "Tape")
 # The hakama ("Dress") is loose below the waist: only its waistband covers skin.
 JAPAN_COVERING = ("Kimono", "SashJ", "ShoesLJ", "ShoesRJ", "Dress")
+# Brazil: the top and shoulder pads are tight; the skirt is loose below the waist (only its waistband covers skin).
+BRAZIL_TIGHT = ("ShirtB", "ShoulderPadsB", "SandaliaL", "SandaliaR")
+BRAZIL_COVERING = BRAZIL_TIGHT + ("SkirtB",)
+# Rigid ornaments and the bone each one rides on (+y in the source is the character's left).
+BRAZIL_RIGID = {
+    "Feathers": "Head", "Hair": "Head", "MaskB": "Head", "Leaves": "Chest",
+    "BandA": "upper_arm.L", "BandL": "leg.L", "BraceletsL": "leg.L", "BraceletsR": "leg.R",
+    "PearlsL": "lower_arm.L", "PearlsR": "lower_arm.R", "Strap": "lower_arm.L", "Tablet": "lower_arm.L",
+}
 # Half width (m) of the band down the front and back of the hakama where the left and right leg weights blend.
 # The artist's weights switch from one leg to the other between two vertices, so the centre column of faces would
 # tear open whenever the legs part. Kept narrow: a wide band pulls the inner half of each leg's tube towards the
@@ -431,6 +443,70 @@ def build_japan(arm, to_game, body_src):
     remove_outfit(meshes + [katana])
 
 
+def build_brazil(arm, to_game, body_src, skirt_src):
+    """Brazil.glb came without a rig, like Meso: the body and the tight clothes take the cleaned Greek body weights,
+    the skirt takes the Greek skirt's weights below the waist, the ornaments ride rigidly on one bone each, and the
+    bow and the arrow become loose props (Unity carries them on the back)."""
+    objects = rig.import_model(BRAZIL_SOURCE)
+    for ob in [o for o in objects if o.type == 'MESH' and not o.material_slots]:  # stray helpers, if any
+        objects.remove(ob)
+        bpy.data.objects.remove(ob)
+    for ob in objects:
+        ob.name = rig.strip_suffix(ob.name)
+        if ob.type == 'MESH':
+            ob.data.name = ob.name
+    rig.normalize(objects, to_game)
+    for ob in [o for o in objects if o.type == 'ARMATURE']:
+        objects.remove(ob)
+        bpy.data.objects.remove(ob)
+    meshes = [o for o in objects if o.type == 'MESH']
+    unpack_textures(meshes, BRAZIL_DIR)
+
+    # Arm device on the forearm where the other outfits wear it (same meshes, centres matched).
+    from mathutils import Matrix
+    for name in ARM_DEVICE:
+        ob, ref = bpy.data.objects.get(name), ARM_DEVICE_REF.get(name)
+        if ob is None or ref is None:
+            continue
+        offset = ref - mesh_centre(ob)
+        ob.data.transform(Matrix.Translation(offset))
+        ob.data.update()
+        REPORT.append(f"{name}: moved {offset.length * 100:.1f} cm to the Greek position")
+
+    props = [bpy.data.objects[n] for n in ("Bow", "Arrow") if n in bpy.data.objects]
+    for prop in props:
+        meshes.remove(prop)
+        rig.make_prop(prop)
+    body, skirt = rig.WeightSource(body_src), rig.WeightSource(skirt_src)
+    hips = rig.joint_heights(arm)["hip"]
+    waist_lo, waist_hi = hips + 0.03, hips + 0.09  # below: skirt weights, above: body weights
+    for ob in meshes:
+        if ob.name in BRAZIL_RIGID:
+            rig.rigid_bind(ob, arm, BRAZIL_RIGID[ob.name])
+            continue
+        uses_skirt = ob.name == "SkirtB"
+        weights = []
+        for v in ob.data.vertices:
+            w, _ = body.sample(v.co)
+            if uses_skirt and v.co.z < waist_hi:
+                s, _ = skirt.sample(v.co)
+                t = 1.0 - rig._fade(v.co.z, waist_lo, waist_hi)  # 0 at the skirt, 1 at the waist
+                w = {n: s.get(n, 0.0) * (1 - t) + w.get(n, 0.0) * t for n in set(s) | set(w)}
+            w = rig.limit_and_normalize({n: x for n, x in w.items() if n in rig.DEFORM_BONES})
+            weights.append(w or {rig.nearest_bone(arm, v.co): 1.0})
+        rig.write_weights(ob, weights)
+        rig.bind_to_rig(ob, arm)
+    body.free()
+    skirt.free()
+    covering = [(bpy.data.objects[n], waist_hi if n == "SkirtB" else -1.0) for n in BRAZIL_COVERING if n in bpy.data.objects]
+    rig.fit_skin_under(bpy.data.objects["BaseBody"], covering, report=REPORT)
+
+    rig.assign_part_materials(meshes + props, BRAZIL_DIR)
+    rig.export_fbx(BRAZIL_OUT, [arm] + props + meshes)
+    REPORT.append(f"wrote {BRAZIL_OUT}")
+    remove_outfit(meshes + props)
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     only = None
@@ -447,6 +523,8 @@ def main():
         build_meso(arm, to_game, body_src, skirt_src)
     if wanted("Japan"):
         build_japan(arm, to_game, body_src)
+    if wanted("Brazil"):
+        build_brazil(arm, to_game, body_src, skirt_src)
     print("\n".join("[outfits] " + line for line in REPORT))
 
 

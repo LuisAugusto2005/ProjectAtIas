@@ -46,9 +46,9 @@ namespace Atlas.EditorTools
             },
             new RegionSpec
             {
-                objectName = "BrazilCollider", regionName = "Brasil", subtitle = "Em breve", scene = "",
-                description = "Esta região ainda está sendo construída.",
-                latitude = -10.8f, longitude = -52.9f, locked = true,
+                objectName = "BrazilCollider", regionName = "Brasil", subtitle = "Mata Atlântica  •  por volta de 1500", scene = "Brazil",
+                description = "Explore a Mata Atlântica e uma aldeia inspirada nos povos tupi do litoral, na época em que chegaram os primeiros europeus. Converse com as pessoas para aprender sobre a roça de mandioca, os rios, a língua tupi e o trovão de Tupã.",
+                latitude = -10.8f, longitude = -52.9f,
             },
         };
 

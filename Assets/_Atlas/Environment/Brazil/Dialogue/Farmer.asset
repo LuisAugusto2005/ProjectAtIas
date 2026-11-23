@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Farmer
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Agricultora
+  nodes:
+  - text: "Ol\xE1! Esta \xE9 a nossa ro\xE7a, e hoje \xE9 dia de fazer farinha. Quer
+      ver como se faz?"
+    choices:
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 1
+    - text: Essa mandioca se come crua?
+      nextNode: 2
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Os homens derrubaram as \xE1rvores, e depois queimamos tudo. O que n\xE3o
+      queimou foi amontoado e queimado de novo: \xE9 a coivara. A\xED plantamos peda\xE7os
+      da rama da mandioca na terra."
+    choices:
+    - text: Essa mandioca se come crua?
+      nextNode: 2
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Nunca! Esta \xE9 a mandioca-brava. Crua, ela tem veneno. Primeiro a gente
+      rala a raiz, depois espreme a massa no tipiti para tirar o caldo venenoso e,
+      no fim, torra no forno at\xE9 virar farinha."
+    choices:
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 o tipiti, tran\xE7ado de palha. A gente enche de massa de mandioca,
+      pendura e puxa a ponta de baixo: ele fica comprido e fino e espreme o caldo
+      para fora."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

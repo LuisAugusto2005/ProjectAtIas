@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Elder
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Anci\xE3o"
+  nodes:
+  - text: "Senta, senta. Os mais novos gostam de ouvir os nomes das coisas da mata.
+      Quer ouvir tamb\xE9m?"
+    choices:
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 1
+    - text: E os bichos do rio?
+      nextNode: 2
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Aquele p\xE1ssaro de bico enorme \xE9 o tucano. O de penas vermelhas e
+      azuis, que grita alto, \xE9 a arara. E o bicho de casco, que se enrola numa
+      bola, \xE9 o tatu."
+    choices:
+    - text: E os bichos do rio?
+      nextNode: 2
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "O grande, de pelo marrom, que come capim na beira da \xE1gua, \xE9 a capivara.
+      O de couro duro e dentes grandes \xE9 o jacar\xE9. E a raiz que vira farinha,
+      voc\xEA j\xE1 conhece: \xE9 a mandioca."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

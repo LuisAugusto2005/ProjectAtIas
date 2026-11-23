@@ -20,6 +20,7 @@ namespace Atlas.EditorTools
         public const string GreeceScene = "Assets/_Atlas/CulturalScenes/Greece.unity";
         public const string MesopotamiaScene = "Assets/_Atlas/CulturalScenes/Mesopotamia.unity";
         public const string JapanScene = "Assets/_Atlas/CulturalScenes/Japan.unity";
+        public const string BrazilScene = "Assets/_Atlas/CulturalScenes/Brazil.unity";
         private const string VisualSuffix = " Visual";
         // The CharacterController (skin width 0.08, capsule bottom 0.12 above the origin) rests the origin ~4 cm
         // under the ground; this puts the soles on it.
@@ -33,6 +34,9 @@ namespace Atlas.EditorTools
 
         [MenuItem("Atlas/Player/Use Japan Model In Open Scene")]
         public static void UseJapanModel() => UseOutfit(PlayerCharacterAssets.Japan);
+
+        [MenuItem("Atlas/Player/Use Brazil Model In Open Scene")]
+        public static void UseBrazilModel() => UseOutfit(PlayerCharacterAssets.Brazil);
 
         [MenuItem("Atlas/Player/Restore Placeholder Model In Open Scene")]
         public static void RestorePlaceholder()
@@ -52,7 +56,7 @@ namespace Atlas.EditorTools
             foreach (var (scene, outfit) in new[]
                      {
                          (GreeceScene, PlayerCharacterAssets.Greek), (MesopotamiaScene, PlayerCharacterAssets.Meso),
-                         (JapanScene, PlayerCharacterAssets.Japan),
+                         (JapanScene, PlayerCharacterAssets.Japan), (BrazilScene, PlayerCharacterAssets.Brazil),
                      })
             {
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scene) == null) continue;

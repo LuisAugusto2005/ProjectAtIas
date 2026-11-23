@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: brazil_rio
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: brazil_rio
+  displayName: Rio e Canoas
+  facts: "Os povos tupi usavam canoas para pescar e viajar pelos rios e pelo mar.
+    Elas eram feitas de casca de \xE1rvore ou de troncos escavados.\nPescavam com
+    arco e flecha e com armadilhas de cestaria.\nPara durar mais, o peixe e a carne
+    eram assados devagar sobre o moqu\xE9m, uma grelha de varas sobre o fogo. Dessa
+    palavra vem o verbo moquear, que existe no portugu\xEAs."
+  fallbackText: "Canoas de casca e de tronco, peixe no moqu\xE9m: o rio \xE9 caminho
+    e comida para a aldeia."
+  onlyOnce: 1

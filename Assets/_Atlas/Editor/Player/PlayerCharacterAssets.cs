@@ -69,7 +69,22 @@ namespace Atlas.EditorTools
                 position = new Vector3(-0.27f, 0.76f, -0.25f), rotation = new Vector3(-120f, 10f, 0f) } },
         };
 
-        public static readonly Outfit[] Outfits = { Greek, Meso, Japan };
+        public static readonly Outfit Brazil = new Outfit
+        {
+            name = "Brazil",
+            model = PlayerFolder + "/Brazil/Body/PlayerBrazil.fbx",
+            materialFolder = PlayerFolder + "/Brazil/Materials",
+            // Bow slung diagonally across the back, the arrow beside it.
+            props = new[]
+            {
+                new PlayerCharacterVisual.Prop { name = "Bow", bone = HumanBodyBones.Chest,
+                    position = new Vector3(0.02f, 1.14f, -0.19f), rotation = new Vector3(0f, 0f, -34f) },
+                new PlayerCharacterVisual.Prop { name = "Arrow", bone = HumanBodyBones.Chest,
+                    position = new Vector3(-0.1f, 1.22f, -0.23f), rotation = new Vector3(0f, 0f, 22f) },
+            },
+        };
+
+        public static readonly Outfit[] Outfits = { Greek, Meso, Japan, Brazil };
 
         /// <summary>Humanoid bone -> transform name on the shared outfit skeleton.</summary>
         private static readonly (HumanBodyBones bone, string name)[] OutfitBones = BuildOutfitBoneMap();

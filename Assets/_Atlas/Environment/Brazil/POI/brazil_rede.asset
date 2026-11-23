@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: brazil_rede
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: brazil_rede
+  displayName: Rede de Dormir
+  facts: "A rede de dormir foi criada pelos povos ind\xEDgenas das Am\xE9ricas.\nNa
+    carta de Pero Vaz de Caminha, de 1500, os portugueses j\xE1 contam que os ind\xEDgenas
+    dormiam em redes.\nO nome rede foi dado pelos portugueses, por causa da semelhan\xE7a
+    com as redes de pescar. Em tupi, a rede se chamava in\xED.\nAs redes eram feitas
+    de fios de algod\xE3o ou de fibras de palmeiras, como o tucum e o buriti."
+  fallbackText: "A rede de dormir veio dos povos ind\xEDgenas! Os portugueses a viram
+    pela primeira vez em 1500."
+  onlyOnce: 1

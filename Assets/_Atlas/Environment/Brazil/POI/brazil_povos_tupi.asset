@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: brazil_povos_tupi
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: brazil_povos_tupi
+  displayName: Povos Tupi do Litoral
+  facts: "Em 1500, boa parte do litoral do Brasil era ocupada por povos que falavam
+    l\xEDnguas da fam\xEDlia tupi-guarani, como os tupinamb\xE1s.\nMuito do que se
+    sabe sobre a vida deles naquela \xE9poca vem de relatos de europeus, como o alem\xE3o
+    Hans Staden (1557) e o franc\xEAs Jean de L\xE9ry (1578), e de estudos de arqueologia.\nOs
+    povos ind\xEDgenas n\xE3o ficaram no passado: no Censo de 2022 do IBGE, cerca
+    de 1,7 milh\xE3o de pessoas se declararam ind\xEDgenas no Brasil.\nO Censo de
+    2010 contou 305 povos ind\xEDgenas no Brasil, falando 274 l\xEDnguas."
+  fallbackText: "Esta aldeia \xE9 inspirada nos povos tupi que viviam no litoral
+    em 1500. E os povos ind\xEDgenas continuam aqui: hoje s\xE3o mais de 300 povos
+    no Brasil."
+  onlyOnce: 1

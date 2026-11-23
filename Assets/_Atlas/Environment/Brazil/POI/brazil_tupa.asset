@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: brazil_tupa
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: brazil_tupa
+  displayName: "Cratera de Tup\xE3"
+  facts: "Tup\xE3 \xE9 um nome ligado ao trov\xE3o nas l\xEDnguas tupi e guarani.\nNuma
+    carta de 1549, o padre jesu\xEDta Manuel da N\xF3brega escreveu que os tupinamb\xE1s
+    chamavam os trov\xF5es de Tup\xE3.\nOs jesu\xEDtas, como Jos\xE9 de Anchieta,
+    passaram a usar o nome Tup\xE3 para falar do Deus crist\xE3o quando ensinavam
+    a religi\xE3o na l\xEDngua tupi.\nPor isso, os historiadores discutem como era
+    Tup\xE3 antes da chegada dos europeus. Para muitos estudiosos, o nome estava
+    ligado ao trov\xE3o e ao rel\xE2mpago, e n\xE3o a um deus criador.\nEm muitas
+    tradi\xE7\xF5es guarani, o criador \xE9 Nhanderu, e Tup\xE3 aparece ligado ao
+    trov\xE3o."
+  fallbackText: "Este lugar \xE9 de Tup\xE3, nome ligado ao trov\xE3o nas l\xEDnguas
+    tupi e guarani. Ouviu esse estrondo?"
+  onlyOnce: 1

@@ -75,6 +75,9 @@ public sealed class PlayerOutfitTests
     [UnityTest]
     public IEnumerator JapanOutfitInJapan() => Play("Japan", "Japan");
 
+    [UnityTest]
+    public IEnumerator BrazilOutfitInBrazil() => Play("Brazil", "Brazil");
+
     private IEnumerator Play(string scene, string outfit)
     {
         yield return SceneManager.LoadSceneAsync(scene);

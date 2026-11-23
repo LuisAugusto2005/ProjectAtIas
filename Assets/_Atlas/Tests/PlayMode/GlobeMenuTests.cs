@@ -15,7 +15,7 @@ public class GlobeMenuTests
     private const string CaptureDir = "Logs/GlobeMenu";
 
     [UnityTest]
-    public IEnumerator MenuScene_FocusesEveryRegion_AndOnlyBrazilIsLocked()
+    public IEnumerator MenuScene_FocusesEveryRegion_AndEveryRegionCanBeEntered()
     {
         SceneManager.LoadScene("SampleScene");
         yield return null;
@@ -29,7 +29,7 @@ public class GlobeMenuTests
         CollectionAssert.AreEquivalent(new[] { "Brasil", "Grécia Antiga", "Mesopotâmia", "Japão Feudal" },
             regions.Select(r => (string)Field(r, "regionName")));
         foreach (var region in regions)
-            Assert.AreEqual((string)Field(region, "regionName") != "Brasil", (bool)Property(region, "CanEnter"), Field(region, "regionName").ToString());
+            Assert.IsTrue((bool)Property(region, "CanEnter"), Field(region, "regionName").ToString());
 
         var camera = (Camera)Field(selector, "mainCamera"); // RegionSelector.Start already fell back to Camera.main
         var texture = new RenderTexture(1920, 1080, 24);

@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Artisan
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Artes\xE3"
+  nodes:
+  - text: "Ol\xE1! Estou preparando as tintas. Quer que eu mostre?"
+    choices:
+    - text: De onde vem a tinta vermelha?
+      nextNode: 1
+    - text: E a preta?
+      nextNode: 2
+    - text: Para que servem as pinturas?
+      nextNode: 3
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 4
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: Das sementes do urucum. A gente esfrega as sementes e sai esta cor vermelha
+      bem forte.
+    choices:
+    - text: E a preta?
+      nextNode: 2
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Do jenipapo. Do fruto ainda verde se tira um suco que, na pele, vai escurecendo
+      at\xE9 ficar quase preto. E dura v\xE1rios dias!"
+    choices:
+    - text: Para que servem as pinturas?
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Cada desenho tem seu sentido. A pintura mostra quem a pessoa \xE9, enfeita
+      para as festas e tamb\xE9m protege a pele do sol e dos mosquitos."
+    choices:
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 4
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Fa\xE7o, sim, com barro. As grandes iga\xE7abas guardam o cauim para as
+      festas, e as panelas v\xE3o para o fogo. Algumas eu pinto de vermelho e preto."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

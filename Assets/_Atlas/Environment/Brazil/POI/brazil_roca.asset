@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: brazil_roca
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: brazil_roca
+  displayName: "Ro\xE7a de Mandioca"
+  facts: "Para abrir a ro\xE7a, derrubava-se um peda\xE7o da mata e queimava-se a
+    vegeta\xE7\xE3o; o que n\xE3o queimava era amontoado e queimado de novo: a coivara.
+    Depois vinha o plantio.\nEm geral, os homens derrubavam a mata, e as mulheres
+    cuidavam do plantio, da colheita e do preparo da mandioca.\nA mandioca-brava
+    tem um veneno, o \xE1cido cian\xEDdrico, e n\xE3o pode ser comida crua.\nPara
+    tirar o veneno, a raiz \xE9 ralada e a massa \xE9 espremida no tipiti, um cesto
+    comprido de palha tran\xE7ada; depois ela \xE9 torrada no forno e vira farinha."
+  fallbackText: "Esta \xE9 a ro\xE7a de mandioca. A mandioca-brava \xE9 venenosa
+    crua: \xE9 ralada, espremida no tipiti e torrada at\xE9 virar farinha."
+  onlyOnce: 1

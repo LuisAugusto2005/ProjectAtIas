@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: brazil_pintura
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: brazil_pintura
+  displayName: "Pintura e Cer\xE2mica"
+  facts: "A tinta vermelha da pintura corporal vem das sementes do urucum, e a tinta
+    preta vem do fruto do jenipapo.\nOs desenhos e os seus significados variam de
+    povo para povo: a pintura pode mostrar quem a pessoa \xE9, marcar festas e rituais
+    e tamb\xE9m proteger a pele do sol e dos insetos.\nOs povos tupi faziam potes
+    de barro para cozinhar e para guardar bebidas como o cauim, uma bebida fermentada,
+    muitas vezes feita de mandioca.\nOs arque\xF3logos chamam de tradi\xE7\xE3o tupiguarani
+    um tipo de cer\xE2mica, muitas vezes pintada de vermelho e preto sobre fundo
+    branco, encontrada em muitas regi\xF5es do Brasil."
+  fallbackText: "O vermelho vem do urucum e o preto, do jenipapo. Cada povo tem seus
+    pr\xF3prios desenhos e significados."
+  onlyOnce: 1

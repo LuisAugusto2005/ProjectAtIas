@@ -1,0 +1,211 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73fc9c2dc6604a55867ab409ecf7e92a, type: 3}
+  m_Name: Brazil
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.LevelDefinition
+  levelId: brazil
+  displayName: "Brasil: a Mata Atl\xE2ntica e os povos tupi"
+  baseContext: "Cen\xE1rio: a Mata Atl\xE2ntica, no litoral do Brasil, por volta
+    de 1500, quando chegaram os primeiros europeus. A aldeia do jogo \xE9 inspirada,
+    de forma simplificada, nos povos de l\xEDngua tupi que viviam na costa, como
+    os tupinamb\xE1s, e nos relatos e estudos sobre eles; ela n\xE3o representa um
+    povo espec\xEDfico.\nObjetivo atual: explorar a floresta e a aldeia, conhecer
+    seus lugares e conversar com as pessoas para aprender sobre a vida dos povos
+    tupi e sobre a Mata Atl\xE2ntica.\nMapa: uma floresta densa cercada por serras.
+    O jogador chega numa plataforma de pedra pintada de vermelho e preto, numa clareira
+    onde v\xE1rias trilhas se cruzam. Ao norte fica a aldeia, cercada por uma pali\xE7ada:
+    grandes malocas cobertas de palha em volta da pra\xE7a, com a fogueira no meio.
+    O morubixaba (o chefe) fica na pra\xE7a, o paj\xE9 diante da maloca do norte,
+    a artes\xE3 no lado oeste da pra\xE7a e o anci\xE3o, que conta hist\xF3rias,
+    numa roda de bancos no lado leste. A leste da aldeia fica a ro\xE7a de mandioca,
+    com a casa de farinha. A oeste da aldeia passa o rio, com um porto de canoas;
+    subindo a trilha pela margem do rio, para o norte, chega-se a uma cachoeira que
+    desce da serra. Para o sudoeste, uma trilha leva \xE0 lagoa onde o rio se alarga,
+    com um acampamento de pesca e redes. A oeste do cruzamento, um tronco ca\xEDdo
+    serve de ponte sobre o rio e leva a uma pedra alta, um mirante sobre a floresta.\nA
+    sudeste, a trilha passa por um bosque de pau-brasil e chega a uma grande cratera
+    no meio da mata, de paredes cobertas de cristais roxos, onde \xE9 sempre noite
+    e trov\xF5es ressoam: no jogo, \xE9 o lugar de Tup\xE3. Uma rampa em espiral
+    desce pela parede at\xE9 o fundo, onde h\xE1 tr\xEAs po\xE7as de luz e um monte
+    coberto de musgo."
+  nodes:
+  - id: start
+    title: "Chegada \xE0 Mata Atl\xE2ntica"
+    lineId: main
+    requiredNodes: []
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador chegou na plataforma de pedra da clareira, no cruzamento
+      das trilhas. Navin explicou que o objetivo \xE9 explorar a floresta e a aldeia
+      e conversar com as pessoas."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+  - id: explore.mata
+    title: "Mata Atl\xE2ntica"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_mata_atlantica
+    unlockedContext: "O jogador entrou na Mata Atl\xE2ntica e aprendeu sobre a floresta
+      e o quanto dela resta hoje."
+    hintVague: 
+    hintDirect: 
+    objectiveText: Siga uma das trilhas que saem da clareira e entre na floresta.
+  - id: explore.povos
+    title: Povos Tupi
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_povos_tupi
+    unlockedContext: "O jogador chegou \xE0 entrada da aldeia e aprendeu sobre os
+      povos tupi do litoral e sobre os povos ind\xEDgenas de hoje."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a trilha para o norte at\xE9 a entrada da aldeia."
+  - id: explore.aldeia
+    title: Aldeia e Malocas
+    lineId: main
+    requiredNodes:
+    - explore.povos
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_aldeia
+    unlockedContext: "O jogador chegou \xE0 pra\xE7a da aldeia, cercada pelas malocas.
+      O morubixaba fala das malocas, da pali\xE7ada e das festas na pra\xE7a; o paj\xE9,
+      diante da maloca do norte, fala do marac\xE1 e dos trov\xF5es, que ele chama
+      de Tup\xE3."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Entre na aldeia e v\xE1 at\xE9 a pra\xE7a, no meio das malocas.
+      Converse com o morubixaba e com o paj\xE9."
+  - id: explore.pintura
+    title: "Pintura e Cer\xE2mica"
+    lineId: main
+    requiredNodes:
+    - explore.aldeia
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_pintura
+    unlockedContext: "O jogador visitou a artes\xE3, que fala do urucum, do jenipapo
+      e dos potes de barro."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "No lado oeste da pra\xE7a, converse com a artes\xE3."
+  - id: explore.lingua
+    title: "L\xEDngua Tupi"
+    lineId: main
+    requiredNodes:
+    - explore.aldeia
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_lingua_tupi
+    unlockedContext: "O jogador ouviu o anci\xE3o contar os nomes dos bichos e das
+      plantas, palavras tupi que hoje est\xE3o no portugu\xEAs."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "No lado leste da pra\xE7a, sente-se na roda de bancos e ou\xE7a
+      o anci\xE3o."
+  - id: explore.roca
+    title: "Ro\xE7a de Mandioca"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_roca
+    unlockedContext: "O jogador visitou a ro\xE7a de mandioca e a casa de farinha.
+      A agricultora fala da coivara, da mandioca-brava e do tipiti."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Saia da aldeia pelo port\xE3o leste, ou siga a trilha para o
+      nordeste, at\xE9 a ro\xE7a, e converse com a agricultora."
+  - id: explore.rio
+    title: Rio e Canoas
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_rio
+    unlockedContext: O jogador chegou ao porto de canoas no rio, a oeste da aldeia.
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Saia da aldeia pelo port\xE3o oeste e des\xE7a at\xE9 o porto
+      de canoas."
+  - id: explore.rede
+    title: Rede de Dormir
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_rede
+    unlockedContext: "O jogador visitou o acampamento de pesca na lagoa. O pescador
+      fala da pesca, das canoas, do moqu\xE9m e da rede de dormir."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a trilha para o sudoeste at\xE9 a lagoa e converse com o
+      pescador."
+  - id: explore.pau_brasil
+    title: Pau-Brasil
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_pau_brasil
+    unlockedContext: "O jogador conheceu o pau-brasil, a \xE1rvore que, segundo a
+      explica\xE7\xE3o mais aceita, deu nome ao Brasil."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a trilha para o sudeste at\xE9 o bosque de pau-brasil."
+  - id: explore.cachoeira
+    title: Cachoeira
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_cachoeira
+    unlockedContext: "O jogador chegou \xE0 cachoeira que desce da serra, no norte."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Do porto de canoas, siga a trilha para o norte pela margem do
+      rio at\xE9 a cachoeira."
+  - id: explore.cratera
+    title: "Cratera de Tup\xE3"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    triggerPoiId: brazil_tupa
+    unlockedContext: "O jogador chegou \xE0 beira da cratera de Tup\xE3, onde \xE9
+      sempre noite e trov\xF5es ressoam, e viu a rampa em espiral que desce at\xE9
+      o fundo."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Siga a trilha para o sudeste, passe pelo bosque de pau-brasil
+      e chegue \xE0 beira da cratera."
+  keyItems: []
+  quests: []
+  levelSelectScene: SampleScene
+  quickQuestions:
+  - "O que fa\xE7o agora?"
+  - "O que est\xE1 faltando?"
+  - "O que j\xE1 aprendi?"

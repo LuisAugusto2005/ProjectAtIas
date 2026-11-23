@@ -22,7 +22,7 @@ Then, with Unity closed: `Unity.exe -batchmode -projectPath . -executeMethod Atl
 | Script | Does |
 |---|---|
 | `player_rig.py` | Shared helpers: import, normalize to game units (metres, facing Unity +Z, soles on the origin, transforms applied, mirrored parts fixed), weight cleanup and transfer, FBX export. |
-| `build_player_outfits.py` | `Greek/Body/Greece.fbx` -> `Greek/Body/PlayerGreek.fbx`; `Meso/Meso.glb` (no rig) -> `Meso/Body/PlayerMeso.fbx` + textures; `Japanese/Japan.glb` (rigged on the same skeleton) -> `Japanese/Body/PlayerJapan.fbx` + textures. `--only <Name>` writes just that outfit. |
+| `build_player_outfits.py` | `Greek/Body/Greece.fbx` -> `Greek/Body/PlayerGreek.fbx`; `Meso/Meso.glb` (no rig) -> `Meso/Body/PlayerMeso.fbx` + textures; `Japanese/Japan.glb` (rigged on the same skeleton) -> `Japanese/Body/PlayerJapan.fbx` + textures; `Brazil/Brazil.glb` (no rig) -> `Brazil/Body/PlayerBrazil.fbx` + textures. `--only <Name>` writes just that outfit. |
 | `player_pose.py` | Roll-independent pose solver (world-space joint rotations, two-bone leg IK). |
 | `build_player_animations.py` | Procedural Idle / Walk / Run / Sprint on the shared rig -> `Animations/PlayerLocomotion.fbx`. |
 | `build_boss_placeholder.py` | `Models/Bosses/Mesopotamia/Placeholder/GilgameshFate.glb` (rigged, T-pose) -> `GilgameshPlaceholder.fbx` + `Textures/`: arms lowered, pose baked, one static mesh, 1.8 m facing Unity +Z. Then **Atlas > Battle > Rebuild Boss Placeholder Prefab**. Delete it with the placeholder. |
@@ -43,6 +43,10 @@ Then, with Unity closed: `Unity.exe -batchmode -projectPath . -executeMethod Atl
   become `LegsJ`, a mesh in the hakama's shaded colour, so the gap between the two halves shows "inside of the
   trousers", not skin. Hat and mask are rigid on the head; the katana (a bare blade in the source) gets a simple
   black scabbard and becomes a prop (Unity mounts it at the left hip).
+- The Brazil GLB had no armature, like Meso: body, top, shoulder pads and sandals take the Greek body weights, the
+  skirt takes the Greek skirt weights below the waist; feathers, hair, mask (head), leaf collar (chest), arm and leg
+  bands, bead strings, tablet and strap ride rigidly on one bone each; bow and arrow become props (Unity carries them
+  on the back).
 
 ## Clips (keep in sync with Unity)
 

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Chief
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Morubixaba
+  nodes:
+  - text: "Seja bem-vindo \xE0 nossa aldeia, viajante! Eu sou o morubixaba daqui.
+      O que quer saber?"
+    choices:
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 1
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 2
+    - text: Para que serve a cerca de troncos?
+      nextNode: 3
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 4
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Morubixaba \xE9 como chamamos o chefe. Para ser ouvido nas reuni\xF5es,
+      um chefe precisa ser respeitado por todos e saber falar bem."
+    choices:
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 2
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "S\xE3o as malocas. Cada uma \xE9 comprida e coberta de folhas de palmeira,
+      e nela moram muitas fam\xEDlias juntas. \xC0 noite, todo mundo dorme em redes."
+    choices:
+    - text: Para que serve a cerca de troncos?
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 a pali\xE7ada: troncos fincados no ch\xE3o, um do lado do outro,
+      em volta da aldeia. Ela protege quem mora aqui."
+    choices:
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 4
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Na pra\xE7a fazemos as reuni\xF5es e as festas. Nas festas se bebe o cauim,
+      uma bebida fermentada que as mulheres preparam e guardam nas grandes iga\xE7abas
+      de barro."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1

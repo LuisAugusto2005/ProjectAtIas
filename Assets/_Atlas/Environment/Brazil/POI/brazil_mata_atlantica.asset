@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: brazil_mata_atlantica
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: brazil_mata_atlantica
+  displayName: "Mata Atl\xE2ntica"
+  facts: "A Mata Atl\xE2ntica \xE9 a floresta que cobria boa parte do litoral do
+    Brasil quando os portugueses chegaram, em 1500.\n\xC9 uma das florestas com maior
+    variedade de plantas e animais do planeta. Nela vivem, por exemplo, a on\xE7a-pintada,
+    o mico-le\xE3o-dourado e a palmeira-ju\xE7ara.\nHoje resta cerca de 12% da \xE1rea
+    original da Mata Atl\xE2ntica; o resto foi derrubado ao longo dos s\xE9culos
+    para dar lugar a planta\xE7\xF5es, pastos e cidades.\nGrande parte da popula\xE7\xE3o
+    brasileira vive hoje na regi\xE3o da Mata Atl\xE2ntica."
+  fallbackText: "Bem-vindo \xE0 Mata Atl\xE2ntica! Esta floresta cobria boa parte
+    do litoral do Brasil em 1500. Hoje resta s\xF3 uma pequena parte dela."
+  onlyOnce: 1

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: brazil_pau_brasil
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: brazil_pau_brasil
+  displayName: Pau-Brasil
+  facts: "O pau-brasil \xE9 uma \xE1rvore nativa da Mata Atl\xE2ntica. Os tupis o
+    chamavam de ibirapitanga, algo como \"\xE1rvore vermelha\".\nDo seu tronco se
+    tirava uma tinta vermelha, muito valorizada na Europa para tingir tecidos.\nA
+    explica\xE7\xE3o mais aceita \xE9 que o nome Brasil vem dessa \xE1rvore. A palavra
+    \"brasil\" j\xE1 era usada antes na Europa para madeiras que davam tinta vermelha.\nA
+    extra\xE7\xE3o come\xE7ou logo depois de 1500: os portugueses davam ferramentas
+    e outros objetos aos ind\xEDgenas, que cortavam e carregavam os troncos. Essa
+    troca se chama escambo.\nPor causa da explora\xE7\xE3o, o pau-brasil ficou raro.
+    Desde 1978 ele \xE9 a \xE1rvore nacional do Brasil."
+  fallbackText: "Este \xE9 o pau-brasil, a \xE1rvore de madeira vermelha que, segundo
+    a explica\xE7\xE3o mais aceita, deu nome ao pa\xEDs."
+  onlyOnce: 1

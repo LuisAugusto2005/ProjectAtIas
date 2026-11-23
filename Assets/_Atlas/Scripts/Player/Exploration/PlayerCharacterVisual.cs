@@ -60,7 +60,7 @@ namespace Atlas.Exploration
         [Tooltip("Pause camera offset from the head bone, in character space. Replaces the Level Session value.")]
         public Vector3 pauseCameraOffset = new Vector3(0f, 0.1f, 0.14f);
         [Tooltip("Head pieces hidden (shadows kept) while a camera is inside them during the pause close-up.")]
-        public string[] hideInFirstPerson = { "Helmet", "Crown", "Headwear", "Tape", "Hat", "Mask" };
+        public string[] hideInFirstPerson = { "Helmet", "Crown", "Headwear", "Tape", "Hat", "Mask", "MaskB", "Hair", "Feathers" };
 
         private readonly List<(Renderer renderer, ShadowCastingMode mode)> headPieces =
             new List<(Renderer, ShadowCastingMode)>();

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Shaman
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Paj\xE9"
+  nodes:
+  - text: "O c\xE9u est\xE1 inquieto hoje... Eu sou o paj\xE9 desta aldeia. O que
+      voc\xEA procura?"
+    choices:
+    - text: "O que faz um paj\xE9?"
+      nextNode: 1
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 2
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 3
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "O paj\xE9 cuida da sa\xFAde das pessoas com plantas e com cantos. Conhe\xE7o
+      as plantas da mata: as que curam e as que fazem mal."
+    choices:
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 2
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "\xC9 o marac\xE1: uma caba\xE7a com sementes dentro, presa num cabo e
+      enfeitada com penas. O paj\xE9 o balan\xE7a nos cantos e nas cerim\xF4nias."
+    choices:
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 3
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
+  - text: "Quando o c\xE9u ronca assim, dizemos que \xE9 Tup\xE3, o trov\xE3o. L\xE1
+      no sudeste, no meio da mata, h\xE1 um buraco enorme na terra onde o trov\xE3o
+      ressoa mesmo com o c\xE9u limpo e onde \xE9 sempre noite. Poucos t\xEAm coragem
+      de descer at\xE9 l\xE1."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 0
+    - text: "At\xE9 logo."
+      nextNode: -1
