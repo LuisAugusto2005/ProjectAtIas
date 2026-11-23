@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Atlas.EditorTools
 {
     /// <summary>
-    /// Creates the three quest POIs of the Mesopotamia scene. Idempotent: running it again moves the
+    /// Creates the three quest POIs and the Olaria POI of the Mesopotamia scene. Idempotent: running it again moves the
     /// existing objects back to the values below instead of duplicating them.
     /// Each quest POI sits away from its line's contact POI on purpose; overlapping boxes would let one
     /// walk-through reach both the contact node and the fragment node.
@@ -51,6 +51,15 @@ namespace Atlas.EditorTools
                 position = new Vector3(-76.558f, 12.34f, 150.142f),
                 scale = new Vector3(3.2909f, 1f, 1f),
                 size = new Vector3(10f, 8f, 12f),
+            },
+            // Olaria (BrickYardPos in MesopotamiaMapBuilder): explore.brickworks. y assumes ground near 0.
+            new QuestPoi
+            {
+                objectName = "POI - Olaria",
+                dataAsset = "mesopotamia_brickworks",
+                position = new Vector3(-44f, 3f, 6f),
+                scale = Vector3.one,
+                size = new Vector3(14f, 8f, 14f),
             },
         };
 
@@ -114,6 +123,33 @@ namespace Atlas.EditorTools
             }
 
             EditorSceneManager.MarkSceneDirty(container.gameObject.scene);
+        }
+
+        /// <summary>
+        /// Copies every POI text in <see cref="Mesopotamia.MesopotamiaContent"/> into its asset, creating the
+        /// asset when missing (the map builder only creates them once). Scene-independent.
+        /// </summary>
+        [MenuItem("Atlas/Mesopotamia/Sync POI Facts")]
+        public static void SyncPoiFacts()
+        {
+            foreach (var info in Mesopotamia.MesopotamiaContent.AllPois)
+            {
+                string path = PoiFolder + info.Id + ".asset";
+                var data = AssetDatabase.LoadAssetAtPath<PointOfInterestData>(path);
+                if (data == null)
+                {
+                    data = ScriptableObject.CreateInstance<PointOfInterestData>();
+                    data.onlyOnce = true;
+                    AssetDatabase.CreateAsset(data, path);
+                }
+                data.id = info.Id;
+                data.displayName = info.Name;
+                data.facts = info.Facts;
+                data.fallbackText = info.Fallback;
+                EditorUtility.SetDirty(data);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[QuestPOI] {Mesopotamia.MesopotamiaContent.AllPois.Length} POIs sincronizados com MesopotamiaContent.");
         }
 
         /// <summary>The transform that already parents every "POI - *" object in the scene.</summary>

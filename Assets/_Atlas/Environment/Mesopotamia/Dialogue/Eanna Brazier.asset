@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Braseiro do Eanna
   nodes:
-  - text: As brasas do braseiro do Eanna ainda queimam, vermelhas sob a cinza. Um
-      pote de boca larga caberia bem aqui.
+  - text: "As brasas do braseiro diante do port\xE3o do Eanna ainda queimam, vermelhas
+      sob a cinza. Um pote de boca larga caberia bem aqui."
     choices:
     - text: Encher o pote de brasas.
       nextNode: -1
@@ -24,6 +24,15 @@ MonoBehaviour:
       - item.eanna_ember
       removesItems: []
       requiresItems: []
+      reachesNodes: []
+    - text: Devolver as brasas ao braseiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.eanna_ember
+      requiresItems:
+      - item.eanna_ember
       reachesNodes: []
     - text: "Deixar como est\xE1."
       nextNode: -1

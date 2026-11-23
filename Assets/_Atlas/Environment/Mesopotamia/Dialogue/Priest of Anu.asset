@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Sacerdote de Anu
   nodes:
-  - text: "Bem-vindo \xE0 casa de Anu, o deus do c\xE9u. Voc\xEA subiu bem alto para
-      chegar at\xE9 n\xF3s!"
+  - text: "Bem-vindo \xE0 casa de Anu, o deus do c\xE9u. Mas olhe: o fogo do altar
+      apagou, e o Templo Branco ficou mudo."
     choices:
     - text: "Por que o templo \xE9 branco?"
       nextNode: 1
@@ -24,8 +24,15 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: Quantos anos ele tem?
-      nextNode: 2
+    - text: Por que o fogo apagou?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: O fogo voltou a queimar.
+      nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -41,39 +48,8 @@ MonoBehaviour:
   - text: "As paredes s\xE3o cobertas de gesso branco. Brilhando no alto deste terra\xE7o,
       o templo pode ser visto de muito longe na plan\xEDcie."
     choices:
-    - text: Quantos anos ele tem?
+    - text: E esses recortes nas paredes?
       nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: "Por que as paredes t\xEAm tantos recortes?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: "At\xE9 logo."
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-  - text: "\xC9 muito antigo! Foi erguido bem antes do zigurate do Eanna. Os historiadores
-      datam o Templo Branco de cerca de 3500 a 3000 a.C."
-    choices:
-    - text: "Por que as paredes t\xEAm tantos recortes?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Tenho outra pergunta.
-      nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -87,7 +63,7 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
   - text: "S\xE3o reentr\xE2ncias e sali\xEAncias. Os templos sum\xE9rios eram constru\xEDdos
-      com paredes que entram e saem assim, brincando com a luz e a sombra."
+      com paredes que entram e saem assim."
     choices:
     - text: Tenho outra pergunta.
       nextNode: 0
@@ -96,23 +72,28 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: Por que o fogo apagou?
-      nextNode: 4
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Obrigado, sacerdote.
+    - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "O fogo de Anu apagou, e eu sei de quem \xE9 a culpa: do santu\xE1rio de
-      Inanna, l\xE1 embaixo. Eles tomaram para si o que era do c\xE9u. \xC9 a minha
-      vers\xE3o, e eu a defendo. Voc\xEA aceita?"
+  - text: "Por causa de Inanna, eu digo. Anu mandou o Touro do C\xE9u contra o rei
+      Gilgamesh, e sabe por qu\xEA? Porque Inanna pediu. Agora o fogo de Anu apagou,
+      e para mim a culpa \xE9 do santu\xE1rio dela, l\xE1 embaixo. O \xFAnico fogo
+      vivo da cidade queima no braseiro diante do port\xE3o do Eanna. Traga brasas
+      at\xE9 este altar, e ande: correndo, o vento apaga."
+    choices:
+    - text: Vou buscar as brasas.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "O altar queima de novo, e o gesso devolve a luz. Agora diga: voc\xEA aceita
+      a minha vers\xE3o? A culpa \xE9 do santu\xE1rio de Inanna."
     choices:
     - text: "Aceito a sua vers\xE3o."
       nextNode: 5
@@ -123,7 +104,7 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes:
       - line_c.complete
-    - text: "Quero ouvir a Sacerdotisa tamb\xE9m."
+    - text: "Ouvi tamb\xE9m a Sacerdotisa."
       nextNode: 6
       setsFlags:
       - ouviu_os_dois
@@ -132,8 +113,15 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes:
       - line_c.complete
-  - text: "Bom. Reacenda o fogo l\xE1 em cima e leve este sinal: uma estrela de oito
-      pontas, a marca que a escrita usa para o nome de um deus."
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Bom. Ent\xE3o leve isto: estava debaixo da cinza do altar. Um peda\xE7o
+      de pedra azul."
     choices:
     - text: Obrigado, sacerdote.
       nextNode: -1
@@ -142,10 +130,9 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "V\xE1 ouvi-la, ent\xE3o. Um mito tem mais de uma vers\xE3o, e talvez a
-      dela explique o que a minha n\xE3o explica. Leve o sinal da estrela, e traga
-      um feixe de juncos do p\xE1tio dela: carregar os dois diz que voc\xEA escutou
-      os dois lados."
+  - text: "Ouviu, \xE9? Ent\xE3o j\xE1 sabe que a hist\xF3ria \xE9 a mesma, e o que
+      muda \xE9 de quem \xE9 a culpa. Talvez um templo sozinho n\xE3o conte tudo.
+      Leve isto: estava debaixo da cinza do altar."
     choices:
     - text: Obrigado, sacerdote.
       nextNode: -1

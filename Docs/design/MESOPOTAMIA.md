@@ -9,16 +9,17 @@ Versão visual: [artefato em modo escuro](https://claude.ai/artifact/3EPfvhKzo1i
 | Zona | Coordenadas | O que tem na cena | NPC com diálogo | POI (Navin) | Papel na árvore |
 |---|---|---|---|---|---|
 | Chegada | x 0 · z 0 | Plataforma inicial, portão do deserto, Navin nasce do lado do jogador | Navin | — | Início e objetivo |
-| Porto | x 20 · z −24 | 4 cais, 10 barcos de junco, 8 quffas, potes, caixotes e barris | Barqueiro | Porto de Uruk | Exploração opcional e quest de acesso |
+| Porto | x 20 · z −24 | 4 cais, barcos de junco, potes, caixotes e barris; pote de betume no cais do leste | Barqueiro | Porto de Uruk | Exploração opcional e quest de acesso |
 | Portão | x −6 · z 16 | Muralha com 61 trechos, 19 torres e 3 portões | Guarda do Portão | Muralhas de Uruk | Portão de entrada |
-| Mercado | x −10 · z 32 | Poço; Guia antigo por perto; olaria a oeste | Mercador (diálogo pronto, NPC não colocado) | Mercado | Hub |
-| Bairros | x −8 · z 62 | 15 quarteirões de tijolo, 47 moradores animados | — (moradores sem diálogo) | Casas de Tijolo de Barro | Side quests |
-| Leste | x 47 · z 95 | Casa das Tábuas, canais e pontes | Escriba (Aprendiz sem diálogo) | Casa das Tábuas, Canais da Cidade | Linha A · Escrita |
-| Nordeste | x 131 · z 164 | 24 campos de cevada, shaduf, canal de irrigação, tamareiras | Agricultor | Canais e Campos de Cevada, Tamareiras | Linha B · Cevada |
-| Oeste | x −95 · z 26 a 150 | Aldeia de junco, Distrito de Anu com terraço e Templo Branco, Eufrates além do portão oeste | Sacerdote de Anu | Casa de Junco, Templo Branco, Rio Eufrates | Linha C · Céu |
-| Eanna | x −8 · z 110 | Pátio, colunatas, 6 braseiros, mosaico de cones, muros e portão | Sacerdotisa, Guarda do Eanna | Eanna, Zigurate do Eanna | Portão final e antecâmara |
+| Olaria | x −44 · z 6 | Tijolos secando ao sol; forma de tijolo (side quest) | — | Olaria | Exploração opcional |
+| Mercado | x −10 · z 32 | Poço; Guia antigo por perto | Mercador, Moradora das Tâmaras | Mercado | Hub |
+| Bairros | x −8 · z 62 | 15 quarteirões de tijolo, 47 moradores animados | — | Casas de Tijolo de Barro | Cotidiano |
+| Leste | x 47 · z 95 | Casa das Tábuas, mesa do Escriba; argila na margem do canal (x 81 · z 140) | Escriba, Aprendiz de Escriba | Casa das Tábuas, Canais da Cidade | Linha A · Escrita |
+| Nordeste | x 131 · z 164 | 24 campos de cevada, canal de irrigação, comportas entupidas (x 132 · z 180) | Agricultor | Canais e Campos de Cevada | Linha B · Cevada |
+| Oeste | x −95 · z 26 a 150 | Aldeia de junco (balde de junco da linha B), Distrito de Anu com terraço, Templo Branco e altar, Eufrates além do portão oeste | Sacerdote de Anu | Casa de Junco, Templo Branco, Rio Eufrates | Linha C · Céu |
+| Eanna | x −8 · z 110 | Pátio, colunatas, braseiros, mosaico de cones, muros e portão; braseiro diante do portão (fonte das brasas) | Sacerdotisa (diante do portão, depois no pátio), Guarda do Eanna | Eanna, Zigurate do Eanna | Portão final e antecâmara |
 | Arena | x −8 · z 136 | BossArena com portão que sobe, barreiras e pontos de chefe e jogador (desligada) | — | — | Duelo |
-| Zigurate | x −8 · z 184 | Escadarias, rampas e o Santuário e Portal no topo | — | — | Saída da fase |
+| Zigurate | x −8 · z 184 | Escadarias, rampas e o Santuário e Portal no topo | Gilgamesh e Barqueiro no topo, depois do duelo | — | Desfecho e saída da fase |
 
 ## 2. Árvore de decisão
 
@@ -49,8 +50,8 @@ flowchart TD
   NAV -.-> H
   subgraph LA ["Linha A · Leste · Escrita"]
     A1["NPC Escriba<br/>as tábuas estão se apagando"]:::dlg
-    A2["Investigar<br/>Casa das Tábuas, canais"]:::exp
-    A3["Puzzle: recibo de cevada<br/>em base 60"]:::puz
+    A2["Rota: argila fresca<br/>da margem do canal até a mesa"]:::exp
+    A3["Minijogo: recibo de rações<br/>sinais 1, 10 e 60"]:::puz
     A4{"Copiar a verdade<br/>ou a ordem do rei?"}:::dec
     A5[/"Fragmento da escrita<br/>forte ou fraco · flag memoria_fiel"/]:::rew
     A1 --> A2 --> A3 --> A4
@@ -60,8 +61,8 @@ flowchart TD
   H --> A1
   subgraph LB ["Linha B · Nordeste · Cevada"]
     B1["NPC Agricultor<br/>os canais pararam"]:::dlg
-    B2["Investigar<br/>irrigação, shaduf, tamareiras"]:::exp
-    B3["Puzzle: levar a água<br/>com shaduf e comportas"]:::puz
+    B2["Rota: balde de junco<br/>emprestado pela aldeia de junco"]:::exp
+    B3["Desentupir as comportas<br/>a água volta"]:::puz
     B4{"Dividir a água<br/>com a aldeia de junco?"}:::dec
     B5[/"Fragmento da cevada + cimitarra<br/>flag partilha"/]:::rew
     B1 --> B2 --> B3 --> B4
@@ -71,9 +72,9 @@ flowchart TD
   H --> B1
   subgraph LC ["Linha C · Oeste · Céu"]
     C1["NPC Sacerdote de Anu<br/>o templo apagou"]:::dlg
-    C2["Investigar<br/>Templo Branco, junco, Eufrates"]:::exp
-    C3["Puzzle: subir o terraço<br/>e reacender o templo"]:::puz
-    C4{"Ouvir também<br/>a Sacerdotisa?"}:::dec
+    C2["Rota: brasas do braseiro<br/>diante do portão do Eanna"]:::exp
+    C3["Reacender o altar de Anu<br/>sem correr"]:::puz
+    C4{"Contar que ouviu<br/>também a Sacerdotisa?"}:::dec
     C5[/"Fragmento do céu<br/>flag ouviu_os_dois"/]:::rew
     C1 --> C2 --> C3 --> C4
     C4 -->|ouve os dois| C5
@@ -98,7 +99,7 @@ flowchart TD
   BT -->|derrota| RS["Volta ao pátio<br/>ResetArena"]:::dlg
   RS --> E1
   BT -->|vitória| Z["Arena abre<br/>rampa do zigurate libera"]:::rew
-  Z --> END(["A tábua na muralha<br/>portal no topo, volta ao planeta"]):::hub
+  Z --> END(["O convite do rei<br/>no topo do zigurate, portal, volta ao planeta"]):::hub
   classDef hub fill:#3a3020,stroke:#d6b04f,color:#f3e6c4
   classDef dlg fill:#1d2a3d,stroke:#7fa7e0,color:#dfe8f5
   classDef exp fill:#22301a,stroke:#9cbf72,color:#e3eed8
@@ -108,7 +109,9 @@ flowchart TD
   classDef bat fill:#4a1f1a,stroke:#e06a50,color:#ffe9e2
 ```
 
-A exploração fora da muralha é opcional. Quem visita um dos quatro pontos já chega ao portão sabendo a resposta. Quem vai direto erra ou não sabe, e cai numa quest curta com o Barqueiro que ensina o mesmo fato. Ninguém fica preso, e o jogador aprende que explorar rende informação útil.
+A exploração fora da muralha é opcional. Quem visita a muralha ou a olaria já chega ao portão sabendo a resposta (tijolos de barro secos ao sol; a tradição diz que foi Gilgamesh). Quem vai direto erra ou não sabe, e cai numa quest curta com o Barqueiro: buscar o pote de betume no cais para vedar o barco de junco dele, e ele conta a resposta. Ninguém fica preso, e o jogador aprende que explorar rende informação útil.
+
+Cada linha é uma **rota** (o NPC diz do que precisa, a coisa está em outro lugar, e a caminhada é o conteúdo). Só dois minijogos, onde o próprio fato é o quebra-cabeça: o recibo de rações (linha A) e o mosaico de cones (final). As decisões só aparecem depois do trabalho da linha, e toda fala tem uma saída sem condição ("Ainda não sei").
 
 ## 3. Roteiro: A Tábua de Lápis-Lazúli
 
@@ -124,31 +127,37 @@ A epopeia começa e termina convidando o leitor a subir na muralha de Uruk e cit
 | Gilgamesh | novo (chefe) | A IA corrompida. Rei, construtor da muralha segundo a tradição, de luto por Enkidu, quer uma Uruk congelada. |
 | Barqueiro | `Boatman` | Quest de acesso. Lembra Urshanabi, o barqueiro que leva Gilgamesh pelo mar e volta com ele a Uruk. |
 | Guarda do Portão | `Gate Guard` | Portão de entrada: só deixa entrar quem sabe o que sustenta a cidade. |
-| Mercador | `Merchant` (precisa ser colocado) | Hub: lápis-lazúli, cobre e madeira vêm de povos distantes. |
-| Escriba e Aprendiz | `Scribe`, Aprendiz sem diálogo | Linha A, a escrita como memória. |
+| Mercador | `Merchant` | Hub: lápis-lazúli de montanhas distantes e cobre de fora. Empresta o jarro d'água (troca pelo selo). |
+| Escriba e Aprendiz | `Scribe`, `Apprentice` | Linha A, a escrita como memória. O Aprendiz é a side quest da lição. |
 | Agricultor | `Farmer` | Linha B, a cevada, a água e quem pertence à cidade. Entrega a cimitarra. |
 | Sacerdote de Anu | `Priest of Anu` | Linha C, o céu e os deuses. |
 | Sacerdotisa de Inanna | `Priestess` | A outra versão do mito na Linha C e quem prepara o duelo no pátio. |
 | Guarda do Eanna | `Temple Guard` | Portão final: junta os 3 fragmentos. |
-| Moradores | 47 `Morador` | Cotidiano e side quests curtas. |
+| Moradores | 47 `Morador`; a `Moradora das Tâmaras` (`Resident`) perto do mercado | Cotidiano; a moradora dá tâmaras. |
 
 ### Nó por nó
 
-| Nó da árvore | O que acontece | O jogador aprende | Sai com |
+Ids finais em `Docs/MESOPOTAMIA_NARRATIVE_SPEC.md` §3. Texto dos nós e dos diálogos: `Editor/Mesopotamia/MesopotamiaContent.cs` (fonte única; **Atlas > Mesopotamia > Update All Content** grava nos assets).
+
+| Nó | Como se alcança | O jogador aprende | Sai com |
 |---|---|---|---|
-| Início `start` | Navin acorda o jogador na plataforma, explica o que aconteceu com o rei e pede os 3 pedaços da tábua. | Onde e quando estamos. | Objetivo principal |
-| Exploração opcional `explore.*` | **Porto:** barcos de junco e quffas. **Muralha:** a tradição diz que Gilgamesh a construiu. **Olaria:** tijolos de barro secando ao sol. **Tamareiras:** tâmaras do dia a dia. | Materiais de uma cidade sem pedra nem madeira. | Resposta do portão |
-| Portão da cidade `city_gate` | O Guarda pergunta de que é feita a muralha e quem a ergueu. | Reforça o fato visto. | Acesso |
-| Quest de acesso `access_quest` | O Barqueiro pede ajuda com uma quffa e conta a resposta. Comenta que já levou um rei triste até o fim do mundo e de volta. | O rio como estrada. | Resposta do portão |
-| Hub `hub` | O Mercador mostra lápis-lazúli de montanhas distantes e cobre trazido de fora. O rastreador abre as 3 linhas. | Comércio e contato com outros povos. | Rastreador |
-| Linha A · Escrita `line_a.*` | As tábuas do Escriba estão ficando lisas. Puzzle: refazer um recibo de cevada com os números antigos (prego vale 1, cunha deitada vale 10, base 60). Decisão: o rei mandou escrever que nunca vai morrer. Copiar a verdade ou a ordem do rei? | A escrita nasceu em Uruk pra fazer contas. A base 60 sobrevive nos minutos e nos graus. | Fragmento A, flag `memoria_fiel` |
-| Linha B · Cevada `line_b.*` | Os canais pararam e a cevada seca. Puzzle: levar a água com o shaduf e as comportas. O Agricultor conta que, na epopeia, Enkidu passa a viver entre as pessoas depois de comer pão e beber cerveja de cevada, e entrega uma lâmina estranha, longa demais pra colheita: a cimitarra. Decisão: dividir a água com a aldeia de junco dos pântanos? | Irrigação, cevada como base da comida, povos diferentes no mesmo rio. | Fragmento B, cimitarra, flag `partilha` |
-| Linha C · Céu `line_c.*` | O Templo Branco apagou. O Sacerdote de Anu conta, sem luta, que Anu mandou o Touro do Céu contra Gilgamesh a pedido de Inanna. Puzzle: subir o terraço e reacender o templo. Decisão: o Sacerdote culpa o santuário de Inanna. Aceitar a versão dele ou ouvir a Sacerdotisa antes? | Anu, Inanna, o templo como centro da cidade e mitos com mais de uma versão. | Fragmento C, flag `ouviu_os_dois` |
-| Side quests `side.*` | **Aprendiz:** lição da casa das tábuas. **Olaria:** moldar um tijolo. **Moradores:** o dia a dia. **Mercador:** trocar algo por um selo cilíndrico. | Cotidiano de Uruk. | Itens de batalha |
-| Portão do Eanna `eanna_gate` | O Guarda do Eanna junta os 3 pedaços e a tábua quase completa abre o portão. | — | Acesso ao pátio |
-| Pátio do Eanna `courtyard` | A Sacerdotisa conta o resto: depois de perder Enkidu, Gilgamesh procurou Utnapishtim, o sobrevivente do dilúvio, e falhou. Puzzle final: o mosaico de cones. | O mosaico de cones de argila e o mito do dilúvio. | Tábua montada |
-| Duelo `battle` | Gilgamesh tranca a arena. Duelo de memória (seção 6). | Revisa a fase. | — |
-| Desfecho `ending` | O rei sobe na muralha e repete o convite que abre a epopeia. A tábua vai pra caixa na muralha, os canais voltam a correr e Navin conta como essa história chegou até nós em tábuas de argila. O portal no topo do zigurate se abre. | A imortalidade de Gilgamesh é a história escrita. | Fim da fase |
+| `start` | Começo da cena. Navin, com texto fixo (`navigatorLine`): Uruk por volta de 2700 a.C., o rei virou Gilgamesh, perdeu Enkidu, tem medo da morte, congelou a cidade. Pede os 3 pedaços da tábua. | Onde e quando estamos. | Objetivo principal |
+| `explore.harbor/walls/brickworks/date_palms` (opcionais) | Entrar no POI. **Porto:** barcos de junco vedados com betume. **Muralha:** tijolos de barro secos ao sol; a tradição diz que foi Gilgamesh. **Olaria:** tijolo seco ao sol. **Tamareiras:** tâmaras do dia a dia. | Materiais de uma cidade com pouca pedra e pouca madeira. | Resposta do portão |
+| `city_gate` | Resposta certa ao Guarda do Portão: "tijolos de barro secos ao sol; a tradição diz que foi o rei Gilgamesh". | Reforça o fato. | Portão aberto (`QuestGate`) |
+| `access_quest` | Resposta errada ou "Não sei". O Barqueiro precisa do pote de betume (cais do leste) para vedar o barco de junco; depois conta a resposta e diz que já levou "um rei triste até o fim do mundo, e de volta". | O rio como estrada. | Resposta do portão |
+| `hub` | Entrar no mercado depois do portão. | Comércio com terras distantes. | Rastreador com as 3 linhas |
+| `line_a.contact → clay → puzzle → complete` | Falar com o Escriba; pegar argila na margem do canal (a nordeste) e pôr na mesa dele; minijogo do recibo de rações (entalhe pequeno 1, círculo 10, entalhe grande 60); decisão: gravar a verdade ou a ordem do rei de que ele nunca vai morrer. | A escrita protocuneiforme, de tábuas achadas no Eanna, nasceu para fazer contas; a base 60 sobrevive nos minutos e nos graus (Navin). | `fragment_a`, flag `memoria_fiel` |
+| `line_b.contact → water → complete` | Falar com o Agricultor; buscar o balde de junco na aldeia de junco (oeste); desentupir as comportas; ele conta que Enkidu, criado entre os animais, passa a viver entre as pessoas quando os pastores lhe dão pão e cerveja; decisão: dividir a água com a aldeia? | Irrigação, canais que enchem de lama, cevada como base da comida. | `fragment_b`, `item.scimitar` (Navin comenta o anacronismo), flag `partilha` |
+| `line_c.contact → lit → complete` | Falar com o Sacerdote de Anu (Anu mandou o Touro do Céu a pedido de Inanna; ele culpa o santuário dela); levar brasas do braseiro **diante do portão do Eanna** até o altar, andando; decisão: aceitar a versão dele ou contar que ouviu também a Sacerdotisa (só aparece depois de falar com ela, diante do portão). | Anu, Inanna, mitos com mais de uma versão. | `fragment_c`, flag `ouviu_os_dois` |
+| `side.apprentice` | Falar com o Aprendiz de Escriba. | Os escribas estudavam por anos. | — |
+| `side.brickworks` | Usar a forma de tijolo na olaria. | Tijolo seco ao sol. | `item.brick` |
+| `side.residents` | A Moradora das Tâmaras, perto do mercado. | Tâmaras, pão e cerveja no dia a dia. | `item.dates` |
+| `side.merchant` | Levar o jarro d'água do Mercador ao Guarda do Portão, que guardava o selo dele. | — | `item.cylinder_seal` |
+| `eanna_gate` | Falar com o Guarda do Eanna com os 3 fragmentos. | — | Portão aberto; a Sacerdotisa entra no pátio |
+| `courtyard` | Falar com a Sacerdotisa no pátio: depois de perder Enkidu, Gilgamesh procurou Utnapishtim, o sobrevivente do dilúvio, e voltou sem o que buscava. | O mito do dilúvio. | — |
+| `final_puzzle` | Minijogo do mosaico de cones (vermelho, preto e branco). | Mosaicos de cones de argila. | Tábua inteira; duelo liberado |
+| `battle` | Vencer o duelo de memória (seção 5). | Revisa a fase. | Gilgamesh e o Barqueiro sobem ao topo do zigurate |
+| `ending` | No topo do zigurate, ao lado do portal, falar com Gilgamesh: ele aponta a muralha e convida o Barqueiro a ir até ela, subir e olhar os tijolos, os jardins, os campos (paráfrase nossa do fim da epopeia); a tábua volta para a caixa. Navin fecha: a epopeia chegou até nós em tábuas de argila; a cópia mais completa veio da biblioteca de Assurbanipal, em Nínive. | A imortalidade de Gilgamesh é a história escrita. | Portal aberto, volta ao planeta |
 
 > Gilgamesh foi provavelmente um rei real de Uruk no período Dinástico Inicial (entre cerca de 2800 e 2500 a.C.), e uma inscrição posterior atribui a ele a muralha. A epopeia foi escrita séculos depois; a versão mais completa tem 12 tábuas e veio da biblioteca de Assurbanipal, em Nínive. O jogo usa a época do rei como cenário e a epopeia como enredo. O episódio de Shamhat fica de fora; o Touro do Céu e Humbaba são contados, não lutados.
 
@@ -161,7 +170,13 @@ A epopeia começa e termina convidando o leitor a subir na muralha de Uruk e cit
 | B | Cimitarra | Arma (Linha B) | Lâmina curva de um gume, alargando perto da ponta, 80 a 90 cm, guarda curta e reta, cabo em couro, pomo simples. Metal escurecido com rachaduras emissivas em azul lápis-lazúli (efeito glitch: objeto fora do tempo). Modelo novo: a roupa mesopotâmica não tem arma. | Atacar, sempre disponível e fraco contra o Medo |
 | C | Fragmento do céu | Fragmento (Linha C) | Pedaço direito da mesma tábua. | Lembrar do céu. Se ouviu os dois lados, Sacerdote e Sacerdotisa também recuperam Determinação |
 
-Objetos de cenário dos puzzles, sem inventário: tábuas e estilete na mesa do Escriba, o shaduf e as comportas do canal, as brasas nos braseiros do Eanna.
+Três tipos de item (spec D5):
+
+- **Objetivo:** os três fragmentos (`fragment_a/b/c`), guardados para sempre, na HUD do topo.
+- **Missão:** um por vez, na mão (HUD de baixo à direita), devolvido quando a missão acaba: `item.bitumen` (pote de betume), `item.clay` (argila fresca), `item.bucket` (balde de junco), `item.eanna_ember` (brasas, apagam se correr), `item.water_jar` (jarro do Mercador). Cada fonte só oferece o item enquanto a missão está ativa e tem uma opção "Devolver".
+- **Guardados** (`keptItem`): `item.scimitar` (arma) e os itens do duelo `item.dates`, `item.brick`, `item.cylinder_seal`. Ficam na aba Itens, fora da HUD dos fragmentos.
+
+Os objetos de onde se pegam os itens são cubos provisórios (decisão do usuário), postos por **Atlas > Mesopotamia > Setup Content In Scene**. Os ícones são gerados por código (`MesopotamiaItemIcons`).
 
 A cimitarra é uns 3.500 anos mais nova que Gilgamesh (os primeiros registros são do século IX d.C.). O grupo escolheu mantê-la; o anacronismo vira parte da história: o mundo é uma recriação com defeito, e Navin comenta ao pegar o item que a lâmina veio de muitos séculos depois. A arma da época seria a espada-foice, que aparece na Estela dos Abutres por volta de 2500 a.C.
 
@@ -227,27 +242,18 @@ O menu e o chat são iguais em todas as fases (ver README). O que muda é o cont
 | Pátio e duelo | Utnapishtim e o dilúvio, como funcionam os golpes e os itens | As respostas das perguntas do duelo |
 | Fim | Resumo de tudo e como a epopeia chegou até nós | — |
 
-## 7. Antes de implementar
+## 7. O que falta
 
-### Conteúdo
-
-- O Mercador tem diálogo pronto, mas não existe NPC dele no mercado.
-- O Aprendiz de Escriba e os 47 moradores não têm diálogo.
+- Integração (`feature/mesopotamia_narrative`): depois de juntar os ramos de conteúdo e sistemas, atribuir `keptItem`, `navigatorLine`, `requiresNodes` e `requiresFlags` direto (hoje são postos por reflexão) e rodar **Update All Content** e **Setup Content In Scene** de novo; desligar `ignoreQuestRequirements` e `grantTestRewards` no `Duelo de Memória`.
+- Ver no editor onde caíram os cubos provisórios (pote de betume, margem de argila, balde, comportas, forma de tijolo) e o `POI - Olaria`: as posições vêm de âncoras da cena e de um raio até o chão, sem conferência visual.
+- A malha do shaduf continua no mapa (fora do escopo): nenhum texto fala dele.
 - O Guia antigo do mercado se sobrepõe ao Navin. Falta decidir se sai.
-- Ainda não existem os nós `access_quest`, `explore.brickworks`, `*.investigate/puzzle/decision` e `side.*`.
 - A roupa mesopotâmica não tem arma: a cimitarra é um modelo novo.
 
-### Sistemas e cena
+### Fatos a conferir (`TODO(facts)`)
 
-- Hoje falar com o Escriba, o Agricultor ou o Sacerdote entrega o fragmento direto, sem puzzle nem decisão (tapa-buraco).
-- O branch de quests entrou na main sem ter sido compilado nem testado.
-- Faltam: flags nas escolhas de diálogo, portões condicionais, os puzzles, inventário com itens e o duelo por turnos.
-- Ligar `armed` na BossArena só quando o duelo estiver conectado.
-
-### Fatos a conferir antes de virar `facts`
-
-- O episódio do pão e da cerveja de Enkidu e a tábua de lápis-lazúli do prólogo: conhecidos, mas não confirmados nas fontes consultadas.
-- Betume nas quffas (fala do Barqueiro).
+- Revestimento de tijolo cozido na muralha da cidade de Uruk: não confirmado, fica fora dos textos.
+- O episódio do pão e da cerveja de Enkidu: usado sem números ("sete jarras") até conferir a tábua II da versão babilônica antiga.
 
 ### Fontes
 
@@ -255,6 +261,7 @@ O menu e o chat são iguais em todas as fases (ver README). O que muda é o cont
 - [World History Encyclopedia: Gilgamesh](https://www.worldhistory.org/Gilgamesh/)
 - [Sickle sword (Wikipedia)](https://en.wikipedia.org/wiki/Sickle_sword)
 - [Scimitar (Wikipedia)](https://en.wikipedia.org/wiki/Scimitar)
+- [CDLI: Uruk metrological systems](https://cdli.ox.ac.uk/wiki/uruk_metrological_systems)
 
 ---
 

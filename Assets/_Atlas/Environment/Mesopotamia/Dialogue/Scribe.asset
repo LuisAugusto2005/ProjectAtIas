@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Escriba
   nodes:
-  - text: "Cuidado, essa t\xE1bua ainda est\xE1 molhada! Eu sou escriba. Aprendi
-      a escrever na edubba, a casa das t\xE1buas."
+  - text: "Olhe isto: as t\xE1buas est\xE3o ficando lisas. Os sinais somem da argila,
+      como se a cidade estivesse esquecendo."
     choices:
-    - text: "O que voc\xEA est\xE1 escrevendo?"
+    - text: "O que voc\xEA escreve?"
       nextNode: 1
       setsFlags: []
       grantsItems: []
@@ -31,7 +31,14 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: "Voc\xEA parece preocupado."
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
       nextNode: 4
       setsFlags: []
       grantsItems: []
@@ -45,7 +52,7 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Recibos, quase sempre. Cevada entregue ao templo, ovelhas contadas, trabalhadores
+  - text: "Recibos, quase sempre: ra\xE7\xF5es entregues, ovelhas contadas, trabalhadores
       pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
     choices:
     - text: Como se escreve na argila?
@@ -55,13 +62,6 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: Quem aprende a escrever?
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -69,24 +69,16 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: Eu pressiono um junco cortado na argila mole. Cada toque deixa uma marca
-      em forma de cunha. Muito tempo depois, essa escrita ganhou o nome de cuneiforme,
-      da palavra latina para cunha.
+  - text: "Eu aperto a ponta de um junco cortado na argila mole. Para os n\xFAmeros,
+      uso uma ponta redonda: um entalhe pequeno, um c\xEDrculo, um entalhe grande."
     choices:
-    - text: "O que voc\xEA est\xE1 escrevendo?"
+    - text: "O que voc\xEA escreve?"
       nextNode: 1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: Quem aprende a escrever?
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -94,33 +86,20 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Pouqu\xEDssimas pessoas. Os alunos passam anos copiando sinais e longas
-      listas de palavras. S\xE3o centenas de sinais para aprender!"
+  - text: "Preciso refazer o recibo de ra\xE7\xF5es antes que ele suma de vez, mas
+      a minha argila secou. Argila fresca tem na margem do canal da cidade, a nordeste
+      daqui. Traga e ponha na minha mesa."
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: "Voc\xEA parece preocupado."
-      nextNode: 4
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Obrigado, escriba.
+    - text: Vou buscar.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Estou. O rei mandou gravar nesta t\xE1bua que ele nunca vai morrer. Mas
-      o meu of\xEDcio \xE9 registrar o que aconteceu, n\xE3o o que algu\xE9m queria
-      que tivesse acontecido. O que eu escrevo?"
+  - text: "Ficou certo, conta por conta. Agora o problema: o rei mandou gravar nesta
+      t\xE1bua que ele nunca vai morrer. Mas o meu of\xEDcio \xE9 registrar o que
+      aconteceu. O que eu escrevo?"
     choices:
     - text: Escreva a verdade.
       nextNode: 5
@@ -140,9 +119,16 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes:
       - line_a.complete
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
   - text: "Ent\xE3o fica registrado o que aconteceu, e a t\xE1bua vai durar mais
-      que n\xF3s dois. Leve estas fichas de argila: era com elas que se contava antes
-      de existirem sinais."
+      que n\xF3s dois. Leve isto: estava debaixo da argila velha. \xC9 azul como
+      o c\xE9u da noite."
     choices:
     - text: Obrigado, escriba.
       nextNode: -1
@@ -151,9 +137,8 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Que seja. Olhe os sinais: sa\xEDram tortos, e a argila rachou no meio
-      enquanto eu escrevia. Leve a t\xE1bua, se quiser. Eu n\xE3o consigo mais olhar
-      para ela."
+  - text: "Que seja. Olhe os sinais: sa\xEDram tortos, como se a argila n\xE3o quisesse.
+      Leve isto, estava debaixo da argila velha."
     choices:
     - text: "At\xE9 logo."
       nextNode: -1

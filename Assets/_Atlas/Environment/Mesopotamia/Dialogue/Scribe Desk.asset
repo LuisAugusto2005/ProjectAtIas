@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Scribe Desk
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Mesa do Escriba
+  nodes:
+  - text: "A mesa do Escriba: t\xE1buas lisas, um junco de ponta redonda e um lugar
+      vazio para argila nova."
+    choices:
+    - text: "P\xF4r a argila fresca na mesa."
+      nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.clay
+      reachesNodes:
+      - line_a.clay
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "A argila assenta, \xFAmida e lisa. Agora d\xE1 para refazer o recibo na
+      t\xE1bua ao lado."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []

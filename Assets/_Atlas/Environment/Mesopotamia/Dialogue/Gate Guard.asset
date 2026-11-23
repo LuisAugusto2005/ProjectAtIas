@@ -14,23 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: "Guarda do Port\xE3o"
   nodes:
-  - text: "Alto l\xE1, viajante! Bem-vindo a Uruk, a cidade das muralhas fortes.
-      Poucas cidades no mundo s\xE3o t\xE3o grandes quanto a nossa."
+  - text: "Alto l\xE1, viajante! Esta \xE9 Uruk, a cidade das muralhas fortes."
     choices:
-    - text: Quem construiu essas muralhas?
+    - text: Quero entrar na cidade.
       nextNode: 1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: "Qual \xE9 o tamanho de Uruk?"
-      nextNode: 2
+    - text: Me fale da muralha.
+      nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      reachesNodes:
+      - side.merchant
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -38,48 +46,71 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "As hist\xF3rias dizem que foi o rei Gilgamesh. A epopeia dele convida
-      os visitantes a subir na muralha e admirar seus tijolos. Um rei de verdade
-      chamado Gilgamesh provavelmente governou aqui h\xE1 muito tempo."
+  - text: "S\xF3 entra quem conhece a cidade. Responda: de que \xE9 feita esta muralha,
+      e quem a ergueu, segundo a tradi\xE7\xE3o?"
     choices:
-    - text: Me fale de Gilgamesh.
+    - text: "Tijolos de barro secos ao sol. A tradi\xE7\xE3o diz que foi o rei Gilgamesh."
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes:
+      - city_gate
+    - text: Pedras das montanhas, empilhadas pelo deus Anu.
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
-      reachesNodes: []
-    - text: "Qual \xE9 o tamanho de Uruk?"
-      nextNode: 2
+      reachesNodes:
+      - access_quest
+    - text: Troncos de cedro, trazidos pelos pastores.
+      nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
-      reachesNodes: []
-    - text: "At\xE9 logo."
+      reachesNodes:
+      - access_quest
+    - text: "N\xE3o sei."
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes:
+      - access_quest
+  - text: "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Pode passar:
+      o mercado fica logo \xE0 frente."
+    choices:
+    - text: Obrigado, guarda.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "A muralha tem uns nove quil\xF4metros em volta da cidade. L\xE1 dentro
-      vivem dezenas de milhares de pessoas, entre casas, templos, jardins e canais."
+  - text: "N\xE3o \xE9 bem assim. Quem conhece esta muralha de todos os lados \xE9
+      o Barqueiro, l\xE1 no porto ao sul. Pergunte a ele e volte."
     choices:
-    - text: Quem construiu essas muralhas?
+    - text: Vou procurar o Barqueiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: Quero tentar de novo.
       nextNode: 1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
+  - text: "S\xE3o uns nove quil\xF4metros de muralha em volta da cidade. A hist\xF3ria
+      do rei convida quem chega a subir nela e olhar os tijolos."
+    choices:
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -87,16 +118,9 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "A Epopeia de Gilgamesh \xE9 uma das hist\xF3rias mais antigas j\xE1 escritas.
-      Ela conta a amizade dele com Enkidu e a busca por um jeito de viver para sempre."
+  - text: "\xC1gua, enfim! Estou no sol desde cedo. O Mercador deixou um selo comigo
+      e disse que \xE9 seu quando a \xE1gua chegasse. Tome."
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
     - text: Obrigado, guarda.
       nextNode: -1
       setsFlags: []

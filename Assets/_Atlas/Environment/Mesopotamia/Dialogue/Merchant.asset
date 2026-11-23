@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Mercador
   nodes:
-  - text: "Bem-vindo, bem-vindo! Tecidos, cer\xE2mica, t\xE2maras... e tesouros que
-      v\xEAm de muito longe."
+  - text: "Bem-vindo, bem-vindo! Tecidos, cer\xE2mica, t\xE2maras... e tesouros de
+      muito longe."
     choices:
     - text: De muito longe?
       nextNode: 1
@@ -31,6 +31,13 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
+    - text: Precisa de ajuda?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -39,7 +46,8 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
   - text: "Nossa terra tem solo f\xE9rtil, mas pouca pedra, madeira e metal. Por
-      isso trocamos gr\xE3os e tecidos por cobre, madeira e pedras preciosas."
+      isso trocamos gr\xE3os e tecidos por cobre, madeira e pedras preciosas de outras
+      terras."
     choices:
     - text: "Que pedra azul \xE9 essa?"
       nextNode: 2
@@ -62,8 +70,8 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "L\xE1pis-laz\xFAli! Ele vem de montanhas muito a leste, onde hoje fica
-      o Afeganist\xE3o. Templos e reis adoram essa pedra."
+  - text: "L\xE1pis-laz\xFAli! Vem de montanhas distantes, muito a leste. Templos
+      e reis adoram essa pedra."
     choices:
     - text: Como as pessoas pagam?
       nextNode: 3
@@ -87,8 +95,7 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
   - text: "Com cevada, nas compras pequenas. Nos neg\xF3cios maiores, com prata pesada
-      na balan\xE7a. O siclo \xE9 um peso de prata, n\xE3o uma moeda. As moedas s\xF3
-      surgiram muito depois."
+      na balan\xE7a. O siclo \xE9 um peso de prata, n\xE3o uma moeda."
     choices:
     - text: Tenho outra pergunta.
       nextNode: 0
@@ -98,6 +105,25 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
     - text: Obrigado, mercador.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Preciso, e as suas pernas s\xE3o mais novas que as minhas. O Guarda do
+      Port\xE3o est\xE1 no sol desde cedo, e eu deixei um selo cil\xEDndrico com
+      ele. Leve este jarro d'\xE1gua: ele te entrega o selo, e o selo fica com voc\xEA."
+    choices:
+    - text: Eu levo.
+      nextNode: -1
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "Agora n\xE3o."
       nextNode: -1
       setsFlags: []
       grantsItems: []

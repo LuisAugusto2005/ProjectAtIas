@@ -10,6 +10,9 @@ Update this file at the end of every checkpoint (see [WORKFLOW.md](WORKFLOW.md))
 | `feat--quest` | `main` | first quest system, **also upgraded the editor to 6000.6.3f1**; superseded, do not merge |
 | `feat-quest2` | `main` | checkpoint 6 below: the same quest system on 6000.3.2f1, plus quest UI |
 | `feat-items` | `main` | checkpoints 10 to 12 below: the nine narrative items and the three decision flags |
+| `feature/mesopotamia_narrative` | `main` + `feat-items` | the narrative team's base; spec `Docs/MESOPOTAMIA_NARRATIVE_SPEC.md` |
+| `claude/meso-content-14f8f5` | `feature/mesopotamia_narrative` | checkpoint 13 below, content half |
+| `claude/meso-systems-8f66d9` | `feature/mesopotamia_narrative` | checkpoint 14 below, systems half |
 
 ## Checkpoints (handoff section 9)
 
@@ -131,6 +134,28 @@ The first line that is not "talk to an NPC, then talk again". The route is the p
 - EditMode **95/95** and PlayMode **22/22**, both against the open Editor. New tests: a hidden choice is not visible, `Choose` indexes the visible list (not the raw one), an index past the visible ones is rejected, and the burn fraction resets on every handover.
 
 
+### 13. Mesopotamia narrative content (2026-11-23, branch `claude/meso-content-14f8f5`)
+
+Content half of `Docs/MESOPOTAMIA_NARRATIVE_SPEC.md` (sections 1-5); the systems half (kept-item kind, `requiresNodes`/`requiresFlags`, `navigatorLine`, gates, relocators, minigames, portal) is on `claude/meso-systems-8f66d9`.
+
+- **One source.** `Editor/Mesopotamia/MesopotamiaContent.cs` holds every node (27, spec section 3, PT-BR title/objective/two hints/context; optional nodes keep `objectiveText` empty), Navin's fixed lines, 21 dialogues and 15 POI texts. **Atlas > Mesopotamia > Update All Content** writes `Levels/Mesopotamia.asset` (items, nodes, tracker quests `entrance` / `fragments` / `tablet`), the dialogue assets and the POI assets.
+- **Routes.** Every line is contact -> route node -> decision: clay from the city canal to the Scribe's desk (`line_a.clay`, then the receipt minigame), the reed village's bucket to the silted sluices (`line_b.water`), embers from the generated brazier **outside** the Eanna gate, at (2, 101) beside the Guarda do Eanna, to the Anu altar (`line_c.lit`). The old wiring already used that brazier; only text and docs called it a courtyard brazier. No tool is given on contact. Decisions show only after the route node, each node keeps one unconditional exit.
+- **Gate and access quest.** The Gate Guard asks about the wall (right: sun-dried mud brick, Gilgamesh by tradition); wrong or "Não sei" sends you to the Boatman, who needs the bitumen pot from the east pier and tells the answer (Urshanabi echo, no name).
+- **Items.** Mission: bitumen, clay, bucket, ember, water jar. Kept: scimitar (back on `line_b.complete`), dates, brick, cylinder seal. Stylus and shaduf bucket retired. Side quests: Apprentice, brick mould, resident with dates, the Merchant's water jar for the Gate Guard (seal). Icons regenerated: `MesopotamiaItemIcons` used `Mathf.SmoothStep` as GLSL smoothstep and drew every icon as a solid square.
+- **Ending** on the ziggurat top beside the portal: Gilgamesh points at the wall and invites the Boatman (our paraphrase); the tablet back in its box; Navin's close.
+- **Facts.** No shaduf, quffa or edubba in any text; proto-cuneiform tablets found in the Eanna; baked-brick casing only for Ur-Nammu's ziggurats; new Olaria POI. Duel question about the shaduf replaced.
+- **Scene.** **Atlas > Mesopotamia > Setup Content In Scene** wires 10 NPCs and 8 route objects (placeholder cubes under `Puzzles (Setup)`, the clay bank and the reed bucket on the nearest free terrain), gives the ember dialogue to the generated brazier by the Eanna gate (and unhooks any other brazier still carrying it), and places `POI - Olaria`. Ran in batch on the real scene; the scene is not committed (spec D4).
+- **Visual check.** `MesopotamiaContentCapture` (batch, GPU, no `-nographics`) runs the setup in memory, renders a close and a wide view of every placed NPC and prop plus `report.txt` (gap to the ground, overlapping colliders), and saves nothing. A review subagent read the images: fixed the bucket on the Mudhif roof, the clay bank on the canal bridge, the brick mould over the drying bricks, a duplicate brazier, and three icons (the bucket body was empty because `Triangle` filled only one winding). Not changed: the generated Aprendiz overlapping the scribe desk and NPC facing (they turn to the player when talked to). NPCs render in T-pose in batch (Animator not ticked), so poses were not judged.
+- EditMode **112/112** in batch on the worktree after every task. PlayMode not run (no runtime code changed here). Nothing seen in the editor.
+
+### 14. Mesopotamia narrative systems (2026-11-23, branch `claude/meso-systems-8f66d9`, reviewed: 80ff479, 9f4cb57, 9f2e2fd, 151868c)
+
+Summary written by the content session from the reviewer's approval; details in that branch's own notes.
+
+- Built: kept items (`KeyItem.keptItem`), `DialogueChoice.requiresFlags` / `requiresNodes`, `QuestGate` (city and Eanna gates), `QuestNodeRelocator` (Sacerdotisa into the courtyard; Gilgamesh and Barqueiro to the ziggurat top), receipt and cone-mosaic minigames with `MinigameStatus`, fragment and carried-item HUDs hidden in battle, `LevelExitPortal` on `ending`, `QuestNodeDefinition.navigatorLine`, and **Atlas > Mesopotamia > Setup Systems** (which also turns off the duel's `ignoreQuestRequirements` / `grantTestRewards`).
+- EditMode **148/148**, PlayMode **31/32** (the failure, `JapanOutfitInJapan`, is unrelated).
+- Not seen in the editor: door and blocker fit, and whether the Eanna courtyard can be entered around its gate; Gilgamesh's static pose and the arena `BossPuppet` still standing after the win; line of sight to the wall from the top terrace; the mosaic station against the Priestess's courtyard spot; minigame layout and sprites.
+
 ## Scene changes
 - `Greece.unity` (2026-11-22): regenerated by **Atlas > Greece > Build Greece Scene** (batch `BuildBatch`); no hand edits.
 - `Japan.unity` (2026-11-22): regenerated by **Atlas > Japan > Build Japan Scene** (batch `BuildBatch`); no hand edits.
@@ -140,12 +165,16 @@ The first line that is not "talk to an NPC, then talk again". The route is the p
 - `Mesopotamia.unity`: one new root object `Level Session` (`LevelSession` + `PauseMenuController`), added with **Atlas > Pause Menu > Add To Current Scene**. Same menu works for other scenes; it assigns the `LevelDefinition` named like the scene.
 
 ## Open items / next
+- [ ] Integration of the narrative branches, in order: 1. merge `claude/meso-content-14f8f5` and `claude/meso-systems-8f66d9` into `feature/mesopotamia_narrative`; 2. assign `keptItem`, `navigatorLine`, `requiresNodes`, `requiresFlags` directly in `MesopotamiaItemSetup` / `MesopotamiaContent` and drop the reflection (until then the committed dialogue assets have no gates and the kept items count as objectives); 3. **Atlas > Mesopotamia > Update All Content**; 4. **Setup Content In Scene**, then **Setup Systems**; 5. then EditMode + PlayMode.
+- [ ] Walk the ember route (brazier outside the Eanna gate at (0, 101) to the Anu altar, about 90 m) against the 75 s burn; check the clay bank and the bitumen pot are reachable on foot (their height comes from the first raycast hit). The Mercador is a copy of a resident; the "Moradora das Tâmaras" is the resident nearest the market.
+- [ ] Check in the editor where the placeholder cubes landed (heights come from a downward raycast) and the `POI - Olaria` box (y assumes ground near 0).
+- [ ] `TODO(facts)`: baked-brick facing on the Uruk city wall (left out); Enkidu's bread and beer used without numbers.
 - [ ] Japan: walk the new layout in play mode (coast and bay barriers, cape road, castle stair, torii path, island zigzag).
 - [ ] Greece: walk the new layout in play mode (Acropolis stair and rim, harbour barriers and piers, Long Walls gate, arena stair, the slopes of the Pnyx and the Spartan acropolis). The very steep mountain faces still show stretched texture streaks (terrain has no triplanar mapping). The artifact and `Docs/img/grecia-*.png` linked from design/GREECE.md show the old layout.
 - [ ] Play the duel in the editor (camera shots, menu position beside the player, timing, balance). With 3 fragments a player who answers half the questions right wins narrowly; all wrong usually loses.
 - [ ] Pause during a fight is blocked (Esc is "back" in the battle menus); add a battle-aware pause if the team wants "Sair do nível" mid-fight.
 - [ ] Turn off `ignoreQuestRequirements` and `grantTestRewards` on `Duelo de Memória` once `final_puzzle`, the fragments, the decision flags and the side-quest items exist.
-- [ ] Ending after the win (`ending` node: the king on the wall, ziggurat portal) is not built; the arena just opens.
+- [x] Ending content written (checkpoint 13): the king and the Boatman on the ziggurat top; the portal and relocators are systems' work.
 - [ ] `feat-quest2` has not been compiled or tested yet: the EditMode run failed before compiling, with `ETIMEDOUT` against `packages.unity.com` while reverting the packages to the `main` versions (the `Library/` in the working copy was built by 6000.6.3f1). Needs network, or delete `Library/` and let 6000.3.2f1 rebuild.
 - [ ] Run the two editor menus listed under "Scene changes" and check the three POI gizmos in the Scene view.
 - [x] `line_*.complete` no longer fires by walking into a POI, nor by saying hello (checkpoint 7). It now comes from the decision in dialogue. The real completion is still handoff section 7 item 4 (`PuzzleBase` with a `Solved` event calling `LevelSession.ReachNode`): the decision is the stand-in until the puzzles exist, and the puzzle will slot in ahead of it.
@@ -153,11 +182,13 @@ The first line that is not "talk to an NPC, then talk again". The route is the p
 - [ ] `Mesopotamia.asset` was rewritten by Unity on first save (quotes dropped, layout canonical), so its diff in `feat-items` is much larger than the item change itself. Review it with whitespace/quote noise in mind, or split the reformat into its own commit.
 - [ ] Check the pause menu in play mode in the editor (camera framing and arm pose were checked only in batch-mode renders).
 - [ ] Ask the team: remove the old `Guide NPC` in the market (overlaps with Navin)?
-- [ ] Checkpoint group 2 (handoff section 7): dialogue flags/events, Gate Guard question, Eanna gate, tracker UI.
-- [ ] `TODO(facts)`: Enkidu bread-and-beer episode and the lapis lazuli tablet in the prologue are not yet confirmed (handoff section 10); left out of the level data.
+- [ ] Checkpoint group 2 (handoff section 7): dialogue flags/events, Eanna gate, tracker UI. The Gate Guard question is written (checkpoint 13).
+- [x] Enkidu's bread and beer and the prologue's lapis lazuli tablet confirmed for use (spec section 5, 2026-11-23); bread and beer without numbers.
 - [ ] Save/load of `QuestState` (state resets when leaving the level).
 
 ## Gotchas found
+- `Mathf.SmoothStep(from, to, t)` interpolates between `from` and `to`; it is not GLSL `smoothstep(edge0, edge1, x)`. Used as an edge mask it returns ~1 everywhere.
+- A worktree with `Library/` copied from another checkout: in `-executeMethod`, `LoadAssetAtPath<LevelDefinition>` is null (stale MonoScript records). One launch that reimports `Assets/_Atlas/Scripts` with `ForceUpdate` fixes it. Run Unity outside the shell sandbox: `packages.unity.com` times out and resolution stalls.
 - Dragging a material onto another one in the Project window turns it into a variant of that material (it inherits the shader). That is how the Japan water ended up with the vegetation shader.
 - Do not disable `PlayerController` to freeze the player: the intro clip's `EndIntro` event turns it back on (and then it calls `Move` on a disabled CharacterController). Use `PlayerController.ScriptedControl`.
 - URP: a disabled camera draws nothing with `Camera.Render()`; enable it for the call. A camera's RenderTexture read later came back empty, so the battle portrait is copied to a Texture2D right after rendering. A character just teleported still has stale skinned bounds and gets culled: wait, or widen `Camera.cullingMatrix`.

@@ -14,17 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Sacerdotisa
   nodes:
-  - text: "Voc\xEA est\xE1 diante do Eanna, a grande casa da deusa Inanna. Fale baixo
-      aqui."
+  - text: "Fale baixo: aqui \xE9 a casa de Inanna."
     choices:
-    - text: "O que \xE9 um zigurate?"
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
       nextNode: 1
-      setsFlags: []
+      setsFlags:
+      - ouviu_sacerdotisa
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: "Como ele foi constru\xEDdo?"
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes:
+      - courtyard
+    - text: "O que \xE9 um zigurate?"
       nextNode: 2
       setsFlags: []
       grantsItems: []
@@ -32,6 +40,18 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
     - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Ele contou do Touro do C\xE9u? Ent\xE3o contou certo: Inanna pediu, e
+      Anu deu o Touro. Mas repare: quem tinha o Touro para dar era Anu. L\xE1 em
+      cima, dizem que a culpa \xE9 da deusa; aqui embaixo, que o c\xE9u soltou o
+      que quis. A hist\xF3ria \xE9 a mesma, s\xF3 muda o lado de quem conta."
+    choices:
+    - text: Vou contar isso ao Sacerdote.
       nextNode: -1
       setsFlags: []
       grantsItems: []
@@ -41,20 +61,6 @@ MonoBehaviour:
   - text: "Uma grande torre em degraus, com um templo no topo. N\xE3o \xE9 uma tumba:
       faz parte do templo, erguido bem acima da cidade."
     choices:
-    - text: "Como ele foi constru\xEDdo?"
-      nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Qualquer um pode subir?
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -62,42 +68,22 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Com incont\xE1veis tijolos. O n\xFAcleo \xE9 de tijolo de barro seco ao
-      sol. Por fora, tijolo cozido assentado com betume, que resiste muito melhor
-      \xE0 chuva."
+  - text: "Depois que Enkidu morreu, o rei passou a ter medo da morte. Foi procurar
+      Utnapishtim, o homem que sobreviveu ao dil\xFAvio, para aprender a n\xE3o morrer.
+      Foi at\xE9 o fim do mundo, e voltou sem o que foi buscar."
     choices:
-    - text: Qualquer um pode subir?
-      nextNode: 3
+    - text: Por isso ele congelou a cidade?
+      nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: "At\xE9 logo."
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-  - text: "O santu\xE1rio l\xE1 no alto pertence \xE0 deusa e aos sacerdotes que
-      a servem. O povo se re\xFAne nos p\xE1tios l\xE1 embaixo para oferendas e festas."
+  - text: "O que n\xE3o muda n\xE3o morre, ele pensa. Olhe o mosaico do p\xE1tio:
+      faltam cones. Complete o desenho, e a t\xE1bua inteira vai poder falar com
+      ele."
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Obrigado, sacerdotisa.
+    - text: Vou completar o mosaico.
       nextNode: -1
       setsFlags: []
       grantsItems: []
