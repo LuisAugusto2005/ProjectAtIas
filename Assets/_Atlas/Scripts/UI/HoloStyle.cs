@@ -76,6 +76,27 @@ namespace Atlas.UI
             return label;
         }
 
+        /// <summary>Botão do holograma: vidro tingido, borda, rótulo; acende ao ser selecionado (teclado / gamepad).</summary>
+        public static UnityEngine.UI.Button Button(Transform parent, string text, float size, Vector2 anchorMin, Vector2 anchorMax,
+            Vector2 offsetMin, Vector2 offsetMax, Color accent, UnityEngine.Events.UnityAction onClick)
+        {
+            var rt = Box(parent, "Button", anchorMin, anchorMax, offsetMin, offsetMax, Color.white);
+            rt.GetComponent<Image>().raycastTarget = true;
+            Border(rt, 1f, Tint(accent, 0.6f));
+            var button = rt.gameObject.AddComponent<UnityEngine.UI.Button>();
+            var colors = button.colors;
+            colors.normalColor = Tint(accent, 0.12f);
+            colors.highlightedColor = Tint(accent, 0.4f);
+            colors.selectedColor = Tint(accent, 0.4f);
+            colors.pressedColor = Tint(accent, 0.7f);
+            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.1f);
+            colors.fadeDuration = 0.08f;
+            button.colors = colors;
+            if (onClick != null) button.onClick.AddListener(onClick);
+            Label(rt, text, size, TextAlignmentOptions.Center, new Vector2(6f, 2f), new Vector2(-6f, -2f));
+            return button;
+        }
+
         /// <summary>
         /// Moldura de vidro + borda + scanlines, que é o que faz uma superfície "ser" o holograma.
         /// Devolve a moldura, onde o conteúdo entra. O <paramref name="scanlines"/> sai para quem
@@ -92,6 +113,32 @@ namespace Atlas.UI
             scanlines.raycastTarget = false;
             Border(frame, borderThickness, Tint(accent, 0.9f));
             return frame;
+        }
+
+        private static Sprite disc, ring;
+
+        /// <summary>Filled circle, white: a stylus notch, a cone's end. Tint it with Image.color.</summary>
+        public static Sprite Disc() => disc != null ? disc : disc = CircleSprite(0f);
+
+        /// <summary>Circle outline, white: the round stylus pressed at an angle, an empty slot.</summary>
+        public static Sprite Ring() => ring != null ? ring : ring = CircleSprite(0.62f);
+
+        private static Sprite CircleSprite(float hole)
+        {
+            const int size = 64;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var pixels = new Color[size * size];
+            float r = size * 0.5f;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float d = new Vector2(x + 0.5f - r, y + 0.5f - r).magnitude / r; // 0 centre, 1 edge
+                    float a = Mathf.Clamp01((1f - d) * r) * (hole > 0f ? Mathf.Clamp01((d - hole) * r) : 1f);
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, a);
+                }
+            tex.SetPixels(pixels);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 100f);
         }
 
         private static Texture2D scanlineTexture;

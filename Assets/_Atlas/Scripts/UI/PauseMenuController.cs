@@ -96,7 +96,7 @@ namespace Atlas.UI
             }
             // An open NPC dialogue owns Esc: PlayerDialogueInteractor closes it this frame.
             // shortcut: the boss fight owns Esc too (it means "back" in its menus); no pause during a fight yet.
-            if ((esc || start) && !BattleStatus.InBattle && (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
+            if ((esc || start) && !BattleStatus.InBattle && !MinigameStatus.OwnsInput && (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
         }
 
         public void Open()
@@ -341,7 +341,9 @@ namespace Atlas.UI
             var state = Session.State;
             var objective = ProgressSummary.ObjectiveItems(level);
             var carried = ProgressSummary.CarriedItem(level, state);
+            // One row for everything on the player: the hand first, then the kept extras (weapon, battle items).
             var owned = carried != null ? new List<KeyItem> { carried } : new List<KeyItem>();
+            owned.AddRange(ProgressSummary.KeptItems(level, state));
 
             itemDetail = Label(itemsPage.transform,
                 "<color=#9FB8C0>Escolha um item para ler sobre ele.</color>",
@@ -349,7 +351,7 @@ namespace Atlas.UI
 
             float y = 0f;
             if (objective.Count > 0) y = ItemSection("Fragmentos da tábua", objective, state, true, y);
-            if (owned.Count > 0) ItemSection("Na mão", owned, state, false, y);
+            if (owned.Count > 0) ItemSection("Com você", owned, state, false, y);
 
             Select(continueButton);
         }
@@ -624,22 +626,7 @@ namespace Atlas.UI
         private Button ButtonAt(Transform parent, string text, float size, Vector2 anchorMin, Vector2 anchorMax,
             Vector2 offsetMin, Vector2 offsetMax, UnityEngine.Events.UnityAction onClick)
         {
-            var rt = Box(parent, "Button", anchorMin, anchorMax, offsetMin, offsetMax, Color.white);
-            var image = rt.GetComponent<Image>();
-            image.raycastTarget = true;
-            Border(rt, 1f, Tint(0.6f));
-            var button = rt.gameObject.AddComponent<Button>();
-            var colors = button.colors;
-            colors.normalColor = Tint(0.12f);
-            colors.highlightedColor = Tint(0.4f);
-            colors.selectedColor = Tint(0.4f);
-            colors.pressedColor = Tint(0.7f);
-            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.1f);
-            colors.fadeDuration = 0.08f;
-            button.colors = colors;
-            button.onClick.AddListener(onClick);
-            Label(rt, text, size, TextAlignmentOptions.Center, new Vector2(6f, 2f), new Vector2(-6f, -2f));
-            return button;
+            return HoloStyle.Button(parent, text, size, anchorMin, anchorMax, offsetMin, offsetMax, holoColor, onClick);
         }
 
         private TMP_InputField InputField(Transform parent)

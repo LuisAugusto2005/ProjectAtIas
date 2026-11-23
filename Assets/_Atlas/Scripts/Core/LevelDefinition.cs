@@ -25,16 +25,28 @@ namespace Atlas.Core
         [TextArea(1, 4)] public string hintDirect;
         [Tooltip("PT-BR sentence telling the player how to reach this node.")]
         [TextArea(1, 4)] public string objectiveText;
+        [Tooltip("Fala fixa (PT-BR) que o Navin diz no balão ao alcançar este nó, sem Gemini. " +
+                 "Uma linha em branco separa balões; até ~200 caracteres cada.")]
+        [TextArea(2, 8)] public string navigatorLine;
+
+        /// <summary>The bubbles of <see cref="navigatorLine"/>, split on blank lines, trimmed, empty ones dropped.</summary>
+        public string[] NavigatorBubbles()
+        {
+            if (string.IsNullOrWhiteSpace(navigatorLine)) return Array.Empty<string>();
+            var parts = System.Text.RegularExpressions.Regex.Split(navigatorLine.Trim(), @"\r?\n[ \t]*\r?\n");
+            return Array.FindAll(Array.ConvertAll(parts, p => p.Trim()), p => p.Length > 0);
+        }
     }
 
     /// <summary>
     /// One item the player can own. Items are visual only: the icon is the whole representation.
     /// <para>
-    /// Two kinds live in the same array, told apart by <see cref="missionItem"/>:
-    /// an OBJECTIVE item (the tablet fragments) is kept for good in <see cref="QuestState.items"/>;
-    /// a MISSION item is held one at a time in <see cref="QuestState.CarriedItem"/> and is taken
-    /// away when its mission ends. The field is still called <c>keyItems</c> because renaming it
-    /// would drop the fragments already serialized in the level assets.
+    /// Three kinds live in the same array, told apart by <see cref="missionItem"/> and <see cref="keptItem"/>:
+    /// an OBJECTIVE item (the tablet fragments) is kept for good in <see cref="QuestState.items"/> and is what
+    /// the level asks for; a MISSION item is held one at a time in <see cref="QuestState.CarriedItem"/> and is
+    /// taken away when its mission ends; a KEPT item (the weapon, battle consumables) is also kept for good in
+    /// <see cref="QuestState.items"/>, but is never an objective. The field is still called <c>keyItems</c>
+    /// because renaming it would drop the fragments already serialized in the level assets.
     /// </para>
     /// </summary>
     [Serializable]
@@ -52,6 +64,13 @@ namespace Atlas.Core
         [Tooltip("Material de missão: carregado um por vez e devolvido quando a missão acaba. " +
                  "Não conta como objetivo nem entra em \"o que está faltando?\".")]
         public bool missionItem;
+        // Same trap as missionItem: false is what the entries saved before this field must mean (objective).
+        [Tooltip("Item guardado: fica com o jogador para sempre (arma, itens da batalha), mas não é objetivo, " +
+                 "não aparece nos fragmentos nem em \"o que está faltando?\". Ignorado se missionItem estiver marcado.")]
+        public bool keptItem;
+
+        /// <summary>What the level asks for: neither carried mission material nor a kept extra.</summary>
+        public bool IsObjective => !missionItem && !keptItem;
     }
 
     [CreateAssetMenu(menuName = "Atlas/Level Definition", fileName = "LevelDefinition")]
@@ -63,8 +82,8 @@ namespace Atlas.Core
         [TextArea(4, 16)] public string baseContext;
         [Tooltip("Reached when the level starts. Nodes are listed in tree order.")]
         public QuestNodeDefinition[] nodes = Array.Empty<QuestNodeDefinition>();
-        [Tooltip("Every item of this level. Objective items (the tablet fragments) plus narrative " +
-                 "items, which are marked narrativeOnly.")]
+        [Tooltip("Every item of this level: objective items (the tablet fragments), mission items " +
+                 "(missionItem) and kept items (keptItem).")]
         public KeyItem[] keyItems = Array.Empty<KeyItem>();
         [Tooltip("Quests agrupam nós em subquests para o tracker; o status é sempre calculado a partir do QuestState, nunca guardado.")]
         public QuestDefinition[] quests = Array.Empty<QuestDefinition>();

@@ -24,6 +24,7 @@ namespace Atlas.UI
         [Min(0f)] public float refusalSeconds = 2.5f;
 
         private LevelSession session;
+        private Canvas canvas;
         private RectTransform panel;
         private Image icon;
         private TextMeshProUGUI nameLabel;
@@ -42,15 +43,34 @@ namespace Atlas.UI
             session.State.ItemCarried += OnCarried;
             session.State.ItemDropped += OnDropped;
             session.State.CarryRefused += OnRefused;
+            session.State.ItemAdded += OnAdded;
+            BattleStatus.Changed += OnBattleChanged;
+            OnBattleChanged(BattleStatus.InBattle);
             Refresh();
         }
 
         private void OnDestroy()
         {
+            BattleStatus.Changed -= OnBattleChanged;
             if (session?.State == null) return;
             session.State.ItemCarried -= OnCarried;
             session.State.ItemDropped -= OnDropped;
             session.State.CarryRefused -= OnRefused;
+            session.State.ItemAdded -= OnAdded;
+        }
+
+        // The boss fight has its own HUD; the hand steps aside meanwhile, like the quest tracker.
+        private void OnBattleChanged(bool inBattle)
+        {
+            if (canvas != null) canvas.enabled = !inBattle;
+        }
+
+        /// <summary>A kept item has no slot of its own: a short notice in this corner is its whole HUD.</summary>
+        private void OnAdded(string id)
+        {
+            var item = session.Definition.FindItem(id);
+            if (item == null || item.missionItem || !item.keptItem) return;
+            ShowNotice($"<color={HoloStyle.AccentHex}>Guardado:</color> {item.displayName}");
         }
 
         private void OnCarried(string _) { flashUntil = Time.unscaledTime + flashSeconds; Refresh(); }
@@ -60,8 +80,13 @@ namespace Atlas.UI
         {
             var item = session.Definition.FindItem(id);
             string what = item != null ? item.displayName : "isso";
-            refusalLabel.text = $"<color={HoloStyle.DimHex}>Suas mãos estão ocupadas. " +
-                                $"Termine o que começou antes de pegar {what.ToLowerInvariant()}.</color>";
+            ShowNotice($"<color={HoloStyle.DimHex}>Suas mãos estão ocupadas. " +
+                       $"Termine o que começou antes de pegar {what.ToLowerInvariant()}.</color>");
+        }
+
+        private void ShowNotice(string text)
+        {
+            refusalLabel.text = text;
             refusalUntil = Time.unscaledTime + refusalSeconds;
             refusalLabel.gameObject.SetActive(true);
         }
@@ -108,7 +133,7 @@ namespace Atlas.UI
         {
             var go = new GameObject("Carried Item HUD", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
             go.transform.SetParent(transform, false);
-            var canvas = go.GetComponent<Canvas>();
+            canvas = go.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 20;
             var scaler = go.GetComponent<CanvasScaler>();

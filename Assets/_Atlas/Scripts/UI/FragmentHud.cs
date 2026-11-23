@@ -38,17 +38,26 @@ namespace Atlas.UI
             }
             BuildUi();
             session.State.ItemAdded += OnItemAdded;
+            BattleStatus.Changed += OnBattleChanged;
+            OnBattleChanged(BattleStatus.InBattle);
             Refresh();
         }
 
         private void OnDestroy()
         {
+            BattleStatus.Changed -= OnBattleChanged;
             if (session?.State != null) session.State.ItemAdded -= OnItemAdded;
+        }
+
+        // The boss fight has its own HUD; the fragments step aside meanwhile, like the quest tracker.
+        private void OnBattleChanged(bool inBattle)
+        {
+            if (canvas != null) canvas.enabled = !inBattle;
         }
 
         private void OnItemAdded(string id)
         {
-            if (session.Definition.FindItem(id) is { missionItem: false })
+            if (session.Definition.FindItem(id) is { IsObjective: true })
             {
                 justGained = id;
                 flashUntil = Time.unscaledTime + flashSeconds;

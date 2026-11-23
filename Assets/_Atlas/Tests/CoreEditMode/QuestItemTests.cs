@@ -35,6 +35,7 @@ public class QuestItemTests
             new KeyItem { id = "fragment_b", displayName = "Fragmento da Cevada" },
             new KeyItem { id = "item.stylus", displayName = "Estilete de junco", missionItem = true },
             new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", missionItem = true },
+            new KeyItem { id = "item.dates", displayName = "Tâmaras", keptItem = true },
         };
         state = new QuestState { Level = level };
         state.Reach(level.nodes[0]);
@@ -221,6 +222,71 @@ public class QuestItemTests
         state.AddItem("item.nao_registrado");
 
         StringAssert.DoesNotContain("item.nao_registrado", ProgressSummary.Block(level, state));
+    }
+
+    // ---- kept items (weapon, battle consumables) ---------------------------
+
+    [Test]
+    public void AnEntrySavedBeforeTheKindsExisted_IsStillAnObjective()
+    {
+        Assert.IsTrue(new KeyItem { id = "fragment_c" }.IsObjective);
+    }
+
+    [Test]
+    public void KeptItem_IsKeptForGood_WhereTheBattleReadsIt()
+    {
+        Assert.IsTrue(state.GrantItem("item.dates"));
+
+        CollectionAssert.Contains(state.items, "item.dates");
+        Assert.IsNull(state.CarriedItem);
+    }
+
+    [Test]
+    public void KeptItem_IsNeverAnObjective()
+    {
+        state.GrantItem("item.dates");
+
+        CollectionAssert.DoesNotContain(ProgressSummary.ObjectiveItems(level).ConvertAll(i => i.id), "item.dates");
+        CollectionAssert.DoesNotContain(ProgressSummary.MissingItems(level, state).ConvertAll(i => i.id), "item.dates");
+        CollectionAssert.DoesNotContain(ProgressSummary.OwnedItems(level, state).ConvertAll(i => i.id), "item.dates");
+        StringAssert.Contains("2 de 2", ProgressSummary.WhatsMissing(level, state));
+    }
+
+    [Test]
+    public void KeptItem_GrantedWithFullHands_IsNotRefused()
+    {
+        state.Reach(Node("line_a.contact"));
+        string refused = null;
+        state.CarryRefused += id => refused = id;
+
+        Assert.IsTrue(state.GrantItem("item.dates"));
+
+        Assert.IsNull(refused);
+        Assert.AreEqual("item.stylus", state.CarriedItem);
+    }
+
+    [Test]
+    public void MissionWinsWhenBothKindsAreMarked()
+    {
+        var both = new KeyItem { id = "item.both", missionItem = true, keptItem = true };
+        level.keyItems = new[] { both };
+
+        Assert.IsFalse(both.IsObjective);
+        Assert.IsTrue(state.GrantItem("item.both"));
+        Assert.AreEqual("item.both", state.CarriedItem);
+        CollectionAssert.IsEmpty(ProgressSummary.KeptItems(level, state));
+    }
+
+    [Test]
+    public void Block_NamesKeptItemsByDisplayName()
+    {
+        StringAssert.Contains("Guardados: nenhum", ProgressSummary.Block(level, state));
+
+        state.GrantItem("item.dates");
+        string block = ProgressSummary.Block(level, state);
+
+        StringAssert.Contains("Guardados: Tâmaras", block);
+        StringAssert.DoesNotContain("item.dates", block);
     }
 
     // ---- Apply -------------------------------------------------------------

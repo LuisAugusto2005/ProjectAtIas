@@ -1,0 +1,231 @@
+using System.Collections;
+using Atlas.Core;
+using Atlas.Dialogue;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+namespace Atlas.UI
+{
+    public enum MinigameKind
+    {
+        Receipt,
+        Mosaic
+    }
+
+    /// <summary>
+    /// A place in the world where a minigame happens: the receipt beside the scribe's desk (line A), the cone
+    /// wall in the Eanna courtyard (final puzzle).
+    /// <para>
+    /// It sits on an object with an <see cref="InteractableTarget"/> (a <c>PropInteractable</c> with a one-node
+    /// dialogue) and keeps that target switched off until <see cref="solvesNode"/> can be reached, so the player
+    /// can neither see a prompt nor solve a puzzle whose result would be dropped. When the conversation ends, the
+    /// minigame opens; solving it reaches the node through <see cref="LevelSession"/>. Esc / B closes it at any
+    /// time, and talking again reopens it on a fresh board.
+    /// </para>
+    /// </summary>
+    [RequireComponent(typeof(InteractableTarget))]
+    public sealed class MinigameStation : MonoBehaviour
+    {
+        public MinigameKind kind;
+        [Tooltip("Id do QuestNodeDefinition alcançado ao resolver: line_a.puzzle ou final_puzzle.")]
+        public string solvesNode = "";
+        [Tooltip("Recibo: o que cada linha conta, em PT-BR (rações, trabalhadores, jarros; nunca volume de cevada).")]
+        public string[] lineLabels = new string[0];
+        [Tooltip("Recibo: quantas, na mesma ordem de lineLabels.")]
+        public int[] lineCounts = new int[0];
+        [Tooltip("Mosaico: cones por linha e número de linhas.")]
+        public Vector2Int mosaicSize = new Vector2Int(12, 6);
+        public Color holoColor = HoloStyle.Accent;
+        [Tooltip("Quanto tempo o painel mostra o resultado antes de fechar.")]
+        [Min(0f)] public float solvedHoldSeconds = 1.4f;
+
+        public bool IsOpen { get; private set; }
+        /// <summary>The live puzzle while open (one of the two is set), for the boards and for tests.</summary>
+        public ReceiptPuzzle Receipt { get; private set; }
+        public ConeMosaicPuzzle Mosaic { get; private set; }
+
+        private InteractableTarget target;
+        private LevelSession session;
+        private PlayerController player;
+        private ThirdPersonCameraController cameraController;
+        private GameObject canvasRoot;
+        private IMinigameBoard board;
+        private float solvedAt = -1f;
+        private int openedFrame;
+
+        /// <summary>True when solving now would reach the node: its requirements are met and it is not reached yet.</summary>
+        public bool Available
+        {
+            get
+            {
+                var node = session?.Definition != null ? session.Definition.FindNode(solvesNode) : null;
+                return node != null && session.State.CanReach(node);
+            }
+        }
+
+        private void Awake() => TryGetComponent(out target);
+
+        private void OnEnable()
+        {
+            if (target != null) target.ConversationEnded += OnConversationEnded;
+        }
+
+        private void OnDisable()
+        {
+            if (target != null) target.ConversationEnded -= OnConversationEnded;
+            Close();
+        }
+
+        private void Start()
+        {
+            session = LevelSession.Current;
+            if (session == null) return;
+            session.State.NodeReached += OnNodeReached;
+            RefreshTarget();
+        }
+
+        private void OnDestroy()
+        {
+            if (session?.State != null) session.State.NodeReached -= OnNodeReached;
+        }
+
+        private void OnNodeReached(string _) => RefreshTarget();
+
+        private void RefreshTarget()
+        {
+            if (target != null) target.enabled = Available;
+        }
+
+        private void OnConversationEnded()
+        {
+            if (Available && isActiveAndEnabled) StartCoroutine(OpenNextFrame());
+        }
+
+        // The interactor finishes closing the dialogue (player, camera) after ConversationEnded; open after it.
+        private IEnumerator OpenNextFrame()
+        {
+            yield return null;
+            Open();
+        }
+
+        public void Open()
+        {
+            if (IsOpen || !Available) return;
+            if (kind == MinigameKind.Receipt)
+            {
+                if (lineCounts == null || lineCounts.Length == 0)
+                {
+                    Debug.LogWarning($"[Minigame] '{name}' has no receipt lines.", this);
+                    return;
+                }
+                Receipt = new ReceiptPuzzle(lineCounts);
+                board = new ReceiptBoard(Receipt, lineLabels, holoColor);
+            }
+            else
+            {
+                Mosaic = new ConeMosaicPuzzle(mosaicSize.x, mosaicSize.y,
+                    ConeMosaicPuzzle.DefaultGaps(mosaicSize.x, mosaicSize.y));
+                board = new MosaicBoard(Mosaic, holoColor);
+            }
+
+            IsOpen = true;
+            solvedAt = -1f;
+            openedFrame = Time.frameCount;
+            MinigameStatus.Set(true);
+            Freeze(true);
+            BuildCanvas();
+        }
+
+        public void Close()
+        {
+            if (!IsOpen) return;
+            IsOpen = false;
+            if (canvasRoot != null) Destroy(canvasRoot);
+            canvasRoot = null;
+            board = null;
+            Receipt = null;
+            Mosaic = null;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            Freeze(false);
+            MinigameStatus.Set(false);
+        }
+
+        private void Update()
+        {
+            if (!IsOpen) return;
+
+            if (solvedAt >= 0f)
+            {
+                if (Time.unscaledTime - solvedAt < solvedHoldSeconds) return;
+                Close();
+                session?.ReachNode(solvesNode);
+                return;
+            }
+
+            bool back = Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
+                        Gamepad.current?.buttonEast.wasPressedThisFrame == true;
+            if (back && Time.frameCount != openedFrame)
+            {
+                Close();
+                return;
+            }
+
+            board.Tick();
+            if (board.IsSolved) solvedAt = Time.unscaledTime;
+        }
+
+        // ScriptedControl stops the player and also keeps the dialogue interactor from starting a talk;
+        // the camera's dialogue mode holds the shot and frees the cursor for the mouse.
+        private void Freeze(bool on)
+        {
+            if (player == null) player = FindFirstObjectByType<PlayerController>();
+            if (cameraController == null) cameraController = FindFirstObjectByType<ThirdPersonCameraController>();
+            if (player != null)
+            {
+                player.SetDialogueActive(on);
+                player.ScriptedControl = on;
+            }
+            if (cameraController != null) cameraController.SetDialogueActive(on);
+        }
+
+        private void BuildCanvas()
+        {
+            if (EventSystem.current == null && FindFirstObjectByType<EventSystem>() == null)
+                new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+
+            canvasRoot = new GameObject("Minigame", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler),
+                typeof(GraphicRaycaster));
+            canvasRoot.transform.SetParent(transform, false);
+            var canvas = canvasRoot.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 60; // above dialogue (50), below pause (100)
+            var scaler = canvasRoot.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280f, 720f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+
+            var holder = new GameObject("Panel", typeof(RectTransform)).GetComponent<RectTransform>();
+            holder.SetParent(canvasRoot.transform, false);
+            holder.anchorMin = holder.anchorMax = holder.pivot = new Vector2(0.5f, 0.5f);
+            holder.sizeDelta = new Vector2(820f, 470f);
+            var frame = HoloStyle.Panel(holder, holoColor, 1.5f, out _);
+
+            HoloStyle.Label(frame, $"<color={HoloStyle.DimHex}>Esc / B: sair</color>", 13f,
+                TMPro.TextAlignmentOptions.BottomRight, new Vector2(16f, 10f), new Vector2(-16f, -10f));
+            var first = board.Build(frame);
+            if (first != null && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(first.gameObject);
+        }
+    }
+
+    /// <summary>The inside of a minigame panel: draws itself into the frame and reads its own shortcuts.</summary>
+    internal interface IMinigameBoard
+    {
+        /// <summary>Builds the board; returns what the keyboard / gamepad selects first.</summary>
+        Selectable Build(RectTransform frame);
+        void Tick();
+        bool IsSolved { get; }
+    }
+}
