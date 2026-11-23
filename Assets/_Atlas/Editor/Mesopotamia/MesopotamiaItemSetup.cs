@@ -20,20 +20,76 @@ namespace Atlas.EditorTools.Mesopotamia
     {
         private const string LevelPath = "Assets/_Atlas/Levels/Mesopotamia.asset";
 
-        /// <summary>Um item por missão. Texto do jogador em pt-BR.</summary>
+        /// <summary>
+        /// Tudo que o nível declara, na ordem em que a aba Itens mostra: as três memórias, o
+        /// material de missão e o que fica guardado para o duelo. Texto do jogador em pt-BR.
+        /// </summary>
         private static readonly KeyItem[] Items =
         {
-            new KeyItem { id = "item.water_jar", displayName = "Jarro d'água", missionItem = true,
+            // --- Memórias: o que cada linha deixa, e o que o duelo gasta como "Lembrar".
+            // Os ids continuam fragment_*: o MesopotamiaBattle.asset aponta para eles.
+            new KeyItem { id = "fragment_a", displayName = "Memória da escrita", kind = ItemKind.Objective,
+                description = "O que o Escriba te mostrou sobre a argila, os números e para que " +
+                              "serviu escrever antes de servir para qualquer outra coisa." },
+            new KeyItem { id = "fragment_b", displayName = "Memória da cevada", kind = ItemKind.Objective,
+                description = "A água correndo nos canais, e a cevada que vira pão e cerveja " +
+                              "para a cidade inteira." },
+            new KeyItem { id = "fragment_c", displayName = "Memória do céu", kind = ItemKind.Objective,
+                description = "O fogo reaceso no alto do Templo Branco, e o que se conta sobre " +
+                              "os deuses que a cidade olha de baixo." },
+
+            new KeyItem { id = "item.water_jar", displayName = "Jarro d'água", kind = ItemKind.Mission,
                 description = "Um jarro de barro cheio até a boca. Pesado, e a água balança a cada passo." },
-            new KeyItem { id = "item.stylus", displayName = "Estilete de junco", missionItem = true,
+            new KeyItem { id = "item.stylus", displayName = "Estilete de junco", kind = ItemKind.Mission,
                 description = "Uma vara de junco cortada em bico triangular. Pressionada na argila mole, " +
                               "deixa marcas em forma de cunha." },
-            new KeyItem { id = "item.shaduf_bucket", displayName = "Balde do shaduf", missionItem = true,
+            new KeyItem { id = "item.shaduf_bucket", displayName = "Balde do shaduf", kind = ItemKind.Mission,
                 description = "Cesto fundo de junco trançado, vedado por dentro com betume. Pendurado " +
                               "na ponta do braço do shaduf, tira água do canal." },
-            new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", missionItem = true,
+            new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", kind = ItemKind.Mission,
                 description = "Pote de boca larga com brasas acesas. O carvão vive enquanto o ar não " +
-                              "o apaga: corra, e ele morre antes de você chegar." }
+                              "o apaga: corra, e ele morre antes de você chegar." },
+
+            // --- Consumíveis: ficam guardados e são gastos no duelo. Os ids são os que o
+            // MesopotamiaBattle.asset já espera em items[] — cura, escudo e reforço.
+            new KeyItem { id = "item.dates", displayName = "Tâmaras", kind = ItemKind.Consumable,
+                description = "Um punhado de tâmaras secas. Comida de todo dia em Uruk, e o que " +
+                              "se leva no bolso quando o caminho é longo." },
+            new KeyItem { id = "item.brick", displayName = "Tijolo de barro", kind = ItemKind.Consumable,
+                description = "Um tijolo seco ao sol, igual aos milhares que levantaram a muralha. " +
+                              "Pesado, e bom de ter entre você e um golpe." },
+            new KeyItem { id = "item.cylinder_seal", displayName = "Selo cilíndrico", kind = ItemKind.Consumable,
+                description = "Um cilindro de pedra gravado. Rolado na argila mole, deixa a marca " +
+                              "de quem assinou." }
+        };
+
+        /// <summary>
+        /// O que cada linha deixa guardado para o duelo, além da memória. A escolha é temática:
+        /// o selo é escrita, as tâmaras são lavoura, o tijolo é a muralha que o templo olha.
+        /// </summary>
+        private static readonly (string node, string item)[] Spoils =
+        {
+            ("line_a.complete", "item.cylinder_seal"),
+            ("line_b.complete", "item.dates"),
+            ("line_c.complete", "item.brick")
+        };
+
+        /// <summary>
+        /// O nível falava em "fragmentos" de uma tábua a montar. O que o duelo gasta são memórias,
+        /// então o texto que o jogador e o Navin leem passa a dizer isso.
+        /// </summary>
+        private static readonly (string node, string title, string context)[] Retitled =
+        {
+            ("line_a.complete", "Memória da escrita",
+                "O jogador guardou a memória da escrita. Aprendeu que escrever começou para " +
+                "registrar contas, e que os números antigos usavam base 60, que ainda aparece " +
+                "nos 60 minutos de uma hora."),
+            ("line_b.complete", "Memória da cevada",
+                "O jogador guardou a memória da cevada. Aprendeu como os canais levam a água do " +
+                "rio aos campos, e que a cevada vira pão e cerveja."),
+            ("line_c.complete", "Memória do céu",
+                "O jogador guardou a memória do céu. Reacendeu o fogo do Templo Branco e aprendeu " +
+                "que os mitos podem ter mais de uma versão.")
         };
 
         /// <summary>
@@ -101,7 +157,8 @@ namespace Atlas.EditorTools.Mesopotamia
 
             MesopotamiaItemIcons.GenerateAll(out var sprites);
 
-            // 1. Itens: fragmentos primeiro, depois os de missão. Os aposentados saem.
+            // 1. Itens, na ordem declarada: memórias, material de missão, consumíveis.
+            //    Preserva os objetos existentes para não quebrar referências; os aposentados saem.
             var byId = level.keyItems.ToDictionary(i => i.id, i => i);
             foreach (var item in Items)
             {
@@ -112,12 +169,11 @@ namespace Atlas.EditorTools.Mesopotamia
                 }
                 existing.displayName = item.displayName;
                 existing.description = item.description;
-                existing.missionItem = item.missionItem;
+                existing.kind = item.kind;
                 if (sprites.TryGetValue(item.id, out var sprite)) existing.icon = sprite;
             }
-            var ordered = level.keyItems.Where(i => !i.missionItem).ToList();
-            ordered.AddRange(Items.Select(i => byId[i.id]));
-            level.keyItems = ordered.ToArray();
+            // Items declara os dez; qualquer outro que ainda exista no asset é aposentado.
+            level.keyItems = Items.Select(i => byId[i.id]).ToArray();
 
             // 2. Nós novos, antes de ligar qualquer coisa neles.
             int added = 0;
@@ -140,6 +196,34 @@ namespace Atlas.EditorTools.Mesopotamia
             foreach (var (node, item) in Revokes) if (Revoke(level, node, item)) wired++;
             // A brasa não vem mais do contato: ela é tirada do braseiro do Eanna.
             if (Ungrant(level, "line_c.contact", "item.eanna_ember")) wired++;
+            // Fechar uma linha deixa também o que se gasta no duelo.
+            foreach (var (node, item) in Spoils) if (Grant(level, node, item)) wired++;
+
+            // "Fragmento" era a tábua a montar; o que o duelo gasta é memória.
+            int retitled = 0;
+            foreach (var (id, title, context) in Retitled)
+            {
+                var node = level.FindNode(id);
+                if (node == null || node.title == title) continue;
+                node.title = title;
+                node.unlockedContext = context;
+                retitled++;
+            }
+
+            // O duelo deixa de ter porta: entrar cedo é permitido, e difícil.
+            var battle = level.FindNode("battle");
+            if (battle != null && battle.requiredNodes.Length > 0)
+            {
+                battle.requiredNodes = Array.Empty<string>();
+                wired++;
+            }
+            // O portão do Eanna exigia os três fragmentos; com a arena aberta, não trava mais nada.
+            var eanna = level.FindNode("eanna_gate");
+            if (eanna != null && eanna.requiredNodes.Length > 1)
+            {
+                eanna.requiredNodes = new[] { "hub" };
+                wired++;
+            }
 
             // 4. Limpa dos nós qualquer concessão de item aposentado.
             int purged = level.nodes.Sum(n => Purge(n));
@@ -156,9 +240,12 @@ namespace Atlas.EditorTools.Mesopotamia
 
             EditorUtility.SetDirty(level);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Itens] {level.keyItems.Length} itens ({Items.Length} de missão), " +
-                      $"{added} nós novos, {wired} ligações, {purged} concessões aposentadas removidas, " +
-                      $"{unhooked} POIs de conclusão desligados.");
+            Debug.Log($"[Itens] {level.keyItems.Length} itens — " +
+                      $"{Items.Count(i => i.kind == ItemKind.Objective)} memórias, " +
+                      $"{Items.Count(i => i.kind == ItemKind.Mission)} de missão, " +
+                      $"{Items.Count(i => i.kind == ItemKind.Consumable)} consumíveis. " +
+                      $"{added} nós novos, {retitled} renomeados, {wired} ligações, " +
+                      $"{purged} concessões aposentadas removidas, {unhooked} POIs desligados.");
         }
 
         private static bool Grant(LevelDefinition level, string nodeId, string itemId)

@@ -342,14 +342,18 @@ namespace Atlas.UI
             var objective = ProgressSummary.ObjectiveItems(level);
             var carried = ProgressSummary.CarriedItem(level, state);
             var owned = carried != null ? new List<KeyItem> { carried } : new List<KeyItem>();
+            var consumables = ProgressSummary.Consumables(level, state);
 
             itemDetail = Label(itemsPage.transform,
                 "<color=#9FB8C0>Escolha um item para ler sobre ele.</color>",
                 15, TextAlignmentOptions.BottomLeft, Vector2.zero, new Vector2(0f, -ItemDetailTop));
 
             float y = 0f;
-            if (objective.Count > 0) y = ItemSection("Fragmentos da tábua", objective, state, true, y);
-            if (owned.Count > 0) ItemSection("Na mão", owned, state, false, y);
+            // As memórias aparecem mesmo faltando: são o objetivo, e Navin já as anuncia. O resto
+            // só aparece depois de conquistado.
+            if (objective.Count > 0) y = ItemSection("Memórias de Uruk", objective, state, true, y);
+            if (owned.Count > 0) y = ItemSection("Na mão", owned, state, false, y);
+            if (consumables.Count > 0) ItemSection("Guardado para o duelo", consumables, state, false, y);
 
             Select(continueButton);
         }

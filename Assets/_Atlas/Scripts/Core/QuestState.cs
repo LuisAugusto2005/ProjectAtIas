@@ -58,7 +58,7 @@ namespace Atlas.Core
         {
             if (Level == null || string.IsNullOrEmpty(id)) return false;
             var item = Level.FindItem(id);
-            return item != null && item.missionItem;
+            return item != null && item.IsMission;
         }
 
         /// <summary>Quest the tracker follows. NPCs, dialogue and the pause menu set it; the HUD only reads it.</summary>

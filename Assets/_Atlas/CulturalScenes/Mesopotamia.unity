@@ -55018,7 +55018,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.UI::Atlas.UI.QuestTrackerUI
   holoColor: {r: 0.35, g: 0.95, b: 1, a: 1}
   width: 320
-  flashSeconds: 0.5
+  flashSeconds: 0.35
+  scanlineSpeed: 0.04
 --- !u!114 &305179870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310673,9 +310674,9 @@ MonoBehaviour:
   titleFont: {fileID: 11400000, guid: 2771527f2ff3ea04bb58aa0ced84c3ac, type: 2}
   bodyFont: {fileID: 11400000, guid: 15716d9113dc47448a1ed8a47ce5ec61, type: 2}
   battleNode: battle
-  ignoreQuestRequirements: 1
+  ignoreQuestRequirements: 0
   startOnPlay: 0
-  grantTestRewards: 1
+  grantTestRewards: 0
   testStartKey: 102
   onUnlocked:
     m_PersistentCalls:
@@ -327133,8 +327134,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.UI::Atlas.UI.CarriedItemHud
   holoColor: {r: 0.35, g: 0.95, b: 1, a: 1}
   tileSize: 84
-  flashSeconds: 1.2
+  enterSeconds: 0.25
+  enterSlide: 8
   refusalSeconds: 2.5
+  scanlineSpeed: 0.04
 --- !u!114 &1881299493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327146,11 +327149,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6599c19417853354cb8e01ef36cf39be, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Atlas.UI::Atlas.UI.FragmentHud
+  m_EditorClassIdentifier: Atlas.UI::Atlas.UI.MemoryToast
   holoColor: {r: 0.35, g: 0.95, b: 1, a: 1}
   tileSize: 56
-  tileGap: 8
-  flashSeconds: 1.2
+  fadeInSeconds: 0.25
+  holdSeconds: 3
+  fadeOutSeconds: 0.6
+  scanlineSpeed: 0.04
 --- !u!114 &1881299494
 MonoBehaviour:
   m_ObjectHideFlags: 0

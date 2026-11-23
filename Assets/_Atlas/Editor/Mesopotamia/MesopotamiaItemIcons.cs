@@ -43,11 +43,81 @@ namespace Atlas.EditorTools.Mesopotamia
         /// </summary>
         public static readonly (string id, Func<Shape> draw)[] Icons =
         {
+            // Memórias: o que cada linha deixa, e o que o duelo gasta.
+            ("fragment_a", MemoryWriting),
+            ("fragment_b", MemoryBarley),
+            ("fragment_c", MemorySky),
+            // Material de missão.
             ("item.water_jar", WaterJar),
             ("item.stylus", Stylus),
             ("item.shaduf_bucket", ShadufBucket),
-            ("item.eanna_ember", EannaEmber)
+            ("item.eanna_ember", EannaEmber),
+            // Guardados para o duelo.
+            ("item.dates", Dates),
+            ("item.brick", MudBrick),
+            ("item.cylinder_seal", CylinderSeal)
         };
+
+        // ------------------------------------------------------------ Memórias
+
+        /// <summary>Memória da escrita: três cunhas na argila, que é o que cuneiforme quer dizer.</summary>
+        private static Shape MemoryWriting() => new Shape()
+            .Add(Box(Vector2.zero, new Vector2(0.62f, 0.62f), 0.14f), PaleClay)
+            .Add(Triangle(new Vector2(-0.34f, 0.30f), new Vector2(-0.34f, 0.04f), new Vector2(0.10f, 0.17f)), Ink, false)
+            .Add(Triangle(new Vector2(-0.34f, -0.10f), new Vector2(-0.34f, -0.36f), new Vector2(0.10f, -0.23f)), Ink, false)
+            .Add(Triangle(new Vector2(0.18f, 0.16f), new Vector2(0.40f, 0.16f), new Vector2(0.29f, -0.24f)), Ink, false);
+
+        /// <summary>Memória da cevada: uma espiga.</summary>
+        private static Shape MemoryBarley()
+        {
+            var shape = new Shape()
+                .Add(Segment(new Vector2(0f, -0.72f), new Vector2(0f, 0.18f), 0.045f), ReedDark);
+            // Grãos em pares, subindo.
+            for (int i = 0; i < 4; i++)
+            {
+                float y = -0.1f + i * 0.21f;
+                float w = 0.26f - i * 0.04f;
+                shape.Add(Disc(new Vector2(-w, y), 0.115f), Reed)
+                     .Add(Disc(new Vector2(w, y), 0.115f), Reed);
+            }
+            return shape.Add(Segment(new Vector2(0f, 0.6f), new Vector2(0f, 0.82f), 0.03f), ReedDark, false);
+        }
+
+        /// <summary>Memória do céu: a estrela de oito pontas, o sinal que marca o nome de um deus.</summary>
+        private static Shape MemorySky()
+        {
+            var star = Union(
+                Box(Vector2.zero, new Vector2(0.52f, 0.085f), 0.03f),
+                Box(Vector2.zero, new Vector2(0.085f, 0.52f), 0.03f),
+                Box(Vector2.zero, new Vector2(0.46f, 0.07f), 0.03f, 45f),
+                Box(Vector2.zero, new Vector2(0.07f, 0.46f), 0.03f, 45f));
+            return new Shape().Add(star, Gypsum);
+        }
+
+        // ------------------------------------------------------------ Guardados para o duelo
+
+        /// <summary>Tâmaras: um punhado delas, ainda no cacho.</summary>
+        private static Shape Dates() => new Shape()
+            .Add(Segment(new Vector2(-0.1f, 0.72f), new Vector2(0.06f, 0.28f), 0.04f), ReedDark)
+            .Add(Disc(new Vector2(-0.30f, 0.06f), 0.23f), new Color(0.46f, 0.26f, 0.14f))
+            .Add(Disc(new Vector2(0.22f, 0.14f), 0.21f), new Color(0.54f, 0.31f, 0.16f))
+            .Add(Disc(new Vector2(-0.04f, -0.34f), 0.25f), new Color(0.46f, 0.26f, 0.14f))
+            .Add(Disc(new Vector2(0.38f, -0.40f), 0.19f), new Color(0.54f, 0.31f, 0.16f));
+
+        /// <summary>Tijolo de barro seco ao sol, visto de canto.</summary>
+        private static Shape MudBrick() => new Shape()
+            .Add(Box(new Vector2(0f, -0.12f), new Vector2(0.64f, 0.30f), 0.05f), new Color(0.74f, 0.62f, 0.45f))
+            .Add(Box(new Vector2(0.06f, 0.22f), new Vector2(0.58f, 0.14f), 0.04f, 6f), new Color(0.82f, 0.71f, 0.53f))
+            .Add(Segment(new Vector2(-0.4f, -0.2f), new Vector2(0.1f, -0.2f), 0.022f), ReedDark, false);
+
+        /// <summary>Selo cilíndrico: o cilindro gravado e a marca que ele deixa.</summary>
+        private static Shape CylinderSeal() => new Shape()
+            .Add(Box(new Vector2(-0.18f, 0f), new Vector2(0.24f, 0.56f), 0.1f), new Color(0.45f, 0.42f, 0.5f))
+            .Add(Segment(new Vector2(-0.3f, 0.3f), new Vector2(-0.3f, -0.3f), 0.025f), Ink, false)
+            .Add(Segment(new Vector2(-0.06f, 0.26f), new Vector2(-0.06f, -0.26f), 0.025f), Ink, false)
+            // A impressão na argila, ao lado.
+            .Add(Box(new Vector2(0.44f, 0f), new Vector2(0.16f, 0.5f), 0.06f), PaleClay)
+            .Add(Segment(new Vector2(0.44f, 0.24f), new Vector2(0.44f, -0.24f), 0.03f), Ink, false);
 
         [MenuItem("Atlas/Mesopotamia/Generate Item Icons")]
         public static void GenerateMenu()
@@ -56,8 +126,19 @@ namespace Atlas.EditorTools.Mesopotamia
             Debug.Log($"[Itens] {sprites.Count} ícones em {Folder} ({made} gerados agora).");
         }
 
+        /// <summary>
+        /// Redesenha todos, por cima dos que existem. Escrever no mesmo caminho preserva o .meta, e
+        /// com ele o guid que o <c>Mesopotamia.asset</c> usa para apontar para cada ícone.
+        /// </summary>
+        [MenuItem("Atlas/Mesopotamia/Redraw Item Icons")]
+        public static void RedrawMenu()
+        {
+            int made = GenerateAll(out var sprites, true);
+            Debug.Log($"[Itens] {sprites.Count} ícones em {Folder} ({made} redesenhados).");
+        }
+
         /// <summary>Gera o que falta e devolve os sprites por id. Idempotente.</summary>
-        public static int GenerateAll(out Dictionary<string, Sprite> sprites)
+        public static int GenerateAll(out Dictionary<string, Sprite> sprites, bool force = false)
         {
             Directory.CreateDirectory(Folder);
             sprites = new Dictionary<string, Sprite>();
@@ -65,7 +146,7 @@ namespace Atlas.EditorTools.Mesopotamia
             foreach (var (id, draw) in Icons)
             {
                 string path = $"{Folder}/{id.Replace("item.", string.Empty)}.png";
-                if (AssetDatabase.LoadAssetAtPath<Sprite>(path) == null)
+                if (force || AssetDatabase.LoadAssetAtPath<Sprite>(path) == null)
                 {
                     Write(path, draw());
                     made++;
@@ -131,14 +212,23 @@ namespace Atlas.EditorTools.Mesopotamia
                     const float aa = 2f / Size;
                     if (outline)
                     {
-                        float edge = 1f - Mathf.SmoothStep(Outline - aa, Outline + aa, d);
+                        float edge = 1f - Smooth(Outline - aa, Outline + aa, d);
                         c = Over(new Color(Ink.r, Ink.g, Ink.b, edge), c);
                     }
-                    float inside = 1f - Mathf.SmoothStep(-aa, aa, d);
+                    float inside = 1f - Smooth(-aa, aa, d);
                     c = Over(new Color(fill.r, fill.g, fill.b, fill.a * inside), c);
                 }
                 return c;
             }
+
+            /// <summary>
+            /// O smoothstep do GLSL: 0 antes de <paramref name="edge0"/>, 1 depois de
+            /// <paramref name="edge1"/>. O <c>Mathf.SmoothStep</c> do Unity é outra função
+            /// — <c>(from, to, t)</c>, que interpola ENTRE from e to. Trocar um pelo outro aqui
+            /// fazia cada pixel de fora receber alfa ~0.93 e saiu um quadrado chapado por ícone.
+            /// </summary>
+            private static float Smooth(float edge0, float edge1, float x) =>
+                Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edge0, edge1, x));
 
             private static Color Over(Color top, Color under)
             {

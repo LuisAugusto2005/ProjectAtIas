@@ -28,13 +28,28 @@ namespace Atlas.Core
     }
 
     /// <summary>
+    /// What an item is for. <see cref="Objective"/> is deliberately 0: it is what the old
+    /// <c>missionItem = false</c> meant, so entries serialized before this field existed still
+    /// deserialize as the thing they were. Re-run <b>Atlas > Mesopotamia > Setup Items</b> after
+    /// changing this, since that menu rewrites every entry.
+    /// </summary>
+    public enum ItemKind
+    {
+        /// <summary>A memory of a line completed. Kept for good; the duel spends it as "Lembrar".</summary>
+        Objective = 0,
+        /// <summary>Mission material: one at a time, in the hand, taken back when the mission ends.</summary>
+        Mission = 1,
+        /// <summary>Earned on the way, kept, spent in the duel (heal, shield, boost).</summary>
+        Consumable = 2
+    }
+
+    /// <summary>
     /// One item the player can own. Items are visual only: the icon is the whole representation.
     /// <para>
-    /// Two kinds live in the same array, told apart by <see cref="missionItem"/>:
-    /// an OBJECTIVE item (the tablet fragments) is kept for good in <see cref="QuestState.items"/>;
-    /// a MISSION item is held one at a time in <see cref="QuestState.CarriedItem"/> and is taken
-    /// away when its mission ends. The field is still called <c>keyItems</c> because renaming it
-    /// would drop the fragments already serialized in the level assets.
+    /// Three kinds live in the same array, told apart by <see cref="kind"/>. An OBJECTIVE item and a
+    /// CONSUMABLE are kept in <see cref="QuestState.items"/>; a MISSION item is held one at a time in
+    /// <see cref="QuestState.CarriedItem"/>. The field is still called <c>keyItems</c> because
+    /// renaming it would drop what the level assets already have.
     /// </para>
     /// </summary>
     [Serializable]
@@ -46,12 +61,13 @@ namespace Atlas.Core
         [TextArea(1, 3)] public string description;
         [Tooltip("Ícone mostrado na HUD e no menu de pausa.")]
         public Sprite icon;
-        // Keep the "mission" meaning on the TRUE side: entries serialized before this field existed
-        // deserialize as false, so the fragments stay objective items with no edit to the assets.
-        [FormerlySerializedAs("narrativeOnly")]
-        [Tooltip("Material de missão: carregado um por vez e devolvido quando a missão acaba. " +
-                 "Não conta como objetivo nem entra em \"o que está faltando?\".")]
-        public bool missionItem;
+        [Tooltip("Objetivo: memória de uma linha, guardada para sempre. Missão: material carregado " +
+                 "um por vez, devolvido no fim. Consumível: guardado e gasto no duelo.")]
+        public ItemKind kind = ItemKind.Objective;
+
+        public bool IsMission => kind == ItemKind.Mission;
+        /// <summary>Kept for good — an objective or a consumable. The opposite of mission material.</summary>
+        public bool IsKept => kind != ItemKind.Mission;
     }
 
     [CreateAssetMenu(menuName = "Atlas/Level Definition", fileName = "LevelDefinition")]

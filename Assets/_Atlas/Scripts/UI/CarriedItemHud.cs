@@ -10,7 +10,9 @@ namespace Atlas.UI
     /// <para>
     /// Some quando a mão está vazia, em vez de mostrar um quadrado cinza: uma vaga permanentemente
     /// vazia é ruído num jogo que é andar e conversar. Ela aparece ao receber e some ao entregar,
-    /// e esse aparecer/sumir é o retorno — é como o jogador sabe que a missão virou.
+    /// e esse aparecer/sumir é o retorno — é como o jogador sabe que a missão virou. Entra
+    /// deslizando da direita com um fade curto; o painel não escala, porque escalar painel lê como
+    /// interface quebrada.
     /// </para>
     /// </summary>
     [DefaultExecutionOrder(-90)]
@@ -18,20 +20,33 @@ namespace Atlas.UI
     {
         public Color holoColor = HoloStyle.Accent;
         [Min(32f)] public float tileSize = 84f;
-        [Tooltip("Quanto tempo o painel pulsa ao pegar ou largar.")]
-        [Min(0f)] public float flashSeconds = 1.2f;
+        [Tooltip("Quanto tempo a vaga leva para entrar, deslizando da direita.")]
+        [Min(0.01f)] public float enterSeconds = 0.25f;
+        [Tooltip("De quantos pixels à direita a vaga entra.")]
+        public float enterSlide = 8f;
         [Tooltip("Quanto tempo a recusa (mãos ocupadas) fica na tela.")]
         [Min(0f)] public float refusalSeconds = 2.5f;
+        [Tooltip("Velocidade das scanlines, em texturas por segundo.")]
+        public float scanlineSpeed = 0.04f;
 
         private LevelSession session;
         private RectTransform panel;
+        private CanvasGroup panelGroup;
+        private RawImage scanlines;
         private Image icon;
-        private TextMeshProUGUI nameLabel;
+        private TextMeshProUGUI nameLabel, nameGhost;
         private TextMeshProUGUI refusalLabel;
-        private float flashUntil = -1f, refusalUntil = -1f;
+        private Vector2 panelHome;
+        private float enterUntil = -1f, refusalUntil = -1f;
 
         private void Start()
         {
+            // Campo novo num componente que já estava gravado na cena carrega 0, não o
+            // inicializador de C# — e com 0 o deslize dividiria por zero. [Min] só vale no inspetor.
+            if (enterSeconds <= 0f) enterSeconds = 0.25f;
+            if (Mathf.Approximately(enterSlide, 0f)) enterSlide = 8f;
+            if (scanlineSpeed <= 0f) scanlineSpeed = 0.04f;
+
             session = LevelSession.Current;
             if (session == null || session.Definition == null)
             {
@@ -53,8 +68,8 @@ namespace Atlas.UI
             session.State.CarryRefused -= OnRefused;
         }
 
-        private void OnCarried(string _) { flashUntil = Time.unscaledTime + flashSeconds; Refresh(); }
-        private void OnDropped(string _) { flashUntil = Time.unscaledTime + flashSeconds; Refresh(); }
+        private void OnCarried(string _) { enterUntil = Time.unscaledTime + enterSeconds; Refresh(); }
+        private void OnDropped(string _) => Refresh();
 
         private void OnRefused(string id)
         {
@@ -69,25 +84,34 @@ namespace Atlas.UI
         private void Update()
         {
             if (panel == null) return;
-            float left = flashUntil - Time.unscaledTime;
-            float s = left > 0f ? 1f + 0.12f * Mathf.Abs(Mathf.Sin(left * 11f)) : 1f;
-            panel.localScale = new Vector3(s, s, 1f);
+
+            // A entrada é um deslize curto da direita, não um pulso: a vaga aparecer já é o aviso.
+            float entering = enterUntil - Time.unscaledTime;
+            float t = entering > 0f ? 1f - entering / enterSeconds : 1f;
+            panel.anchoredPosition = panelHome + new Vector2(enterSlide * (1f - t), 0f);
+            panelGroup.alpha = t;
+
+            if (scanlines != null)
+                scanlines.uvRect = new Rect(0f, Time.unscaledTime * -scanlineSpeed, 1f, 6f);
 
             if (refusalLabel != null && refusalLabel.gameObject.activeSelf && Time.unscaledTime > refusalUntil)
                 refusalLabel.gameObject.SetActive(false);
 
-            // A brasa esfria na tela antes de apagar no mundo: o ícone perde o fogo e começa a
-            // pulsar quando resta pouco, para o aviso chegar enquanto ainda dá para voltar.
+            // A brasa esfria na tela antes de apagar no mundo: o ícone perde o fogo e, no fim,
+            // respira devagar. É o único pulso que sobrou na interface, porque é o único que
+            // informa — um cronômetro acabando — em vez de só chamar atenção.
             if (icon == null || !icon.enabled) return;
-            float t = session.State.CarriedRemaining01;
-            if (t >= 1f)
+            float remaining = session.State.CarriedRemaining01;
+            if (remaining >= 1f)
             {
                 icon.color = Color.white;
                 return;
             }
             var cold = new Color(0.45f, 0.47f, 0.5f);
-            float urgency = t < 0.25f ? 0.75f + 0.25f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 6f)) : 1f;
-            icon.color = Color.Lerp(cold, Color.white, t) * urgency;
+            float urgency = remaining < 0.15f
+                ? 0.94f + 0.06f * Mathf.Sin(Time.unscaledTime * 2.5f)
+                : 1f;
+            icon.color = Color.Lerp(cold, Color.white, remaining) * urgency;
         }
 
         public void Refresh()
@@ -97,6 +121,7 @@ namespace Atlas.UI
             if (carried == null) return;
 
             nameLabel.text = $"<color={HoloStyle.AccentHex}>{carried.displayName}</color>";
+            nameGhost.text = carried.displayName;
             if (icon != null)
             {
                 icon.sprite = carried.icon;
@@ -116,13 +141,16 @@ namespace Atlas.UI
             scaler.referenceResolution = new Vector2(1280f, 720f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-            panel = new GameObject("Carried", typeof(RectTransform)).GetComponent<RectTransform>();
+            panel = new GameObject("Carried", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
             panel.SetParent(go.transform, false);
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
-            panel.anchoredPosition = new Vector2(-16f, 16f);
+            panel.anchoredPosition = panelHome = new Vector2(-16f, 16f);
             panel.sizeDelta = new Vector2(tileSize, tileSize);
+            panelGroup = panel.GetComponent<CanvasGroup>();
+            panelGroup.interactable = false;
+            panelGroup.blocksRaycasts = false;
 
-            HoloStyle.Panel(panel, holoColor, 1.5f, out _);
+            HoloStyle.Holo(panel, holoColor, HoloEdge.Right, out scanlines);
             icon = HoloStyle.Box(panel, "Icon", Vector2.zero, Vector2.one,
                 new Vector2(9f, 9f), new Vector2(-9f, -9f), Color.white).GetComponent<Image>();
             icon.preserveAspect = true;
@@ -130,6 +158,8 @@ namespace Atlas.UI
             // O nome fica à esquerda da vaga, para não empurrar a vaga para dentro da tela.
             var caption = HoloStyle.Box(panel, "Caption", new Vector2(0f, 0f), new Vector2(0f, 1f),
                 new Vector2(-260f, 0f), new Vector2(-8f, 0f), Color.clear);
+            nameGhost = HoloStyle.Ghost(caption, 15f, TextAlignmentOptions.Right,
+                Vector2.zero, Vector2.zero, holoColor);
             nameLabel = HoloStyle.Label(caption, string.Empty, 15f, TextAlignmentOptions.Right,
                 Vector2.zero, Vector2.zero);
 

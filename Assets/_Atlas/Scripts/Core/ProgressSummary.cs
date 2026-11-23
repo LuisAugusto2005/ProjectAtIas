@@ -12,17 +12,21 @@ namespace Atlas.Core
 
         /// <summary>Items the level objective needs. Mission material is not an objective.</summary>
         public static List<KeyItem> ObjectiveItems(LevelDefinition level) =>
-            level.keyItems.Where(i => !i.missionItem).ToList();
+            level.keyItems.Where(i => i.kind == ItemKind.Objective).ToList();
 
         public static List<KeyItem> MissingItems(LevelDefinition level, QuestState state) =>
-            level.keyItems.Where(i => !i.missionItem && !state.items.Contains(i.id)).ToList();
+            level.keyItems.Where(i => i.kind == ItemKind.Objective && !state.items.Contains(i.id)).ToList();
 
         public static List<KeyItem> OwnedItems(LevelDefinition level, QuestState state) =>
-            level.keyItems.Where(i => !i.missionItem && state.items.Contains(i.id)).ToList();
+            level.keyItems.Where(i => i.kind == ItemKind.Objective && state.items.Contains(i.id)).ToList();
 
         /// <summary>The mission item in hand, or null. One at a time, by design.</summary>
         public static KeyItem CarriedItem(LevelDefinition level, QuestState state) =>
             state.CarriedItem == null ? null : level.FindItem(state.CarriedItem);
+
+        /// <summary>What the player is saving for the duel. Kept, unlike mission material.</summary>
+        public static List<KeyItem> Consumables(LevelDefinition level, QuestState state) =>
+            level.keyItems.Where(i => i.kind == ItemKind.Consumable && state.items.Contains(i.id)).ToList();
 
         public static string WhatNow(LevelDefinition level, QuestState state)
         {

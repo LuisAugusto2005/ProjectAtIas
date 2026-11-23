@@ -185,40 +185,42 @@ MonoBehaviour:
     objectiveText: "Leve brasas vivas do Eanna at\xE9 o Templo Branco \u2014 e n\xE3o
       corra, ou elas apagam."
   - id: line_a.complete
-    title: Fragmento da escrita
+    title: "Mem\xF3ria da escrita"
     lineId: line_a
     requiredNodes:
     - line_a.contact
     setsFlags: []
     grantsItems:
     - fragment_a
+    - item.cylinder_seal
     removesItems:
     - item.stylus
     triggerPoiId: 
-    unlockedContext: "O jogador recuperou o fragmento da escrita. Aprendeu que a
-      escrita come\xE7ou para registrar contas, e que os n\xFAmeros antigos usavam
-      base 60, que ainda aparece nos 60 minutos de uma hora."
+    unlockedContext: "O jogador guardou a mem\xF3ria da escrita. Aprendeu que escrever
+      come\xE7ou para registrar contas, e que os n\xFAmeros antigos usavam base 60,
+      que ainda aparece nos 60 minutos de uma hora."
     hintVague: 
     hintDirect: 
     objectiveText: "Resolva o enigma do recibo de cevada na Casa das T\xE1buas."
   - id: line_b.complete
-    title: Fragmento da cevada
+    title: "Mem\xF3ria da cevada"
     lineId: line_b
     requiredNodes:
     - line_b.contact
     setsFlags: []
     grantsItems:
     - fragment_b
+    - item.dates
     removesItems:
     - item.shaduf_bucket
     triggerPoiId: 
-    unlockedContext: "O jogador recuperou o fragmento da cevada. Aprendeu como a
-      irriga\xE7\xE3o levava a \xE1gua do rio at\xE9 os campos."
+    unlockedContext: "O jogador guardou a mem\xF3ria da cevada. Aprendeu como os
+      canais levam a \xE1gua do rio aos campos, e que a cevada vira p\xE3o e cerveja."
     hintVague: 
     hintDirect: 
     objectiveText: "Fa\xE7a a \xE1gua voltar aos campos de cevada."
   - id: line_c.complete
-    title: "Fragmento do c\xE9u"
+    title: "Mem\xF3ria do c\xE9u"
     lineId: line_c
     requiredNodes:
     - line_c.contact
@@ -226,11 +228,12 @@ MonoBehaviour:
     setsFlags: []
     grantsItems:
     - fragment_c
+    - item.brick
     removesItems:
     - item.eanna_ember
     triggerPoiId: 
-    unlockedContext: "O jogador recuperou o fragmento do c\xE9u. Aprendeu que os
-      mitos podem ter mais de uma vers\xE3o."
+    unlockedContext: "O jogador guardou a mem\xF3ria do c\xE9u. Reacendeu o fogo
+      do Templo Branco e aprendeu que os mitos podem ter mais de uma vers\xE3o."
     hintVague: 
     hintDirect: 
     objectiveText: Reacenda o Templo Branco.
@@ -238,9 +241,7 @@ MonoBehaviour:
     title: "Port\xE3o do Eanna"
     lineId: main
     requiredNodes:
-    - line_a.complete
-    - line_b.complete
-    - line_c.complete
+    - hub
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -282,17 +283,17 @@ MonoBehaviour:
   - id: battle
     title: "Duelo de mem\xF3ria"
     lineId: main
-    requiredNodes:
-    - final_puzzle
+    requiredNodes: []
     setsFlags: []
     grantsItems: []
     removesItems: []
-    triggerPoiId:
-    unlockedContext: "O jogador venceu o duelo de memória contra Gilgamesh. No duelo, o Medo
-      do rei caía pouco com ataques e muito com os fragmentos (Lembrar); entre as fases,
-      Gilgamesh fazia perguntas sobre Uruk, e cada resposta certa era um golpe forte."
-    hintVague:
-    hintDirect:
+    triggerPoiId: 
+    unlockedContext: "O jogador venceu o duelo de mem\xF3ria contra Gilgamesh. No
+      duelo, o Medo do rei ca\xEDa pouco com ataques e muito com os fragmentos (Lembrar);
+      entre as fases, Gilgamesh fazia perguntas sobre Uruk, e cada resposta certa
+      era um golpe forte."
+    hintVague: 
+    hintDirect: 
     objectiveText: "Ven\xE7a o duelo de mem\xF3ria contra Gilgamesh na arena."
   - id: ending
     title: "A t\xE1bua na muralha"
@@ -311,44 +312,65 @@ MonoBehaviour:
     objectiveText: Suba o zigurate e atravesse o portal.
   keyItems:
   - id: fragment_a
-    displayName: Fragmento da Escrita
-    description: 
-    icon: {fileID: 0}
-    missionItem: 0
+    displayName: "Mem\xF3ria da escrita"
+    description: "O que o Escriba te mostrou sobre a argila, os n\xFAmeros e para
+      que serviu escrever antes de servir para qualquer outra coisa."
+    icon: {fileID: 21300000, guid: 9ab9b122018a8964ea701c7a2b35861f, type: 3}
+    kind: 0
   - id: fragment_b
-    displayName: Fragmento da Cevada
-    description: 
-    icon: {fileID: 0}
-    missionItem: 0
+    displayName: "Mem\xF3ria da cevada"
+    description: "A \xE1gua correndo nos canais, e a cevada que vira p\xE3o e cerveja
+      para a cidade inteira."
+    icon: {fileID: 21300000, guid: 52cbeaace0d8bd942b2f5ce35939ed5b, type: 3}
+    kind: 0
   - id: fragment_c
-    displayName: "Fragmento do C\xE9u"
-    description: 
-    icon: {fileID: 0}
-    missionItem: 0
+    displayName: "Mem\xF3ria do c\xE9u"
+    description: O fogo reaceso no alto do Templo Branco, e o que se conta sobre
+      os deuses que a cidade olha de baixo.
+    icon: {fileID: 21300000, guid: 98586ef618fa75e48a4071ffff2e8cb7, type: 3}
+    kind: 0
   - id: item.water_jar
     displayName: "Jarro d'\xE1gua"
     description: "Um jarro de barro cheio at\xE9 a boca. Pesado, e a \xE1gua balan\xE7a
       a cada passo."
     icon: {fileID: 21300000, guid: fd796e8c3750faa4d91d10c06c04985a, type: 3}
-    missionItem: 1
+    kind: 1
   - id: item.stylus
     displayName: Estilete de junco
     description: Uma vara de junco cortada em bico triangular. Pressionada na argila
       mole, deixa marcas em forma de cunha.
     icon: {fileID: 21300000, guid: f7dc630bdb69732418c49df0323d8721, type: 3}
-    missionItem: 1
+    kind: 1
   - id: item.shaduf_bucket
     displayName: Balde do shaduf
     description: "Cesto fundo de junco tran\xE7ado, vedado por dentro com betume.
       Pendurado na ponta do bra\xE7o do shaduf, tira \xE1gua do canal."
     icon: {fileID: 21300000, guid: 0edd73027614fdd4e821beea83806f84, type: 3}
-    missionItem: 1
+    kind: 1
   - id: item.eanna_ember
     displayName: Brasa do Eanna
     description: "Pote de boca larga com brasas acesas. O carv\xE3o vive enquanto
       o ar n\xE3o o apaga: corra, e ele morre antes de voc\xEA chegar."
     icon: {fileID: 21300000, guid: 16b6e89cb60b5884cb1a7a0164713a93, type: 3}
-    missionItem: 1
+    kind: 1
+  - id: item.dates
+    displayName: "T\xE2maras"
+    description: "Um punhado de t\xE2maras secas. Comida de todo dia em Uruk, e o
+      que se leva no bolso quando o caminho \xE9 longo."
+    icon: {fileID: 21300000, guid: 4284867daeef66a49b1315ce189dd7e9, type: 3}
+    kind: 2
+  - id: item.brick
+    displayName: Tijolo de barro
+    description: "Um tijolo seco ao sol, igual aos milhares que levantaram a muralha.
+      Pesado, e bom de ter entre voc\xEA e um golpe."
+    icon: {fileID: 21300000, guid: f367b185331d95b449159fa73293298e, type: 3}
+    kind: 2
+  - id: item.cylinder_seal
+    displayName: "Selo cil\xEDndrico"
+    description: Um cilindro de pedra gravado. Rolado na argila mole, deixa a marca
+      de quem assinou.
+    icon: {fileID: 21300000, guid: 6600ceddd6af8a94c9218ffadabc90dd, type: 3}
+    kind: 2
   quests:
   - id: fragments
     title: "Os tr\xEAs fragmentos"

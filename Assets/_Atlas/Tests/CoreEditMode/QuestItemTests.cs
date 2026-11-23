@@ -20,9 +20,11 @@ public class QuestItemTests
             new QuestNodeDefinition { id = "start", title = "Início" },
             new QuestNodeDefinition { id = "line_a.contact", title = "Escriba", requiredNodes = new[] { "start" },
                 grantsItems = new[] { "item.stylus" } },
-            new QuestNodeDefinition { id = "line_a.complete", title = "Fragmento da escrita",
+            // Fechar a linha: fica a memória e o consumível, volta a ferramenta.
+            new QuestNodeDefinition { id = "line_a.complete", title = "Memória da escrita",
                 requiredNodes = new[] { "line_a.contact" },
-                grantsItems = new[] { "fragment_a" }, removesItems = new[] { "item.stylus" } },
+                grantsItems = new[] { "fragment_a", "item.cylinder_seal" },
+                removesItems = new[] { "item.stylus" } },
             new QuestNodeDefinition { id = "line_c.contact", title = "Sacerdote", requiredNodes = new[] { "start" },
                 grantsItems = new[] { "item.eanna_ember" } },
             // Hands off, hands on, in one node: the removal must land before the grant.
@@ -33,8 +35,9 @@ public class QuestItemTests
         {
             new KeyItem { id = "fragment_a", displayName = "Fragmento da Escrita" },
             new KeyItem { id = "fragment_b", displayName = "Fragmento da Cevada" },
-            new KeyItem { id = "item.stylus", displayName = "Estilete de junco", missionItem = true },
-            new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", missionItem = true },
+            new KeyItem { id = "item.stylus", displayName = "Estilete de junco", kind = ItemKind.Mission },
+            new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", kind = ItemKind.Mission },
+            new KeyItem { id = "item.cylinder_seal", displayName = "Selo cilíndrico", kind = ItemKind.Consumable },
         };
         state = new QuestState { Level = level };
         state.Reach(level.nodes[0]);
@@ -158,6 +161,52 @@ public class QuestItemTests
         state.CarriedRemaining01 = 0.2f;
         state.GrantItem("item.eanna_ember");
         Assert.AreEqual(1f, state.CarriedRemaining01, "Item novo começa inteiro.");
+    }
+
+    // ---- o que sobrevive para o duelo ------------------------------------
+
+    [Test]
+    public void FinishingALine_KeepsTheConsumableAndTakesTheToolBack()
+    {
+        state.Reach(Node("line_a.contact"));
+
+        state.Reach(Node("line_a.complete"));
+
+        Assert.IsNull(state.CarriedItem, "A ferramenta volta.");
+        Assert.IsTrue(state.items.Contains("item.cylinder_seal"),
+            "O consumível fica guardado: é o que o duelo vai gastar.");
+        Assert.IsTrue(state.items.Contains("fragment_a"), "A memória fica.");
+    }
+
+    [Test]
+    public void AConsumableIsNeverCarried_SoItDoesNotBlockTheHands()
+    {
+        state.GrantItem("item.cylinder_seal");
+
+        Assert.IsNull(state.CarriedItem);
+        Assert.IsTrue(state.GrantItem("item.stylus"), "Mãos livres apesar do consumível.");
+        Assert.AreEqual("item.stylus", state.CarriedItem);
+    }
+
+    [Test]
+    public void Consumables_ListsOnlyTheOnesOwned()
+    {
+        CollectionAssert.IsEmpty(ProgressSummary.Consumables(level, state));
+
+        state.GrantItem("item.cylinder_seal");
+
+        var list = ProgressSummary.Consumables(level, state);
+        Assert.AreEqual(1, list.Count);
+        Assert.AreEqual("item.cylinder_seal", list[0].id);
+    }
+
+    [Test]
+    public void AConsumableIsNotAnObjective()
+    {
+        // Senão o Navin passa a responder "faltam 3 de 6" e manda caçar tâmaras.
+        var missing = ProgressSummary.MissingItems(level, state);
+        CollectionAssert.DoesNotContain(missing.ConvertAll(i => i.id), "item.cylinder_seal");
+        StringAssert.Contains("de 2", ProgressSummary.WhatsMissing(level, state));
     }
 
     [Test]
