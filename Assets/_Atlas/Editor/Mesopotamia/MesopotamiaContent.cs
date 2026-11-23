@@ -43,7 +43,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 "O nome Mesopotâmia vem do grego e significa terra entre rios.\n" +
                 "As cheias dos rios aconteciam na primavera e podiam ser fortes e imprevisíveis.\n" +
                 "Os rios funcionavam como estradas: barcos levavam grãos, tijolos e pessoas.\n" +
-                "Os barcos eram de junco amarrado em feixes, vedados com betume para a água não entrar.",
+                "Os barcos eram de junco, vedados com betume para a água não entrar.",
             Fallback = "Este é o rio Eufrates! Mesopotâmia quer dizer terra entre rios, e era essa água que mantinha as cidades vivas."
         };
 
@@ -358,7 +358,7 @@ namespace Atlas.EditorTools.Mesopotamia
                              "mesa do escriba.",
                 unlockedContext = "O Escriba contou que as tábuas da Casa das Tábuas estão ficando lisas: a " +
                                   "escrita está sumindo. Para refazer um recibo ele precisa de argila fresca, " +
-                                  "que se tira na margem do canal da cidade, perto dali."
+                                  "que se tira na margem do canal da cidade, a nordeste dali."
             },
             new QuestNodeDefinition
             {
@@ -366,9 +366,9 @@ namespace Atlas.EditorTools.Mesopotamia
                 requiredNodes = new[] { "line_a.contact" },
                 removesItems = new[] { "item.clay" },
                 objectiveText = "Traga argila fresca da margem do canal para a mesa do Escriba.",
-                hintVague = "Argila boa se forma onde a água encosta na terra, e há um canal perto da Casa " +
-                            "das Tábuas.",
-                hintDirect = "Pegue argila na margem do canal da cidade, ao lado da Casa das Tábuas, e " +
+                hintVague = "Argila boa se forma onde a água encosta na terra, e há um canal a nordeste da " +
+                            "Casa das Tábuas.",
+                hintDirect = "Pegue argila na margem do canal da cidade, a nordeste da Casa das Tábuas, e " +
                              "entregue na mesa do Escriba.",
                 unlockedContext = "O jogador trouxe argila fresca para a mesa do Escriba. Agora falta refazer " +
                                   "o recibo de rações na tábua nova, com os sinais de contar."
@@ -725,7 +725,7 @@ namespace Atlas.EditorTools.Mesopotamia
                     removesItems: new[] { "item.bitumen" }, setsFlags: new[] { "barco_vedado" }),
                 Choice("Vou buscar o betume.", -1)),
             Node("Betume bom, grosso. Uma camada por dentro e o junco para de beber o rio. Sabe, uma vez levei " +
-                 "neste rio um rei triste até o fim do mundo, e de volta. Mas você quer a resposta.",
+                 "um rei triste até o fim do mundo, e de volta. Mas você quer a resposta.",
                 Choice("Quero.", 3)),
             Node("A muralha é de tijolos de barro secos ao sol, iguais aos da olaria lá fora. E a tradição " +
                  "diz que quem a ergueu foi o rei Gilgamesh.",
@@ -733,7 +733,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Node("Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo depois, os gregos " +
                  "a chamaram de Mesopotâmia, a terra entre rios.",
                 Choice("De que é feito o seu barco?", 5), Choice("Até logo.", -1)),
-            Node("De junco, amarrado em feixes e vedado com betume para a água não entrar. O rio leva grãos, " +
+            Node("De junco, vedado com betume para a água não entrar. O rio leva grãos, " +
                  "tijolos, cerâmica e gente: é muito mais fácil que carregar por terra.",
                 Choice("Me fale do rio.", 4), Choice("Até logo.", -1)),
             Node("O rei me chamou aqui para cima. Eu, que só conheço o rio! Daqui ele parece uma estrada de " +
@@ -829,7 +829,7 @@ namespace Atlas.EditorTools.Mesopotamia
                  "redonda: um entalhe pequeno, um círculo, um entalhe grande.",
                 Choice("O que você escreve?", 1), Choice("Até logo.", -1)),
             Node("Preciso refazer o recibo de rações antes que ele suma de vez, mas a minha argila secou. " +
-                 "Argila fresca tem na margem do canal, aqui ao lado. Traga e ponha na minha mesa.",
+                 "Argila fresca tem na margem do canal da cidade, a nordeste daqui. Traga e ponha na minha mesa.",
                 Choice("Vou buscar.", -1)),
             // 4: a decisão. Só aparece depois do recibo, e "Ainda não sei" é a saída sem condição.
             Node("Ficou certo, conta por conta. Agora o problema: o rei mandou gravar nesta tábua que ele nunca " +
@@ -887,7 +887,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Node("As comportas entupiram de lama e a água não passa. Eu tiraria a lama com um balde, mas o meu " +
                  "rachou. Na aldeia de junco, a oeste, eles têm baldes de junco vedados com betume.",
                 Choice("Vou buscar um balde.", -1)),
-            Node("Ouça só a água correndo! Minha avó contava que Enkidu, o amigo do rei, foi criado entre os " +
+            Node("Ouça só a água correndo! Contam que Enkidu, o amigo do rei, foi criado entre os " +
                  "animais. Ele só passou a viver como gente quando os pastores lhe deram pão e cerveja. Os " +
                  "dois feitos de cevada, como esta.",
                 Choice("E agora?", 5)),
@@ -1060,7 +1060,7 @@ namespace Atlas.EditorTools.Mesopotamia
                  "por cima. Olhe os tijolos, um por um. Olhe os jardins, as tamareiras, os campos, os templos. " +
                  "Isto é o que fica quando o rei vai embora.",
                 Choice("E a tábua?", 2)),
-            Node("Volta para a sua caixa. Quem quiser saber de mim, que suba na muralha e leia.",
+            Node("Volta para a sua caixa. Quem quiser saber de mim, que abra a caixa e leia a tábua.",
                 Choice("Até logo, rei.", -1))
         };
 

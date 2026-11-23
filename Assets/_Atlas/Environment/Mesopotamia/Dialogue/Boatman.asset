@@ -81,8 +81,8 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
   - text: "Betume bom, grosso. Uma camada por dentro e o junco para de beber o rio.
-      Sabe, uma vez levei neste rio um rei triste at\xE9 o fim do mundo, e de volta.
-      Mas voc\xEA quer a resposta."
+      Sabe, uma vez levei um rei triste at\xE9 o fim do mundo, e de volta. Mas voc\xEA
+      quer a resposta."
     choices:
     - text: Quero.
       nextNode: 3
@@ -118,9 +118,8 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "De junco, amarrado em feixes e vedado com betume para a \xE1gua n\xE3o
-      entrar. O rio leva gr\xE3os, tijolos, cer\xE2mica e gente: \xE9 muito mais
-      f\xE1cil que carregar por terra."
+  - text: "De junco, vedado com betume para a \xE1gua n\xE3o entrar. O rio leva gr\xE3os,
+      tijolos, cer\xE2mica e gente: \xE9 muito mais f\xE1cil que carregar por terra."
     choices:
     - text: Me fale do rio.
       nextNode: 4

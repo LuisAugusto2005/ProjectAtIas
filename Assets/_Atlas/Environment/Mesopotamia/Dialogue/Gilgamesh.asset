@@ -44,8 +44,8 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: Volta para a sua caixa. Quem quiser saber de mim, que suba na muralha e
-      leia.
+  - text: "Volta para a sua caixa. Quem quiser saber de mim, que abra a caixa e leia
+      a t\xE1bua."
     choices:
     - text: "At\xE9 logo, rei."
       nextNode: -1

@@ -98,9 +98,9 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Ou\xE7a s\xF3 a \xE1gua correndo! Minha av\xF3 contava que Enkidu, o amigo
-      do rei, foi criado entre os animais. Ele s\xF3 passou a viver como gente quando
-      os pastores lhe deram p\xE3o e cerveja. Os dois feitos de cevada, como esta."
+  - text: "Ou\xE7a s\xF3 a \xE1gua correndo! Contam que Enkidu, o amigo do rei, foi
+      criado entre os animais. Ele s\xF3 passou a viver como gente quando os pastores
+      lhe deram p\xE3o e cerveja. Os dois feitos de cevada, como esta."
     choices:
     - text: E agora?
       nextNode: 5

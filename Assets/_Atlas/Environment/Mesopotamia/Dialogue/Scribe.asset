@@ -87,8 +87,8 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
   - text: "Preciso refazer o recibo de ra\xE7\xF5es antes que ele suma de vez, mas
-      a minha argila secou. Argila fresca tem na margem do canal, aqui ao lado. Traga
-      e ponha na minha mesa."
+      a minha argila secou. Argila fresca tem na margem do canal da cidade, a nordeste
+      daqui. Traga e ponha na minha mesa."
     choices:
     - text: Vou buscar.
       nextNode: -1

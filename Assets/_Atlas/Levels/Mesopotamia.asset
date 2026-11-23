@@ -166,7 +166,7 @@ MonoBehaviour:
     triggerPoiId: 
     unlockedContext: "O Escriba contou que as t\xE1buas da Casa das T\xE1buas est\xE3o
       ficando lisas: a escrita est\xE1 sumindo. Para refazer um recibo ele precisa
-      de argila fresca, que se tira na margem do canal da cidade, perto dali."
+      de argila fresca, que se tira na margem do canal da cidade, a nordeste dali."
     hintVague: "O Escriba trabalha na Casa das T\xE1buas, a leste do mercado."
     hintDirect: Siga para leste a partir do mercado, perto dos canais da cidade,
       e procure a mesa do escriba.
@@ -184,9 +184,9 @@ MonoBehaviour:
     unlockedContext: "O jogador trouxe argila fresca para a mesa do Escriba. Agora
       falta refazer o recibo de ra\xE7\xF5es na t\xE1bua nova, com os sinais de contar."
     hintVague: "Argila boa se forma onde a \xE1gua encosta na terra, e h\xE1 um canal
-      perto da Casa das T\xE1buas."
-    hintDirect: "Pegue argila na margem do canal da cidade, ao lado da Casa das T\xE1buas,
-      e entregue na mesa do Escriba."
+      a nordeste da Casa das T\xE1buas."
+    hintDirect: "Pegue argila na margem do canal da cidade, a nordeste da Casa das
+      T\xE1buas, e entregue na mesa do Escriba."
     objectiveText: Traga argila fresca da margem do canal para a mesa do Escriba.
   - id: line_a.puzzle
     title: "O recibo de ra\xE7\xF5es"
