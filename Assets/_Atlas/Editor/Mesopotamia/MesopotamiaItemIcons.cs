@@ -43,10 +43,17 @@ namespace Atlas.EditorTools.Mesopotamia
         /// </summary>
         public static readonly (string id, Func<Shape> draw)[] Icons =
         {
+            // Missão
+            ("item.bitumen", BitumenPot),
+            ("item.clay", ClayLump),
+            ("item.bucket", ReedBucket),
+            ("item.eanna_ember", EannaEmber),
             ("item.water_jar", WaterJar),
-            ("item.stylus", Stylus),
-            ("item.shaduf_bucket", ShadufBucket),
-            ("item.eanna_ember", EannaEmber)
+            // Guardados: a arma e os itens do duelo
+            ("item.scimitar", Scimitar),
+            ("item.dates", Dates),
+            ("item.brick", Brick),
+            ("item.cylinder_seal", CylinderSeal)
         };
 
         [MenuItem("Atlas/Mesopotamia/Generate Item Icons")]
@@ -131,13 +138,23 @@ namespace Atlas.EditorTools.Mesopotamia
                     const float aa = 2f / Size;
                     if (outline)
                     {
-                        float edge = 1f - Mathf.SmoothStep(Outline - aa, Outline + aa, d);
+                        float edge = 1f - Smooth(Outline - aa, Outline + aa, d);
                         c = Over(new Color(Ink.r, Ink.g, Ink.b, edge), c);
                     }
-                    float inside = 1f - Mathf.SmoothStep(-aa, aa, d);
+                    float inside = 1f - Smooth(-aa, aa, d);
                     c = Over(new Color(fill.r, fill.g, fill.b, fill.a * inside), c);
                 }
                 return c;
+            }
+
+            /// <summary>
+            /// GLSL smoothstep: 0 below e0, 1 above e1. Not Mathf.SmoothStep, which interpolates
+            /// between its first two arguments and painted every icon as a solid square.
+            /// </summary>
+            private static float Smooth(float e0, float e1, float x)
+            {
+                float t = Mathf.Clamp01((x - e0) / (e1 - e0));
+                return t * t * (3f - 2f * t);
             }
 
             private static Color Over(Color top, Color under)
@@ -227,15 +244,22 @@ namespace Atlas.EditorTools.Mesopotamia
             // A água na boca.
             .Add(Box(new Vector2(0f, 0.64f), new Vector2(0.17f, 0.04f), 0.02f), new Color(0.35f, 0.62f, 0.72f), false);
 
+        /// <summary>Pote de betume: pote baixo de barro, cheio de piche preto que escorre pela borda.</summary>
+        private static Shape BitumenPot() => new Shape()
+            .Add(Box(new Vector2(0f, -0.22f), new Vector2(0.52f, 0.40f), 0.20f), Clay)
+            .Add(Box(new Vector2(0f, 0.22f), new Vector2(0.60f, 0.10f), 0.07f), PaleClay)
+            .Add(Box(new Vector2(0f, 0.24f), new Vector2(0.48f, 0.06f), 0.04f), Bitumen, false)
+            .Add(Segment(new Vector2(0.30f, 0.20f), new Vector2(0.32f, -0.10f), 0.05f), Bitumen, false);
+
         // ------------------------------------------------------------ Linha A · escrita
 
-        /// <summary>Estilete de junco: vara fina na diagonal, com a ponta cortada em bico.</summary>
-        private static Shape Stylus() => new Shape()
-            .Add(Segment(new Vector2(-0.52f, -0.58f), new Vector2(0.40f, 0.46f), 0.085f), Reed)
-            .Add(Triangle(new Vector2(0.34f, 0.40f), new Vector2(0.66f, 0.70f), new Vector2(0.28f, 0.62f)), ReedDark)
-            // Gomos do junco.
-            .Add(Segment(new Vector2(-0.28f, -0.30f), new Vector2(-0.18f, -0.19f), 0.02f), ReedDark, false)
-            .Add(Segment(new Vector2(-0.02f, 0.00f), new Vector2(0.08f, 0.11f), 0.02f), ReedDark, false);
+        /// <summary>Argila fresca: um bolo de barro molhado, com a marca de um dedo.</summary>
+        private static Shape ClayLump() => new Shape()
+            .Add(Union(Disc(new Vector2(-0.18f, -0.12f), 0.46f), Disc(new Vector2(0.24f, -0.20f), 0.38f),
+                Disc(new Vector2(0.02f, 0.22f), 0.34f)), Clay)
+            .Add(Disc(new Vector2(0.06f, 0.02f), 0.12f), DarkClay, false)
+            // Brilho da água.
+            .Add(Segment(new Vector2(-0.38f, 0.10f), new Vector2(-0.22f, 0.26f), 0.035f), PaleClay, false);
 
         /// <summary>Fichas de argila: cone, esfera, disco e cilindro, as formas de contagem de Uruk.</summary>
         private static Shape ClayTokens() => new Shape()
@@ -258,8 +282,8 @@ namespace Atlas.EditorTools.Mesopotamia
 
         // ------------------------------------------------------------ Linha B · cevada
 
-        /// <summary>Balde do shaduf: cesto de junco vedado com betume, alça de corda.</summary>
-        private static Shape ShadufBucket() => new Shape()
+        /// <summary>Balde de junco: cesto de junco vedado com betume, alça de corda.</summary>
+        private static Shape ReedBucket() => new Shape()
             .Add(Arc(new Vector2(0f, 0.08f), 0.42f, 0.045f), ReedDark)
             .Add(Triangle(new Vector2(-0.50f, 0.14f), new Vector2(0.50f, 0.14f), new Vector2(0.30f, -0.72f)), Reed)
             .Add(Triangle(new Vector2(-0.50f, 0.14f), new Vector2(0.30f, -0.72f), new Vector2(-0.30f, -0.72f)), Reed)
@@ -281,6 +305,41 @@ namespace Atlas.EditorTools.Mesopotamia
             .Add(Disc(new Vector2(-0.44f, 0f), 0.11f), Reed, false)
             .Add(Box(new Vector2(0.06f, 0f), new Vector2(0.05f, 0.31f), 0.02f), ReedDark, false)
             .Add(Box(new Vector2(0.46f, 0f), new Vector2(0.05f, 0.31f), 0.02f), ReedDark, false);
+
+        // ------------------------------------------------------------ Itens do duelo
+
+        /// <summary>Tâmaras: um cacho de frutos ovais marrons num talo.</summary>
+        private static Shape Dates()
+        {
+            var shape = new Shape().Add(Segment(new Vector2(0f, 0.72f), new Vector2(0f, 0.20f), 0.04f), Reed);
+            var date = new Color(0.48f, 0.24f, 0.12f);
+            Vector2[] at =
+            {
+                new Vector2(-0.34f, 0.04f), new Vector2(0f, 0.10f), new Vector2(0.34f, 0.04f),
+                new Vector2(-0.18f, -0.32f), new Vector2(0.18f, -0.32f), new Vector2(0f, -0.64f)
+            };
+            foreach (var p in at) shape.Add(Box(p, new Vector2(0.15f, 0.22f), 0.15f), date);
+            return shape;
+        }
+
+        /// <summary>Tijolo de barro seco ao sol, em perspectiva simples: frente e topo.</summary>
+        private static Shape Brick() => new Shape()
+            .Add(Box(new Vector2(0f, -0.14f), new Vector2(0.68f, 0.30f), 0.05f), Clay)
+            .Add(Box(new Vector2(0.10f, 0.30f), new Vector2(0.62f, 0.14f), 0.05f), PaleClay)
+            // Rachaduras de secagem.
+            .Add(Segment(new Vector2(-0.30f, -0.04f), new Vector2(-0.18f, -0.26f), 0.02f), DarkClay, false)
+            .Add(Segment(new Vector2(0.22f, -0.02f), new Vector2(0.34f, -0.22f), 0.02f), DarkClay, false);
+
+        /// <summary>Selo cilíndrico: cilindro de pedra gravado, deitado, com o desenho em faixas.</summary>
+        private static Shape CylinderSeal()
+        {
+            var stone = new Color(0.55f, 0.55f, 0.58f);
+            return new Shape()
+                .Add(Box(Vector2.zero, new Vector2(0.62f, 0.32f), 0.10f, 20f), stone)
+                .Add(Box(new Vector2(0.58f, 0.21f), new Vector2(0.10f, 0.30f), 0.10f, 20f), Gypsum)
+                .Add(Segment(new Vector2(-0.46f, -0.04f), new Vector2(0.30f, 0.24f), 0.025f), Ink, false)
+                .Add(Segment(new Vector2(-0.40f, -0.20f), new Vector2(0.36f, 0.08f), 0.025f), Ink, false);
+        }
 
         // ------------------------------------------------------------ Linha C · céu
 

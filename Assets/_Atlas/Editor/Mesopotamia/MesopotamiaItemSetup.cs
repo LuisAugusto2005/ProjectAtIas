@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Atlas.Core;
@@ -9,84 +8,62 @@ using UnityEngine;
 namespace Atlas.EditorTools.Mesopotamia
 {
     /// <summary>
-    /// Escreve os itens de missão no LevelDefinition da Mesopotâmia e liga seus ícones.
-    /// Idempotente: roda quantas vezes quiser, preserva os três fragmentos e não duplica nada.
+    /// Escreve no LevelDefinition da Mesopotâmia os itens, os nós e as quests do tracker.
+    /// Idempotente: nós e quests são substituídos inteiros por <see cref="MesopotamiaContent"/>, e os
+    /// itens por <see cref="Items"/>, então rodar de novo não duplica nada.
     /// <para>
-    /// Um item existe enquanto a missão dele dura: o nó de contato concede, o nó de conclusão
-    /// devolve. O jogador carrega um por vez, e <see cref="QuestState.GrantItem"/> recusa o segundo.
+    /// Um item de missão existe enquanto a missão dura: vem de um lugar do mapa (nunca do contato),
+    /// e o nó que o usa o devolve. O jogador carrega um por vez, e <see cref="QuestState.GrantItem"/>
+    /// recusa o segundo.
     /// </para>
     /// </summary>
     internal static class MesopotamiaItemSetup
     {
         private const string LevelPath = "Assets/_Atlas/Levels/Mesopotamia.asset";
 
-        /// <summary>Um item por missão. Texto do jogador em pt-BR.</summary>
+        /// <summary>Todos os itens da fase, nesta ordem. Texto do jogador em pt-BR.</summary>
         private static readonly KeyItem[] Items =
         {
-            new KeyItem { id = "item.water_jar", displayName = "Jarro d'água", missionItem = true,
-                description = "Um jarro de barro cheio até a boca. Pesado, e a água balança a cada passo." },
-            new KeyItem { id = "item.stylus", displayName = "Estilete de junco", missionItem = true,
-                description = "Uma vara de junco cortada em bico triangular. Pressionada na argila mole, " +
-                              "deixa marcas em forma de cunha." },
-            new KeyItem { id = "item.shaduf_bucket", displayName = "Balde do shaduf", missionItem = true,
-                description = "Cesto fundo de junco trançado, vedado por dentro com betume. Pendurado " +
-                              "na ponta do braço do shaduf, tira água do canal." },
+            // Objetivo: os três pedaços da tábua do prólogo.
+            new KeyItem { id = "fragment_a", displayName = "Fragmento da Escrita",
+                description = "O pedaço esquerdo da tábua de lápis-lazúli: azul profundo, com pontinhos " +
+                              "dourados e linhas de escrita." },
+            new KeyItem { id = "fragment_b", displayName = "Fragmento da Cevada",
+                description = "O pedaço do meio da tábua de lápis-lazúli." },
+            new KeyItem { id = "fragment_c", displayName = "Fragmento do Céu",
+                description = "O pedaço direito da tábua de lápis-lazúli." },
+
+            // Missão: um por vez, devolvido quando a missão acaba.
+            new KeyItem { id = "item.bitumen", displayName = "Pote de betume", missionItem = true,
+                description = "Betume grosso e escuro, do cais do porto. É com ele que se vedam os barcos " +
+                              "de junco." },
+            new KeyItem { id = "item.clay", displayName = "Argila fresca", missionItem = true,
+                description = "Um bolo de argila mole da margem do canal. Molhada, ainda aceita qualquer marca." },
+            new KeyItem { id = "item.bucket", displayName = "Balde de junco", missionItem = true,
+                description = "Junco trançado e vedado com betume para não vazar. Emprestado pela aldeia de junco." },
             new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", missionItem = true,
-                description = "Pote de boca larga com brasas acesas. O carvão vive enquanto o ar não " +
-                              "o apaga: corra, e ele morre antes de você chegar." }
+                description = "Pote de boca larga com brasas do braseiro diante do Eanna. Ande: correndo, " +
+                              "o vento apaga as brasas antes de você chegar." },
+            new KeyItem { id = "item.water_jar", displayName = "Jarro d'água", missionItem = true,
+                description = "O jarro do Mercador, cheio até a boca, para o Guarda do Portão. Pesado, e a " +
+                              "água balança a cada passo." },
+
+            // Guardados (ver Kept): a arma e os itens do duelo. Ficam com o jogador até o fim.
+            new KeyItem { id = "item.scimitar", displayName = "Cimitarra",
+                description = "Uma lâmina curva, longa demais para a colheita. Não pertence a este tempo." },
+            new KeyItem { id = "item.dates", displayName = "Tâmaras",
+                description = "Doces, nutritivas e fáceis de guardar. No duelo, recuperam Determinação." },
+            new KeyItem { id = "item.brick", displayName = "Tijolo de barro",
+                description = "Um tijolo seco ao sol, moldado na olaria. No duelo, bloqueia um golpe do rei." },
+            new KeyItem { id = "item.cylinder_seal", displayName = "Selo cilíndrico",
+                description = "Um pequeno cilindro de pedra gravado, que era do Mercador. No duelo, fortalece o " +
+                              "próximo Lembrar." }
         };
 
-        /// <summary>
-        /// Itens do checkpoint anterior que não cabem mais no modelo. Troféu permanente contradiz
-        /// "o item some quando a missão acaba"; a decisão continua guardada nas flags.
-        /// </summary>
-        private static readonly string[] Retired =
+        /// <summary>Kept items: neither an objective nor a one-at-a-time mission item.</summary>
+        private static readonly HashSet<string> Kept = new HashSet<string>
         {
-            "item.clay_tokens", "item.false_tablet", "item.scimitar",
-            "item.reed_mat", "item.star_sign", "item.inanna_bundle"
-        };
-
-        /// <summary>
-        /// Ferramenta entregue pelo NPC ao iniciar a missão.
-        /// <para>
-        /// A linha C não está aqui de propósito: o Sacerdote de Anu não tem fogo nenhum para dar —
-        /// é esse o problema dele. A brasa vem do braseiro do Eanna, 95 m morro abaixo, e é essa
-        /// ida que transforma a linha num puzzle em vez de duas conversas.
-        /// </para>
-        /// </summary>
-        private static readonly (string node, string item)[] Tools =
-        {
-            ("line_a.contact", "item.stylus"),
-            ("line_b.contact", "item.shaduf_bucket")
-        };
-
-        /// <summary>Fim da missão: o material volta.</summary>
-        private static readonly (string node, string item)[] Revokes =
-        {
-            ("line_a.complete", "item.stylus"),
-            ("line_b.complete", "item.shaduf_bucket"),
-            ("line_c.complete", "item.eanna_ember")
-        };
-
-        /// <summary>
-        /// Nós que este checkpoint acrescenta. <c>line_c.lit</c> é o que o altar alcança ao receber
-        /// a brasa, e é o que a decisão do Sacerdote passa a exigir — sem ele, dava para decidir
-        /// sobre um templo que continua apagado.
-        /// </summary>
-        private static readonly QuestNodeDefinition[] NewNodes =
-        {
-            new QuestNodeDefinition
-            {
-                id = "line_c.lit",
-                title = "O fogo de Anu",
-                lineId = "line_c",
-                requiredNodes = new[] { "line_c.contact" },
-                removesItems = new[] { "item.eanna_ember" },
-                unlockedContext = "O jogador trouxe brasas do Eanna e reacendeu o fogo do Templo Branco.",
-                objectiveText = "Leve brasas vivas do Eanna até o Templo Branco — e não corra, ou elas apagam.",
-                hintVague = "O único fogo que restou na cidade queima no pátio do Eanna.",
-                hintDirect = "Desça o terraço, encha o pote no braseiro do Eanna e volte andando."
-            }
+            "item.scimitar", "item.dates", "item.brick", "item.cylinder_seal"
         };
 
         [MenuItem("Atlas/Mesopotamia/Setup Items")]
@@ -95,130 +72,55 @@ namespace Atlas.EditorTools.Mesopotamia
             var level = AssetDatabase.LoadAssetAtPath<LevelDefinition>(LevelPath);
             if (level == null)
             {
-                Debug.LogError($"[Itens] {LevelPath} não encontrado.");
+                // Batch mode on a copied Library can hold an import made before the scripts compiled.
+                AssetDatabase.ImportAsset(LevelPath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+                level = AssetDatabase.LoadAssetAtPath<LevelDefinition>(LevelPath);
+            }
+            if (level == null)
+            {
+                var main = AssetDatabase.LoadMainAssetAtPath(LevelPath);
+                var script = AssetDatabase.LoadAssetAtPath<MonoScript>("Assets/_Atlas/Scripts/Core/LevelDefinition.cs");
+                Debug.LogError($"[Itens] {LevelPath} não encontrado (asset principal: {(main == null ? "nenhum" : main.GetType().FullName)}, " +
+                               $"tipo no banco: {AssetDatabase.GetMainAssetTypeAtPath(LevelPath)}, " +
+                               $"objetos: {AssetDatabase.LoadAllAssetsAtPath(LevelPath).Length}, " +
+                               $"classe do script: {(script == null ? "sem MonoScript" : script.GetClass()?.FullName ?? "null")}, " +
+                               $"Japan: {AssetDatabase.LoadAssetAtPath<LevelDefinition>("Assets/_Atlas/Levels/Japan.asset") != null}).");
                 return;
             }
 
             MesopotamiaItemIcons.GenerateAll(out var sprites);
 
-            // 1. Itens: fragmentos primeiro, depois os de missão. Os aposentados saem.
-            var byId = level.keyItems.ToDictionary(i => i.id, i => i);
-            foreach (var item in Items)
+            // Itens: os de Items, na ordem de Items. Um ícone que ainda não existe mantém o antigo.
+            var old = level.keyItems.ToDictionary(i => i.id, i => i);
+            // shortcut: reflection until meso-systems' KeyItem.keptItem merges; then set it in Items directly.
+            var keptField = typeof(KeyItem).GetField("keptItem");
+            if (keptField == null)
+                Debug.LogWarning("[Itens] KeyItem.keptItem ainda não existe: os itens guardados contam como objetivo.");
+            level.keyItems = Items.Select(item =>
             {
-                if (!byId.TryGetValue(item.id, out var existing))
+                var copy = new KeyItem
                 {
-                    existing = new KeyItem { id = item.id };
-                    byId[item.id] = existing;
-                }
-                existing.displayName = item.displayName;
-                existing.description = item.description;
-                existing.missionItem = item.missionItem;
-                if (sprites.TryGetValue(item.id, out var sprite)) existing.icon = sprite;
-            }
-            var ordered = level.keyItems.Where(i => !i.missionItem).ToList();
-            ordered.AddRange(Items.Select(i => byId[i.id]));
-            level.keyItems = ordered.ToArray();
+                    id = item.id, displayName = item.displayName, description = item.description,
+                    missionItem = item.missionItem
+                };
+                keptField?.SetValue(copy, Kept.Contains(item.id));
+                if (sprites.TryGetValue(item.id, out var sprite)) copy.icon = sprite;
+                else if (old.TryGetValue(item.id, out var previous)) copy.icon = previous.icon;
+                return copy;
+            }).ToArray();
 
-            // 2. Nós novos, antes de ligar qualquer coisa neles.
-            int added = 0;
-            foreach (var node in NewNodes)
-            {
-                if (level.FindNode(node.id) != null) continue;
-                var nodes = new List<QuestNodeDefinition>(level.nodes);
-                // Logo depois do contato da sua linha, para a árvore continuar legível.
-                int at = nodes.FindIndex(n => n.id == node.requiredNodes[0]);
-                nodes.Insert(at >= 0 ? at + 1 : nodes.Count, node);
-                level.nodes = nodes.ToArray();
-                added++;
-            }
-            // A decisão do Sacerdote passa a exigir o templo aceso.
-            Require(level, "line_c.complete", "line_c.lit");
-
-            // 3. Ferramentas no contato, devolução na conclusão.
-            int wired = 0;
-            foreach (var (node, item) in Tools) if (Grant(level, node, item)) wired++;
-            foreach (var (node, item) in Revokes) if (Revoke(level, node, item)) wired++;
-            // A brasa não vem mais do contato: ela é tirada do braseiro do Eanna.
-            if (Ungrant(level, "line_c.contact", "item.eanna_ember")) wired++;
-
-            // 4. Limpa dos nós qualquer concessão de item aposentado.
-            int purged = level.nodes.Sum(n => Purge(n));
-
-            // 5. Os POIs de quest fechavam a linha sem passar pela decisão. Viram narração pura.
-            int unhooked = 0;
-            foreach (var (complete, _) in Revokes)
-            {
-                var node = level.FindNode(complete);
-                if (node == null || string.IsNullOrEmpty(node.triggerPoiId)) continue;
-                node.triggerPoiId = string.Empty;
-                unhooked++;
-            }
+            level.nodes = MesopotamiaContent.Nodes();
+            level.quests = MesopotamiaContent.Quests();
 
             EditorUtility.SetDirty(level);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Itens] {level.keyItems.Length} itens ({Items.Length} de missão), " +
-                      $"{added} nós novos, {wired} ligações, {purged} concessões aposentadas removidas, " +
-                      $"{unhooked} POIs de conclusão desligados.");
+            Debug.Log($"[Itens] {level.keyItems.Length} itens, {level.nodes.Length} nós, " +
+                      $"{level.quests.Length} quests escritos em {LevelPath}.");
         }
 
-        private static bool Grant(LevelDefinition level, string nodeId, string itemId)
-        {
-            var node = Node(level, nodeId, itemId);
-            if (node == null) return false;
-            var grants = new List<string>(node.grantsItems ?? Array.Empty<string>());
-            if (grants.Contains(itemId)) return false;
-            grants.Add(itemId);
-            node.grantsItems = grants.ToArray();
-            return true;
-        }
+        /// <summary>Batch mode: -executeMethod Atlas.EditorTools.Mesopotamia.MesopotamiaItemSetup.SetupItemsBatch</summary>
+        public static void SetupItemsBatch() => SetupItems();
 
-        private static bool Revoke(LevelDefinition level, string nodeId, string itemId)
-        {
-            var node = Node(level, nodeId, itemId);
-            if (node == null) return false;
-            var removes = new List<string>(node.removesItems ?? Array.Empty<string>());
-            if (removes.Contains(itemId)) return false;
-            removes.Add(itemId);
-            node.removesItems = removes.ToArray();
-            return true;
-        }
-
-        private static bool Ungrant(LevelDefinition level, string nodeId, string itemId)
-        {
-            var node = level.FindNode(nodeId);
-            if (node?.grantsItems == null) return false;
-            var kept = node.grantsItems.Where(id => id != itemId).ToArray();
-            if (kept.Length == node.grantsItems.Length) return false;
-            node.grantsItems = kept;
-            return true;
-        }
-
-        private static void Require(LevelDefinition level, string nodeId, string requiredId)
-        {
-            var node = level.FindNode(nodeId);
-            if (node == null) return;
-            var required = new List<string>(node.requiredNodes ?? Array.Empty<string>());
-            if (required.Contains(requiredId)) return;
-            required.Add(requiredId);
-            node.requiredNodes = required.ToArray();
-        }
-
-        private static int Purge(QuestNodeDefinition node)
-        {
-            if (node.grantsItems == null) return 0;
-            var kept = node.grantsItems.Where(id => Array.IndexOf(Retired, id) < 0).ToArray();
-            if (kept.Length == node.grantsItems.Length) return 0;
-            int removed = node.grantsItems.Length - kept.Length;
-            node.grantsItems = kept;
-            return removed;
-        }
-
-        private static QuestNodeDefinition Node(LevelDefinition level, string nodeId, string itemId)
-        {
-            var node = level.FindNode(nodeId);
-            if (node == null) Debug.LogWarning($"[Itens] nó '{nodeId}' não existe; '{itemId}' não foi ligado.");
-            return node;
-        }
 
         /// <summary>
         /// Hoje os três NPCs de linha alcançam <c>line_X.contact</c> E <c>line_X.complete</c> ao
@@ -236,7 +138,7 @@ namespace Atlas.EditorTools.Mesopotamia
             };
 
             int changed = 0, found = 0;
-            foreach (var trigger in UnityEngine.Object.FindObjectsByType<QuestNpcTrigger>(FindObjectsSortMode.None))
+            foreach (var trigger in Object.FindObjectsByType<QuestNpcTrigger>(FindObjectsSortMode.None))
             {
                 if (!wanted.TryGetValue(trigger.gameObject.name, out var contact)) continue;
                 found++;
