@@ -212,11 +212,11 @@ public sealed class MesopotamiaUiCaptureTests
         BattleStatus.Set(false);
         yield return Shoot("hud_1_exploring");
 
-        // The hands-full refusal, with the longest mission item name.
-        var other = missions.First(i => i.id != session.State.CarriedItem);
+        // A second mission item: the bag row grows and the newest is named.
+        var other = missions.First(i => i.id != session.State.NewestCarried);
         session.State.GrantItem(other.id);
         yield return null;
-        yield return Shoot("hud_2_refusal_notice");
+        yield return Shoot("hud_2_bag_two_items");
 
         BattleStatus.Set(true);
         yield return null;

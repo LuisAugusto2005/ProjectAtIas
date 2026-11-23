@@ -97,6 +97,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 return false;
             }
             if (!session.TryGetComponent(out QuestChoiceGate _)) session.gameObject.AddComponent<QuestChoiceGate>();
+            if (!session.TryGetComponent(out DroppedItemSpawner _)) session.gameObject.AddComponent<DroppedItemSpawner>();
             return true;
         }
 

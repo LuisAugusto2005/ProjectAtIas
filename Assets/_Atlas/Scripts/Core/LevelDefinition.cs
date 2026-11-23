@@ -43,7 +43,7 @@ namespace Atlas.Core
     /// <para>
     /// Three kinds live in the same array, told apart by <see cref="missionItem"/> and <see cref="keptItem"/>:
     /// an OBJECTIVE item (the tablet fragments) is kept for good in <see cref="QuestState.items"/> and is what
-    /// the level asks for; a MISSION item is held one at a time in <see cref="QuestState.CarriedItem"/> and is
+    /// the level asks for; a MISSION item is carried in the bag, <see cref="QuestState.Carried"/>, and is
     /// taken away when its mission ends; a KEPT item (the weapon, battle consumables) is also kept for good in
     /// <see cref="QuestState.items"/>, but is never an objective. The field is still called <c>keyItems</c>
     /// because renaming it would drop the fragments already serialized in the level assets.

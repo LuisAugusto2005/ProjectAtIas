@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Atlas.Core;
 using TMPro;
 using UnityEngine;
@@ -6,29 +7,28 @@ using UnityEngine.UI;
 namespace Atlas.UI
 {
     /// <summary>
-    /// O que está na mão, no canto inferior direito. Uma vaga só, porque é uma por missão.
-    /// <para>
-    /// Some quando a mão está vazia, em vez de mostrar um quadrado cinza: uma vaga permanentemente
-    /// vazia é ruído num jogo que é andar e conversar. Ela aparece ao receber e some ao entregar,
-    /// e esse aparecer/sumir é o retorno — é como o jogador sabe que a missão virou.
-    /// </para>
+    /// A bolsa, no canto inferior direito: uma fileira de vagas, a mais nova nomeada. A fileira some
+    /// quando está vazia, em vez de mostrar quadrados cinza, e o pulso ao pegar ou largar é o retorno
+    /// de que a missão virou. O item que queima (a brasa) fica tingido enquanto esfria.
     /// </summary>
     [DefaultExecutionOrder(-90)]
     public sealed class CarriedItemHud : MonoBehaviour
     {
         public Color holoColor = HoloStyle.Accent;
-        [Min(32f)] public float tileSize = 84f;
-        [Tooltip("Quanto tempo o painel pulsa ao pegar ou largar.")]
+        [Min(32f)] public float tileSize = 72f;
+        [Tooltip("Quanto tempo a fileira pulsa ao pegar ou largar.")]
         [Min(0f)] public float flashSeconds = 1.2f;
-        [Tooltip("Quanto tempo a recusa (mãos ocupadas) fica na tela.")]
+        [Tooltip("Quanto tempo um aviso (item guardado) fica na tela.")]
         [Min(0f)] public float refusalSeconds = 2.5f;
+
+        private const float Gap = 8f;
 
         private LevelSession session;
         private Canvas canvas;
-        private RectTransform panel;
-        private Image icon;
+        private RectTransform row;
         private TextMeshProUGUI nameLabel;
         private TextMeshProUGUI refusalLabel;
+        private readonly Dictionary<string, Image> icons = new Dictionary<string, Image>();
         private float flashUntil = -1f, refusalUntil = -1f;
 
         private void Start()
@@ -41,8 +41,7 @@ namespace Atlas.UI
             }
             BuildUi();
             session.State.ItemCarried += OnCarried;
-            session.State.ItemDropped += OnDropped;
-            session.State.CarryRefused += OnRefused;
+            session.State.ItemRemoved += OnDropped;
             session.State.ItemAdded += OnAdded;
             BattleStatus.Changed += OnBattleChanged;
             OnBattleChanged(BattleStatus.InBattle);
@@ -54,12 +53,11 @@ namespace Atlas.UI
             BattleStatus.Changed -= OnBattleChanged;
             if (session?.State == null) return;
             session.State.ItemCarried -= OnCarried;
-            session.State.ItemDropped -= OnDropped;
-            session.State.CarryRefused -= OnRefused;
+            session.State.ItemRemoved -= OnDropped;
             session.State.ItemAdded -= OnAdded;
         }
 
-        // The boss fight has its own HUD; the hand steps aside meanwhile, like the quest tracker.
+        // The boss fight has its own HUD; the bag steps aside meanwhile, like the quest tracker.
         private void OnBattleChanged(bool inBattle)
         {
             if (canvas != null) canvas.enabled = !inBattle;
@@ -76,14 +74,6 @@ namespace Atlas.UI
         private void OnCarried(string _) { flashUntil = Time.unscaledTime + flashSeconds; Refresh(); }
         private void OnDropped(string _) { flashUntil = Time.unscaledTime + flashSeconds; Refresh(); }
 
-        private void OnRefused(string id)
-        {
-            var item = session.Definition.FindItem(id);
-            string what = item != null ? item.displayName : "isso";
-            ShowNotice($"<color={HoloStyle.DimHex}>Suas mãos estão ocupadas. " +
-                       $"Termine o que começou antes de pegar {what.ToLowerInvariant()}.</color>");
-        }
-
         private void ShowNotice(string text)
         {
             refusalLabel.text = text;
@@ -93,17 +83,17 @@ namespace Atlas.UI
 
         private void Update()
         {
-            if (panel == null) return;
+            if (row == null) return;
             float left = flashUntil - Time.unscaledTime;
             float s = left > 0f ? 1f + 0.12f * Mathf.Abs(Mathf.Sin(left * 11f)) : 1f;
-            panel.localScale = new Vector3(s, s, 1f);
+            row.localScale = new Vector3(s, s, 1f);
 
             if (refusalLabel != null && refusalLabel.gameObject.activeSelf && Time.unscaledTime > refusalUntil)
                 refusalLabel.gameObject.SetActive(false);
 
-            // A brasa esfria na tela antes de apagar no mundo: o ícone perde o fogo e começa a
-            // pulsar quando resta pouco, para o aviso chegar enquanto ainda dá para voltar.
-            if (icon == null || !icon.enabled) return;
+            // A brasa esfria na tela antes de apagar no mundo: o ícone perde o fogo e pulsa quando resta pouco.
+            string burning = session.State.BurningItem;
+            if (burning == null || !icons.TryGetValue(burning, out var icon) || icon == null) return;
             float t = session.State.CarriedRemaining01;
             if (t >= 1f)
             {
@@ -117,16 +107,35 @@ namespace Atlas.UI
 
         public void Refresh()
         {
-            var carried = ProgressSummary.CarriedItem(session.Definition, session.State);
-            panel.gameObject.SetActive(carried != null);
-            if (carried == null) return;
-
-            nameLabel.text = $"<color={HoloStyle.AccentHex}>{carried.displayName}</color>";
-            if (icon != null)
+            foreach (Transform child in row)
             {
-                icon.sprite = carried.icon;
-                icon.enabled = carried.icon != null;
+                child.gameObject.SetActive(false); // Destroy only lands at the end of the frame
+                Destroy(child.gameObject);
             }
+            icons.Clear();
+
+            var carried = ProgressSummary.CarriedItems(session.Definition, session.State);
+            row.gameObject.SetActive(carried.Count > 0);
+            nameLabel.gameObject.SetActive(carried.Count > 0);
+            if (carried.Count == 0) return;
+
+            // Oldest on the left, newest next to the corner.
+            for (int i = 0; i < carried.Count; i++)
+            {
+                var item = carried[i];
+                float x = -(carried.Count - 1 - i) * (tileSize + Gap);
+                var tile = HoloStyle.Box(row, "Tile " + item.id, new Vector2(1f, 0f), new Vector2(1f, 0f),
+                    new Vector2(x - tileSize, 0f), new Vector2(x, tileSize), Color.clear);
+                HoloStyle.Panel(tile, holoColor, 1.5f, out var scanlines);
+                scanlines.uvRect = new Rect(0f, 0f, 1f, tileSize / 4f);
+                var icon = HoloStyle.Box(tile, "Icon", Vector2.zero, Vector2.one,
+                    new Vector2(8f, 8f), new Vector2(-8f, -8f), Color.white).GetComponent<Image>();
+                icon.preserveAspect = true;
+                icon.sprite = item.icon;
+                icon.enabled = item.icon != null;
+                icons[item.id] = icon;
+            }
+            nameLabel.text = $"<color={HoloStyle.AccentHex}>{carried[carried.Count - 1].displayName}</color>";
         }
 
         private void BuildUi()
@@ -141,28 +150,21 @@ namespace Atlas.UI
             scaler.referenceResolution = new Vector2(1280f, 720f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-            panel = new GameObject("Carried", typeof(RectTransform)).GetComponent<RectTransform>();
-            panel.SetParent(go.transform, false);
-            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
-            panel.anchoredPosition = new Vector2(-16f, 16f);
-            panel.sizeDelta = new Vector2(tileSize, tileSize);
+            row = new GameObject("Bag", typeof(RectTransform)).GetComponent<RectTransform>();
+            row.SetParent(go.transform, false);
+            row.anchorMin = row.anchorMax = row.pivot = new Vector2(1f, 0f);
+            row.anchoredPosition = new Vector2(-16f, 16f);
+            row.sizeDelta = new Vector2(tileSize, tileSize);
 
-            HoloStyle.Panel(panel, holoColor, 1.5f, out var scanlines);
-            scanlines.uvRect = new Rect(0f, 0f, 1f, tileSize / 4f); // one lit line every 4 px
-            icon = HoloStyle.Box(panel, "Icon", Vector2.zero, Vector2.one,
-                new Vector2(9f, 9f), new Vector2(-9f, -9f), Color.white).GetComponent<Image>();
-            icon.preserveAspect = true;
-
-            // O nome fica à esquerda da vaga, para não empurrar a vaga para dentro da tela.
-            var caption = HoloStyle.Box(panel, "Caption", new Vector2(0f, 0f), new Vector2(0f, 1f),
-                new Vector2(-260f, 0f), new Vector2(-8f, 0f), Color.clear);
-            nameLabel = HoloStyle.Label(caption, string.Empty, 15f, TextAlignmentOptions.Right,
+            // The newest item's name sits above the row, right-aligned to the corner.
+            var caption = HoloStyle.Box(go.transform, "Caption", new Vector2(1f, 0f), new Vector2(1f, 0f),
+                new Vector2(-316f, tileSize + 20f), new Vector2(-16f, tileSize + 44f), Color.clear);
+            nameLabel = HoloStyle.Label(caption, string.Empty, 15f, TextAlignmentOptions.BottomRight,
                 Vector2.zero, Vector2.zero);
 
-            // A recusa aparece acima da vaga, no mesmo canto onde o jogador já está olhando.
-            var refusal = HoloStyle.Box(go.transform, "Refusal", new Vector2(1f, 0f), new Vector2(1f, 0f),
-                new Vector2(-436f, tileSize + 26f), new Vector2(-16f, tileSize + 74f), Color.clear);
-            refusalLabel = HoloStyle.Label(refusal, string.Empty, 15f, TextAlignmentOptions.BottomRight,
+            var notice = HoloStyle.Box(go.transform, "Notice", new Vector2(1f, 0f), new Vector2(1f, 0f),
+                new Vector2(-436f, tileSize + 50f), new Vector2(-16f, tileSize + 98f), Color.clear);
+            refusalLabel = HoloStyle.Label(notice, string.Empty, 15f, TextAlignmentOptions.BottomRight,
                 Vector2.zero, Vector2.zero);
             refusalLabel.gameObject.SetActive(false);
         }

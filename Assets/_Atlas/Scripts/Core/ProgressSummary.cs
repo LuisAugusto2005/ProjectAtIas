@@ -24,9 +24,9 @@ namespace Atlas.Core
         public static List<KeyItem> KeptItems(LevelDefinition level, QuestState state) =>
             level.keyItems.Where(i => !i.missionItem && i.keptItem && state.items.Contains(i.id)).ToList();
 
-        /// <summary>The mission item in hand, or null. One at a time, by design.</summary>
-        public static KeyItem CarriedItem(LevelDefinition level, QuestState state) =>
-            state.CarriedItem == null ? null : level.FindItem(state.CarriedItem);
+        /// <summary>The mission items in the bag, oldest first. Unregistered ids are dropped.</summary>
+        public static List<KeyItem> CarriedItems(LevelDefinition level, QuestState state) =>
+            state.Carried.Select(level.FindItem).Where(i => i != null).ToList();
 
         public static string WhatNow(LevelDefinition level, QuestState state)
         {
@@ -77,8 +77,7 @@ namespace Atlas.Core
             }
             // Display name only: a raw id has no player-facing name, so an unregistered one is dropped
             // rather than leaked into the prompt.
-            var carried = CarriedItem(level, state);
-            sb.AppendLine("Na mão: " + (carried != null ? carried.displayName : "nada"));
+            sb.AppendLine("Na bolsa: " + JoinOrNone(CarriedItems(level, state).Select(i => i.displayName)));
             sb.AppendLine("Guardados: " + JoinOrNone(KeptItems(level, state).Select(i => i.displayName)));
             sb.AppendLine("Decisões: " + JoinOrNone(state.flags.Select(f => $"{f.Key} = {(f.Value ? "sim" : "não")}")));
             sb.Append("Lugares visitados: " + JoinOrNone(state.visitedPois.Select(p => p.displayName)));

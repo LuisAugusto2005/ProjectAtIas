@@ -55,6 +55,7 @@ namespace Atlas.UI
         private LineRenderer beam;
         private GameObject homePage, questsPage, itemsPage, chatPage, exitPage;
         private TextMeshProUGUI objectiveText, chatLog, itemDetail;
+        private Button discardButton;
         private TMP_InputField input;
         private Button continueButton, navigatorButton, sendButton;
         private Button[] quickButtons;
@@ -329,6 +330,7 @@ namespace Atlas.UI
                 Destroy(child.gameObject);
             }
             itemDetail = null;
+            discardButton = null;
 
             if (Session == null || Session.Definition == null)
             {
@@ -340,9 +342,8 @@ namespace Atlas.UI
             var level = Session.Definition;
             var state = Session.State;
             var objective = ProgressSummary.ObjectiveItems(level);
-            var carried = ProgressSummary.CarriedItem(level, state);
-            // One row for everything on the player: the hand first, then the kept extras (weapon, battle items).
-            var owned = carried != null ? new List<KeyItem> { carried } : new List<KeyItem>();
+            // One row for everything on the player: the bag first, then the kept extras (weapon, battle items).
+            var owned = ProgressSummary.CarriedItems(level, state);
             owned.AddRange(ProgressSummary.KeptItems(level, state));
 
             itemDetail = Label(itemsPage.transform,
@@ -352,6 +353,11 @@ namespace Atlas.UI
             float y = 0f;
             if (objective.Count > 0) y = ItemSection("Fragmentos da tábua", objective, state, true, y);
             if (owned.Count > 0) ItemSection("Com você", owned, state, false, y);
+
+            // "Largar aqui" appears when a carried tile is selected; mission items only.
+            discardButton = ButtonAt(itemsPage.transform, "Largar aqui", 16, new Vector2(1f, 0f), new Vector2(1f, 0f),
+                new Vector2(-170f, 0f), new Vector2(0f, 40f), null);
+            discardButton.gameObject.SetActive(false);
 
             Select(continueButton);
         }
@@ -402,7 +408,16 @@ namespace Atlas.UI
                 colors.selectedColor = new Color(1f, 1f, 1f, 0.6f);
                 button.colors = colors;
                 button.targetGraphic = tile.GetComponent<Image>();
-                button.onClick.AddListener(() => { if (itemDetail != null) itemDetail.text = detail; });
+                string itemId = item.id;
+                button.onClick.AddListener(() =>
+                {
+                    if (itemDetail != null) itemDetail.text = detail;
+                    if (discardButton == null) return;
+                    bool carried = has && state.IsCarried(itemId);
+                    discardButton.gameObject.SetActive(carried);
+                    discardButton.onClick.RemoveAllListeners();
+                    if (carried) discardButton.onClick.AddListener(() => { state.Discard(itemId); ShowItems(); });
+                });
 
                 var caption = Box(itemsPage.transform, "Caption", new Vector2(0f, 1f), new Vector2(0f, 1f),
                     new Vector2(x, top - TileSize - 20f), new Vector2(x + TileSize, top - TileSize), Color.clear);

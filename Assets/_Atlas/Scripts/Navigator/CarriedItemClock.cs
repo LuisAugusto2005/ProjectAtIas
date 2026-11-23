@@ -53,7 +53,7 @@ public sealed class CarriedItemClock : MonoBehaviour
         if (session?.State != null)
         {
             session.State.ItemCarried -= OnCarried;
-            session.State.ItemDropped -= OnDropped;
+            session.State.ItemRemoved -= OnDropped;
         }
     }
 
@@ -67,16 +67,21 @@ public sealed class CarriedItemClock : MonoBehaviour
         }
         player = FindFirstObjectByType<PlayerController>();
         session.State.ItemCarried += OnCarried;
-        session.State.ItemDropped += OnDropped;
-        OnCarried(session.State.CarriedItem);
+        session.State.ItemRemoved += OnDropped;
+        foreach (var id in session.State.Carried) OnCarried(id);
     }
 
+    // Only the burning item touches the clock: picking up anything else used to restart it.
     private void OnCarried(string id)
     {
-        active = Find(id);
-        BurningItem = active != null ? id : null;
-        left = active != null ? active.seconds : 0f;
+        var burn = Find(id);
+        if (burn == null || active != null) return;
+        active = burn;
+        BurningItem = id;
+        left = burn.seconds;
         Remaining01 = 1f;
+        session.State.BurningItem = id;
+        session.State.CarriedRemaining01 = 1f;
     }
 
     private void OnDropped(string id)
@@ -85,6 +90,8 @@ public sealed class CarriedItemClock : MonoBehaviour
         active = null;
         BurningItem = null;
         Remaining01 = 1f;
+        session.State.BurningItem = null;
+        session.State.CarriedRemaining01 = 1f;
     }
 
     private Burn Find(string id)
@@ -99,6 +106,8 @@ public sealed class CarriedItemClock : MonoBehaviour
     {
         if (active == null) return;
 
+        // The ember waits while the player talks or plays a minigame (ScriptedControl covers both).
+        if (player != null && (player.IsDialogueActive || player.ScriptedControl)) return;
         // Scaled: o menu de pausa para o tempo, e a brasa deve esperar junto.
         left -= Time.deltaTime * (IsRunning ? active.runMultiplier : 1f);
         Remaining01 = Mathf.Clamp01(left / active.seconds);
@@ -113,7 +122,7 @@ public sealed class CarriedItemClock : MonoBehaviour
 
         if (!string.IsNullOrEmpty(expired.expiredFlag))
             session.State.SetFlag(expired.expiredFlag, true);
-        session.State.RemoveItem(spent); // isto também limpa a HUD
+        session.State.RemoveItem(spent); // isto também limpa a HUD (e o BurningItem)
         Expired?.Invoke(spent);
     }
 
