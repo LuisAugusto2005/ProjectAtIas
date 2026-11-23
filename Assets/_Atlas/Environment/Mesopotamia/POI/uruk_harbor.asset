@@ -15,10 +15,10 @@ MonoBehaviour:
   id: uruk_harbor
   displayName: Porto de Uruk
   facts: "Na Antiguidade, o rio Eufrates e seus canais passavam junto de Uruk.\nBarcos
-    traziam e levavam gr\xE3os, tecidos, cer\xE2mica, tijolos e pessoas.\nHoje as
-    ru\xEDnas de Uruk ficam no deserto, longe do rio, porque o curso do Eufrates
-    mudou ao longo dos s\xE9culos.\nO lugar das ru\xEDnas \xE9 conhecido hoje como
-    Warka, no sul do Iraque."
+    traziam e levavam gr\xE3os, tecidos, cer\xE2mica, tijolos e pessoas.\nOs barcos
+    de junco eram vedados com betume.\nHoje as ru\xEDnas de Uruk ficam no deserto,
+    longe do rio, porque o curso do Eufrates mudou ao longo dos s\xE9culos.\nO lugar
+    das ru\xEDnas \xE9 conhecido hoje como Warka, no sul do Iraque."
   fallbackText: "Este \xE9 o porto de Uruk. Hoje as ru\xEDnas ficam no deserto, porque
     o rio Eufrates mudou de lugar com o tempo!"
   onlyOnce: 1

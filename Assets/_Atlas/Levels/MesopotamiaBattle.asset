@@ -257,15 +257,15 @@ MonoBehaviour:
     explanation: "A cevada tolera o solo salgado melhor do que o trigo. Com ela se
       fazia p\xE3o e cerveja."
     poiId: mesopotamia_irrigation
-  - question: Para que servia o shaduf?
+  - question: "Por que os canais de irriga\xE7\xE3o precisavam ser limpos com frequ\xEAncia?"
     answers:
-    - "Erguer \xE1gua com balde e contrapeso"
-    - Moer a cevada
-    - Medir o tempo
-    - Pescar no rio
+    - Porque acumulavam lama
+    - Porque secavam todo inverno
+    - Porque os peixes os entupiam
+    - Porque o rei mandava
     correctIndex: 0
-    explanation: "O shaduf, uma vara com um balde numa ponta e um contrapeso na outra,
-      ajudava a erguer a \xE1gua."
+    explanation: "Os canais precisavam ser limpos com frequ\xEAncia, porque acumulavam
+      lama."
     poiId: mesopotamia_irrigation
   - question: "O nome Mesopot\xE2mia vem do grego. O que ele significa?"
     answers:

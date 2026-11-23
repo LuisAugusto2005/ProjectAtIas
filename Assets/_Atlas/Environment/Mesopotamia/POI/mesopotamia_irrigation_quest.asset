@@ -15,8 +15,7 @@ MonoBehaviour:
   id: mesopotamia_irrigation_quest
   displayName: "Comportas do canal"
   facts: "Os campos de cevada dependiam da \xE1gua do rio, levada pelos canais de
-    irriga\xE7\xE3o at\xE9 a planta\xE7\xE3o.\nO shaduf era um bra\xE7o com contrapeso
-    usado para erguer \xE1gua de um n\xEDvel mais baixo para um mais alto.\nComportas
+    irriga\xE7\xE3o at\xE9 a planta\xE7\xE3o.\nOs canais acumulavam lama e precisavam ser limpos com frequ\xEAncia.\nComportas
     controlavam quanto do fluxo do canal ia para cada trecho dos campos."
   fallbackText: Aqui ficam as comportas que levam a água do canal até os campos
     de cevada.

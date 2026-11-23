@@ -106,8 +106,17 @@ namespace Atlas.EditorTools.Mesopotamia
                       $"{level.quests.Length} quests escritos em {LevelPath}.");
         }
 
-        /// <summary>Batch mode: -executeMethod Atlas.EditorTools.Mesopotamia.MesopotamiaItemSetup.SetupItemsBatch</summary>
-        public static void SetupItemsBatch() => SetupItems();
+        /// <summary>
+        /// Every content data asset in one go: items, nodes and quests, NPC/prop dialogues, POI facts.
+        /// Scene-independent. Batch: -executeMethod Atlas.EditorTools.Mesopotamia.MesopotamiaItemSetup.UpdateAllContent
+        /// </summary>
+        [MenuItem("Atlas/Mesopotamia/Update All Content")]
+        public static void UpdateAllContent()
+        {
+            SetupItems();
+            MesopotamiaMapBuilder.UpdateDialogues();
+            MesopotamiaQuestPoiSetup.SyncPoiFacts();
+        }
 
 
         /// <summary>

@@ -15,12 +15,12 @@ MonoBehaviour:
   id: mesopotamia_ziggurat
   displayName: Grande Zigurate
   facts: "Zigurates eram grandes torres em degraus constru\xEDdas nas cidades da
-    antiga Mesopot\xE2mia.\nO n\xFAcleo era de tijolos de barro secos ao sol, e a
-    parte de fora era revestida de tijolos cozidos, mais resistentes \xE0 chuva.\nNo
-    topo ficava um templo dedicado ao deus da cidade.\nZigurates n\xE3o eram tumbas:
-    faziam parte do complexo do templo.\nO Grande Zigurate de Ur foi constru\xEDdo
-    por volta de 2100 a.C., no reinado de Ur-Nammu, e era dedicado ao deus da lua
-    Nanna."
+    antiga Mesopot\xE2mia.\nOs zigurates de Ur-Nammu, como o de Ur e o do Eanna,
+    tinham n\xFAcleo de tijolos secos ao sol e revestimento de tijolos cozidos assentados
+    com betume, mais resistentes \xE0 chuva.\nNo topo ficava um templo dedicado ao
+    deus da cidade.\nZigurates n\xE3o eram tumbas: faziam parte do complexo do templo.\nO
+    Grande Zigurate de Ur foi constru\xEDdo por volta de 2100 a.C., no reinado de
+    Ur-Nammu, e era dedicado ao deus da lua Nanna."
   fallbackText: "Olha s\xF3 o zigurate! Uma torre de degraus feita de tijolos de
     barro, com um templo l\xE1 no topo para o deus da cidade."
   onlyOnce: 1

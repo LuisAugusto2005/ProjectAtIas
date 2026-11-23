@@ -6,7 +6,8 @@ namespace Atlas.EditorTools.Mesopotamia
 {
     /// <summary>
     /// Textos dos Pontos de Interesse (fatos reais que o Navegador reformula) e diálogos dos NPCs.
-    /// POIs: só usados para CRIAR os assets na primeira vez; depois edite direto em Assets/_Atlas/Environment/Mesopotamia/POI.
+    /// POIs: ESTE arquivo é a fonte. "Atlas/Mesopotamia/Update All Content" copia daqui para os assets em
+    /// Assets/_Atlas/Environment/Mesopotamia/POI (edições no Inspector seriam sobrescritas).
     /// Diálogos: ESTE arquivo é a fonte. "Build Map" e "Atlas/Mesopotamia/Update NPC Dialogues" copiam daqui para os assets
     /// (edições feitas no Inspector seriam sobrescritas, então edite aqui).
     /// </summary>
@@ -26,7 +27,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Name = "Grande Zigurate",
             Facts =
                 "Zigurates eram grandes torres em degraus construídas nas cidades da antiga Mesopotâmia.\n" +
-                "O núcleo era de tijolos de barro secos ao sol, e a parte de fora era revestida de tijolos cozidos, mais resistentes à chuva.\n" +
+                "Os zigurates de Ur-Nammu, como o de Ur e o do Eanna, tinham núcleo de tijolos secos ao sol e revestimento de tijolos cozidos assentados com betume, mais resistentes à chuva.\n" +
                 "No topo ficava um templo dedicado ao deus da cidade.\n" +
                 "Zigurates não eram tumbas: faziam parte do complexo do templo.\n" +
                 "O Grande Zigurate de Ur foi construído por volta de 2100 a.C., no reinado de Ur-Nammu, e era dedicado ao deus da lua Nanna.",
@@ -42,7 +43,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 "O nome Mesopotâmia vem do grego e significa terra entre rios.\n" +
                 "As cheias dos rios aconteciam na primavera e podiam ser fortes e imprevisíveis.\n" +
                 "Os rios funcionavam como estradas: barcos levavam grãos, tijolos e pessoas.\n" +
-                "O quffa era um barco redondo de junco ou vime trançado, vedado com betume.",
+                "Os barcos eram de junco amarrado em feixes, vedados com betume para a água não entrar.",
             Fallback = "Este é o rio Eufrates! Mesopotâmia quer dizer terra entre rios, e era essa água que mantinha as cidades vivas."
         };
 
@@ -55,8 +56,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 "Os agricultores cavavam canais para levar a água dos rios até os campos.\n" +
                 "Os canais precisavam ser limpos com frequência, porque acumulavam lama.\n" +
                 "A cevada era o principal cereal, porque tolera o solo salgado melhor do que o trigo.\n" +
-                "Com a cevada se fazia pão e cerveja, e ela também era usada para pagar trabalhadores.\n" +
-                "O shaduf, uma vara com um balde numa ponta e um contrapeso na outra, ajudava a erguer a água.",
+                "Com a cevada se fazia pão e cerveja, e ela também era usada para pagar trabalhadores.",
             Fallback = "Esses canais levam a água do rio até os campos de cevada. Sem irrigação, quase nada cresceria aqui!"
         };
 
@@ -82,7 +82,8 @@ namespace Atlas.EditorTools.Mesopotamia
                 "Os escribas pressionavam um junco cortado em placas de argila mole, formando marcas em forma de cunha.\n" +
                 "O nome cuneiforme vem do latim cuneus, que significa cunha.\n" +
                 "No começo, a escrita servia principalmente para registrar contas, como entregas de cevada e animais.\n" +
-                "Os escribas estudavam por anos numa escola chamada edubba, a casa das tábuas.",
+                "Os escribas estudavam por anos para aprender os sinais.\n" +
+                "As tábuas mais antigas da escrita de Uruk, a protocuneiforme, de cerca de 3300 a 2900 a.C., foram achadas no Eanna; ela nasceu para fazer contas.",
             Fallback = "Aqui os escribas aprendiam a escrever! Eles marcavam a argila com um junco, criando a escrita cuneiforme."
         };
 
@@ -122,6 +123,18 @@ namespace Atlas.EditorTools.Mesopotamia
             Fallback = "As casas eram de tijolos de barro secos ao sol. As paredes grossas guardavam o frescor, e o telhado plano também era usado."
         };
 
+        public static readonly PoiInfo Brickworks = new PoiInfo
+        {
+            Id = "mesopotamia_brickworks",
+            Name = "Olaria",
+            Facts =
+                "A Mesopotâmia tinha pouca pedra e pouca madeira, por isso quase tudo se construía com barro.\n" +
+                "Os tijolos de barro eram secos ao sol, um material barato e fácil de produzir.\n" +
+                "As casas e a muralha de Uruk eram feitas de tijolos de barro secos ao sol.\n" +
+                "Tijolos cozidos resistiam melhor à chuva; os zigurates de Ur-Nammu eram revestidos com eles.",
+            Fallback = "Uma olaria! Aqui o barro vira tijolo, deixado secando ao sol."
+        };
+
         // ---------------------------------------------------------------- Uruk
 
         public static readonly PoiInfo UrukWalls = new PoiInfo
@@ -131,6 +144,8 @@ namespace Atlas.EditorTools.Mesopotamia
             Facts =
                 "Uruk foi uma das maiores cidades do mundo antigo, com cerca de 6 km² e dezenas de milhares de habitantes.\n" +
                 "A muralha da cidade tinha cerca de 9 quilômetros de comprimento.\n" +
+                // TODO(facts): revestimento de tijolo cozido na muralha da cidade não confirmado; não acrescentar.
+                "A muralha era feita de tijolos de barro secos ao sol.\n" +
                 "Na Epopeia de Gilgamesh, um dos textos literários mais antigos que se conhece, as muralhas de Uruk são atribuídas ao rei Gilgamesh.\n" +
                 "Gilgamesh provavelmente foi um rei de verdade de Uruk, por volta de 2700 a.C., que depois virou herói de lendas.",
             Fallback = "Bem-vindo a Uruk! Uma das maiores cidades do mundo antigo, cercada por uma muralha de quase 9 quilômetros."
@@ -143,6 +158,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Facts =
                 "Na Antiguidade, o rio Eufrates e seus canais passavam junto de Uruk.\n" +
                 "Barcos traziam e levavam grãos, tecidos, cerâmica, tijolos e pessoas.\n" +
+                "Os barcos de junco eram vedados com betume.\n" +
                 "Hoje as ruínas de Uruk ficam no deserto, longe do rio, porque o curso do Eufrates mudou ao longo dos séculos.\n" +
                 "O lugar das ruínas é conhecido hoje como Warka, no sul do Iraque.",
             Fallback = "Este é o porto de Uruk. Hoje as ruínas ficam no deserto, porque o rio Eufrates mudou de lugar com o tempo!"
@@ -191,11 +207,18 @@ namespace Atlas.EditorTools.Mesopotamia
             Name = "Zigurate do Eanna",
             Facts =
                 "Zigurates eram grandes torres em degraus feitas de tijolos de barro.\n" +
-                "O núcleo era de tijolos secos ao sol, e a parte de fora era revestida de tijolos cozidos, mais resistentes à chuva.\n" +
+                "Os zigurates de Ur-Nammu, como o de Ur e o do Eanna, tinham núcleo de tijolos secos ao sol e revestimento de tijolos cozidos assentados com betume, mais resistentes à chuva.\n" +
                 "No topo ficava um templo.\n" +
                 "Zigurates não eram tumbas: faziam parte do complexo do templo.\n" +
                 "O zigurate do Eanna, em Uruk, foi construído pelo rei Ur-Nammu por volta de 2100 a.C.",
             Fallback = "Olha o zigurate do Eanna! Uma torre de degraus de tijolos de barro, com um templo lá no topo."
+        };
+
+        /// <summary>Every POI written by Update All Content.</summary>
+        public static PoiInfo[] AllPois => new[]
+        {
+            Ziggurat, River, Irrigation, Market, Writing, ReedHouse, DatePalms, Houses, Brickworks,
+            UrukWalls, Harbor, CityCanals, Eanna, WhiteTemple, UrukZiggurat
         };
 
         // ---------------------------------------------------------------- Nós da fase (spec §3)
