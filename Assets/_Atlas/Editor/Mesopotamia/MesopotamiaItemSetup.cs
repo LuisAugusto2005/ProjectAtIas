@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Atlas.Core;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Atlas.EditorTools.Mesopotamia
@@ -116,45 +115,6 @@ namespace Atlas.EditorTools.Mesopotamia
             SetupItems();
             MesopotamiaMapBuilder.UpdateDialogues();
             MesopotamiaQuestPoiSetup.SyncPoiFacts();
-        }
-
-
-        /// <summary>
-        /// Hoje os três NPCs de linha alcançam <c>line_X.contact</c> E <c>line_X.complete</c> ao
-        /// iniciar a conversa, então dizer "olá" fecha a linha inteira e não sobra momento nenhum
-        /// para a decisão. Este menu deixa só o contato; a conclusão passa a vir da escolha.
-        /// </summary>
-        [MenuItem("Atlas/Mesopotamia/Rewire Quest NPCs")]
-        public static void RewireQuestNpcs()
-        {
-            var wanted = new Dictionary<string, string>
-            {
-                { "Escriba", "line_a.contact" },
-                { "Agricultor", "line_b.contact" },
-                { "Sacerdote de Anu", "line_c.contact" }
-            };
-
-            int changed = 0, found = 0;
-            foreach (var trigger in Object.FindObjectsByType<QuestNpcTrigger>(FindObjectsSortMode.None))
-            {
-                if (!wanted.TryGetValue(trigger.gameObject.name, out var contact)) continue;
-                found++;
-                if (trigger.reachesNodes != null && trigger.reachesNodes.Length == 1 &&
-                    trigger.reachesNodes[0] == contact) continue;
-
-                Undo.RecordObject(trigger, "Rewire Quest NPC");
-                trigger.reachesNodes = new[] { contact };
-                EditorUtility.SetDirty(trigger);
-                changed++;
-            }
-
-            if (found == 0)
-            {
-                Debug.LogWarning("[Itens] nenhum NPC de linha na cena aberta. Abra Mesopotamia.unity.");
-                return;
-            }
-            if (changed > 0) EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-            Debug.Log($"[Itens] {found} NPCs de linha, {changed} religados para alcançar só o contato.");
         }
     }
 }
