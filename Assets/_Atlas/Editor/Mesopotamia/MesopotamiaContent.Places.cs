@@ -63,7 +63,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("take", "As brasas do braseiro diante do portão do Eanna ainda queimam. Um pote de boca larga caberia bem aqui.", BrazierMenu());
             t.Node("have", "Você já leva brasas no pote. O braseiro continua aceso, mas o vento não espera: ande até o altar.", BrazierMenu());
             t.Node("lit", "O braseiro queima como sempre. O altar de Anu já tem seu fogo agora, e o dos dois lados não se apaga.", BrazierMenu());
-            t.Node("out", "As brasas do pote morreram no caminho. Aqui, o braseiro tem mais: encha de novo, e ande devagar.", BrazierMenu());
+            t.Node("out", "O pote está vazio: as brasas se apagaram. O braseiro ainda tem mais, então encha de novo e ande devagar.", BrazierMenu());
             t.Node("got", "Você enche o pote. As brasas pesam pouco e queimam muito: ande, sem correr.", Bye("Vou andando."));
             t.Node("gave", "Você devolve as brasas ao braseiro, que estala.", Bye());
             t.Open("lit", nodes: A("line_c.lit"));
@@ -77,7 +77,7 @@ namespace Atlas.EditorTools.Mesopotamia
         private static Ch[] BrazierMenu() => new[]
         {
             C("Encher o pote de brasas.", "got", nodes: A("line_c.contact", "!line_c.lit"), items: A("!item.eanna_ember"),
-                grants: A("item.eanna_ember"), sets: A("brasa_apagou=false")),
+                grants: A("item.eanna_ember")),
             C("Devolver as brasas ao braseiro.", "gave", items: A("item.eanna_ember"), removes: A("item.eanna_ember")),
             Bye("Deixar como está.")
         };

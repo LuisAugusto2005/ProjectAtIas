@@ -268,8 +268,8 @@ MonoBehaviour:
     hintDirect: 'Fale com o Escriba e escolha o que ele grava: a verdade ou a ordem
       do rei.'
     objectiveText: "Ajude o Escriba a decidir o que gravar na t\xE1bua."
-    navigatorLine: "Um peda\xE7o da t\xE1bua! A escrita voltou para o Escriba, e
-      eu sinto a cidade lembrando um pouco de si mesma."
+    navigatorLine: O fragmento da escrita! O Escriba voltou a gravar, e eu sinto
+      a cidade lembrando um pouco de si mesma.
   - id: line_b.contact
     title: Caminho da cevada
     lineId: line_b
@@ -394,8 +394,8 @@ MonoBehaviour:
       port\xE3o do Eanna antes de responder ao Sacerdote."
     objectiveText: "Responda ao Sacerdote de Anu sobre a vers\xE3o dele do Touro
       do C\xE9u."
-    navigatorLine: "Cada templo conta a hist\xF3ria do seu lado. J\xE1 tenho o peda\xE7o
-      do c\xE9u guardado."
+    navigatorLine: "O fragmento do c\xE9u! Cada templo conta a hist\xF3ria do seu
+      lado, e a t\xE1bua guarda as duas pontas."
   - id: side.apprentice
     title: "A li\xE7\xE3o do Aprendiz"
     lineId: main

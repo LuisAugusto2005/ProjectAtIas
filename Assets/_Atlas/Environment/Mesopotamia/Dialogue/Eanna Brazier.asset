@@ -18,8 +18,7 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags:
-      - brasa_apagou=false
+      setsFlags: []
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -55,8 +54,7 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags:
-      - brasa_apagou=false
+      setsFlags: []
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -92,8 +90,7 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags:
-      - brasa_apagou=false
+      setsFlags: []
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -129,8 +126,7 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags:
-      - brasa_apagou=false
+      setsFlags: []
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -166,8 +162,7 @@ MonoBehaviour:
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags:
-      - brasa_apagou=false
+      setsFlags: []
       grantsItems:
       - item.eanna_ember
       removesItems: []
@@ -198,13 +193,12 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
-  - text: 'As brasas do pote morreram no caminho. Aqui, o braseiro tem mais: encha
-      de novo, e ande devagar.'
+  - text: "O pote est\xE1 vazio: as brasas se apagaram. O braseiro ainda tem mais,
+      ent\xE3o encha de novo e ande devagar."
     choices:
     - text: Encher o pote de brasas.
       nextNode: 6
-      setsFlags:
-      - brasa_apagou=false
+      setsFlags: []
       grantsItems:
       - item.eanna_ember
       removesItems: []

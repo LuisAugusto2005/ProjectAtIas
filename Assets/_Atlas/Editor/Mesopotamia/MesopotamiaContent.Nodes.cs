@@ -74,7 +74,7 @@ namespace Atlas.EditorTools.Mesopotamia
             },
             {
                 "line_a.complete",
-                "Um pedaço da tábua! A escrita voltou para o Escriba, e eu sinto a cidade lembrando um pouco de " +
+                "O fragmento da escrita! O Escriba voltou a gravar, e eu sinto a cidade lembrando um pouco de " +
                 "si mesma."
             },
             {
@@ -93,7 +93,7 @@ namespace Atlas.EditorTools.Mesopotamia
             },
             {
                 "line_c.complete",
-                "Cada templo conta a história do seu lado. Já tenho o pedaço do céu guardado."
+                "O fragmento do céu! Cada templo conta a história do seu lado, e a tábua guarda as duas pontas."
             },
             {
                 "eanna_gate",
