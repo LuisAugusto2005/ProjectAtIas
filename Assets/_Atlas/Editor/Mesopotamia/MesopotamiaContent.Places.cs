@@ -68,7 +68,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("gave", "Você devolve as brasas ao braseiro, que estala.", Bye());
             t.Open("lit", nodes: A("line_c.lit"));
             t.Open("have", items: A("item.eanna_ember"));
-            t.Open("out", nodes: A("line_c.contact", "!line_c.lit"), flags: A("brasa_apagou"), items: A("!item.eanna_ember"));
+            t.Open("out", nodes: A("line_c.contact", "!line_c.lit"), flags: A("world.brasa_apagou"), items: A("!item.eanna_ember"));
             t.Open("take", nodes: A("line_c.contact", "!line_c.lit"));
             t.Open("hi");
             return t;

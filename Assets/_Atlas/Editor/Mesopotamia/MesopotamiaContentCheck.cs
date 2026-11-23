@@ -125,7 +125,7 @@ namespace Atlas.EditorTools.Mesopotamia
             "Priestess|line_c.complete,eanna_gate|ouviu_os_dois=false||sem passar por aqui",
             "Priestess|line_c.contact,line_c.priestess,line_c.complete,eanna_gate|ouviu_os_dois=false||ainda assim ficou",
             "Priestess|line_c.complete,eanna_gate,echo.priestess.c|ouviu_os_dois||pátio é seu",
-            "Eanna Brazier|line_c.contact|brasa_apagou||pote está vazio",
+            "Eanna Brazier|line_c.contact|world.brasa_apagou||pote está vazio",
             "Gilgamesh|start|||Nada muda",
 
             // O fim

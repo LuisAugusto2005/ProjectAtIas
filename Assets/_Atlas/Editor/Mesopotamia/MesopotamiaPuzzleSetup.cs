@@ -122,11 +122,18 @@ namespace Atlas.EditorTools.Mesopotamia
                 {
                     new CarriedItemClock.Burn
                     {
-                        itemId = "item.eanna_ember", seconds = 75f, runMultiplier = 3f, expiredFlag = "brasa_apagou"
+                        itemId = "item.eanna_ember", seconds = 75f, runMultiplier = 3f, expiredFlag = "world.brasa_apagou"
                     }
                 };
                 EditorUtility.SetDirty(clock);
             }
+            // A scene that already has the clock keeps its old flag name: bring it in line (world.* is not a decision).
+            foreach (var burn in clock.burns)
+                if (burn.itemId == "item.eanna_ember" && burn.expiredFlag != "world.brasa_apagou")
+                {
+                    burn.expiredFlag = "world.brasa_apagou";
+                    EditorUtility.SetDirty(clock);
+                }
         }
 
         // ------------------------------------------------------------ o mundo reage
