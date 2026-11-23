@@ -3,7 +3,8 @@ using Atlas.Dialogue;
 using UnityEngine;
 
 /// <summary>
-/// Esconde as opções de diálogo cujo <c>requiresItems</c> o jogador não cumpre.
+/// Esconde as opções de diálogo cujos <c>requiresItems</c>, <c>requiresFlags</c> ou <c>requiresNodes</c> o
+/// jogador não cumpre (regras em <see cref="ChoiceRequirements"/>).
 /// <para>
 /// Existe porque o diálogo é de propósito ignorante de quest: <c>Atlas.Exploration</c> não
 /// referencia <c>Atlas.Core</c>, então a escolha carrega o id como string e alguém de fora decide
@@ -17,13 +18,7 @@ public sealed class QuestChoiceGate : MonoBehaviour
 
     private void OnDisable() => DialogueSession.Available = _ => true;
 
-    private static bool IsAvailable(DialogueChoice choice)
-    {
-        if (choice?.requiresItems == null || choice.requiresItems.Length == 0) return true;
-        var session = LevelSession.Current;
-        if (session?.State == null) return true; // fora de um nível, não esconde nada
-        foreach (var id in choice.requiresItems)
-            if (!session.State.Has(id)) return false;
-        return true;
-    }
+    private static bool IsAvailable(DialogueChoice choice) =>
+        choice == null || ChoiceRequirements.Met(LevelSession.Current?.State,
+            choice.requiresItems, choice.requiresFlags, choice.requiresNodes);
 }

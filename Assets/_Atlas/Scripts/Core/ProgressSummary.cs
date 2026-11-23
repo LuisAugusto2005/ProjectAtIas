@@ -10,15 +10,19 @@ namespace Atlas.Core
         public static List<QuestNodeDefinition> ActiveObjectives(LevelDefinition level, QuestState state) =>
             level.nodes.Where(n => state.CanReach(n) && !string.IsNullOrWhiteSpace(n.objectiveText)).ToList();
 
-        /// <summary>Items the level objective needs. Mission material is not an objective.</summary>
+        /// <summary>Items the level objective needs. Mission material and kept extras are not objectives.</summary>
         public static List<KeyItem> ObjectiveItems(LevelDefinition level) =>
-            level.keyItems.Where(i => !i.missionItem).ToList();
+            level.keyItems.Where(i => i.IsObjective).ToList();
 
         public static List<KeyItem> MissingItems(LevelDefinition level, QuestState state) =>
-            level.keyItems.Where(i => !i.missionItem && !state.items.Contains(i.id)).ToList();
+            level.keyItems.Where(i => i.IsObjective && !state.items.Contains(i.id)).ToList();
 
         public static List<KeyItem> OwnedItems(LevelDefinition level, QuestState state) =>
-            level.keyItems.Where(i => !i.missionItem && state.items.Contains(i.id)).ToList();
+            level.keyItems.Where(i => i.IsObjective && state.items.Contains(i.id)).ToList();
+
+        /// <summary>Kept extras the player owns (weapon, battle consumables), in level order.</summary>
+        public static List<KeyItem> KeptItems(LevelDefinition level, QuestState state) =>
+            level.keyItems.Where(i => !i.missionItem && i.keptItem && state.items.Contains(i.id)).ToList();
 
         /// <summary>The mission item in hand, or null. One at a time, by design.</summary>
         public static KeyItem CarriedItem(LevelDefinition level, QuestState state) =>
@@ -75,6 +79,7 @@ namespace Atlas.Core
             // rather than leaked into the prompt.
             var carried = CarriedItem(level, state);
             sb.AppendLine("Na mão: " + (carried != null ? carried.displayName : "nada"));
+            sb.AppendLine("Guardados: " + JoinOrNone(KeptItems(level, state).Select(i => i.displayName)));
             sb.AppendLine("Decisões: " + JoinOrNone(state.flags.Select(f => $"{f.Key} = {(f.Value ? "sim" : "não")}")));
             sb.Append("Lugares visitados: " + JoinOrNone(state.visitedPois.Select(p => p.displayName)));
             return sb.ToString();

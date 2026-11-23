@@ -23,6 +23,17 @@ namespace Atlas.Dialogue
         [Tooltip("A opção só aparece se o jogador tiver estes itens. Todo nó precisa de pelo menos " +
                  "uma saída sem condição, ou o jogador fica sem opção nenhuma.")]
         public string[] requiresItems = Array.Empty<string>();
+        [Tooltip("A opção só aparece se estas flags valerem. \"x\": x verdadeira; \"x=false\": x gravada falsa " +
+                 "(ausente não conta); \"!x\": x não verdadeira (ausente ou falsa).")]
+        public string[] requiresFlags = Array.Empty<string>();
+        [Tooltip("A opção só aparece conforme estes nós. \"id\": nó alcançado; \"!id\": nó ainda não alcançado.")]
+        public string[] requiresNodes = Array.Empty<string>();
+
+        /// <summary>True when the option carries no condition at all: the kind every node needs one of.</summary>
+        public bool IsUnconditional =>
+            (requiresItems == null || requiresItems.Length == 0) &&
+            (requiresFlags == null || requiresFlags.Length == 0) &&
+            (requiresNodes == null || requiresNodes.Length == 0);
         [Tooltip("Ids de QuestNodeDefinition alcançados ao escolher, em ordem.")]
         public string[] reachesNodes = Array.Empty<string>();
     }
