@@ -14,11 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Gilgamesh
   nodes:
+  - text: "Pois n\xE3o?"
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
   - text: "Voc\xEA me venceu com o que esta cidade lembra. Olhe l\xE1 embaixo: os
       canais correm de novo."
     choices:
     - text: "O Barqueiro est\xE1 aqui com voc\xEA."
-      nextNode: 1
+      nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -44,7 +55,27 @@ MonoBehaviour:
       o rei vai embora."
     choices:
     - text: "E a t\xE1bua?"
-      nextNode: 2
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - memoria_fiel
+      requiresNodes: []
+      reachesNodes: []
+    - text: "E a t\xE1bua?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - memoria_fiel=false
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -52,8 +83,161 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
-  - text: "Volta para a sua caixa. Quem quiser saber de mim, que abra a caixa e leia
-      a t\xE1bua."
+  - text: "Voc\xEA me fez gravar a verdade na t\xE1bua. D\xF3i ler, e \xE9 bom: o
+      que n\xE3o muda, n\xE3o vive. Quem quiser saber de mim, que abra a caixa e
+      leia."
+    choices:
+    - text: E os campos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - partilha
+      requiresNodes: []
+      reachesNodes: []
+    - text: E os campos?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - partilha=false
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: 'Gravaram o que mandei: que nunca vou morrer. Agora leio aqueles sinais
+      tortos e sei por que ficaram tortos. Mesmo assim, que ela fique na caixa.'
+    choices:
+    - text: E os campos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - partilha
+      requiresNodes: []
+      reachesNodes: []
+    - text: E os campos?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - partilha=false
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A \xE1gua desceu para a cidade e para a aldeia de junco. Eu vi o rio dos
+      dois lados, e achei que estava certo."
+    choices:
+    - text: E os deuses?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - ouviu_os_dois
+      requiresNodes: []
+      reachesNodes: []
+    - text: E os deuses?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - ouviu_os_dois=false
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A \xE1gua foi primeiro para os campos da cidade. A aldeia de junco ficou
+      seca. Isso eu vou resolver, rei que sou."
+    choices:
+    - text: E os deuses?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - ouviu_os_dois
+      requiresNodes: []
+      reachesNodes: []
+    - text: E os deuses?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - ouviu_os_dois=false
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA ouviu os dois lados do Touro do C\xE9u. \xC9 raro. Um mito com
+      v\xE1rias vozes dura mais que uma voz s\xF3."
+    choices:
+    - text: "At\xE9 logo, rei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA ficou com a hist\xF3ria de um s\xF3 templo. \xC9 uma voz, n\xE3o
+      toda a hist\xF3ria. V\xE1, e escute outras vozes."
+    choices:
+    - text: "At\xE9 logo, rei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: O portal espera, viajante. A cidade, a escrita e o povo ficam. Quem passa
+      por aqui carrega um pouco disso.
     choices:
     - text: "At\xE9 logo, rei."
       nextNode: -1

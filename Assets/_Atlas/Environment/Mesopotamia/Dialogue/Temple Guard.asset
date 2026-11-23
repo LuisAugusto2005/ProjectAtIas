@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Guarda do Eanna
   nodes:
-  - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
-      Inanna. Ningu\xE9m entra enquanto a t\xE1bua da cidade estiver partida."
+  - text: "Pois n\xE3o?"
     choices:
     - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
-      nextNode: 3
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -32,16 +31,27 @@ MonoBehaviour:
       reachesNodes:
       - eanna_gate
     - text: "Quem \xE9 Inanna?"
-      nextNode: 1
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes: []
-      reachesNodes: []
+      reachesNodes:
+      - lore.inanna
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 2
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "At\xE9 logo."
+      nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -49,7 +59,287 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+  - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
+      Inanna. Ningu\xE9m entra enquanto a t\xE1bua da cidade estiver partida."
+    choices:
+    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
     - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "J\xE1 vejo um peda\xE7o azul com voc\xEA. A t\xE1bua \xE9 de tr\xEAs,
+      e o port\xE3o s\xF3 abre para a t\xE1bua inteira."
+    choices:
+    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O port\xE3o est\xE1 aberto, mas os sinais da t\xE1bua continuam apagados.
+      Fale com a Sacerdotisa no p\xE1tio: ela sabe o que falta."
+    choices:
+    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Os sinais da t\xE1bua acenderam quando o mosaico ficou inteiro. O rei
+      espera na arena. V\xE1."
+    choices:
+    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: O duelo acabou, e o rei desceu a voz. Dizem que ele convidou o Barqueiro
+      a subir a muralha. Quem diria.
+    choices:
+    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Esse peso a\xED n\xE3o \xE9 uma t\xE1bua. Aqui s\xF3 entram os tr\xEAs
+      peda\xE7os. Mas fale."
+    choices:
+    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Os tr\xEAs peda\xE7os... encaixam. Azul como o c\xE9u da noite. S\xF3
+      que os sinais seguem apagados: a t\xE1bua inteira ainda n\xE3o fala. O port\xE3o
+      \xE9 seu. A Sacerdotisa espera no p\xE1tio."
+    choices:
+    - text: Obrigado, guarda.
       nextNode: -1
       setsFlags: []
       grantsItems: []
@@ -62,14 +352,15 @@ MonoBehaviour:
       s\xE9culos, reconstruindo seus templos de novo e de novo."
     choices:
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 2
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes: []
-      reachesNodes: []
+      reachesNodes:
+      - lore.inanna
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -83,27 +374,16 @@ MonoBehaviour:
       preto e branco, encaixados na parede formando desenhos."
     choices:
     - text: "Quem \xE9 Inanna?"
-      nextNode: 1
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes: []
-      reachesNodes: []
+      reachesNodes:
+      - lore.inanna
     - text: "At\xE9 logo."
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-  - text: "Os tr\xEAs peda\xE7os... encaixam. Azul como o c\xE9u da noite. O port\xE3o
-      \xE9 seu. A Sacerdotisa espera voc\xEA no p\xE1tio."
-    choices:
-    - text: Obrigado, guarda.
       nextNode: -1
       setsFlags: []
       grantsItems: []

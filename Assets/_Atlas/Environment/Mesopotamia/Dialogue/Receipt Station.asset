@@ -26,3 +26,15 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+  - text: "O recibo de ra\xE7\xF5es est\xE1 refeito, com os sinais de contar bem
+      firmes na argila."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []

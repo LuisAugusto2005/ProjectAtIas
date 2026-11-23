@@ -17,19 +17,20 @@ MonoBehaviour:
   - text: "Na margem do canal, o barro est\xE1 mole e escuro, bom de moldar."
     choices:
     - text: Pegar um bolo de argila.
-      nextNode: -1
+      nextNode: 5
       setsFlags: []
       grantsItems:
       - item.clay
       removesItems: []
-      requiresItems: []
+      requiresItems:
+      - '!item.clay'
       requiresFlags: []
       requiresNodes:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
     - text: Devolver a argila ao canal.
-      nextNode: -1
+      nextNode: 6
       setsFlags: []
       grantsItems: []
       removesItems:
@@ -40,6 +41,148 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
     - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Na margem do canal, o barro est\xE1 mole e escuro. Sem uma t\xE1bua para
+      refazer, \xE9 s\xF3 barro."
+    choices:
+    - text: Pegar um bolo de argila.
+      nextNode: 5
+      setsFlags: []
+      grantsItems:
+      - item.clay
+      removesItems: []
+      requiresItems:
+      - '!item.clay'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: Devolver a argila ao canal.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.clay
+      requiresItems:
+      - item.clay
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Na margem do canal, o barro est\xE1 mole e escuro, bom de moldar. O Escriba
+      precisa de um bolo dele."
+    choices:
+    - text: Pegar um bolo de argila.
+      nextNode: 5
+      setsFlags: []
+      grantsItems:
+      - item.clay
+      removesItems: []
+      requiresItems:
+      - '!item.clay'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: Devolver a argila ao canal.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.clay
+      requiresItems:
+      - item.clay
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA j\xE1 leva um bolo de argila fresca. Leve ao Escriba antes que
+      seque."
+    choices:
+    - text: Pegar um bolo de argila.
+      nextNode: 5
+      setsFlags: []
+      grantsItems:
+      - item.clay
+      removesItems: []
+      requiresItems:
+      - '!item.clay'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: Devolver a argila ao canal.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.clay
+      requiresItems:
+      - item.clay
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A margem continua mole e escura, mas o Escriba j\xE1 tem a argila que
+      precisa."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA pega um bolo de argila: fria, \xFAmida, aceita qualquer marca."
+    choices:
+    - text: Levar ao Escriba.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA devolve a argila ao canal, e ela se desfaz na \xE1gua."
+    choices:
+    - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []

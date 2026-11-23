@@ -14,23 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Braseiro do Eanna
   nodes:
-  - text: "As brasas do braseiro diante do port\xE3o do Eanna ainda queimam, vermelhas
-      sob a cinza. Um pote de boca larga caberia bem aqui."
+  - text: As brasas do braseiro ainda queimam, vermelhas sob a cinza.
     choices:
     - text: Encher o pote de brasas.
-      nextNode: -1
+      nextNode: 6
       setsFlags: []
       grantsItems:
       - item.eanna_ember
       removesItems: []
-      requiresItems: []
+      requiresItems:
+      - '!item.eanna_ember'
       requiresFlags: []
       requiresNodes:
       - line_c.contact
       - '!line_c.lit'
       reachesNodes: []
     - text: Devolver as brasas ao braseiro.
-      nextNode: -1
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems:
@@ -41,6 +41,209 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
     - text: "Deixar como est\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O braseiro diante do port\xE3o do Eanna: um fogo que n\xE3o apagou, com
+      brasas vermelhas sob a cinza. Sem um motivo, \xE9 s\xF3 calor."
+    choices:
+    - text: Encher o pote de brasas.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.eanna_ember
+      removesItems: []
+      requiresItems:
+      - '!item.eanna_ember'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+    - text: Devolver as brasas ao braseiro.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.eanna_ember
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "Deixar como est\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "As brasas do braseiro diante do port\xE3o do Eanna ainda queimam. Um pote
+      de boca larga caberia bem aqui."
+    choices:
+    - text: Encher o pote de brasas.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.eanna_ember
+      removesItems: []
+      requiresItems:
+      - '!item.eanna_ember'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+    - text: Devolver as brasas ao braseiro.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.eanna_ember
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "Deixar como est\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA j\xE1 leva brasas no pote. O braseiro continua aceso, mas o vento
+      n\xE3o espera: ande at\xE9 o altar."
+    choices:
+    - text: Encher o pote de brasas.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.eanna_ember
+      removesItems: []
+      requiresItems:
+      - '!item.eanna_ember'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+    - text: Devolver as brasas ao braseiro.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.eanna_ember
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "Deixar como est\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O braseiro queima como sempre. O altar de Anu j\xE1 tem seu fogo agora,
+      e o dos dois lados n\xE3o se apaga."
+    choices:
+    - text: Encher o pote de brasas.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.eanna_ember
+      removesItems: []
+      requiresItems:
+      - '!item.eanna_ember'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+    - text: Devolver as brasas ao braseiro.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.eanna_ember
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "Deixar como est\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: 'As brasas do pote morreram no caminho. Aqui, o braseiro tem mais: encha
+      de novo, e ande devagar.'
+    choices:
+    - text: Encher o pote de brasas.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.eanna_ember
+      removesItems: []
+      requiresItems:
+      - '!item.eanna_ember'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+    - text: Devolver as brasas ao braseiro.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.eanna_ember
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "Deixar como est\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA enche o pote. As brasas pesam pouco e queimam muito: ande, sem
+      correr."
+    choices:
+    - text: Vou andando.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA devolve as brasas ao braseiro, que estala."
+    choices:
+    - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []

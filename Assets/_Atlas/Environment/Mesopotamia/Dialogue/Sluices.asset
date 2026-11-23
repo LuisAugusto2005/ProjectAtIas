@@ -17,17 +17,30 @@ MonoBehaviour:
   - text: "As comportas do canal est\xE3o entupidas de lama. A \xE1gua para logo
       antes delas."
     choices:
-    - text: Tirar a lama com o balde.
-      nextNode: 1
+    - text: Voltar.
+      nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
-      requiresItems:
-      - item.bucket
+      requiresItems: []
       requiresFlags: []
       requiresNodes: []
-      reachesNodes:
-      - line_b.water
+      reachesNodes: []
+  - text: "As comportas do canal est\xE3o entupidas de lama. A \xE1gua para logo
+      antes delas, e ningu\xE9m ainda disse como limpar."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "As comportas est\xE3o entupidas de lama. Com um balde, d\xE1 para tirar
+      balde ap\xF3s balde."
+    choices:
     - text: Voltar.
       nextNode: -1
       setsFlags: []
@@ -39,6 +52,42 @@ MonoBehaviour:
       reachesNodes: []
   - text: "Balde ap\xF3s balde, a lama sai. A comporta range, e a \xE1gua volta a
       correr para os campos."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "As comportas est\xE3o limpas, e a \xE1gua corre pelos canais. A lama que
+      sobrou secou na margem."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A \xE1gua corre para os dois lados da comporta, para os campos e para
+      a aldeia."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A \xE1gua corre s\xF3 para o lado dos campos da cidade. O outro canal,
+      o da aldeia de junco, continua seco."
     choices:
     - text: Voltar.
       nextNode: -1

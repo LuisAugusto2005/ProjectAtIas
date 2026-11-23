@@ -18,7 +18,7 @@ MonoBehaviour:
       de tijolos secam ao sol.
     choices:
     - text: Moldar um tijolo.
-      nextNode: 1
+      nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -29,6 +29,18 @@ MonoBehaviour:
       reachesNodes:
       - side.brickworks
     - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Os tijolos seguem secando ao sol, fileira ap\xF3s fileira. O seu j\xE1
+      est\xE1 com voc\xEA."
+    choices:
+    - text: Voltar.
       nextNode: -1
       setsFlags: []
       grantsItems: []

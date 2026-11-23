@@ -26,3 +26,15 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+  - text: "O mosaico est\xE1 completo: vermelho, preto e branco, em zigue-zague,
+      sem nenhum buraco."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []

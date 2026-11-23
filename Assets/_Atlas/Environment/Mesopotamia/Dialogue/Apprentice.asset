@@ -14,11 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Aprendiz de Escriba
   nodes:
-  - text: "Psiu, o mestre est\xE1 olhando. Eu copio sinais na argila o dia inteiro,
-      at\xE9 a m\xE3o decorar."
+  - text: Psiu. O que foi?
     choices:
     - text: Para que servem os sinais?
-      nextNode: 1
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - side.apprentice
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -26,8 +35,185 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Psiu, o mestre est\xE1 olhando. Eu copio sinais na argila o dia inteiro,
+      at\xE9 a m\xE3o decorar."
+    choices:
+    - text: Para que servem os sinais?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - side.apprentice
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 2
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O mestre est\xE1 pegando argila nova, eu vi. As t\xE1buas ainda est\xE3o
+      lisas. Se voc\xEA ajudar, talvez voltem a falar."
+    choices:
+    - text: Para que servem os sinais?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - side.apprentice
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O mestre gravou a verdade na t\xE1bua! Disse que um escriba que escreve
+      o que o rei manda e n\xE3o o que aconteceu n\xE3o \xE9 escriba, \xE9 eco."
+    choices:
+    - text: Para que servem os sinais?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - side.apprentice
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O mestre gravou o que o rei mandou. Os sinais sa\xEDram tortos, e ele
+      passou o dia calado. Acho que ele sabe que n\xE3o devia."
+    choices:
+    - text: Para que servem os sinais?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - side.apprentice
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A escrita voltou \xE0s t\xE1buas! Hoje copiei tr\xEAs linhas sem errar
+      nenhuma. O mestre at\xE9 sorriu."
+    choices:
+    - text: Para que servem os sinais?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - side.apprentice
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Cuidado com isso perto das t\xE1buas, hein? Eu s\xF3 copio. Mas diga,
+      o que quer?"
+    choices:
+    - text: Para que servem os sinais?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - side.apprentice
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -49,7 +235,7 @@ MonoBehaviour:
       v\xEAm do Eanna."
     choices:
     - text: "Faz tempo que voc\xEA estuda?"
-      nextNode: 2
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -70,14 +256,15 @@ MonoBehaviour:
       lisas, como se a cidade estivesse esquecendo tudo."
     choices:
     - text: Para que servem os sinais?
-      nextNode: 1
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes: []
-      reachesNodes: []
+      reachesNodes:
+      - side.apprentice
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []

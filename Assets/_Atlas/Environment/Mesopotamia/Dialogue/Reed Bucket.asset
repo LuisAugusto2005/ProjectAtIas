@@ -15,22 +15,23 @@ MonoBehaviour:
   speakerName: Balde de junco
   nodes:
   - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado numa casa
-      de junco. Uma moradora da aldeia acena: pode levar, se for para a \xE1gua voltar."
+      de junco."
     choices:
     - text: Levar o balde.
-      nextNode: -1
+      nextNode: 7
       setsFlags: []
       grantsItems:
       - item.bucket
       removesItems: []
-      requiresItems: []
+      requiresItems:
+      - '!item.bucket'
       requiresFlags: []
       requiresNodes:
       - line_b.contact
       - '!line_b.water'
       reachesNodes: []
     - text: Devolver o balde.
-      nextNode: -1
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems:
@@ -41,6 +42,171 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
     - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado numa casa
+      de junco. Uma moradora olha de longe, sem dizer nada."
+    choices:
+    - text: Levar o balde.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.bucket
+      removesItems: []
+      requiresItems:
+      - '!item.bucket'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+    - text: Devolver o balde.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.bucket
+      requiresItems:
+      - item.bucket
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Um balde de junco tran\xE7ado, vedado com betume. Uma moradora da aldeia
+      acena: pode levar, se for para a \xE1gua voltar."
+    choices:
+    - text: Levar o balde.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.bucket
+      removesItems: []
+      requiresItems:
+      - '!item.bucket'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+    - text: Devolver o balde.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.bucket
+      requiresItems:
+      - item.bucket
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA j\xE1 leva o balde de junco. A moradora acena de longe: as comportas
+      esperam."
+    choices:
+    - text: Levar o balde.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.bucket
+      removesItems: []
+      requiresItems:
+      - '!item.bucket'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+    - text: Devolver o balde.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.bucket
+      requiresItems:
+      - item.bucket
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A moradora acena e sorri: a \xE1gua chegou at\xE9 a aldeia, e o balde
+      cumpriu o seu papel."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A moradora olha o rio seco e n\xE3o acena. O balde j\xE1 cumpriu o seu
+      papel, mas a aldeia continua sem \xE1gua."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O balde j\xE1 cumpriu o seu papel: a \xE1gua voltou aos campos."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA pega o balde de junco. \xC9 leve, e a moradora assente."
+    choices:
+    - text: "Levar \xE0s comportas."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Voc\xEA devolve o balde, encostado de novo na casa de junco."
+    choices:
+    - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []

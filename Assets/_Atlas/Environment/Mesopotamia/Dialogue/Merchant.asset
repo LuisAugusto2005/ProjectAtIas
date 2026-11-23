@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Mercador
   nodes:
-  - text: "Bem-vindo, bem-vindo! Tecidos, cer\xE2mica, t\xE2maras... e tesouros de
-      muito longe."
+  - text: "Pois n\xE3o? Tecidos, cer\xE2mica, t\xE2maras e tesouros de muito longe."
     choices:
     - text: De muito longe?
-      nextNode: 1
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -27,7 +26,40 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
     - text: Como as pessoas pagam?
-      nextNode: 3
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+    - text: Precisa de ajuda?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -35,14 +67,427 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+  - text: "Bem-vindo, bem-vindo! Tecidos, cer\xE2mica, t\xE2maras... e tesouros de
+      muito longe."
+    choices:
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
     - text: Precisa de ajuda?
-      nextNode: 4
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "E o jarro? O guarda est\xE1 no sol esperando. V\xE1, v\xE1, a \xE1gua
+      n\xE3o se entrega sozinha."
+    choices:
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+    - text: Precisa de ajuda?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Sem o jarro na m\xE3o? N\xE3o se preocupe, tenho outro cheio. Mas leve
+      com cuidado."
+    choices:
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+    - text: Precisa de ajuda?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O guarda te deu o selo? \xD3timo. Quem entrega \xE1gua no sol faz amigos
+      e bons neg\xF3cios."
+    choices:
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+    - text: Precisa de ajuda?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Isso que voc\xEA carrega n\xE3o \xE9 meu, hein? Mas se quiser trocar uma
+      ideia, estou aqui."
+    choices:
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+    - text: Precisa de ajuda?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Todo mundo comenta a \xE1gua dos canais, que chegou at\xE9 a aldeia de
+      junco. Bom para o com\xE9rcio: junco e cevada passam por aqui."
+    choices:
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+    - text: Precisa de ajuda?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Os campos da cidade voltaram a dar cevada, e j\xE1 chega ao mercado. Mas
+      dizem que a aldeia de junco est\xE1 seca. M\xE1 sorte para quem vende junco."
+    choices:
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+    - text: Precisa de ajuda?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A cidade respira de novo, e o mercado est\xE1 cheio. Fico com a pedra
+      azul e com a boa mem\xF3ria deste dia."
+    choices:
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+    - text: Precisa de ajuda?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant.accept'
+      reachesNodes: []
+    - text: Pode me dar outro jarro? Perdi o seu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems:
+      - item.water_jar
+      removesItems: []
+      requiresItems:
+      - '!item.water_jar'
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
     - text: "At\xE9 logo."
@@ -59,16 +504,7 @@ MonoBehaviour:
       terras."
     choices:
     - text: "Que pedra azul \xE9 essa?"
-      nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-    - text: Como as pessoas pagam?
-      nextNode: 3
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -89,16 +525,7 @@ MonoBehaviour:
       e reis adoram essa pedra."
     choices:
     - text: Como as pessoas pagam?
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -137,8 +564,8 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
   - text: "Preciso, e as suas pernas s\xE3o mais novas que as minhas. O Guarda do
-      Port\xE3o est\xE1 no sol desde cedo, e eu deixei um selo cil\xEDndrico com
-      ele. Leve este jarro d'\xE1gua: ele te entrega o selo, e o selo fica com voc\xEA."
+      Port\xE3o est\xE1 no sol desde cedo, e eu deixei um selo com ele. Leve este
+      jarro d'\xE1gua: ele te entrega o selo, e o selo fica com voc\xEA."
     choices:
     - text: Eu levo.
       nextNode: -1
@@ -149,8 +576,20 @@ MonoBehaviour:
       requiresItems: []
       requiresFlags: []
       requiresNodes: []
-      reachesNodes: []
+      reachesNodes:
+      - side.merchant.accept
     - text: "Agora n\xE3o."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Aqui, outro jarro, cheio at\xE9 a boca. N\xE3o derrame no caminho!"
+    choices:
+    - text: Obrigado.
       nextNode: -1
       setsFlags: []
       grantsItems: []

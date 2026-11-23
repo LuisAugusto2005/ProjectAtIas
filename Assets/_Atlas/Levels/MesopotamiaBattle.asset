@@ -45,8 +45,8 @@ MonoBehaviour:
   navigatorVictoryLine: "Conseguimos! Ele entendeu: o que fica para sempre \xE9 a
     hist\xF3ria escrita e a cidade que a guarda."
   defeatLine: "Viu? Tudo para. Tudo fica como est\xE1."
-  navigatorDefeatLine: "Respira. O que voc\xEA aprendeu em Uruk \xE9 a sua melhor
-    arma. Vamos tentar de novo."
+  navigatorDefeatLine: "Respira. Voc\xEA n\xE3o perdeu: o rei s\xF3 lembrou voc\xEA
+    de que ainda falta algo. Pense no que a cidade te contou e tente de novo."
   phases:
   - name: A muralha
     startsAt: 1
@@ -236,7 +236,7 @@ MonoBehaviour:
     correctIndex: 0
     explanation: "Os n\xFAmeros antigos usavam base 60 (sexagesimal), n\xE3o base
       10."
-    poiId: mesopotamia_writing_quest
+    poiId: 
   - question: "Onde a base 60 da Mesopot\xE2mia ainda aparece hoje?"
     answers:
     - Nos 60 minutos de uma hora
@@ -246,7 +246,7 @@ MonoBehaviour:
     correctIndex: 0
     explanation: "A base 60 ainda aparece nos 60 minutos de uma hora e nos 360 graus
       de um c\xEDrculo."
-    poiId: mesopotamia_writing_quest
+    poiId: 
   - question: "Por que a cevada era o principal cereal no sul da Mesopot\xE2mia?"
     answers:
     - Tolera o solo salgado melhor que o trigo
@@ -403,4 +403,52 @@ MonoBehaviour:
     correctIndex: 0
     explanation: "Na Epopeia de Gilgamesh, Anu envia o Touro do C\xE9u contra Gilgamesh
       a pedido de Inanna."
-    poiId: mesopotamia_sky_quest
+    poiId: 
+  - question: Na epopeia, o que fez Enkidu passar a viver como gente?
+    answers:
+    - "P\xE3o e cerveja dados pelos pastores"
+    - Uma coroa de ouro
+    - Um banho no Eufrates
+    - Uma ordem do rei
+    correctIndex: 0
+    explanation: "Os pastores deram a Enkidu p\xE3o e cerveja, os dois feitos de
+      cevada."
+    poiId: 
+  - question: "Nos neg\xF3cios maiores, o que era o siclo?"
+    answers:
+    - Um peso de prata
+    - Uma moeda de bronze
+    - Um tipo de barco
+    - "Uma t\xE1bua de argila"
+    correctIndex: 0
+    explanation: "O siclo era uma medida de peso de prata, n\xE3o uma moeda."
+    poiId: 
+  - question: "A quem Gilgamesh foi pedir para aprender a n\xE3o morrer?"
+    answers:
+    - "A Utnapishtim, o sobrevivente do dil\xFAvio"
+    - "A Anu, o deus do c\xE9u"
+    - Ao Escriba de Uruk
+    - "Ao Guarda do Port\xE3o"
+    correctIndex: 0
+    explanation: "Depois de perder Enkidu, Gilgamesh procurou Utnapishtim, o sobrevivente
+      do dil\xFAvio, e voltou sem o que foi buscar."
+    poiId: 
+  - question: "Segundo a Sacerdotisa, quem tinha o Touro do C\xE9u para dar?"
+    answers:
+    - Anu
+    - Inanna
+    - Enkidu
+    - O Escriba
+    correctIndex: 0
+    explanation: "Inanna pediu, mas era Anu quem tinha o Touro do C\xE9u para dar:
+      o mito muda conforme o lado de quem conta."
+    poiId: 
+  - question: "Como os barcos de junco eram vedados para a \xE1gua n\xE3o entrar?"
+    answers:
+    - Com betume
+    - Com cera de abelha
+    - Com argila seca
+    - Com folhas de tamareira
+    correctIndex: 0
+    explanation: Os barcos eram de junco, vedados com betume.
+    poiId: 

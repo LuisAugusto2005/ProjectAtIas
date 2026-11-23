@@ -1,15 +1,29 @@
 using Atlas.Core;
+using UnityEditor;
 using UnityEngine;
 
 namespace Atlas.EditorTools
 {
     /// <summary>
-    /// First version of the Mesopotamia boss fight (Gilgamesh). Used once to create MesopotamiaBattle.asset;
-    /// after that the asset is the source of truth and is edited in the inspector.
+    /// The Mesopotamia boss fight (Gilgamesh). Created once by BattleSetup; <c>Atlas/Mesopotamia/Update Battle
+    /// Content</c> rewrites every content field of the asset from here (narrative v2), so edit here, not in the inspector.
     /// Every question comes from a POI's facts (Environment/Mesopotamia/POI) or from the handoff's section 10.
     /// </summary>
     public static class MesopotamiaBattleContent
     {
+        private const string AssetPath = "Assets/_Atlas/Levels/MesopotamiaBattle.asset";
+
+        [MenuItem("Atlas/Mesopotamia/Update Battle Content")]
+        public static void UpdateAsset()
+        {
+            var d = AssetDatabase.LoadAssetAtPath<BattleDefinition>(AssetPath);
+            if (d == null) { Debug.LogError($"[Battle] {AssetPath} não encontrado."); return; }
+            Fill(d);
+            EditorUtility.SetDirty(d);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[Battle] {d.questions.Length} perguntas escritas em {AssetPath}.");
+        }
+
         public static void Fill(BattleDefinition d)
         {
             d.bossName = "Gilgamesh";
@@ -40,7 +54,10 @@ namespace Atlas.EditorTools
             d.victoryLine = "Minha cidade... é ela que lembra de mim. As muralhas, as tábuas, as pessoas.";
             d.navigatorVictoryLine = "Conseguimos! Ele entendeu: o que fica para sempre é a história escrita e a cidade que a guarda.";
             d.defeatLine = "Viu? Tudo para. Tudo fica como está.";
-            d.navigatorDefeatLine = "Respira. O que você aprendeu em Uruk é a sua melhor arma. Vamos tentar de novo.";
+            d.navigatorDefeatLine = "Respira. Você não perdeu: o rei só lembrou você de que ainda falta algo. Pense no que a cidade te contou e tente de novo.";
+            // Memória vence força: a primeira vez que o jogador usa Atacar, e a volta depois de uma derrota.
+            Mesopotamia.MesopotamiaContent.SetField(d, "firstAttackNavigatorLine", "Viu? Força quase não abala o Medo dele. Memória vence força: use Lembrar com os fragmentos.");
+            Mesopotamia.MesopotamiaContent.SetField(d, "retryNavigatorLine", "De novo! Agora você já conhece o rei, então vou pular a explicação. Lembre do que a cidade te contou.");
 
             var wall = new BossMove { name = "Muralha eterna", line = "Minhas muralhas nunca vão cair!", minDamage = 7, maxDamage = 11, guardPercent = 50, visual = BossMoveVisual.Wall, weight = 1f };
             var strike = new BossMove { name = "Golpe do rei", line = "", minDamage = 9, maxDamage = 13, visual = BossMoveVisual.Strike, weight = 1f };
@@ -129,10 +146,10 @@ namespace Atlas.EditorTools
                 Q("mesopotamia_writing", "O nome cuneiforme vem do latim cuneus. O que essa palavra significa?",
                     "O nome cuneiforme vem do latim cuneus, que significa cunha: o formato das marcas na argila.",
                     "Cunha", "Argila", "Escriba", "Rio"),
-                Q("mesopotamia_writing_quest", "Os números antigos da Mesopotâmia usavam qual base?",
+                QN("line_a.puzzle", "Os números antigos da Mesopotâmia usavam qual base?",
                     "Os números antigos usavam base 60 (sexagesimal), não base 10.",
                     "Base 60", "Base 10", "Base 2", "Base 100"),
-                Q("mesopotamia_writing_quest", "Onde a base 60 da Mesopotâmia ainda aparece hoje?",
+                QN("line_a.puzzle", "Onde a base 60 da Mesopotâmia ainda aparece hoje?",
                     "A base 60 ainda aparece nos 60 minutos de uma hora e nos 360 graus de um círculo.",
                     "Nos 60 minutos de uma hora", "Nos 10 dedos das mãos", "Nos 7 dias da semana", "Nos 100 centavos de um real"),
                 Q("mesopotamia_irrigation", "Por que a cevada era o principal cereal no sul da Mesopotâmia?",
@@ -180,10 +197,34 @@ namespace Atlas.EditorTools
                 Q("mesopotamia_date_palms", "Por que as tâmaras eram tão importantes?",
                     "As tâmaras eram um alimento doce e nutritivo, fácil de guardar.",
                     "Eram doces, nutritivas e fáceis de guardar", "Eram usadas como dinheiro", "Serviam para fazer tijolos", "Só os reis podiam comer"),
-                Q("mesopotamia_sky_quest", "Na Epopeia, quem envia o Touro do Céu contra Gilgamesh?",
+                QN("line_c.contact", "Na Epopeia, quem envia o Touro do Céu contra Gilgamesh?",
                     "Na Epopeia de Gilgamesh, Anu envia o Touro do Céu contra Gilgamesh a pedido de Inanna.",
                     "Anu, a pedido de Inanna", "Enkidu", "Utnapishtim", "O Escriba"),
+                // Ensinadas só em conversa: sorteadas depois que o nó que as conta foi alcançado.
+                QN("lore.enkidu_bread", "Na epopeia, o que fez Enkidu passar a viver como gente?",
+                    "Os pastores deram a Enkidu pão e cerveja, os dois feitos de cevada.",
+                    "Pão e cerveja dados pelos pastores", "Uma coroa de ouro", "Um banho no Eufrates", "Uma ordem do rei"),
+                QN("lore.silver", "Nos negócios maiores, o que era o siclo?",
+                    "O siclo era uma medida de peso de prata, não uma moeda.",
+                    "Um peso de prata", "Uma moeda de bronze", "Um tipo de barco", "Uma tábua de argila"),
+                QN("courtyard", "A quem Gilgamesh foi pedir para aprender a não morrer?",
+                    "Depois de perder Enkidu, Gilgamesh procurou Utnapishtim, o sobrevivente do dilúvio, e voltou sem o que foi buscar.",
+                    "A Utnapishtim, o sobrevivente do dilúvio", "A Anu, o deus do céu", "Ao Escriba de Uruk", "Ao Guarda do Portão"),
+                QN("line_c.priestess", "Segundo a Sacerdotisa, quem tinha o Touro do Céu para dar?",
+                    "Inanna pediu, mas era Anu quem tinha o Touro do Céu para dar: o mito muda conforme o lado de quem conta.",
+                    "Anu", "Inanna", "Enkidu", "O Escriba"),
+                QN("lore.boats", "Como os barcos de junco eram vedados para a água não entrar?",
+                    "Os barcos eram de junco, vedados com betume.",
+                    "Com betume", "Com cera de abelha", "Com argila seca", "Com folhas de tamareira"),
             };
+        }
+
+        /// <summary>Like <see cref="Q"/>, but drawn only after the player has reached <paramref name="teachingNode"/>.</summary>
+        private static BattleQuestion QN(string teachingNode, string question, string explanation, params string[] answers)
+        {
+            var q = Q("", question, explanation, answers);
+            Mesopotamia.MesopotamiaContent.SetField(q, "teachingNode", teachingNode);
+            return q;
         }
 
         /// <summary>The first answer is the right one; the fight shuffles them.</summary>

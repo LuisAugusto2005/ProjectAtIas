@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Atlas.EditorTools
 {
     /// <summary>
-    /// Creates the three quest POIs and the Olaria POI of the Mesopotamia scene. Idempotent: running it again moves the
+    /// Creates the Olaria POI (and removes the three stale quest POIs) of the Mesopotamia scene. Idempotent: running it again moves the
     /// existing objects back to the values below instead of duplicating them.
     /// Each quest POI sits away from its line's contact POI on purpose; overlapping boxes would let one
     /// walk-through reach both the contact node and the fragment node.
@@ -24,34 +24,19 @@ namespace Atlas.EditorTools
             public Vector3 size;
         }
 
+        // v2: the three quest POIs (receipt, sluices, sky temple) narrated what the world now shows through props and
+        // dialogue, and contradicted it after the fix ("frio / entupidas"). They are deleted from the scene on every run.
+        private static readonly string[] StalePoiNames =
+        {
+            "POI - Casa das Tábuas - Recibo",
+            "POI - Comportas do Canal",
+            "POI - Templo Branco Topo - Quest Templo"
+        };
+
         // Anchors in the scene: Mesa do Escriba (47, 95), Shaduf (132.6, 162.5), Sacerdote de Anu (-85, 10.98, 152.5).
         // POI objects sit at y = ground + 3, with a box 8 units tall, like every other POI in this scene.
         private static readonly QuestPoi[] Pois =
         {
-            new QuestPoi
-            {
-                objectName = "POI - Casa das Tábuas - Recibo",
-                dataAsset = "mesopotamia_writing_quest",
-                position = new Vector3(59f, 1.9853106f, 95f),
-                scale = Vector3.one,
-                size = new Vector3(8f, 8f, 8f),
-            },
-            new QuestPoi
-            {
-                objectName = "POI - Comportas do Canal",
-                dataAsset = "mesopotamia_irrigation_quest",
-                position = new Vector3(132.62094f, 1.9639978f, 180f),
-                scale = Vector3.one,
-                size = new Vector3(12f, 8f, 10f),
-            },
-            new QuestPoi
-            {
-                objectName = "POI - Templo Branco Topo - Quest Templo",
-                dataAsset = "mesopotamia_sky_quest",
-                position = new Vector3(-76.558f, 12.34f, 150.142f),
-                scale = new Vector3(3.2909f, 1f, 1f),
-                size = new Vector3(10f, 8f, 12f),
-            },
             // Olaria (BrickYardPos in MesopotamiaMapBuilder): explore.brickworks. y assumes ground near 0.
             new QuestPoi
             {
@@ -81,6 +66,14 @@ namespace Atlas.EditorTools
             {
                 Debug.LogError("[QuestPOI] No PointOfInterestTrigger in this scene, so the POI container could not be found. Open Mesopotamia.unity first.");
                 return;
+            }
+
+            foreach (var stale in StalePoiNames)
+            {
+                var old = container.Find(stale);
+                if (old == null) continue;
+                Undo.DestroyObjectImmediate(old.gameObject);
+                Debug.Log($"[QuestPOI] '{stale}' removed (stale quest POI).");
             }
 
             foreach (var poi in Pois)

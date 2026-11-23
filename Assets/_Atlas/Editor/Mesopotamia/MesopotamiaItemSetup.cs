@@ -12,8 +12,7 @@ namespace Atlas.EditorTools.Mesopotamia
     /// itens por <see cref="Items"/>, então rodar de novo não duplica nada.
     /// <para>
     /// Um item de missão existe enquanto a missão dura: vem de um lugar do mapa (nunca do contato),
-    /// e o nó que o usa o devolve. O jogador carrega um por vez, e <see cref="QuestState.GrantItem"/>
-    /// recusa o segundo.
+    /// e o nó que o usa o devolve. O jogador pode carregar vários ao mesmo tempo.
     /// </para>
     /// </summary>
     internal static class MesopotamiaItemSetup
@@ -40,9 +39,9 @@ namespace Atlas.EditorTools.Mesopotamia
                 description = "Um bolo de argila mole da margem do canal. Molhada, ainda aceita qualquer marca." },
             new KeyItem { id = "item.bucket", displayName = "Balde de junco", missionItem = true,
                 description = "Junco trançado e vedado com betume para não vazar. Emprestado pela aldeia de junco." },
-            new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", missionItem = true,
+            new KeyItem { id = "item.eanna_ember", displayName = "Brasas do Eanna", missionItem = true,
                 description = "Pote de boca larga com brasas do braseiro diante do Eanna. Ande: correndo, " +
-                              "o vento apaga as brasas antes de você chegar." },
+                              "o vento apaga as brasas antes de você chegar. Largue o pote e elas se apagam." },
             new KeyItem { id = "item.water_jar", displayName = "Jarro d'água", missionItem = true,
                 description = "O jarro do Mercador, cheio até a boca, para o Guarda do Portão. Pesado, e a " +
                               "água balança a cada passo." },
@@ -51,12 +50,23 @@ namespace Atlas.EditorTools.Mesopotamia
             new KeyItem { id = "item.scimitar", displayName = "Cimitarra",
                 description = "Uma lâmina curva, longa demais para a colheita. Não pertence a este tempo." },
             new KeyItem { id = "item.dates", displayName = "Tâmaras",
-                description = "Doces, nutritivas e fáceis de guardar. No duelo, recuperam Determinação." },
+                description = "Doces, nutritivas e fáceis de guardar. Uma moradora de Uruk as deu a você." },
             new KeyItem { id = "item.brick", displayName = "Tijolo de barro",
-                description = "Um tijolo seco ao sol, moldado na olaria. No duelo, bloqueia um golpe do rei." },
+                description = "Um tijolo seco ao sol, moldado por você na olaria. Pesado e firme como a muralha." },
             new KeyItem { id = "item.cylinder_seal", displayName = "Selo cilíndrico",
-                description = "Um pequeno cilindro de pedra gravado, que era do Mercador. No duelo, fortalece o " +
-                              "próximo Lembrar." }
+                description = "Um pequeno cilindro de pedra gravado, que era do Mercador. Rolado na argila " +
+                              "mole, deixa a sua marca." }
+        };
+
+        /// <summary>What Navin says when a carried item burns out: the first time, then every time after.</summary>
+        private static readonly Dictionary<string, (string first, string again)> ExpiredLines =
+            new Dictionary<string, (string, string)>
+        {
+            {
+                "item.eanna_ember",
+                ("As brasas apagaram! O vento levou o fogo. O braseiro do Eanna ainda tem brasas: encha o pote de novo e ande devagar, sem correr.",
+                 "De novo? Brasas só vivem enquanto você anda. O braseiro tem mais; respire, e vá em passo de procissão.")
+            }
         };
 
         /// <summary>Kept items: neither an objective nor a one-at-a-time mission item.</summary>
@@ -86,6 +96,11 @@ namespace Atlas.EditorTools.Mesopotamia
                     id = item.id, displayName = item.displayName, description = item.description,
                     missionItem = item.missionItem, keptItem = Kept.Contains(item.id)
                 };
+                if (ExpiredLines.TryGetValue(item.id, out var lines))
+                {
+                    MesopotamiaContent.SetField(copy, "expiredLine", lines.first);
+                    MesopotamiaContent.SetField(copy, "expiredLineAgain", lines.again);
+                }
                 if (sprites.TryGetValue(item.id, out var sprite)) copy.icon = sprite;
                 else if (old.TryGetValue(item.id, out var previous)) copy.icon = previous.icon;
                 return copy;
@@ -93,6 +108,7 @@ namespace Atlas.EditorTools.Mesopotamia
 
             level.nodes = MesopotamiaContent.Nodes();
             level.quests = MesopotamiaContent.Quests();
+            MesopotamiaContent.WriteRecap(level);
 
             EditorUtility.SetDirty(level);
             AssetDatabase.SaveAssets();

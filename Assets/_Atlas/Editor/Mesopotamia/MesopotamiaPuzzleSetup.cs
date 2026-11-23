@@ -35,10 +35,10 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Barqueiro", "Boatman", new string[0]),
             ("Mercador", "Merchant", new string[0]),
             ("Moradora das Tâmaras", "Resident", new string[0]),
-            ("Escriba", "Scribe", new[] { "line_a.contact" }),
-            ("Aprendiz de Escriba", "Apprentice", new[] { "side.apprentice" }),
-            ("Agricultor", "Farmer", new[] { "line_b.contact" }),
-            ("Sacerdote de Anu", "Priest of Anu", new[] { "line_c.contact" }),
+            ("Escriba", "Scribe", new string[0]),
+            ("Aprendiz de Escriba", "Apprentice", new string[0]),
+            ("Agricultor", "Farmer", new string[0]),
+            ("Sacerdote de Anu", "Priest of Anu", new string[0]),
             ("Sacerdotisa", "Priestess", new string[0]),
             ("Guarda do Eanna", "Temple Guard", new string[0])
         };
@@ -87,7 +87,8 @@ namespace Atlas.EditorTools.Mesopotamia
             if (priest != null && Brazier(root, "Altar de Anu", "Anu Altar",
                     priest.transform.position + priest.transform.forward * 3f, "Aperte E / X para usar o altar")) props++;
             int cleaned = UnhookCourtyardBraziers(gateBrazier);
-            MesopotamiaQuestPoiSetup.SetupCurrentScene(); // quest POIs + POI - Olaria
+            MesopotamiaQuestPoiSetup.SetupCurrentScene(); // POI - Olaria; removes the stale quest POIs
+            WorldReactions(root); // v2: props and light that change with the quest
 
             EditorSceneManager.MarkSceneDirty(scene);
             Debug.Log($"[Conteúdo] {npcs} NPCs ligados, {props} objetos de rota, {cleaned} braseiros do pátio desligados.");
@@ -126,6 +127,93 @@ namespace Atlas.EditorTools.Mesopotamia
                 };
                 EditorUtility.SetDirty(clock);
             }
+        }
+
+        // ------------------------------------------------------------ o mundo reage
+
+        /// <summary>
+        /// Placeholders that appear or vanish with the quest (QuestNodeActivator): the altar flame, clay on the desk,
+        /// mud in the sluices and water in the canal, roof smoke after the duel. Only shape and colour: art comes later.
+        /// </summary>
+        private static void WorldReactions(Transform root)
+        {
+            var host = root.Find("Reações do Mundo");
+            if (host == null)
+            {
+                host = new GameObject("Reações do Mundo").transform;
+                host.SetParent(root, false);
+            }
+            var altar = FindByName("Altar de Anu");
+            if (altar != null)
+            {
+                var flame = Reaction(host, "Chama do Altar", PrimitiveType.Sphere, altar.transform.position + Vector3.up * 1.7f,
+                    new Vector3(0.5f, 0.9f, 0.5f), new Color(1f, 0.55f, 0.1f), true);
+                if (flame.GetComponentInChildren<Light>() == null)
+                {
+                    var lightGo = new GameObject("Luz da Chama");
+                    lightGo.transform.SetParent(flame.transform, false);
+                    var light = lightGo.AddComponent<Light>();
+                    light.type = LightType.Point;
+                    light.color = new Color(1f, 0.6f, 0.25f);
+                    light.range = 16f;
+                    light.intensity = 4f;
+                }
+                Activate(host, "Chama do Altar", flame, new[] { "line_c.lit" }, null);
+            }
+            var desk = FindByName("Mesa do Escriba");
+            if (desk != null)
+            {
+                var top = desk.GetComponentsInChildren<Renderer>().Select(r => r.bounds).DefaultIfEmpty(new Bounds(desk.transform.position, Vector3.one))
+                    .Aggregate((a, b) => { a.Encapsulate(b); return a; });
+                var clay = Reaction(host, "Argila na Mesa", PrimitiveType.Cube, new Vector3(top.center.x, top.max.y + 0.06f, top.center.z),
+                    new Vector3(0.5f, 0.1f, 0.4f), new Color(0.35f, 0.24f, 0.16f), false);
+                Activate(host, "Argila na Mesa", clay, new[] { "line_a.clay" }, null);
+            }
+            var sluices = root.Find("Comportas Assoreadas");
+            if (sluices != null)
+            {
+                var mud = Reaction(host, "Lama das Comportas", PrimitiveType.Cube, sluices.position + Vector3.up * 0.9f,
+                    new Vector3(2.7f, 0.5f, 1.0f), new Color(0.3f, 0.22f, 0.14f), false);
+                Activate(host, "Lama das Comportas", mud, null, new[] { "line_b.water" });
+                var water = Reaction(host, "Água nas Comportas", PrimitiveType.Cube, sluices.position + sluices.forward * 1.8f + Vector3.up * 0.15f,
+                    new Vector3(2.5f, 0.15f, 3.2f), new Color(0.25f, 0.5f, 0.75f), false);
+                Activate(host, "Água nas Comportas", water, new[] { "line_b.water" }, null);
+            }
+            var smoke = FindByName("Fumaça dos Telhados");
+            if (smoke != null) Activate(host, "Fumaça dos Telhados", smoke, new[] { "battle" }, null);
+        }
+
+        private static GameObject Reaction(Transform host, string name, PrimitiveType shape, Vector3 position, Vector3 scale,
+            Color color, bool unlit)
+        {
+            var existing = host.Find(name);
+            var go = existing != null ? existing.gameObject : GameObject.CreatePrimitive(shape);
+            go.name = name;
+            go.transform.SetParent(host, true);
+            go.transform.position = position;
+            go.transform.localScale = scale;
+            if (go.TryGetComponent(out Collider collider)) Object.DestroyImmediate(collider); // decoration, never in the way
+            var material = new Material(Shader.Find(unlit ? "Universal Render Pipeline/Unlit" : "Universal Render Pipeline/Lit"));
+            material.SetColor("_BaseColor", color);
+            go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            return go;
+        }
+
+        /// <summary>Configures QuestNodeActivator (Atlas.Navigator) through reflection: it lives on the systems branch.</summary>
+        private static void Activate(Transform root, string label, GameObject target, string[] showNodes, string[] hideNodes)
+        {
+            var type = System.AppDomain.CurrentDomain.GetAssemblies()
+                .Select(a => a.GetType("Atlas.Navigator.QuestNodeActivator")).FirstOrDefault(t => t != null);
+            var configure = type?.GetMethod("Configure", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            if (configure == null)
+            {
+                Debug.LogWarning($"[Conteúdo] QuestNodeActivator ainda não existe; '{label}' fica sempre visível.");
+                return;
+            }
+            var existing = root.Find(label + " (Ativador)");
+            var host = existing != null ? existing.gameObject : new GameObject(label + " (Ativador)");
+            host.transform.SetParent(root, false);
+            configure.Invoke(null, new object[] { host, new[] { target }, showNodes, null, hideNodes, null });
         }
 
         // ------------------------------------------------------------ NPCs

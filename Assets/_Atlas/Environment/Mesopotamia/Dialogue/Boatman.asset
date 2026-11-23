@@ -14,33 +14,45 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Barqueiro
   nodes:
-  - text: "Cuidado onde pisa, o cais est\xE1 molhado. Este \xE9 o Eufrates, a estrada
-      da cidade inteira."
+  - text: "Pois n\xE3o? O cais est\xE1 molhado, cuidado onde pisa."
     choices:
-    - text: "O guarda do port\xE3o me mandou aqui."
-      nextNode: 1
+    - text: "Seu barco est\xE1 vazando. Posso ajudar?"
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes:
+      - '!access_quest'
+      reachesNodes:
       - access_quest
-      - '!city_gate'
-      reachesNodes: []
+    - text: "Aqui est\xE1 o betume."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.bitumen
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest.sealed
     - text: Me lembre a resposta do guarda.
-      nextNode: 3
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
-      requiresFlags:
-      - barco_vedado
+      requiresFlags: []
       requiresNodes:
+      - access_quest.sealed
       - '!city_gate'
       reachesNodes: []
     - text: "O que voc\xEA faz aqui em cima?"
-      nextNode: 6
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -48,25 +60,30 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes:
       - battle
+      - '!ending'
       reachesNodes: []
     - text: Me fale do rio.
-      nextNode: 4
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
     - text: "De que \xE9 feito o seu barco?"
-      nextNode: 5
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -76,22 +93,489 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
-  - text: "A pergunta da muralha! Eu sei a resposta, mas primeiro o meu barco: o
-      casco de junco est\xE1 fazendo \xE1gua, e o pote de betume ficou l\xE1 na ponta
-      do cais."
+  - text: "Cuidado onde pisa, o cais est\xE1 molhado. Este \xE9 o Eufrates, a estrada
+      da cidade inteira."
     choices:
-    - text: "Aqui est\xE1 o betume."
-      nextNode: 2
-      setsFlags:
-      - barco_vedado
+    - text: "Seu barco est\xE1 vazando. Posso ajudar?"
+      nextNode: 7
+      setsFlags: []
       grantsItems: []
-      removesItems:
-      - item.bitumen
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+    - text: "Aqui est\xE1 o betume."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
       requiresItems:
       - item.bitumen
       requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest.sealed
+    - text: Me lembre a resposta do guarda.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.sealed
+      - '!city_gate'
+      reachesNodes: []
+    - text: "O que voc\xEA faz aqui em cima?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
+      reachesNodes: []
+    - text: Me fale do rio.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "De que \xE9 feito o seu barco?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+  - text: "O pote de betume ficou l\xE1 na ponta do cais. Sem ele o casco continua
+      bebendo o rio."
+    choices:
+    - text: "Seu barco est\xE1 vazando. Posso ajudar?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+    - text: "Aqui est\xE1 o betume."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.bitumen
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest.sealed
+    - text: Me lembre a resposta do guarda.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.sealed
+      - '!city_gate'
+      reachesNodes: []
+    - text: "O que voc\xEA faz aqui em cima?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
+      reachesNodes: []
+    - text: Me fale do rio.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "De que \xE9 feito o seu barco?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O barco est\xE1 firme, gra\xE7as a voc\xEA. J\xE1 respondeu ao guarda?"
+    choices:
+    - text: "Seu barco est\xE1 vazando. Posso ajudar?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+    - text: "Aqui est\xE1 o betume."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.bitumen
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest.sealed
+    - text: Me lembre a resposta do guarda.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.sealed
+      - '!city_gate'
+      reachesNodes: []
+    - text: "O que voc\xEA faz aqui em cima?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
+      reachesNodes: []
+    - text: Me fale do rio.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "De que \xE9 feito o seu barco?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Passou pelo guarda sem mim? Tem boa mem\xF3ria. O meu barco ainda faz
+      \xE1gua, mas isso \xE9 problema meu."
+    choices:
+    - text: "Seu barco est\xE1 vazando. Posso ajudar?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+    - text: "Aqui est\xE1 o betume."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.bitumen
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest.sealed
+    - text: Me lembre a resposta do guarda.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.sealed
+      - '!city_gate'
+      reachesNodes: []
+    - text: "O que voc\xEA faz aqui em cima?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
+      reachesNodes: []
+    - text: Me fale do rio.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "De que \xE9 feito o seu barco?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Esse peso que voc\xEA leva n\xE3o \xE9 para o meu barco. Mas diga, em
+      que posso ajudar?"
+    choices:
+    - text: "Seu barco est\xE1 vazando. Posso ajudar?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+    - text: "Aqui est\xE1 o betume."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.bitumen
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest.sealed
+    - text: Me lembre a resposta do guarda.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.sealed
+      - '!city_gate'
+      reachesNodes: []
+    - text: "O que voc\xEA faz aqui em cima?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
+      reachesNodes: []
+    - text: Me fale do rio.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "De que \xE9 feito o seu barco?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O rei me chamou aqui para cima. Eu, que s\xF3 conhe\xE7o o rio! Daqui
+      ele parece uma estrada de prata."
+    choices:
+    - text: "Seu barco est\xE1 vazando. Posso ajudar?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+    - text: "Aqui est\xE1 o betume."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.bitumen
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest.sealed
+    - text: Me lembre a resposta do guarda.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.sealed
+      - '!city_gate'
+      reachesNodes: []
+    - text: "O que voc\xEA faz aqui em cima?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
+      reachesNodes: []
+    - text: Me fale do rio.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "De que \xE9 feito o seu barco?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!battle'
+      reachesNodes:
+      - lore.boats
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O casco de junco est\xE1 fazendo \xE1gua, e o pote de betume ficou l\xE1
+      na ponta do cais. Se voc\xEA o trouxer, eu vedo o barco e te conto o que o
+      guarda quer saber."
+    choices:
     - text: Vou buscar o betume.
       nextNode: -1
       setsFlags: []
@@ -102,11 +586,10 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
   - text: "Betume bom, grosso. Uma camada por dentro e o junco para de beber o rio.
-      Sabe, uma vez levei um rei triste at\xE9 o fim do mundo, e de volta. Mas voc\xEA
-      quer a resposta."
+      Sabe, uma vez levei um rei triste at\xE9 o fim do mundo, e de volta."
     choices:
-    - text: Quero.
-      nextNode: 3
+    - text: E a resposta do guarda?
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -130,7 +613,7 @@ MonoBehaviour:
       depois, os gregos a chamaram de Mesopot\xE2mia, a terra entre rios."
     choices:
     - text: "De que \xE9 feito o seu barco?"
-      nextNode: 5
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -151,7 +634,7 @@ MonoBehaviour:
       tijolos, cer\xE2mica e gente: \xE9 muito mais f\xE1cil que carregar por terra."
     choices:
     - text: Me fale do rio.
-      nextNode: 4
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -170,6 +653,30 @@ MonoBehaviour:
       reachesNodes: []
   - text: "O rei me chamou aqui para cima. Eu, que s\xF3 conhe\xE7o o rio! Daqui
       ele parece uma estrada de prata, e a muralha, um abra\xE7o em volta da cidade."
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Subir a muralha e olhar tijolo por tijolo. Vou, rei. E digo mais: os campos
+      t\xEAm \xE1gua, e a aldeia tamb\xE9m bebe. Isso eu vi do cais."
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Subir a muralha e olhar tijolo por tijolo. Vou, rei. Se a cidade \xE9
+      o que fica, eu quero ver a cidade inteira, at\xE9 onde ainda falta \xE1gua."
     choices:
     - text: "At\xE9 logo."
       nextNode: -1
