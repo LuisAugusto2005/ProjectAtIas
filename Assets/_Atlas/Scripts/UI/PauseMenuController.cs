@@ -85,6 +85,7 @@ namespace Atlas.UI
 
         private void Update()
         {
+            ScrollQuests();
             bool esc = Keyboard.current?.escapeKey.wasPressedThisFrame == true;
             bool start = Gamepad.current?.startButton.wasPressedThisFrame == true;
             bool inputFocused = input.isFocused || inputFocusedLastFrame;
@@ -234,6 +235,8 @@ namespace Atlas.UI
             Select(continueButton);
         }
 
+        private RectTransform questContent, questViewport;
+
         private void ShowQuests()
         {
             SetPage(questsPage);
@@ -242,6 +245,7 @@ namespace Atlas.UI
                 child.gameObject.SetActive(false); // Destroy only lands at the end of the frame
                 Destroy(child.gameObject);
             }
+            questContent = questViewport = null;
 
             if (Session == null || Session.Definition == null)
             {
@@ -252,43 +256,97 @@ namespace Atlas.UI
 
             var level = Session.Definition;
             var state = Session.State;
-            var active = QuestProgress.ActiveQuests(level, state);
-            if (active.Count == 0)
+            var main = new List<(QuestDefinition q, SubQuestDefinition c)>();
+            var side = new List<(QuestDefinition q, SubQuestDefinition c)>();
+            var done = new List<(QuestDefinition q, SubQuestDefinition c)>();
+            foreach (var quest in level.quests)
+                foreach (var child in quest.subQuests)
+                {
+                    var status = QuestProgress.SubQuestStatus(level, state, child);
+                    if (status == QuestStageStatus.Complete) done.Add((quest, child));
+                    else if (status == QuestStageStatus.Active) (quest.sideQuest ? side : main).Add((quest, child));
+                    else if (status == QuestStageStatus.Available && !quest.sideQuest) main.Add((quest, child));
+                }
+
+            if (main.Count + side.Count + done.Count == 0)
             {
-                Label(questsPage.transform, "<color=#9FB8C0>Nenhuma quest ativa agora. Explore a cidade e converse com as pessoas.</color>",
+                Label(questsPage.transform, "<color=#9FB8C0>Nenhuma missão ainda. Explore a cidade e converse com as pessoas.</color>",
                     18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
                 Select(continueButton);
                 return;
             }
 
-            var tracked = QuestProgress.Tracked(level, state);
+            questViewport = Box(questsPage.transform, "Viewport", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, Color.clear);
+            questViewport.gameObject.AddComponent<RectMask2D>();
+            questContent = Box(questViewport, "Content", new Vector2(0f, 1f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero, Color.clear);
+            questContent.pivot = new Vector2(0.5f, 1f);
+
+            var tracker = QuestProgress.Tracker(level, state);
+            string trackedId = tracker?.Child?.id;
+            float y = 0f;
             Button firstButton = null;
-            for (int i = 0; i < active.Count; i++)
-            {
-                var quest = active[i];
-                bool isTracked = quest == tracked;
-                float top = -i * RowHeight;
-                var row = Box(questsPage.transform, "Quest", new Vector2(0f, 1f), new Vector2(1f, 1f),
-                    new Vector2(0f, top - RowHeight + 8f), new Vector2(0f, top), Tint(isTracked ? 0.12f : 0.05f));
-
-                var subQuest = QuestProgress.CurrentSubQuest(level, state, quest);
-                var node = subQuest != null ? QuestProgress.CurrentNode(level, state, subQuest) : null;
-                string objective = node != null && !string.IsNullOrWhiteSpace(node.objectiveText)
-                    ? node.objectiveText
-                    : subQuest != null ? subQuest.title : "";
-                string marker = isTracked ? "► " : "";
-                string color = isTracked ? "#FFFFFF" : "#9FB8C0";
-                Label(row, $"<color={color}><b>{marker}{quest.title}</b>\n<size=15>{objective}</size></color>",
-                    17, TextAlignmentOptions.TopLeft, new Vector2(10f, 6f), new Vector2(-124f, -6f));
-
-                var questId = quest.id;
-                var button = ButtonAt(row, isTracked ? "Rastreando" : "Rastrear", 14,
-                    new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-114f, -16f), new Vector2(-10f, 16f),
-                    () => { Session.TrackQuest(questId); ShowQuests(); });
-                button.interactable = !isTracked;
-                if (firstButton == null && button.interactable) firstButton = button;
-            }
+            y = QuestSection("Principal", main, level, state, trackedId, y, ref firstButton);
+            y = QuestSection("Secundárias", side, level, state, trackedId, y, ref firstButton);
+            y = QuestSection("Concluídas", done, level, state, trackedId, y, ref firstButton);
+            questContent.sizeDelta = new Vector2(0f, -y);
             Select(firstButton != null ? firstButton : continueButton);
+        }
+
+        private float QuestSection(string title, List<(QuestDefinition q, SubQuestDefinition c)> rows, LevelDefinition level,
+            QuestState state, string trackedId, float y, ref Button firstButton)
+        {
+            if (rows.Count == 0) return y;
+            var header = Box(questContent, "Section", new Vector2(0f, 1f), new Vector2(1f, 1f),
+                new Vector2(0f, y - 26f), new Vector2(0f, y), Color.clear);
+            Label(header, $"<color=#9FEFFF>{title}</color>", 15, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+            y -= 30f;
+            foreach (var (quest, child) in rows)
+            {
+                bool complete = QuestProgress.SubQuestStatus(level, state, child) == QuestStageStatus.Complete;
+                bool isTracked = !complete && child.id == trackedId;
+                var row = Box(questContent, "Quest", new Vector2(0f, 1f), new Vector2(1f, 1f),
+                    new Vector2(0f, y - RowHeight + 8f), new Vector2(0f, y), Tint(isTracked ? 0.12f : 0.05f));
+                var step = complete ? null : QuestProgress.StepOf(level, state, child);
+                string objective = step != null ? step.objectiveText : "";
+                string color = isTracked ? "#FFFFFF" : "#9FB8C0";
+                string marker = isTracked ? "► " : complete ? "✓ " : "";
+                Label(row, $"<color={color}><b>{marker}{quest.title} › {child.title}</b>\n<size=15>{objective}</size></color>",
+                    17, TextAlignmentOptions.TopLeft, new Vector2(10f, 6f), new Vector2(-124f, -6f));
+                if (!complete)
+                {
+                    var childId = child.id;
+                    var button = ButtonAt(row, isTracked ? "Rastreando" : "Rastrear", 14,
+                        new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-114f, -16f), new Vector2(-10f, 16f),
+                        () => { state.TrackChild(childId); ShowQuests(); });
+                    button.interactable = !isTracked;
+                    if (firstButton == null && button.interactable) firstButton = button;
+                }
+                y -= RowHeight;
+            }
+            return y - 8f;
+        }
+
+        /// <summary>Mouse wheel / stick scroll for the mission log, and keep the selected row in view for gamepad.</summary>
+        private void ScrollQuests()
+        {
+            if (questContent == null || questViewport == null || !questsPage.activeInHierarchy) return;
+            float max = Mathf.Max(0f, questContent.sizeDelta.y - questViewport.rect.height);
+            float pos = questContent.anchoredPosition.y;
+            float wheel = Mouse.current != null ? Mouse.current.scroll.ReadValue().y : 0f;
+            pos -= Mathf.Sign(wheel) * (Mathf.Abs(wheel) > 0.01f ? 60f : 0f);
+            var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            if (selected != null && selected.transform.IsChildOf(questContent))
+            {
+                var rect = (RectTransform)selected.transform;
+                var row = rect.parent as RectTransform;
+                if (row != null && row.parent == questContent)
+                {
+                    float rowTop = -row.offsetMax.y, rowBottom = -row.offsetMin.y;
+                    if (rowTop < pos) pos = rowTop;
+                    else if (rowBottom > pos + questViewport.rect.height) pos = rowBottom - questViewport.rect.height;
+                }
+            }
+            questContent.anchoredPosition = new Vector2(0f, Mathf.Clamp(pos, 0f, max));
         }
 
         private void ShowChat()

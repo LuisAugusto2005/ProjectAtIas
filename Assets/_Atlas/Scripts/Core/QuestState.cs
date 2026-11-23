@@ -25,7 +25,9 @@ namespace Atlas.Core
         public event Action<string, bool> FlagChanged;
         public event Action<string> ItemAdded;
         public event Action<VisitedPoi> PoiVisited;
-        public event Action<string> TrackedQuestChanged;
+        public event Action<string> TrackedChanged;
+        /// <summary>Quest progress notice (new quest, objective updated, completed). The HUD shows it.</summary>
+        public event Action<QuestToast> Toast;
 
         /// <summary>A mission item just went into the bag. The HUD listens.</summary>
         public event Action<string> ItemCarried;
@@ -72,14 +74,14 @@ namespace Atlas.Core
             return item != null && item.missionItem;
         }
 
-        /// <summary>Quest the tracker follows. NPCs, dialogue and the pause menu set it; the HUD only reads it.</summary>
-        public string TrackedQuestId { get; private set; }
+        /// <summary>The child quest the tracker follows. Reaching a node of a child tracks it; the pause log can pick another.</summary>
+        public string TrackedChildId { get; private set; }
 
-        public void TrackQuest(string questId)
+        public void TrackChild(string childId)
         {
-            if (string.IsNullOrEmpty(questId) || questId == TrackedQuestId) return;
-            TrackedQuestId = questId;
-            TrackedQuestChanged?.Invoke(questId);
+            if (string.IsNullOrEmpty(childId) || childId == TrackedChildId) return;
+            TrackedChildId = childId;
+            TrackedChanged?.Invoke(childId);
         }
 
         public bool HasReached(string nodeId) => reachedNodes.Contains(nodeId);
@@ -94,13 +96,45 @@ namespace Atlas.Core
 
         public bool Reach(QuestNodeDefinition node)
         {
-            if (node == null || !reachedNodes.Add(node.id)) return false;
+            if (node == null || HasReached(node.id)) return false;
+            QuestDefinition quest = null;
+            SubQuestDefinition child = null;
+            var was = QuestStageStatus.Locked;
+            var questWas = QuestStageStatus.Locked;
+            bool owned = Level != null && QuestProgress.FindChild(Level, node.id, out quest, out child);
+            if (owned)
+            {
+                was = QuestProgress.SubQuestStatus(Level, this, child);
+                questWas = QuestProgress.Status(Level, this, quest);
+            }
+            reachedNodes.Add(node.id);
             ApplyFlagTokens(node.setsFlags);
             // Remove before granting: a node that swaps one item for another reads naturally.
             RemoveItems(node.removesItems);
             GrantItems(node.grantsItems);
             NodeReached?.Invoke(node.id);
+            if (owned) AfterReach(quest, child, was, questWas);
             return true;
+        }
+
+        // Auto-track the child that owns the node, and say what changed.
+        private void AfterReach(QuestDefinition quest, SubQuestDefinition child, QuestStageStatus was, QuestStageStatus questWas)
+        {
+            if (QuestProgress.SubQuestStatus(Level, this, child) == QuestStageStatus.Complete)
+            {
+                bool questDone = QuestProgress.Status(Level, this, quest) == QuestStageStatus.Complete && questWas != QuestStageStatus.Complete;
+                Toast?.Invoke(new QuestToast(ToastKind.Completed, questDone ? quest.title : child.title));
+                if (TrackedChildId == child.id) { TrackedChildId = null; TrackedChanged?.Invoke(null); }
+                return;
+            }
+            TrackChild(child.id);
+            if (was != QuestStageStatus.Active)
+                Toast?.Invoke(new QuestToast(ToastKind.NewQuest, quest.sideQuest ? quest.title : child.title));
+            else
+            {
+                var step = QuestProgress.StepOf(Level, this, child);
+                if (step != null) Toast?.Invoke(new QuestToast(ToastKind.ObjectiveUpdated, step.objectiveText));
+            }
         }
 
         /// <summary>

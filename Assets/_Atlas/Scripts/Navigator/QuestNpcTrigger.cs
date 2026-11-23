@@ -3,7 +3,7 @@ using Atlas.Dialogue;
 using UnityEngine;
 
 /// <summary>
-/// Reaches quest nodes when the player talks to this NPC, and points the quest tracker at that quest.
+/// Reaches quest nodes when the player talks to this NPC (reaching a node tracks its quest).
 /// Nodes are reached in order, so a contact node and the node behind it can both resolve in one talk.
 /// Nodes whose requirements are not met yet are simply skipped, and talking again retries them.
 /// </summary>
@@ -12,8 +12,8 @@ public class QuestNpcTrigger : MonoBehaviour
 {
     [Tooltip("Ids de QuestNodeDefinition a alcançar ao falar, em ordem.")]
     public string[] reachesNodes = new string[0];
-    [Tooltip("Quest a rastrear. Vazio: usa a quest do primeiro nó alcançado.")]
-    public string tracksQuestId = "";
+    [Tooltip("Obsoleto e ignorado: alcançar um nó já rastreia a missão dele (QuestState.Reach).")]
+    [HideInInspector] public string tracksQuestId = "";
     [Tooltip("Marcar para disparar no fim da conversa em vez do começo.")]
     public bool onConversationEnd;
 
@@ -50,13 +50,7 @@ public class QuestNpcTrigger : MonoBehaviour
             choice.removesItems);
         if (effects.IsEmpty) return;
 
-        var reached = session.State.Apply(session.Definition, effects);
-        if (reached.Count == 0) return;
-
-        string questId = tracksQuestId;
-        if (string.IsNullOrEmpty(questId))
-            questId = QuestProgress.QuestContaining(session.Definition, reached[0])?.id;
-        if (!string.IsNullOrEmpty(questId)) session.TrackQuest(questId);
+        session.State.Apply(session.Definition, effects);
     }
 
     private void Fire()
@@ -64,16 +58,6 @@ public class QuestNpcTrigger : MonoBehaviour
         var session = LevelSession.Current;
         if (session == null || session.Definition == null) return;
 
-        string firstReached = null;
-        foreach (var nodeId in reachesNodes)
-        {
-            if (!session.ReachNode(nodeId)) continue;
-            if (firstReached == null) firstReached = nodeId;
-        }
-
-        string questId = tracksQuestId;
-        if (string.IsNullOrEmpty(questId) && firstReached != null)
-            questId = QuestProgress.QuestContaining(session.Definition, firstReached)?.id;
-        if (!string.IsNullOrEmpty(questId)) session.TrackQuest(questId);
+        foreach (var nodeId in reachesNodes) session.ReachNode(nodeId);
     }
 }

@@ -24,7 +24,12 @@ namespace Atlas.UI
         private CanvasGroup group;
         private RawImage scanlines;
         private TextMeshProUGUI label;
+        private RectTransform panelRoot;
         private float flashUntil = -1f;
+        private TextMeshProUGUI toastLabel;
+        private readonly System.Collections.Generic.Queue<QuestToast> toasts = new System.Collections.Generic.Queue<QuestToast>();
+        private float toastUntil = -1f;
+        public const float ToastSeconds = 3f;
 
         private void Start()
         {
@@ -37,7 +42,8 @@ namespace Atlas.UI
             BuildUi();
             session.State.NodeReached += OnChanged;
             session.State.FlagChanged += OnFlagChanged;
-            session.State.TrackedQuestChanged += OnChanged;
+            session.State.TrackedChanged += OnChanged;
+            session.State.Toast += OnToast;
             BattleStatus.Changed += OnBattleChanged;
             OnBattleChanged(BattleStatus.InBattle);
             Refresh();
@@ -55,7 +61,8 @@ namespace Atlas.UI
             if (session == null || session.State == null) return;
             session.State.NodeReached -= OnChanged;
             session.State.FlagChanged -= OnFlagChanged;
-            session.State.TrackedQuestChanged -= OnChanged;
+            session.State.TrackedChanged -= OnChanged;
+            session.State.Toast -= OnToast;
         }
 
         private void OnChanged(string _) => Flash();
@@ -68,8 +75,25 @@ namespace Atlas.UI
             Refresh();
         }
 
+        private void OnToast(QuestToast toast) => toasts.Enqueue(toast);
+
+        private void UpdateToast()
+        {
+            if (toastLabel == null) return;
+            if (toastLabel.gameObject.activeSelf && Time.unscaledTime > toastUntil) toastLabel.gameObject.SetActive(false);
+            if (toastLabel.gameObject.activeSelf || toasts.Count == 0) return;
+            var toast = toasts.Dequeue();
+            string head = toast.Kind == ToastKind.NewQuest ? "Nova missão: "
+                : toast.Kind == ToastKind.Completed ? "Missão concluída: " : "Objetivo atualizado: ";
+            string color = toast.Kind == ToastKind.Completed ? "#9FFFB0" : HoloStyle.AccentHex;
+            toastLabel.text = $"<color={color}><b>{head}</b></color>{toast.Text}";
+            toastLabel.gameObject.SetActive(true);
+            toastUntil = Time.unscaledTime + ToastSeconds;
+        }
+
         private void Update()
         {
+            UpdateToast();
             if (group == null) return;
             // unscaled: o menu de pausa para o tempo, e o tracker continua atrás dele.
             float left = flashUntil - Time.unscaledTime;
@@ -82,21 +106,22 @@ namespace Atlas.UI
             var level = session.Definition;
             var state = session.State;
 
-            var quest = QuestProgress.Tracked(level, state);
-            var subQuest = quest != null ? QuestProgress.CurrentSubQuest(level, state, quest) : null;
-            if (subQuest == null)
+            var view = QuestProgress.Tracker(level, state);
+            if (view == null)
             {
-                canvas.gameObject.SetActive(false);
+                panelRoot.gameObject.SetActive(false);
                 return;
             }
-            canvas.gameObject.SetActive(true);
+            panelRoot.gameObject.SetActive(true);
 
-            var node = QuestProgress.CurrentNode(level, state, subQuest);
-            string objective = node != null && !string.IsNullOrWhiteSpace(node.objectiveText)
-                ? node.objectiveText
-                : subQuest.title;
-            label.text = $"<color={HoloStyle.AccentHex}><b>{subQuest.title}</b></color>\n" +
-                         $"<color={HoloStyle.DimHex}><size=15>{objective}</size></color>";
+            string header = view.Total > 1 ? $"{view.Quest.title} ({view.Done}/{view.Total})" : view.Quest.title;
+            string body;
+            if (view.Choices != null)
+                body = "Escolha um caminho:\n" + string.Join("\n", view.Choices.ConvertAll(c => "• " + c.title));
+            else
+                body = $"<b>{view.Child.title}</b>" + (view.Step != null ? $"\n{view.Step.objectiveText}" : "");
+            label.text = $"<color={HoloStyle.AccentHex}><b>{header}</b></color>\n" +
+                         $"<color={HoloStyle.DimHex}><size=15>{body}</size></color>";
         }
 
         private void BuildUi()
@@ -117,6 +142,7 @@ namespace Atlas.UI
             group.blocksRaycasts = false;
 
             var panel = new GameObject("Panel", typeof(RectTransform)).GetComponent<RectTransform>();
+            panelRoot = panel;
             panel.SetParent(go.transform, false);
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 1f);
             panel.anchoredPosition = new Vector2(-16f, -16f);
@@ -139,6 +165,12 @@ namespace Atlas.UI
 
             label = HoloStyle.Label(panel, string.Empty, 16f, TextAlignmentOptions.TopRight,
                 Vector2.zero, Vector2.zero);
+
+            // Toasts: top centre, never blocks input; unscaled so they still fade while paused.
+            var toast = HoloStyle.Box(go.transform, "Toast", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(-300f, -78f), new Vector2(300f, -34f), Color.clear);
+            toastLabel = HoloStyle.Label(toast, string.Empty, 20f, TextAlignmentOptions.Center, Vector2.zero, Vector2.zero);
+            toastLabel.gameObject.SetActive(false);
         }
     }
 }
