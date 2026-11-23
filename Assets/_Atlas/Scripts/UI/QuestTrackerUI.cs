@@ -66,7 +66,7 @@ namespace Atlas.UI
         }
 
         private void OnChanged(string _) => Flash();
-        private void OnFlagChanged(string _, bool __) => Flash();
+        private void OnFlagChanged(string flag, bool __) { if (!flag.StartsWith("dlg.")) Flash(); }
 
         /// <summary>O painel pisca uma vez quando algo muda: o mundo precisa reagir ao jogador.</summary>
         private void Flash()

@@ -14,9 +14,25 @@ using UnityEngine;
 [DefaultExecutionOrder(-150)]
 public sealed class QuestChoiceGate : MonoBehaviour
 {
-    private void OnEnable() => DialogueSession.Available = IsAvailable;
+    private void OnEnable()
+    {
+        DialogueSession.Available = IsAvailable;
+        DialogueSession.WasSeen = (asset, node, choice) => State != null && State.flags.ContainsKey(MemoryFlag(asset, node, choice));
+        DialogueSession.Remember = (asset, node, choice) => State?.SetFlag(MemoryFlag(asset, node, choice), true);
+    }
 
-    private void OnDisable() => DialogueSession.Available = _ => true;
+    private void OnDisable()
+    {
+        DialogueSession.Available = _ => true;
+        DialogueSession.WasSeen = (_, __, ___) => false;
+        DialogueSession.Remember = (_, __, ___) => { };
+    }
+
+    private static QuestState State => LevelSession.Current?.State;
+
+    /// <summary>Game memory of what was said: <c>dlg.&lt;asset&gt;.&lt;node&gt;[.&lt;choice&gt;]</c>. Never a decision; Navin does not list it.</summary>
+    public static string MemoryFlag(DialogueAsset asset, int node, int choice) =>
+        choice < 0 ? $"dlg.{asset.name}.{node}" : $"dlg.{asset.name}.{node}.{choice}";
 
     private static bool IsAvailable(DialogueChoice choice) =>
         choice == null || ChoiceRequirements.Met(LevelSession.Current?.State,

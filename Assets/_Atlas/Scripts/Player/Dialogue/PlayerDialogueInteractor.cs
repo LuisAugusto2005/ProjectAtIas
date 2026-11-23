@@ -92,6 +92,7 @@ namespace Atlas.Dialogue
 
             speakingNpc = npc;
             npc.BeginConversation(transform);
+            if (Session.EntryOpener != null) npc.ReportChoice(Session.EntryOpener); // opener effects, once
             lastActionFrame = Time.frameCount;
             player.SetDialogueActive(true);
             explorationCamera.BeginDialogueShot(npc.transform);
