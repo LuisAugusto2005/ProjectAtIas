@@ -10,7 +10,7 @@ Player-facing text in PT-BR, everything else in English. Rules in `CLAUDE.md` st
 |---|---|---|
 | D1 | **Hybrid puzzles.** Every line is a *route* (Theo's rule: the NPC states a need, the thing you need is somewhere else, the walk is the content). A short *minigame* only where the fact itself is the puzzle: the barley receipt (line A) and the cone mosaic (`final_puzzle`). | Line B and line C stay pure routes. Two minigame UIs, nothing more. |
 | D2 | **Anachronisms are removed from the content**, not explained. The scimitar stays the one deliberate glitch. | No "shaduf" in any text, fact or item (the shaduf mesh in the map stays for now: TODO, out of scope). The Boatman talks about a **reed boat sealed with bitumen**, not a quffa. The receipt uses **proto-cuneiform impressions** (see §4), not later wedge notation. |
-| D3 | **The Boatman is in the ending.** The epic ends with Gilgamesh inviting Urshanabi the ferryman to climb the wall of Uruk, with the same words as the prologue. The Boatman (our Urshanabi echo from `access_quest`) is on the wall with the king and receives that invitation. | Write the invitation as our own PT-BR paraphrase. Never paste a published translation (copyright). |
+| D3 | **The Boatman is in the ending.** The epic ends with Gilgamesh inviting Urshanabi the ferryman to climb the wall of Uruk, with the same words as the prologue. The Boatman (our Urshanabi echo from `access_quest`) stands with the king on the ziggurat's top terrace, overlooking the wall (the wall has no stairs), and receives that invitation. | Write the invitation as our own PT-BR paraphrase. Never paste a published translation (copyright). |
 | D4 | Team: 1 reviewer + 2 implementers in worktrees, split by file ownership (§7). Scene integration happens once, at the end, on `feature/mesopotamia_narrative`. | Implementers do **not** commit `Mesopotamia.unity`. |
 | D5 | Items keep Theo's model (one carried *mission* item, objective fragments) and gain a third kind: **kept items** (weapon + battle consumables). World pickups are **placeholder primitives** (a cube is fine), per the user. | Overrides the `CLAUDE.md` line "Items are visual only, no 3D prop": update that line. |
 
@@ -55,22 +55,22 @@ Player-facing text in PT-BR, everything else in English. Rules in `CLAUDE.md` st
 | `eanna_gate` | talk to Temple Guard with the 3 fragments | 3 × `line_*.complete` | opens the Eanna gate; Priestess moves to the courtyard |
 | `courtyard` | talk to the Priestess in the courtyard (Utnapishtim, the flood) | `eanna_gate` | – |
 | `final_puzzle` | cone mosaic minigame solved | `courtyard` | unlocks the duel |
-| `battle` | duel won (exists) | `final_puzzle` | arena opens; Gilgamesh and Boatman move to the wall |
-| `ending` | talk to Gilgamesh on the wall (invitation to the Boatman, tablet into its box) | `battle` | portal on the ziggurat top enabled; entering it loads `levelSelectScene` |
+| `battle` | duel won (exists) | `final_puzzle` | arena opens; Gilgamesh and Boatman move to the ziggurat's top terrace beside the portal |
+| `ending` | talk to Gilgamesh on the ziggurat's top terrace beside the portal, overlooking the wall (the city wall has no stairs); he points at the wall and invites the Boatman to climb it; tablet into its box | `battle` | portal on the ziggurat top enabled; entering it loads `levelSelectScene` |
 
-Every node gets `title`, `objectiveText`, `hintVague`, `hintDirect` and `unlockedContext` (PT-BR, no spoilers past the node, per handoff §6.5–6.6).
+Every node gets `title`, `objectiveText`, `hintVague`, `hintDirect` and `unlockedContext`, except that optional nodes (`explore.*`, `access_quest`, `side.*`) leave `objectiveText` empty, because `ProgressSummary.ActiveObjectives` lists every reachable node that has one (PT-BR, no spoilers past the node, per handoff §6.5–6.6).
 
 ## 4. Story beats per line (content owner writes the PT-BR text)
 
 - **Navin intro (`start`).** Where and when (Uruk, around 2700 a.C., the city recreated), the king took Gilgamesh's form, lost Enkidu, fears death, froze the city. Ask for the 3 pieces of the lapis lazuli tablet. One short paragraph, not a lecture.
-- **Gate Guard (`city_gate`).** Asks what the wall is made of and who, by tradition, built it. Three answer choices, one right (sun-dried mud brick, faced with baked brick; Gilgamesh by tradition) and one "Não sei". Wrong or unknown sends to the Boatman.
+- **Gate Guard (`city_gate`).** Asks what the wall is made of and who, by tradition, built it. Three answer choices, one right (sun-dried mud brick; Gilgamesh by tradition; baked-brick facing is `TODO(facts)`, not confirmed for the Uruk wall) and one "Não sei". Wrong or unknown sends to the Boatman.
 - **Boatman (`access_quest`).** His reed boat leaks: fetch the bitumen pot from the harbor (placeholder prop, mission item `item.bitumen`), he seals the boat and tells the answer. Mentions he once ferried "um rei triste até o fim do mundo, e de volta" (Urshanabi echo, no name).
 - **Merchant (`hub`, `side.merchant`).** Lapis lazuli from far mountains, copper from abroad; trades a cylinder seal (decide what for; nothing that breaks another quest).
 - **Line A.** Escriba's tablets are going blank. He needs fresh clay (canal bank), then the player rebuilds a barley-ration receipt in the minigame. Decision: the king ordered "o rei nunca vai morrer" to be written. Copy the truth (`memoria_fiel=true`) or the order (`memoria_fiel=false`).
 - **Line B.** The canals stopped and the barley dries. The sluices are silted; the reed village lends a bucket sealed with bitumen (source = reed village or the canal store, owner decides, must be a walk). After the water runs, the Agricultor tells that in the epic Enkidu, raised among animals, comes to human life when the shepherds give him bread and beer, both from barley (no Shamhat). He hands over the strange blade "longa demais para a colheita" (scimitar); Navin comments it came from many centuries later. Decision: share the water with the reed village (`partilha`) or not.
 - **Line C.** Already built by Theo (ember route). Changes: ember from the brazier **outside** the Eanna gate; the Priest tells (no fight) that Anu sent the Bull of Heaven against Gilgamesh at Inanna's request and blames Inanna's shrine; the Priestess, standing outside the gate, gives her version. Decision choice "Ouvi também a Sacerdotisa" is visible only after talking to her (`requiresFlags`), and sets `ouviu_os_dois`.
 - **Courtyard.** Priestess: after Enkidu's death Gilgamesh sought Utnapishtim, the flood survivor, to escape death, and failed. Then the mosaic.
-- **Ending.** On the wall: the king invites the Boatman to climb the wall and look at the bricks, the gardens, the city (paraphrase). The tablet goes into its box. Navin closes: the epic reached us on clay tablets; the most complete copy came from Ashurbanipal's library at Nineveh; the game used the king's era as setting and the epic as plot.
+- **Ending.** On the ziggurat top terrace, looking out at the wall: the king invites the Boatman to climb the wall and look at the bricks, the gardens, the city (paraphrase). The tablet goes into its box. Navin closes: the epic reached us on clay tablets; the most complete copy came from Ashurbanipal's library at Nineveh; the game used the king's era as setting and the epic as plot.
 
 ## 5. Facts (only these, plus existing POI `facts`; anything else is `TODO(facts)`)
 
@@ -97,7 +97,7 @@ Systems builds, Content only uses:
 1. Kept-item kind (D5) and its HUD/Itens tab/Navigator prompt handling; restore what the battle needs.
 2. `DialogueChoice.requiresFlags` (same rules as `requiresItems`: hidden, never pickable, one unconditional exit per node).
 3. `QuestGate`: blocker colliders (+ simple open motion) disabled when a node is reached. City gate and Eanna gate.
-4. `QuestNodeRelocator`: moves a transform to a target point when a node is reached (Priestess into the courtyard; Gilgamesh and Boatman onto the wall).
+4. `QuestNodeRelocator`: moves a transform to a target point when a node is reached (Priestess into the courtyard; Gilgamesh and Boatman onto the ziggurat top terrace).
 5. Receipt and mosaic minigames (§6), opened from a `PropInteractable`-style station, reaching `line_a.puzzle` / `final_puzzle`.
 6. Hide `FragmentHud` and `CarriedItemHud` in battle.
 7. Ending portal: enabled on `ending`, loads `LevelDefinition.levelSelectScene`.
@@ -113,3 +113,11 @@ Interfaces are agreed **by message before coding** (component names, public fiel
 - Every finished task: compile + EditMode (+ PlayMode when behaviour changed) in **your own worktree** (batch mode, Unity closed for that path), then message the reviewer with the commit hash and the test numbers.
 - The reviewer answers each with `APPROVED` or a numbered list of fixes, checked against §1–§6, the story, the facts and `CLAUDE.md`. A task is done only when approved.
 - Unity: before the first test run in a new worktree, copy `Library/` from the main checkout (`C:\Users\PauloShizuo\Dev\ProjectAtIas\Library`) to skip most of the reimport.
+
+## 9. Integration checklist (coordinator, after both branches are approved and merged)
+
+1. Merge `claude/meso-systems-*` then `claude/meso-content-*` into `feature/mesopotamia_narrative` (user approval).
+2. Rerun **Atlas > Mesopotamia > Setup Items** (batch: `Atlas.EditorTools.Mesopotamia.MesopotamiaItemSetup.SetupItemsBatch`). Content writes `KeyItem.keptItem` and `QuestNodeDefinition.navigatorLine` by reflection, and those fields only exist on the systems branch, so the asset committed on the content branch has neither. Without the rerun the four kept items count as objectives (7 slots in `FragmentHud`) and Navin has no fixed lines.
+3. Run the content setup menus, then **Atlas > Mesopotamia > Setup Systems**, on `Mesopotamia.unity`.
+4. On `Duelo de Memória`: turn off `ignoreQuestRequirements` and `grantTestRewards`.
+5. EditMode + PlayMode in batch mode; describe every scene change in `PROGRESS.md`; the user checks visuals in the editor.
