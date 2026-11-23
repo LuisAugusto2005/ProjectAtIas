@@ -43,6 +43,10 @@ namespace Atlas.EditorTools.Mesopotamia
         /// </summary>
         public static readonly (string id, Func<Shape> draw)[] Icons =
         {
+            // Objetivo: os três pedaços da mesma tábua de lápis-lazúli
+            ("fragment_a", FragmentLeft),
+            ("fragment_b", FragmentMiddle),
+            ("fragment_c", FragmentRight),
             // Missão
             ("item.bitumen", BitumenPot),
             ("item.clay", ClayLump),
@@ -226,6 +230,22 @@ namespace Atlas.EditorTools.Mesopotamia
                 return q.y < 0f ? Mathf.Max(ring, -q.y) : ring; // só a metade de cima
             };
 
+        /// <summary>Half-plane: inside on the side opposite to <paramref name="outward"/> of the line a-b.</summary>
+        private static Func<Vector2, float> HalfPlane(Vector2 a, Vector2 b, Vector2 outward)
+        {
+            Vector2 n = new Vector2(b.y - a.y, a.x - b.x).normalized;
+            if (Vector2.Dot(n, outward) < 0f) n = -n;
+            return p => Vector2.Dot(p - a, n);
+        }
+
+        private static Func<Vector2, float> Intersect(params Func<Vector2, float>[] parts) =>
+            p =>
+            {
+                float d = float.MinValue;
+                foreach (var part in parts) d = Mathf.Max(d, part(p));
+                return d;
+            };
+
         private static Func<Vector2, float> Union(params Func<Vector2, float>[] parts) =>
             p =>
             {
@@ -309,6 +329,54 @@ namespace Atlas.EditorTools.Mesopotamia
             .Add(Disc(new Vector2(-0.44f, 0f), 0.11f), Reed, false)
             .Add(Box(new Vector2(0.06f, 0f), new Vector2(0.05f, 0.31f), 0.02f), ReedDark, false)
             .Add(Box(new Vector2(0.46f, 0f), new Vector2(0.05f, 0.31f), 0.02f), ReedDark, false);
+
+        // ------------------------------------------------------------ Fragmentos
+
+        private static readonly Color Lapis = new Color(0.14f, 0.24f, 0.62f);
+        private static readonly Color LapisDark = new Color(0.06f, 0.11f, 0.32f);
+        private static readonly Color Pyrite = new Color(0.98f, 0.80f, 0.32f);
+
+        private static readonly Func<Vector2, float> Tablet = Box(Vector2.zero, new Vector2(0.62f, 0.80f), 0.14f);
+
+        /// <summary>Pedaço esquerdo: a borda direita é a quebra.</summary>
+        private static Shape FragmentLeft() => Fragment(Intersect(Tablet,
+            HalfPlane(new Vector2(0.34f, 0.9f), new Vector2(0.12f, -0.9f), Vector2.right)));
+
+        /// <summary>Pedaço do meio: quebrado dos dois lados.</summary>
+        private static Shape FragmentMiddle() => Fragment(Intersect(Tablet,
+            HalfPlane(new Vector2(-0.44f, 0.9f), new Vector2(-0.24f, -0.9f), Vector2.left),
+            HalfPlane(new Vector2(0.30f, 0.9f), new Vector2(0.48f, -0.9f), Vector2.right)));
+
+        /// <summary>Pedaço direito: a borda esquerda é a quebra.</summary>
+        private static Shape FragmentRight() => Fragment(Intersect(Tablet,
+            HalfPlane(new Vector2(-0.16f, 0.9f), new Vector2(-0.38f, -0.9f), Vector2.left)));
+
+        /// <summary>
+        /// Lápis-lazúli azul profundo com pontos dourados e linhas de marcas em cunha, tudo recortado pelo pedaço.
+        /// </summary>
+        private static Shape Fragment(Func<Vector2, float> piece)
+        {
+            var shape = new Shape().Add(piece, Lapis);
+            for (int row = 0; row < 4; row++)
+            {
+                float y = 0.48f - row * 0.32f;
+                for (int col = 0; col < 4; col++)
+                {
+                    float x = -0.50f + col * 0.30f + (row % 2) * 0.12f;
+                    var wedge = Union(
+                        Segment(new Vector2(x, y), new Vector2(x + 0.16f, y), 0.025f),
+                        Triangle(new Vector2(x - 0.05f, y + 0.06f), new Vector2(x - 0.05f, y - 0.06f), new Vector2(x + 0.04f, y)));
+                    shape.Add(Intersect(wedge, piece), LapisDark, false);
+                }
+            }
+            Vector2[] flecks =
+            {
+                new Vector2(-0.32f, 0.62f), new Vector2(0.18f, 0.34f), new Vector2(-0.10f, 0.02f),
+                new Vector2(0.40f, -0.30f), new Vector2(-0.42f, -0.36f), new Vector2(0.06f, -0.62f)
+            };
+            foreach (var f in flecks) shape.Add(Intersect(Disc(f, 0.045f), piece), Pyrite, false);
+            return shape;
+        }
 
         // ------------------------------------------------------------ Itens do duelo
 

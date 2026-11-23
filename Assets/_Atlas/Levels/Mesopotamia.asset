@@ -501,17 +501,17 @@ MonoBehaviour:
     displayName: Fragmento da Escrita
     description: "O peda\xE7o esquerdo da t\xE1bua de l\xE1pis-laz\xFAli: azul profundo,
       com pontinhos dourados e linhas de escrita."
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 60e2875a4087c3948b2c2e35bc6e834c, type: 3}
     missionItem: 0
   - id: fragment_b
     displayName: Fragmento da Cevada
     description: "O peda\xE7o do meio da t\xE1bua de l\xE1pis-laz\xFAli."
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 96ae2b037ad8f3d4eb82483f688f0ca7, type: 3}
     missionItem: 0
   - id: fragment_c
     displayName: "Fragmento do C\xE9u"
     description: "O peda\xE7o direito da t\xE1bua de l\xE1pis-laz\xFAli."
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: da245931215b2a144baa98af2e46bf64, type: 3}
     missionItem: 0
   - id: item.bitumen
     displayName: Pote de betume
