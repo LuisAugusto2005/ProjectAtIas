@@ -24,6 +24,8 @@ MonoBehaviour:
       removesItems: []
       requiresItems:
       - item.bucket
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes:
       - line_b.water
     - text: Voltar.
@@ -32,6 +34,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Balde ap\xF3s balde, a lama sai. A comporta range, e a \xE1gua volta a
       correr para os campos."
@@ -42,4 +46,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

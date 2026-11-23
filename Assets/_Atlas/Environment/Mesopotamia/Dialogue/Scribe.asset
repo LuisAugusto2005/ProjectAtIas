@@ -23,6 +23,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Como se escreve na argila?
       nextNode: 2
@@ -30,6 +32,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Como posso ajudar?
       nextNode: 3
@@ -37,6 +41,9 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.clay'
       reachesNodes: []
     - text: "O recibo est\xE1 pronto."
       nextNode: 4
@@ -44,6 +51,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -51,6 +62,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Recibos, quase sempre: ra\xE7\xF5es entregues, ovelhas contadas, trabalhadores
       pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
@@ -61,6 +74,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -68,6 +83,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Eu aperto a ponta de um junco cortado na argila mole. Para os n\xFAmeros,
       uso uma ponta redonda: um entalhe pequeno, um c\xEDrculo, um entalhe grande."
@@ -78,6 +95,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -85,6 +104,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Preciso refazer o recibo de ra\xE7\xF5es antes que ele suma de vez, mas
       a minha argila secou. Argila fresca tem na margem do canal da cidade, a nordeste
@@ -96,6 +117,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Ficou certo, conta por conta. Agora o problema: o rei mandou gravar nesta
       t\xE1bua que ele nunca vai morrer. Mas o meu of\xEDcio \xE9 registrar o que
@@ -108,6 +131,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
       reachesNodes:
       - line_a.complete
     - text: Escreva o que o rei mandou.
@@ -117,6 +144,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
       reachesNodes:
       - line_a.complete
     - text: "Ainda n\xE3o sei."
@@ -125,6 +156,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Ent\xE3o fica registrado o que aconteceu, e a t\xE1bua vai durar mais
       que n\xF3s dois. Leve isto: estava debaixo da argila velha. \xC9 azul como
@@ -136,6 +169,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Que seja. Olhe os sinais: sa\xEDram tortos, como se a argila n\xE3o quisesse.
       Leve isto, estava debaixo da argila velha."
@@ -146,4 +181,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

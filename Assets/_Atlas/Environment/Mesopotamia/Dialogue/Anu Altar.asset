@@ -24,6 +24,8 @@ MonoBehaviour:
       removesItems: []
       requiresItems:
       - item.eanna_ember
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes:
       - line_c.lit
     - text: Voltar.
@@ -32,6 +34,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das
       paredes devolve a luz: l\xE1 da plan\xEDcie, d\xE1 para ver o templo de novo."
@@ -42,4 +46,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

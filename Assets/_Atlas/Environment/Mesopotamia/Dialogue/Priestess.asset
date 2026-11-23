@@ -23,6 +23,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.complete'
       reachesNodes: []
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 3
@@ -30,6 +34,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
       reachesNodes:
       - courtyard
     - text: "O que \xE9 um zigurate?"
@@ -38,6 +46,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -45,6 +55,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Ele contou do Touro do C\xE9u? Ent\xE3o contou certo: Inanna pediu, e
       Anu deu o Touro. Mas repare: quem tinha o Touro para dar era Anu. L\xE1 em
@@ -57,6 +69,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Uma grande torre em degraus, com um templo no topo. N\xE3o \xE9 uma tumba:
       faz parte do templo, erguido bem acima da cidade."
@@ -67,6 +81,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Depois que Enkidu morreu, o rei passou a ter medo da morte. Foi procurar
       Utnapishtim, o homem que sobreviveu ao dil\xFAvio, para aprender a n\xE3o morrer.
@@ -78,6 +94,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "O que n\xE3o muda n\xE3o morre, ele pensa. Olhe o mosaico do p\xE1tio:
       faltam cones. Complete o desenho, e a t\xE1bua inteira vai poder falar com
@@ -89,4 +107,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

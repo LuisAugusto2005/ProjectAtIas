@@ -24,6 +24,10 @@ MonoBehaviour:
       - item.bucket
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
       reachesNodes: []
     - text: Devolver o balde.
       nextNode: -1
@@ -33,6 +37,8 @@ MonoBehaviour:
       - item.bucket
       requiresItems:
       - item.bucket
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Deixar.
       nextNode: -1
@@ -40,4 +46,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

@@ -26,6 +26,9 @@ MonoBehaviour:
       - fragment_a
       - fragment_b
       - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
       reachesNodes:
       - eanna_gate
     - text: "Quem \xE9 Inanna?"
@@ -34,6 +37,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 2
@@ -41,6 +46,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -48,6 +55,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Inanna \xE9 a deusa do amor e da guerra. Uruk a honra aqui h\xE1 muitos
       s\xE9culos, reconstruindo seus templos de novo e de novo."
@@ -58,6 +67,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -65,6 +76,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "S\xE3o milhares de cones de argila com as pontas pintadas de vermelho,
       preto e branco, encaixados na parede formando desenhos."
@@ -75,6 +88,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -82,6 +97,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Os tr\xEAs peda\xE7os... encaixam. Azul como o c\xE9u da noite. O port\xE3o
       \xE9 seu. A Sacerdotisa espera voc\xEA no p\xE1tio."
@@ -92,4 +109,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

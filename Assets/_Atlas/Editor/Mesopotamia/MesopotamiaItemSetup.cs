@@ -79,18 +79,13 @@ namespace Atlas.EditorTools.Mesopotamia
 
             // Itens: os de Items, na ordem de Items. Um ícone que ainda não existe mantém o antigo.
             var old = level.keyItems.ToDictionary(i => i.id, i => i);
-            // shortcut: reflection until meso-systems' KeyItem.keptItem merges; then set it in Items directly.
-            var keptField = typeof(KeyItem).GetField("keptItem");
-            if (keptField == null)
-                Debug.LogWarning("[Itens] KeyItem.keptItem ainda não existe: os itens guardados contam como objetivo.");
             level.keyItems = Items.Select(item =>
             {
                 var copy = new KeyItem
                 {
                     id = item.id, displayName = item.displayName, description = item.description,
-                    missionItem = item.missionItem
+                    missionItem = item.missionItem, keptItem = Kept.Contains(item.id)
                 };
-                keptField?.SetValue(copy, Kept.Contains(item.id));
                 if (sprites.TryGetValue(item.id, out var sprite)) copy.icon = sprite;
                 else if (old.TryGetValue(item.id, out var previous)) copy.icon = previous.icon;
                 return copy;

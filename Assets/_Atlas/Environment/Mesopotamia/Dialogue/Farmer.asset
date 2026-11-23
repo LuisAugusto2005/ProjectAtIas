@@ -23,6 +23,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Por que precisam dos canais?
       nextNode: 2
@@ -30,6 +32,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Como posso ajudar?
       nextNode: 3
@@ -37,6 +41,9 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.water'
       reachesNodes: []
     - text: "A \xE1gua voltou!"
       nextNode: 4
@@ -44,6 +51,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -51,6 +62,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo.
       Fazemos p\xE3o e cerveja com ela, e muitos trabalhadores recebem o pagamento
@@ -62,6 +75,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -69,6 +84,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Quase n\xE3o chove aqui. Sem os canais, estes campos seriam s\xF3 poeira.
       E os canais enchem de lama: precisam ser limpos sempre."
@@ -79,6 +96,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -86,6 +105,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "As comportas entupiram de lama e a \xE1gua n\xE3o passa. Eu tiraria a
       lama com um balde, mas o meu rachou. Na aldeia de junco, a oeste, eles t\xEAm
@@ -97,6 +118,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Ou\xE7a s\xF3 a \xE1gua correndo! Contam que Enkidu, o amigo do rei, foi
       criado entre os animais. Ele s\xF3 passou a viver como gente quando os pastores
@@ -108,6 +131,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Agora a \xE1gua ainda \xE9 pouca, e a comporta s\xF3 abre para um lado.
       Os campos da cidade est\xE3o pedindo, e a aldeia de junco, que te emprestou
@@ -120,6 +145,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
       reachesNodes:
       - line_b.complete
     - text: "Divida a \xE1gua com a aldeia."
@@ -129,6 +158,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
       reachesNodes:
       - line_b.complete
     - text: "Ainda n\xE3o sei."
@@ -137,6 +170,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Assim ser\xE1: a cidade come primeiro. Tome, isto apareceu na lama da
       comporta, um peda\xE7o de pedra azul. E leve esta l\xE2mina estranha: \xE9
@@ -148,6 +183,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "A \xE1gua desce para os dois lados, ent\xE3o. A aldeia vai lembrar disso.
       Tome, isto apareceu na lama da comporta, um peda\xE7o de pedra azul. E leve
@@ -160,4 +197,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

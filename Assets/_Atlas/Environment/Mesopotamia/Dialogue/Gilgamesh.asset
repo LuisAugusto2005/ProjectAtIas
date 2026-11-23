@@ -23,6 +23,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
       reachesNodes:
       - ending
     - text: "At\xE9 logo."
@@ -31,6 +35,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Barqueiro, voc\xEA que me trouxe de volta: est\xE1 vendo aquela muralha?
       V\xE1 at\xE9 ela, suba e ande por cima. Olhe os tijolos, um por um. Olhe os
@@ -43,6 +49,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Volta para a sua caixa. Quem quiser saber de mim, que abra a caixa e leia
       a t\xE1bua."
@@ -53,4 +61,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

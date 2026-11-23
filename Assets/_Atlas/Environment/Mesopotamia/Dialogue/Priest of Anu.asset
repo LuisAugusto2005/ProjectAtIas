@@ -23,6 +23,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Por que o fogo apagou?
       nextNode: 3
@@ -30,6 +32,9 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.lit'
       reachesNodes: []
     - text: O fogo voltou a queimar.
       nextNode: 4
@@ -37,6 +42,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -44,6 +53,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "As paredes s\xE3o cobertas de gesso branco. Brilhando no alto deste terra\xE7o,
       o templo pode ser visto de muito longe na plan\xEDcie."
@@ -54,6 +65,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -61,6 +74,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "S\xE3o reentr\xE2ncias e sali\xEAncias. Os templos sum\xE9rios eram constru\xEDdos
       com paredes que entram e saem assim."
@@ -71,6 +86,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -78,6 +95,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Por causa de Inanna, eu digo. Anu mandou o Touro do C\xE9u contra o rei
       Gilgamesh, e sabe por qu\xEA? Porque Inanna pediu. Agora o fogo de Anu apagou,
@@ -91,6 +110,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "O altar queima de novo, e o gesso devolve a luz. Agora diga: voc\xEA aceita
       a minha vers\xE3o? A culpa \xE9 do santu\xE1rio de Inanna."
@@ -102,6 +123,10 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
       reachesNodes:
       - line_c.complete
     - text: "Ouvi tamb\xE9m a Sacerdotisa."
@@ -111,6 +136,11 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags:
+      - ouviu_sacerdotisa
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
       reachesNodes:
       - line_c.complete
     - text: "Ainda n\xE3o sei."
@@ -119,6 +149,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Bom. Ent\xE3o leve isto: estava debaixo da cinza do altar. Um peda\xE7o
       de pedra azul."
@@ -129,6 +161,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Ouviu, \xE9? Ent\xE3o j\xE1 sabe que a hist\xF3ria \xE9 a mesma, e o que
       muda \xE9 de quem \xE9 a culpa. Talvez um templo sozinho n\xE3o conte tudo.
@@ -140,4 +174,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

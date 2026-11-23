@@ -23,6 +23,10 @@ MonoBehaviour:
       - item.clay
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
       reachesNodes: []
     - text: Devolver a argila ao canal.
       nextNode: -1
@@ -32,6 +36,8 @@ MonoBehaviour:
       - item.clay
       requiresItems:
       - item.clay
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Deixar.
       nextNode: -1
@@ -39,4 +45,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

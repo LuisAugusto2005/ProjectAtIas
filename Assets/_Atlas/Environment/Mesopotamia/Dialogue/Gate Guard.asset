@@ -22,6 +22,9 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
       reachesNodes: []
     - text: Me fale da muralha.
       nextNode: 4
@@ -29,6 +32,9 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
       reachesNodes: []
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 5
@@ -37,6 +43,9 @@ MonoBehaviour:
       removesItems: []
       requiresItems:
       - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant'
       reachesNodes:
       - side.merchant
     - text: "At\xE9 logo."
@@ -45,6 +54,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "S\xF3 entra quem conhece a cidade. Responda: de que \xE9 feita esta muralha,
       e quem a ergueu, segundo a tradi\xE7\xE3o?"
@@ -55,6 +66,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes:
       - city_gate
     - text: Pedras das montanhas, empilhadas pelo deus Anu.
@@ -63,6 +76,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes:
       - access_quest
     - text: Troncos de cedro, trazidos pelos pastores.
@@ -71,6 +86,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes:
       - access_quest
     - text: "N\xE3o sei."
@@ -79,6 +96,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes:
       - access_quest
   - text: "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Pode passar:
@@ -90,6 +109,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "N\xE3o \xE9 bem assim. Quem conhece esta muralha de todos os lados \xE9
       o Barqueiro, l\xE1 no porto ao sul. Pergunte a ele e volte."
@@ -100,6 +121,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Quero tentar de novo.
       nextNode: 1
@@ -107,6 +130,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "S\xE3o uns nove quil\xF4metros de muralha em volta da cidade. A hist\xF3ria
       do rei convida quem chega a subir nela e olhar os tijolos."
@@ -117,6 +142,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "\xC1gua, enfim! Estou no sol desde cedo. O Mercador deixou um selo comigo
       e disse que \xE9 seu quando a \xE1gua chegasse. Tome."
@@ -127,4 +154,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

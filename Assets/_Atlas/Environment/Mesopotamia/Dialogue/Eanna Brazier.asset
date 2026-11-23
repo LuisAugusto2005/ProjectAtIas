@@ -24,6 +24,10 @@ MonoBehaviour:
       - item.eanna_ember
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
       reachesNodes: []
     - text: Devolver as brasas ao braseiro.
       nextNode: -1
@@ -33,6 +37,8 @@ MonoBehaviour:
       - item.eanna_ember
       requiresItems:
       - item.eanna_ember
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "Deixar como est\xE1."
       nextNode: -1
@@ -40,4 +46,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []

@@ -235,11 +235,9 @@ namespace Atlas.EditorTools.Mesopotamia
         public static QuestNodeDefinition[] Nodes()
         {
             var nodes = NodeList();
-            // shortcut: reflection until meso-systems' QuestNodeDefinition.navigatorLine merges; then assign it directly.
-            var navigatorLine = typeof(QuestNodeDefinition).GetField("navigatorLine");
             foreach (var node in nodes)
-                if (navigatorLine != null && NavigatorLines.TryGetValue(node.id, out var line))
-                    navigatorLine.SetValue(node, line);
+                if (NavigatorLines.TryGetValue(node.id, out var line))
+                    node.navigatorLine = line;
             return nodes;
         }
 
@@ -1101,21 +1099,11 @@ namespace Atlas.EditorTools.Mesopotamia
                 grantsItems = grantsItems ?? new string[0],
                 removesItems = removesItems ?? new string[0],
                 requiresItems = requiresItems ?? new string[0],
-                reachesNodes = reachesNodes ?? new string[0]
+                reachesNodes = reachesNodes ?? new string[0],
+                requiresNodes = nodes ?? new string[0],
+                requiresFlags = flags ?? new string[0]
             };
-            Require(choice, "requiresNodes", nodes);
-            Require(choice, "requiresFlags", flags);
             return choice;
-        }
-
-        // shortcut: reflection until meso-systems' requiresNodes/requiresFlags merge; then assign the fields
-        // in Choice directly. Until then the gate is dropped, so rerun Update NPC Dialogues after that merge.
-        private static void Require(DialogueChoice choice, string field, string[] tokens)
-        {
-            if (tokens == null) return;
-            var info = typeof(DialogueChoice).GetField(field);
-            if (info != null) info.SetValue(choice, tokens);
-            else UnityEngine.Debug.LogWarning($"[Diálogos] DialogueChoice.{field} ainda não existe; '{choice.text}' fica sem condição.");
         }
 
         private static DialogueNode Node(string text, params DialogueChoice[] choices) => new DialogueNode { text = text, choices = choices };

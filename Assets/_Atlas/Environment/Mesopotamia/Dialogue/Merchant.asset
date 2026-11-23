@@ -23,6 +23,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Como as pessoas pagam?
       nextNode: 3
@@ -30,6 +32,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Precisa de ajuda?
       nextNode: 4
@@ -37,6 +41,9 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.merchant'
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -44,6 +51,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Nossa terra tem solo f\xE9rtil, mas pouca pedra, madeira e metal. Por
       isso trocamos gr\xE3os e tecidos por cobre, madeira e pedras preciosas de outras
@@ -55,6 +64,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Como as pessoas pagam?
       nextNode: 3
@@ -62,6 +73,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -69,6 +82,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "L\xE1pis-laz\xFAli! Vem de montanhas distantes, muito a leste. Templos
       e reis adoram essa pedra."
@@ -79,6 +94,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Tenho outra pergunta.
       nextNode: 0
@@ -86,6 +103,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -93,6 +112,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Com cevada, nas compras pequenas. Nos neg\xF3cios maiores, com prata pesada
       na balan\xE7a. O siclo \xE9 um peso de prata, n\xE3o uma moeda."
@@ -103,6 +124,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: Obrigado, mercador.
       nextNode: -1
@@ -110,6 +133,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
   - text: "Preciso, e as suas pernas s\xE3o mais novas que as minhas. O Guarda do
       Port\xE3o est\xE1 no sol desde cedo, e eu deixei um selo cil\xEDndrico com
@@ -122,6 +147,8 @@ MonoBehaviour:
       - item.water_jar
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
     - text: "Agora n\xE3o."
       nextNode: -1
@@ -129,4 +156,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
