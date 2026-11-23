@@ -17,6 +17,7 @@ Short version of the plan, in order:
 ## Rules for this repo
 
 - Code, comments, identifiers and commits in English. Player-facing text in Brazilian Portuguese.
+- The game remembers. Every NPC line, prop, tracker step and Navin answer is chosen from the player's current state (quest step, items owned, decisions, what was already said). Never re-ask what was answered, never ignore the item the player brings, acknowledge every delivery, echo every decision at least once. When you add a quest, item or dialogue, list the states it must react to and write a line for each (`Docs/MESOPOTAMIA_NARRATIVE_V2.md`).
 - Do not invent historical facts: use `PointOfInterestData.facts` or section 10 of the handoff; otherwise leave `TODO(facts)`.
 - The Navigator is Navin in every level. His persona lives only in `Atlas.Core.NavigatorPersona`; do not add persona text to scenes, prefabs or level assets.
 - Never commit a Gemini key. It comes from `GEMINI_API_KEY` or `UserSettings/GeminiSettings.json` (git-ignored).
