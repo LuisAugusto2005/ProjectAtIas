@@ -360,8 +360,9 @@ namespace Atlas.EditorTools.Mesopotamia
                 hintDirect = "Some as marcas até chegar ao número pedido: o entalhe pequeno vale 1, o " +
                              "círculo vale 10 e o entalhe grande vale 60.",
                 unlockedContext = "O jogador refez o recibo de rações com a escrita mais antiga de Uruk, a " +
-                                  "protocuneiforme, que nasceu no Eanna entre cerca de 3300 e 2900 a.C. para " +
-                                  "fazer contas. Para contar coisas, o entalhe pequeno valia 1, o círculo 10 e " +
+                                  "protocuneiforme: as tábuas mais antigas dessa escrita, de cerca de 3300 a " +
+                                  "2900 a.C., foram achadas no Eanna, e ela nasceu para fazer contas. Para " +
+                                  "contar coisas, o entalhe pequeno valia 1, o círculo 10 e " +
                                   "o entalhe grande 60. A base 60 sobrevive até hoje nos minutos e nos graus. " +
                                   "Agora o Escriba precisa decidir o que escrever na tábua."
             },
@@ -555,17 +556,19 @@ namespace Atlas.EditorTools.Mesopotamia
                 hintDirect = "Use Lembrar com os fragmentos e responda às perguntas do rei com o que a cidade " +
                              "te contou.",
                 unlockedContext = "O jogador venceu o duelo de memória contra Gilgamesh. O rei e o Barqueiro " +
-                                  "subiram à muralha da cidade."
+                                  "subiram ao topo do zigurate, ao lado do portal."
             },
             new QuestNodeDefinition
             {
-                id = "ending", title = "A tábua na muralha",
+                id = "ending", title = "O convite do rei",
                 requiredNodes = new[] { "battle" },
-                objectiveText = "Suba à muralha e fale com Gilgamesh.",
-                hintVague = "Gilgamesh e o Barqueiro esperam na muralha.",
-                hintDirect = "Vá até a muralha da cidade e fale com Gilgamesh.",
-                unlockedContext = "Na muralha, Gilgamesh convidou o Barqueiro a subir e olhar os tijolos, os " +
-                                  "jardins e a cidade, como no fim da epopeia, e guardou a tábua na sua caixa. " +
+                objectiveText = "Suba ao topo do zigurate e fale com Gilgamesh.",
+                hintVague = "Gilgamesh e o Barqueiro esperam no alto do zigurate.",
+                hintDirect = "Suba as escadarias do zigurate do Eanna até o topo, ao lado do portal, e fale com " +
+                             "Gilgamesh.",
+                unlockedContext = "No topo do zigurate, Gilgamesh apontou a muralha e convidou o Barqueiro a ir " +
+                                  "até ela, subir e olhar os tijolos, os jardins e a cidade, como no fim da " +
+                                  "epopeia, e guardou a tábua na sua caixa. " +
                                   "A imortalidade do rei é a cidade, sua escrita e seu povo. A epopeia chegou " +
                                   "até nós em tábuas de argila; a cópia mais completa veio da biblioteca de " +
                                   "Assurbanipal, em Nínive. O jogo usou a época do rei como cenário e a " +
@@ -612,7 +615,7 @@ namespace Atlas.EditorTools.Mesopotamia
                     Sub("eanna", "O portão do Eanna", "eanna_gate"),
                     Sub("courtyard", "O pátio do Eanna", "courtyard", "final_puzzle"),
                     Sub("duel", "O duelo", "battle"),
-                    Sub("wall", "A muralha", "ending")
+                    Sub("invitation", "O convite do rei", "ending")
                 }
             }
         };

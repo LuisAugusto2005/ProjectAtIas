@@ -72,19 +72,7 @@ namespace Atlas.EditorTools.Mesopotamia
             var level = AssetDatabase.LoadAssetAtPath<LevelDefinition>(LevelPath);
             if (level == null)
             {
-                // Batch mode on a copied Library can hold an import made before the scripts compiled.
-                AssetDatabase.ImportAsset(LevelPath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
-                level = AssetDatabase.LoadAssetAtPath<LevelDefinition>(LevelPath);
-            }
-            if (level == null)
-            {
-                var main = AssetDatabase.LoadMainAssetAtPath(LevelPath);
-                var script = AssetDatabase.LoadAssetAtPath<MonoScript>("Assets/_Atlas/Scripts/Core/LevelDefinition.cs");
-                Debug.LogError($"[Itens] {LevelPath} não encontrado (asset principal: {(main == null ? "nenhum" : main.GetType().FullName)}, " +
-                               $"tipo no banco: {AssetDatabase.GetMainAssetTypeAtPath(LevelPath)}, " +
-                               $"objetos: {AssetDatabase.LoadAllAssetsAtPath(LevelPath).Length}, " +
-                               $"classe do script: {(script == null ? "sem MonoScript" : script.GetClass()?.FullName ?? "null")}, " +
-                               $"Japan: {AssetDatabase.LoadAssetAtPath<LevelDefinition>("Assets/_Atlas/Levels/Japan.asset") != null}).");
+                Debug.LogError($"[Itens] {LevelPath} não encontrado.");
                 return;
             }
 

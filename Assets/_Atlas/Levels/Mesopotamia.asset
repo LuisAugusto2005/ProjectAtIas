@@ -198,10 +198,11 @@ MonoBehaviour:
     removesItems: []
     triggerPoiId: 
     unlockedContext: "O jogador refez o recibo de ra\xE7\xF5es com a escrita mais
-      antiga de Uruk, a protocuneiforme, que nasceu no Eanna entre cerca de 3300
-      e 2900 a.C. para fazer contas. Para contar coisas, o entalhe pequeno valia
-      1, o c\xEDrculo 10 e o entalhe grande 60. A base 60 sobrevive at\xE9 hoje nos
-      minutos e nos graus. Agora o Escriba precisa decidir o que escrever na t\xE1bua."
+      antiga de Uruk, a protocuneiforme: as t\xE1buas mais antigas dessa escrita,
+      de cerca de 3300 a 2900 a.C., foram achadas no Eanna, e ela nasceu para fazer
+      contas. Para contar coisas, o entalhe pequeno valia 1, o c\xEDrculo 10 e o
+      entalhe grande 60. A base 60 sobrevive at\xE9 hoje nos minutos e nos graus.
+      Agora o Escriba precisa decidir o que escrever na t\xE1bua."
     hintVague: "Os n\xFAmeros antigos eram marcas apertadas na argila, e cada forma
       valia uma quantidade diferente."
     hintDirect: "Some as marcas at\xE9 chegar ao n\xFAmero pedido: o entalhe pequeno
@@ -469,14 +470,14 @@ MonoBehaviour:
     removesItems: []
     triggerPoiId: 
     unlockedContext: "O jogador venceu o duelo de mem\xF3ria contra Gilgamesh. O
-      rei e o Barqueiro subiram \xE0 muralha da cidade."
+      rei e o Barqueiro subiram ao topo do zigurate, ao lado do portal."
     hintVague: "O rei tem medo de ser esquecido; o que voc\xEA aprendeu em Uruk \xE9
       a sua for\xE7a."
     hintDirect: "Use Lembrar com os fragmentos e responda \xE0s perguntas do rei
       com o que a cidade te contou."
     objectiveText: "Ven\xE7a o duelo de mem\xF3ria contra Gilgamesh na arena."
   - id: ending
-    title: "A t\xE1bua na muralha"
+    title: O convite do rei
     lineId: main
     requiredNodes:
     - battle
@@ -484,16 +485,17 @@ MonoBehaviour:
     grantsItems: []
     removesItems: []
     triggerPoiId: 
-    unlockedContext: "Na muralha, Gilgamesh convidou o Barqueiro a subir e olhar
-      os tijolos, os jardins e a cidade, como no fim da epopeia, e guardou a t\xE1bua
-      na sua caixa. A imortalidade do rei \xE9 a cidade, sua escrita e seu povo.
-      A epopeia chegou at\xE9 n\xF3s em t\xE1buas de argila; a c\xF3pia mais completa
-      veio da biblioteca de Assurbanipal, em N\xEDnive. O jogo usou a \xE9poca do
-      rei como cen\xE1rio e a epopeia como enredo. O portal no topo do zigurate se
-      abriu."
-    hintVague: Gilgamesh e o Barqueiro esperam na muralha.
-    hintDirect: "V\xE1 at\xE9 a muralha da cidade e fale com Gilgamesh."
-    objectiveText: "Suba \xE0 muralha e fale com Gilgamesh."
+    unlockedContext: "No topo do zigurate, Gilgamesh apontou a muralha e convidou
+      o Barqueiro a ir at\xE9 ela, subir e olhar os tijolos, os jardins e a cidade,
+      como no fim da epopeia, e guardou a t\xE1bua na sua caixa. A imortalidade do
+      rei \xE9 a cidade, sua escrita e seu povo. A epopeia chegou at\xE9 n\xF3s em
+      t\xE1buas de argila; a c\xF3pia mais completa veio da biblioteca de Assurbanipal,
+      em N\xEDnive. O jogo usou a \xE9poca do rei como cen\xE1rio e a epopeia como
+      enredo. O portal no topo do zigurate se abriu."
+    hintVague: Gilgamesh e o Barqueiro esperam no alto do zigurate.
+    hintDirect: "Suba as escadarias do zigurate do Eanna at\xE9 o topo, ao lado do
+      portal, e fale com Gilgamesh."
+    objectiveText: Suba ao topo do zigurate e fale com Gilgamesh.
   keyItems:
   - id: fragment_a
     displayName: Fragmento da Escrita
@@ -614,8 +616,8 @@ MonoBehaviour:
       title: O duelo
       nodeIds:
       - battle
-    - id: wall
-      title: A muralha
+    - id: invitation
+      title: O convite do rei
       nodeIds:
       - ending
   levelSelectScene: SampleScene
