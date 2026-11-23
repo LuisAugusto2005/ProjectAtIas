@@ -19,33 +19,88 @@ MonoBehaviour:
     choices:
     - text: De muito longe?
       nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
     - text: Como as pessoas pagam?
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
   - text: "Nossa terra tem solo f\xE9rtil, mas pouca pedra, madeira e metal. Por
       isso trocamos gr\xE3os e tecidos por cobre, madeira e pedras preciosas."
     choices:
     - text: "Que pedra azul \xE9 essa?"
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
     - text: Como as pessoas pagam?
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
   - text: "L\xE1pis-laz\xFAli! Ele vem de montanhas muito a leste, onde hoje fica
       o Afeganist\xE3o. Templos e reis adoram essa pedra."
     choices:
     - text: Como as pessoas pagam?
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
     - text: Tenho outra pergunta.
       nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
   - text: "Com cevada, nas compras pequenas. Nos neg\xF3cios maiores, com prata pesada
       na balan\xE7a. O siclo \xE9 um peso de prata, n\xE3o uma moeda. As moedas s\xF3
       surgiram muito depois."
     choices:
     - text: Tenho outra pergunta.
       nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
     - text: Obrigado, mercador.
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []

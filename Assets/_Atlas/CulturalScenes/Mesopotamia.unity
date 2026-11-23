@@ -23244,6 +23244,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 88137036}
   m_Mesh: {fileID: 4300000, guid: 2d3cde73e285aff4d865bca93beb1ba6, type: 2}
+--- !u!1 &88312178
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 88312179}
+  m_Layer: 0
+  m_Name: Puzzles (Setup)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &88312179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88312178}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 849239265}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &90893570
 GameObject:
   m_ObjectHideFlags: 0
@@ -37403,6 +37435,9 @@ GameObject:
   - component: {fileID: 208621566}
   - component: {fileID: 208621565}
   - component: {fileID: 208621564}
+  - component: {fileID: 208621569}
+  - component: {fileID: 208621568}
+  - component: {fileID: 208621567}
   m_Layer: 0
   m_Name: Braseiro
   m_TagString: Untagged
@@ -37506,6 +37541,58 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 208621562}
   m_Mesh: {fileID: 4300000, guid: 4b1e498ae4d371e4c98b8dd68c089ff1, type: 2}
+--- !u!114 &208621567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 208621562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c288b190060a4ff7a24bd32718d17d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
+  reachesNodes: []
+  tracksQuestId: 
+  onConversationEnd: 0
+--- !u!114 &208621568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 208621562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f144c3119ffa0e459b8743a3ebd23d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.PropInteractable
+  dialogue: {fileID: 11400000, guid: 04ff695b96b154a41ae496fa1bfd03e5, type: 2}
+  talkPointOffset: {x: 0, y: 1, z: 0}
+  speechPointOffset: {x: 0, y: 1.6, z: 0}
+  promptOverride: Aperte E / X para pegar fogo
+--- !u!65 &208621569
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 208621562}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.4, y: 1.6, z: 1.4}
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!1 &209214334 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 43ad0016ae815e7429a59cc496633e42, type: 3}
@@ -54931,6 +55018,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.UI::Atlas.UI.QuestTrackerUI
   holoColor: {r: 0.35, g: 0.95, b: 1, a: 1}
   width: 320
+  flashSeconds: 0.5
 --- !u!114 &305179870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54945,7 +55033,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
   reachesNodes:
   - line_a.contact
-  - line_a.complete
   tracksQuestId: 
   onConversationEnd: 0
 --- !u!114 &305179871
@@ -54962,7 +55049,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
   reachesNodes:
   - line_b.contact
-  - line_b.complete
   tracksQuestId: 
   onConversationEnd: 0
 --- !u!114 &305179872
@@ -54979,7 +55065,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
   reachesNodes:
   - line_c.contact
-  - line_c.complete
   tracksQuestId: 
   onConversationEnd: 0
 --- !u!114 &305179873
@@ -159854,6 +159939,151 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 848973019}
   m_Mesh: {fileID: 4300000, guid: 5ccdb2f739a23b642bb448bb9bf93b15, type: 2}
+--- !u!1 &849239264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 849239265}
+  - component: {fileID: 849239270}
+  - component: {fileID: 849239269}
+  - component: {fileID: 849239268}
+  - component: {fileID: 849239267}
+  - component: {fileID: 849239266}
+  m_Layer: 0
+  m_Name: Altar de Anu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &849239265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849239264}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -82, y: 10.979084, z: 152.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 88312179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &849239266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849239264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c288b190060a4ff7a24bd32718d17d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Navigator::QuestNpcTrigger
+  reachesNodes: []
+  tracksQuestId: 
+  onConversationEnd: 0
+--- !u!114 &849239267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849239264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f144c3119ffa0e459b8743a3ebd23d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.PropInteractable
+  dialogue: {fileID: 11400000, guid: e5eca401a7b2fff469426f14b2e4c15a, type: 2}
+  talkPointOffset: {x: 0, y: 1, z: 0}
+  speechPointOffset: {x: 0, y: 1.6, z: 0}
+  promptOverride: Aperte E / X para usar o altar
+--- !u!65 &849239268
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849239264}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.4, y: 1.6, z: 1.4}
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!23 &849239269
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849239264}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 8d6b51f8be2a20a428a7c9424d6862f7, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &849239270
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849239264}
+  m_Mesh: {fileID: 4300000, guid: 4b1e498ae4d371e4c98b8dd68c089ff1, type: 2}
 --- !u!1 &849251397
 GameObject:
   m_ObjectHideFlags: 0
@@ -326828,6 +327058,10 @@ GameObject:
   - component: {fileID: 1881299490}
   - component: {fileID: 305179860}
   - component: {fileID: 1881299489}
+  - component: {fileID: 1881299493}
+  - component: {fileID: 1881299492}
+  - component: {fileID: 1881299495}
+  - component: {fileID: 1881299494}
   m_Layer: 0
   m_Name: Level Session
   m_TagString: Untagged
@@ -326885,6 +327119,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1881299492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881299488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87e1256fc7a45d94ea31ea857dd80f95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.UI::Atlas.UI.CarriedItemHud
+  holoColor: {r: 0.35, g: 0.95, b: 1, a: 1}
+  tileSize: 84
+  flashSeconds: 1.2
+  refusalSeconds: 2.5
+--- !u!114 &1881299493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881299488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6599c19417853354cb8e01ef36cf39be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.UI::Atlas.UI.FragmentHud
+  holoColor: {r: 0.35, g: 0.95, b: 1, a: 1}
+  tileSize: 56
+  tileGap: 8
+  flashSeconds: 1.2
+--- !u!114 &1881299494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881299488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 267bcd1344d88b247a7277c8ef756b36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Navigator::CarriedItemClock
+  burns:
+  - itemId: item.eanna_ember
+    seconds: 75
+    runMultiplier: 3
+    expiredFlag: brasa_apagou
+--- !u!114 &1881299495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881299488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dc1abbdf8be8f340897e26edf4381a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Navigator::QuestChoiceGate
 --- !u!1 &1884544444
 GameObject:
   m_ObjectHideFlags: 0
@@ -377811,6 +378106,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 396360184729557035, guid: 955a85e61e8997c42a49bc967882b790, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 2269761468855489512, guid: 955a85e61e8997c42a49bc967882b790, type: 3}
       propertyPath: m_Camera
       value: 
@@ -378112,3 +378411,4 @@ SceneRoots:
   - {fileID: 843628968}
   - {fileID: 791327308}
   - {fileID: 1881299491}
+  - {fileID: 88312179}

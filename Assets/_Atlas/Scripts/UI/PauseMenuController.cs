@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Atlas.Core;
 using Atlas.Dialogue;
 using TMPro;
@@ -40,6 +41,9 @@ namespace Atlas.UI
 
         private const float Width = 780f, Height = 440f;
         private const float RowHeight = 92f; // quest rows in the Quests page
+        // Itens: 5 colunas de 86 px cabem nos ~530 px úteis da página (5*86 + 4*10 = 470).
+        private const float TileSize = 86f, TileGap = 10f, ItemDetailTop = 0f;
+        private const int ItemColumns = 5;
         private readonly NavigatorChat chat = new NavigatorChat();
         private readonly System.Text.StringBuilder log = new System.Text.StringBuilder();
 
@@ -49,8 +53,8 @@ namespace Atlas.UI
         private CanvasGroup group;
         private RawImage scanlines;
         private LineRenderer beam;
-        private GameObject homePage, questsPage, chatPage, exitPage;
-        private TextMeshProUGUI objectiveText, chatLog;
+        private GameObject homePage, questsPage, itemsPage, chatPage, exitPage;
+        private TextMeshProUGUI objectiveText, chatLog, itemDetail;
         private TMP_InputField input;
         private Button continueButton, navigatorButton, sendButton;
         private Button[] quickButtons;
@@ -307,10 +311,111 @@ namespace Atlas.UI
             Select(exitPage.GetComponentInChildren<Button>());
         }
 
+        /// <summary>
+        /// Itens que o jogador tem. Eles são só visuais: o ícone é a representação inteira.
+        /// <para>
+        /// Os fragmentos aparecem mesmo faltando, porque são o objetivo declarado e Navin já os
+        /// anuncia. Item narrativo que o jogador não tem não aparece de jeito nenhum — uma grade de
+        /// vagas travadas entregaria quantos existem por linha e que há variantes a perder, que é
+        /// exatamente o que o NavigatorContextBuilder evita ao nunca citar nó não alcançado.
+        /// </para>
+        /// </summary>
+        private void ShowItems()
+        {
+            SetPage(itemsPage);
+            foreach (Transform child in itemsPage.transform)
+            {
+                child.gameObject.SetActive(false); // Destroy only lands at the end of the frame
+                Destroy(child.gameObject);
+            }
+            itemDetail = null;
+
+            if (Session == null || Session.Definition == null)
+            {
+                Label(itemsPage.transform, "Jogo pausado.", 18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+                Select(continueButton);
+                return;
+            }
+
+            var level = Session.Definition;
+            var state = Session.State;
+            var objective = ProgressSummary.ObjectiveItems(level);
+            var carried = ProgressSummary.CarriedItem(level, state);
+            var owned = carried != null ? new List<KeyItem> { carried } : new List<KeyItem>();
+
+            itemDetail = Label(itemsPage.transform,
+                "<color=#9FB8C0>Escolha um item para ler sobre ele.</color>",
+                15, TextAlignmentOptions.BottomLeft, Vector2.zero, new Vector2(0f, -ItemDetailTop));
+
+            float y = 0f;
+            if (objective.Count > 0) y = ItemSection("Fragmentos da tábua", objective, state, true, y);
+            if (owned.Count > 0) ItemSection("Na mão", owned, state, false, y);
+
+            Select(continueButton);
+        }
+
+        /// <summary>Desenha um título e sua grade de ícones. Devolve o topo da próxima seção.</summary>
+        private float ItemSection(string title, List<KeyItem> items, QuestState state, bool showMissing, float y)
+        {
+            var header = Box(itemsPage.transform, "Section", new Vector2(0f, 1f), new Vector2(1f, 1f),
+                new Vector2(0f, y - 22f), new Vector2(0f, y), Color.clear);
+            Label(header, $"<color=#9FEFFF>{title}</color>", 15, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+            y -= 28f;
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                var item = items[i];
+                bool has = state.Has(item.id);
+                if (!has && !showMissing) continue;
+
+                int column = i % ItemColumns;
+                float x = column * (TileSize + TileGap);
+                float top = y - i / ItemColumns * (TileSize + TileGap);
+                var tile = Box(itemsPage.transform, "Item", new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(x, top - TileSize), new Vector2(x + TileSize, top), Tint(has ? 0.12f : 0.04f));
+                Border(tile, 1f, Tint(has ? 0.5f : 0.18f));
+
+                if (has && item.icon != null)
+                {
+                    var icon = Box(tile, "Icon", Vector2.zero, Vector2.one,
+                        new Vector2(8f, 8f), new Vector2(-8f, -8f), Color.white).GetComponent<Image>();
+                    icon.sprite = item.icon;
+                    icon.preserveAspect = true;
+                }
+                else
+                {
+                    Label(tile, has ? "<color=#9FEFFF>•</color>" : "<color=#4E6B74>?</color>",
+                        26, TextAlignmentOptions.Center, Vector2.zero, Vector2.zero);
+                }
+
+                string name = has ? item.displayName : "???";
+                string detail = has
+                    ? $"<b>{item.displayName}</b>\n<color=#9FB8C0>{item.description}</color>"
+                    : "<color=#9FB8C0>Você ainda não encontrou este fragmento.</color>";
+                var button = tile.gameObject.AddComponent<Button>();
+                tile.GetComponent<Image>().raycastTarget = true;
+                var colors = button.colors;
+                colors.normalColor = Color.white;
+                colors.highlightedColor = new Color(1f, 1f, 1f, 0.6f);
+                colors.selectedColor = new Color(1f, 1f, 1f, 0.6f);
+                button.colors = colors;
+                button.targetGraphic = tile.GetComponent<Image>();
+                button.onClick.AddListener(() => { if (itemDetail != null) itemDetail.text = detail; });
+
+                var caption = Box(itemsPage.transform, "Caption", new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(x, top - TileSize - 20f), new Vector2(x + TileSize, top - TileSize), Color.clear);
+                Label(caption, $"<color=#9FB8C0>{name}</color>", 11, TextAlignmentOptions.Top, Vector2.zero, Vector2.zero);
+            }
+
+            int rows = Mathf.CeilToInt(items.Count / (float)ItemColumns);
+            return y - rows * (TileSize + TileGap) - 24f;
+        }
+
         private void SetPage(GameObject page)
         {
             homePage.SetActive(page == homePage);
             questsPage.SetActive(page == questsPage);
+            itemsPage.SetActive(page == itemsPage);
             chatPage.SetActive(page == chatPage);
             exitPage.SetActive(page == exitPage);
         }
@@ -411,14 +516,16 @@ namespace Atlas.UI
 
             continueButton = MenuButton(frame, "Continuar", 0, Close);
             MenuButton(frame, "Quests", 1, ShowQuests);
-            navigatorButton = MenuButton(frame, "Navegador", 2, ShowChat);
-            MenuButton(frame, "Sair do nível", 3, ShowExit);
+            MenuButton(frame, "Itens", 2, ShowItems);
+            navigatorButton = MenuButton(frame, "Navegador", 3, ShowChat);
+            MenuButton(frame, "Sair do nível", 4, ShowExit);
 
             homePage = Page(frame, "Home");
             objectiveText = Label(homePage.transform, "", 20, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
             Label(homePage.transform, "<color=#9FB8C0>Esc para voltar ao jogo</color>", 14, TextAlignmentOptions.BottomLeft, Vector2.zero, Vector2.zero);
 
             questsPage = Page(frame, "Quests");
+            itemsPage = Page(frame, "Items");
 
             chatPage = Page(frame, "Navigator");
             var logArea = Box(chatPage.transform, "Log", Vector2.zero, Vector2.one, new Vector2(0f, 96f), Vector2.zero, Tint(0.06f));

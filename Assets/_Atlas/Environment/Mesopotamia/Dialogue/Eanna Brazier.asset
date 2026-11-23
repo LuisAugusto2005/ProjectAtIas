@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Eanna Brazier
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Braseiro do Eanna
+  nodes:
+  - text: As brasas do braseiro do Eanna ainda queimam, vermelhas sob a cinza. Um
+      pote de boca larga caberia bem aqui.
+    choices:
+    - text: Encher o pote de brasas.
+      nextNode: -1
+      setsFlags: []
+      grantsItems:
+      - item.eanna_ember
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "Deixar como est\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
