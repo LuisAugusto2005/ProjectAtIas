@@ -596,6 +596,26 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      reachesNodes: []
+    - text: "Eu j\xE1 entrei, mas conte a resposta mesmo assim."
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+    - text: Obrigado, barqueiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
       requiresNodes: []
       reachesNodes: []
   - text: "A muralha \xE9 de tijolos de barro secos ao sol, iguais aos da olaria

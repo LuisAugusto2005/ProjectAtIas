@@ -152,7 +152,8 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("topA", "O rei me chamou aqui para cima. Eu, que só conheço o rio! Daqui ele parece uma estrada de prata.", BoatmanMenu());
 
             t.Node("need", "O casco de junco está fazendo água, e o pote de betume ficou lá na ponta do cais. Se você o trouxer, eu vedo o barco e te conto o que o guarda quer saber.", Bye("Vou buscar o betume."));
-            t.Node("sealed", "Betume bom, grosso. Uma camada por dentro e o junco para de beber o rio. Sabe, uma vez levei um rei triste até o fim do mundo, e de volta.", C("E a resposta do guarda?", "answer"));
+            t.Node("sealed", "Betume bom, grosso. Uma camada por dentro e o junco para de beber o rio. Sabe, uma vez levei um rei triste até o fim do mundo, e de volta.", C("E a resposta do guarda?", "answer", nodes: A("!city_gate")),
+                C("Eu já entrei, mas conte a resposta mesmo assim.", "answer", nodes: A("city_gate")), Bye("Obrigado, barqueiro."));
             t.Node("answer", "A muralha é de tijolos de barro secos ao sol, iguais aos da olaria lá fora. E a tradição diz que quem a ergueu foi o rei Gilgamesh.", Bye("Obrigado, barqueiro."));
             t.Node("river", "Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo depois, os gregos a chamaram de Mesopotâmia, a terra entre rios.", C("De que é feito o seu barco?", "boat"), Bye());
             t.Node("boat", "De junco, vedado com betume para a água não entrar. O rio leva grãos, tijolos, cerâmica e gente: é muito mais fácil que carregar por terra.", C("Me fale do rio.", "river"), Bye());
@@ -315,7 +316,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("clayDone", "A argila já está na mesa. Falta só refazer o recibo de rações, na tábua ao lado.", ScribeMenu());
             t.Node("puzzleDone", "O recibo ficou certo, conta por conta. Agora falta o que escrever na tábua do rei.", ScribeMenu());
             t.Node("truth", "A tábua guarda a verdade, e a minha mão está mais leve. Obrigado por me ajudar a escolher. Como estão as suas?", ScribeMenu());
-            t.Node("order", "A tábua guarda o que o rei mandou. Os sinais saíram tortos, mas fiz o que o rei mandou. Não me pergunte mais.", ScribeMenu());
+            t.Node("order", "A tábua guarda o que o rei mandou. Os sinais saíram tortos, mas escrevi como pediram. Não me pergunte mais.", ScribeMenu());
             t.Node("eanna", "O Eanna abriu o portão! Se a tábua inteira voltar a falar, vou querer ler cada sinal dela.", ScribeMenu());
             t.Node("after", "O rei sorriu, dizem. Hoje copiei os recibos sem uma mancha. A cidade lembra de si mesma.", ScribeMenu());
             t.Node("carry", "Isso que você leva não é argila, e não é meu. A minha mesa é só de argila e junco. Mas fale.", ScribeMenu());
