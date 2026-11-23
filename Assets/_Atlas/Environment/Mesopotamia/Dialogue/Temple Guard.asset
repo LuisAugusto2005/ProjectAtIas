@@ -15,8 +15,19 @@ MonoBehaviour:
   speakerName: Guarda do Eanna
   nodes:
   - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
-      Inanna."
+      Inanna. Ningu\xE9m entra enquanto a t\xE1bua da cidade estiver partida."
     choices:
+    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      reachesNodes:
+      - eanna_gate
     - text: "Quem \xE9 Inanna?"
       nextNode: 1
       setsFlags: []
@@ -26,13 +37,6 @@ MonoBehaviour:
       reachesNodes: []
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: "O que tem l\xE1 dentro?"
-      nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -55,13 +59,6 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: "O que tem l\xE1 dentro?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -70,18 +67,10 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
   - text: "S\xE3o milhares de cones de argila com as pontas pintadas de vermelho,
-      preto e branco, encaixados na parede formando desenhos. Eles protegem o tijolo
-      de barro e s\xE3o lindos."
+      preto e branco, encaixados na parede formando desenhos."
     choices:
-    - text: "O que tem l\xE1 dentro?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 1
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -94,18 +83,11 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "O grande p\xE1tio e, depois dele, o zigurate. Mas cuidado: sons estranhos
-      v\xEAm do p\xE1tio nestas noites. Se voc\xEA entrar, esteja preparado."
+  - text: "Os tr\xEAs peda\xE7os... encaixam. Azul como o c\xE9u da noite. O port\xE3o
+      \xE9 seu. A Sacerdotisa espera voc\xEA no p\xE1tio."
     choices:
-    - text: Vou tomar cuidado.
+    - text: Obrigado, guarda.
       nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Tenho outra pergunta.
-      nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []

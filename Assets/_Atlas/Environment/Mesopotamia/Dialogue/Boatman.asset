@@ -14,24 +14,87 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Barqueiro
   nodes:
-  - text: "Cuidado onde pisa, o cais est\xE1 molhado. Este \xE9 o Eufrates, o rio
-      que mant\xE9m a cidade inteira viva."
+  - text: "Cuidado onde pisa, o cais est\xE1 molhado. Este \xE9 o Eufrates, a estrada
+      da cidade inteira."
     choices:
-    - text: Me fale do rio.
+    - text: "O guarda do port\xE3o me mandou aqui."
       nextNode: 1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: "Que barco redondo \xE9 aquele?"
-      nextNode: 2
+    - text: Me lembre a resposta do guarda.
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "O que voc\xEA faz aqui em cima?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: Me fale do rio.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "De que \xE9 feito o seu barco?"
+      nextNode: 5
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
     - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "A pergunta da muralha! Eu sei a resposta, mas primeiro o meu barco: o
+      casco de junco est\xE1 fazendo \xE1gua, e o pote de betume ficou l\xE1 na ponta
+      do cais."
+    choices:
+    - text: "Aqui est\xE1 o betume."
+      nextNode: 2
+      setsFlags:
+      - barco_vedado
+      grantsItems: []
+      removesItems:
+      - item.bitumen
+      requiresItems:
+      - item.bitumen
+      reachesNodes: []
+    - text: Vou buscar o betume.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Betume bom, grosso. Uma camada por dentro e o junco para de beber o rio.
+      Sabe, uma vez levei neste rio um rei triste at\xE9 o fim do mundo, e de volta.
+      Mas voc\xEA quer a resposta."
+    choices:
+    - text: Quero.
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "A muralha \xE9 de tijolos de barro secos ao sol, iguais aos da olaria
+      l\xE1 fora. E a tradi\xE7\xE3o diz que quem a ergueu foi o rei Gilgamesh."
+    choices:
+    - text: Obrigado, barqueiro.
       nextNode: -1
       setsFlags: []
       grantsItems: []
@@ -41,15 +104,8 @@ MonoBehaviour:
   - text: "Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo
       depois, os gregos a chamaram de Mesopot\xE2mia, a terra entre rios."
     choices:
-    - text: "Que barco redondo \xE9 aquele?"
-      nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: O que os barcos levam?
-      nextNode: 3
+    - text: "De que \xE9 feito o seu barco?"
+      nextNode: 5
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -62,19 +118,12 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Um quffa. Junco tran\xE7ado e vedado com betume, para a \xE1gua n\xE3o
-      entrar. Barcos redondos s\xE3o lentos e dif\xEDceis de guiar, mas carregam
-      muito peso."
+  - text: "De junco, amarrado em feixes e vedado com betume para a \xE1gua n\xE3o
+      entrar. O rio leva gr\xE3os, tijolos, cer\xE2mica e gente: \xE9 muito mais
+      f\xE1cil que carregar por terra."
     choices:
-    - text: O que os barcos levam?
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: Me fale do rio.
+      nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -87,17 +136,10 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Gr\xE3os, tijolos, cer\xE2mica, gente! Levar carga pesada pelo rio \xE9
-      muito mais f\xE1cil do que carregar por terra."
+  - text: "O rei me chamou aqui para cima. Eu, que s\xF3 conhe\xE7o o rio! Daqui
+      ele parece uma estrada de prata, e a muralha, um abra\xE7o em volta da cidade."
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Boa viagem!
+    - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []

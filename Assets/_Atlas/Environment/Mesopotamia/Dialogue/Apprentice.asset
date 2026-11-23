@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Apprentice
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Aprendiz de Escriba
+  nodes:
+  - text: "Psiu, o mestre est\xE1 olhando. Eu copio sinais na argila o dia inteiro,
+      at\xE9 a m\xE3o decorar."
+    choices:
+    - text: Para que servem os sinais?
+      nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Para contar! Cevada entregue, ovelhas, trabalhadores. A escrita come\xE7ou
+      assim, fazendo contas. O mestre diz que as t\xE1buas mais velhas que ele conhece
+      v\xEAm do Eanna."
+    choices:
+    - text: "Faz tempo que voc\xEA estuda?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Anos. Os escribas estudam por anos. E agora as t\xE1buas est\xE3o ficando
+      lisas, como se a cidade estivesse esquecendo tudo."
+    choices:
+    - text: Para que servem os sinais?
+      nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []

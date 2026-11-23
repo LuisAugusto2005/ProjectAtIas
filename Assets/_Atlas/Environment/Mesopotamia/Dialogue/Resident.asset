@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Resident
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Moradora
+  nodes:
+  - text: "Bom dia! Est\xE1 com fome? Hoje tem t\xE2maras: doces, e f\xE1ceis de
+      guardar."
+    choices:
+    - text: Aceito, obrigado!
+      nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes:
+      - side.residents
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Leve. Quem anda pela cidade inteira precisa de for\xE7a."
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "P\xE3o e cerveja de cevada, todo dia. Muita gente recebe o pagamento em
+      cevada, sabia?"
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []

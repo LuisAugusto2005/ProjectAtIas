@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Gilgamesh
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Gilgamesh
+  nodes:
+  - text: "Voc\xEA me venceu com o que esta cidade lembra. Olhe l\xE1 embaixo: os
+      canais correm de novo."
+    choices:
+    - text: "O Barqueiro est\xE1 aqui com voc\xEA."
+      nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes:
+      - ending
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Barqueiro, voc\xEA que me trouxe de volta: est\xE1 vendo aquela muralha?
+      V\xE1 at\xE9 ela, suba e ande por cima. Olhe os tijolos, um por um. Olhe os
+      jardins, as tamareiras, os campos, os templos. Isto \xE9 o que fica quando
+      o rei vai embora."
+    choices:
+    - text: "E a t\xE1bua?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: Volta para a sua caixa. Quem quiser saber de mim, que suba na muralha e
+      leia.
+    choices:
+    - text: "At\xE9 logo, rei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []

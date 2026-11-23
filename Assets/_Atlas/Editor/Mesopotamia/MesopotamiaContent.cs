@@ -629,211 +629,471 @@ namespace Atlas.EditorTools.Mesopotamia
         public static readonly (string file, string speaker, System.Func<DialogueNode[]> nodes)[] Dialogues =
         {
             ("Gate Guard", "Guarda do Portão", GateGuardDialogue),
-            ("Temple Guard", "Guarda do Eanna", TempleGuardDialogue),
-            ("Priest of Anu", "Sacerdote de Anu", AnuPriestDialogue),
+            ("Boatman", "Barqueiro", BoatmanDialogue),
+            ("Merchant", "Mercador", MerchantDialogue),
+            ("Resident", "Moradora", ResidentDialogue),
+            ("Apprentice", "Aprendiz de Escriba", ApprenticeDialogue),
             ("Scribe", "Escriba", ScribeDialogue),
             ("Farmer", "Agricultor", FarmerDialogue),
-            ("Merchant", "Mercador", MerchantDialogue),
-            ("Boatman", "Barqueiro", BoatmanDialogue),
+            ("Priest of Anu", "Sacerdote de Anu", AnuPriestDialogue),
             ("Priestess", "Sacerdotisa", PriestessDialogue),
+            ("Temple Guard", "Guarda do Eanna", TempleGuardDialogue),
+            ("Gilgamesh", "Gilgamesh", GilgameshDialogue),
             // Coisas, não pessoas: o jogador aperta E nelas igual. Ver PropInteractable.
+            ("Bitumen Pot", "Pote de betume", BitumenPotDialogue),
+            ("Clay Bank", "Margem do canal", ClayBankDialogue),
+            ("Scribe Desk", "Mesa do Escriba", ScribeDeskDialogue),
+            ("Reed Bucket", "Balde de junco", ReedBucketDialogue),
+            ("Sluices", "Comportas do canal", SluicesDialogue),
+            ("Brick Mould", "Forma de tijolo", BrickMouldDialogue),
             ("Eanna Brazier", "Braseiro do Eanna", EannaBrazierDialogue),
-            ("Anu Altar", "Altar de Anu", AnuAltarDialogue)
+            ("Anu Altar", "Altar de Anu", AnuAltarDialogue),
+            // Estações dos minijogos (MinigameStation, de meso-systems): o minijogo abre quando a conversa acaba.
+            ("Receipt Station", "Tábua do recibo", ReceiptStationDialogue),
+            ("Cone Mosaic", "Mosaico de cones", ConeMosaicDialogue)
         };
+
+        // ------------------------------------------------ Entrada
 
         public static DialogueNode[] GateGuardDialogue() => new[]
         {
-            Node("Alto lá, viajante! Bem-vindo a Uruk, a cidade das muralhas fortes. Poucas cidades no mundo são tão grandes quanto a nossa.",
-                Choice("Quem construiu essas muralhas?", 1), Choice("Qual é o tamanho de Uruk?", 2), Choice("Até logo.", -1)),
-            Node("As histórias dizem que foi o rei Gilgamesh. A epopeia dele convida os visitantes a subir na muralha e admirar seus tijolos. Um rei de verdade chamado Gilgamesh provavelmente governou aqui há muito tempo.",
-                Choice("Me fale de Gilgamesh.", 3), Choice("Qual é o tamanho de Uruk?", 2), Choice("Até logo.", -1)),
-            Node("A muralha tem uns nove quilômetros em volta da cidade. Lá dentro vivem dezenas de milhares de pessoas, entre casas, templos, jardins e canais.",
-                Choice("Quem construiu essas muralhas?", 1), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("A Epopeia de Gilgamesh é uma das histórias mais antigas já escritas. Ela conta a amizade dele com Enkidu e a busca por um jeito de viver para sempre.",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, guarda.", -1))
+            Node("Alto lá, viajante! Esta é Uruk, a cidade das muralhas fortes.",
+                Choice("Quero entrar na cidade.", 1, nodes: new[] { "!city_gate" }),
+                Choice("Me fale da muralha.", 4, nodes: new[] { "city_gate" }),
+                Choice("O Mercador mandou este jarro d'água.", 5, requiresItems: new[] { "item.water_jar" },
+                    nodes: new[] { "!side.merchant" }, reachesNodes: new[] { "side.merchant" }),
+                Choice("Até logo.", -1)),
+            // 1: a pergunta. Uma certa, duas erradas e o "não sei"; as erradas mandam ao Barqueiro.
+            Node("Só entra quem conhece a cidade. Responda: de que é feita esta muralha, e quem a ergueu, " +
+                 "segundo a tradição?",
+                Choice("Tijolos de barro secos ao sol. A tradição diz que foi o rei Gilgamesh.", 2,
+                    reachesNodes: new[] { "city_gate" }),
+                Choice("Pedras das montanhas, empilhadas pelo deus Anu.", 3, reachesNodes: new[] { "access_quest" }),
+                Choice("Troncos de cedro, trazidos pelos pastores.", 3, reachesNodes: new[] { "access_quest" }),
+                Choice("Não sei.", 3, reachesNodes: new[] { "access_quest" })),
+            Node("Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Pode passar: o mercado fica " +
+                 "logo à frente.",
+                Choice("Obrigado, guarda.", -1)),
+            Node("Não é bem assim. Quem conhece esta muralha de todos os lados é o Barqueiro, lá no porto ao " +
+                 "sul. Pergunte a ele e volte.",
+                Choice("Vou procurar o Barqueiro.", -1), Choice("Quero tentar de novo.", 1)),
+            Node("São uns nove quilômetros de muralha em volta da cidade. A história do rei convida quem chega " +
+                 "a subir nela e olhar os tijolos.",
+                Choice("Até logo.", -1)),
+            Node("Água, enfim! Estou no sol desde cedo. O Mercador deixou um selo comigo e disse que é seu " +
+                 "quando a água chegasse. Tome.",
+                Choice("Obrigado, guarda.", -1))
         };
 
-        public static DialogueNode[] TempleGuardDialogue() => new[]
+        /// <summary>Quest de acesso e, depois do duelo, o eco de Urshanabi na muralha.</summary>
+        public static DialogueNode[] BoatmanDialogue() => new[]
         {
-            Node("Este é o portão do Eanna, a casa do céu, sagrada para a deusa Inanna.",
-                Choice("Quem é Inanna?", 1), Choice("Que paredes coloridas são essas?", 2), Choice("O que tem lá dentro?", 3), Choice("Até logo.", -1)),
-            Node("Inanna é a deusa do amor e da guerra. Uruk a honra aqui há muitos séculos, reconstruindo seus templos de novo e de novo.",
-                Choice("Que paredes coloridas são essas?", 2), Choice("O que tem lá dentro?", 3), Choice("Até logo.", -1)),
-            Node("São milhares de cones de argila com as pontas pintadas de vermelho, preto e branco, encaixados na parede formando desenhos. Eles protegem o tijolo de barro e são lindos.",
-                Choice("O que tem lá dentro?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("O grande pátio e, depois dele, o zigurate. Mas cuidado: sons estranhos vêm do pátio nestas noites. Se você entrar, esteja preparado.",
-                Choice("Vou tomar cuidado.", -1), Choice("Tenho outra pergunta.", 0))
+            Node("Cuidado onde pisa, o cais está molhado. Este é o Eufrates, a estrada da cidade inteira.",
+                Choice("O guarda do portão me mandou aqui.", 1, nodes: new[] { "access_quest", "!city_gate" }),
+                Choice("Me lembre a resposta do guarda.", 3, flags: new[] { "barco_vedado" },
+                    nodes: new[] { "!city_gate" }),
+                Choice("O que você faz aqui em cima?", 6, nodes: new[] { "battle" }),
+                Choice("Me fale do rio.", 4),
+                Choice("De que é feito o seu barco?", 5),
+                Choice("Até logo.", -1)),
+            Node("A pergunta da muralha! Eu sei a resposta, mas primeiro o meu barco: o casco de junco está " +
+                 "fazendo água, e o pote de betume ficou lá na ponta do cais.",
+                Choice("Aqui está o betume.", 2, requiresItems: new[] { "item.bitumen" },
+                    removesItems: new[] { "item.bitumen" }, setsFlags: new[] { "barco_vedado" }),
+                Choice("Vou buscar o betume.", -1)),
+            Node("Betume bom, grosso. Uma camada por dentro e o junco para de beber o rio. Sabe, uma vez levei " +
+                 "neste rio um rei triste até o fim do mundo, e de volta. Mas você quer a resposta.",
+                Choice("Quero.", 3)),
+            Node("A muralha é de tijolos de barro secos ao sol, iguais aos da olaria lá fora. E a tradição " +
+                 "diz que quem a ergueu foi o rei Gilgamesh.",
+                Choice("Obrigado, barqueiro.", -1)),
+            Node("Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo depois, os gregos " +
+                 "a chamaram de Mesopotâmia, a terra entre rios.",
+                Choice("De que é feito o seu barco?", 5), Choice("Até logo.", -1)),
+            Node("De junco, amarrado em feixes e vedado com betume para a água não entrar. O rio leva grãos, " +
+                 "tijolos, cerâmica e gente: é muito mais fácil que carregar por terra.",
+                Choice("Me fale do rio.", 4), Choice("Até logo.", -1)),
+            Node("O rei me chamou aqui para cima. Eu, que só conheço o rio! Daqui ele parece uma estrada de " +
+                 "prata, e a muralha, um abraço em volta da cidade.",
+                Choice("Até logo.", -1))
         };
 
-        public static DialogueNode[] AnuPriestDialogue() => new[]
+        public static DialogueNode[] BitumenPotDialogue() => new[]
         {
-            Node("Bem-vindo à casa de Anu, o deus do céu. Você subiu bem alto para chegar até nós!",
-                Choice("Por que o templo é branco?", 1), Choice("Quantos anos ele tem?", 2), Choice("Até logo.", -1)),
-            Node("As paredes são cobertas de gesso branco. Brilhando no alto deste terraço, o templo pode ser visto de muito longe na planície.",
-                Choice("Quantos anos ele tem?", 2), Choice("Por que as paredes têm tantos recortes?", 3), Choice("Até logo.", -1)),
-            Node("É muito antigo! Foi erguido bem antes do zigurate do Eanna. Os historiadores datam o Templo Branco de cerca de 3500 a 3000 a.C.",
-                Choice("Por que as paredes têm tantos recortes?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("São reentrâncias e saliências. Os templos sumérios eram construídos com paredes que entram e saem assim, brincando com a luz e a sombra.",
-                Choice("Tenho outra pergunta.", 0), Choice("Por que o fogo apagou?", 4), Choice("Obrigado, sacerdote.", -1)),
-            // Decisão da linha C. O sinal da estrela vem do nó; o feixe é o extra de quem ouve os dois.
-            Node("O fogo de Anu apagou, e eu sei de quem é a culpa: do santuário de Inanna, lá embaixo. " +
-                 "Eles tomaram para si o que era do céu. É a minha versão, e eu a defendo. Você aceita?",
-                Choice("Aceito a sua versão.", 5,
-                    setsFlags: new[] { "ouviu_os_dois=false" },
-                    reachesNodes: new[] { "line_c.complete" }),
-                Choice("Quero ouvir a Sacerdotisa também.", 6,
-                    setsFlags: new[] { "ouviu_os_dois" },
-                    reachesNodes: new[] { "line_c.complete" })),
-            Node("Bom. Reacenda o fogo lá em cima e leve este sinal: uma estrela de oito pontas, " +
-                 "a marca que a escrita usa para o nome de um deus.",
-                Choice("Obrigado, sacerdote.", -1)),
-            Node("Vá ouvi-la, então. Um mito tem mais de uma versão, e talvez a dela explique o que a " +
-                 "minha não explica. Leve o sinal da estrela, e traga um feixe de juncos do pátio dela: " +
-                 "carregar os dois diz que você escutou os dois lados.",
-                Choice("Obrigado, sacerdote.", -1))
+            Node("Um pote de betume grosso e escuro, esquecido na ponta do cais.",
+                Choice("Levar o pote ao Barqueiro.", -1, grantsItems: new[] { "item.bitumen" },
+                    nodes: new[] { "access_quest", "!city_gate" }),
+                Choice("Devolver o pote ao cais.", -1, requiresItems: new[] { "item.bitumen" },
+                    removesItems: new[] { "item.bitumen" }),
+                Choice("Deixar.", -1))
+        };
+
+        public static DialogueNode[] BrickMouldDialogue() => new[]
+        {
+            Node("Uma forma de tijolo ao lado de um monte de barro molhado. Em volta, fileiras de tijolos " +
+                 "secam ao sol.",
+                Choice("Moldar um tijolo.", 1, reachesNodes: new[] { "side.brickworks" },
+                    nodes: new[] { "!side.brickworks" }),
+                Choice("Deixar.", -1)),
+            Node("O barro enche a forma, a forma sai, e o tijolo fica no chão secando com os outros. Um já " +
+                 "seco, do fim da fileira, é seu.",
+                Choice("Levar o tijolo.", -1))
+        };
+
+        // ------------------------------------------------ Mercado
+
+        public static DialogueNode[] MerchantDialogue() => new[]
+        {
+            Node("Bem-vindo, bem-vindo! Tecidos, cerâmica, tâmaras... e tesouros de muito longe.",
+                Choice("De muito longe?", 1), Choice("Como as pessoas pagam?", 3),
+                Choice("Precisa de ajuda?", 4, nodes: new[] { "!side.merchant" }),
+                Choice("Até logo.", -1)),
+            Node("Nossa terra tem solo fértil, mas pouca pedra, madeira e metal. Por isso trocamos grãos e " +
+                 "tecidos por cobre, madeira e pedras preciosas de outras terras.",
+                Choice("Que pedra azul é essa?", 2), Choice("Como as pessoas pagam?", 3), Choice("Até logo.", -1)),
+            Node("Lápis-lazúli! Vem de montanhas distantes, muito a leste. Templos e reis adoram essa pedra.",
+                Choice("Como as pessoas pagam?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
+            Node("Com cevada, nas compras pequenas. Nos negócios maiores, com prata pesada na balança. O siclo " +
+                 "é um peso de prata, não uma moeda.",
+                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, mercador.", -1)),
+            Node("Preciso, e as suas pernas são mais novas que as minhas. O Guarda do Portão está no sol desde " +
+                 "cedo, e eu deixei um selo cilíndrico com ele. Leve este jarro d'água: ele te entrega o selo, " +
+                 "e o selo fica com você.",
+                Choice("Eu levo.", -1, grantsItems: new[] { "item.water_jar" }),
+                Choice("Agora não.", -1))
+        };
+
+        public static DialogueNode[] ResidentDialogue() => new[]
+        {
+            Node("Bom dia! Está com fome? Hoje tem tâmaras: doces, e fáceis de guardar.",
+                Choice("Aceito, obrigado!", 1, reachesNodes: new[] { "side.residents" },
+                    nodes: new[] { "!side.residents" }),
+                Choice("O que vocês comem no dia a dia?", 2),
+                Choice("Até logo.", -1)),
+            Node("Leve. Quem anda pela cidade inteira precisa de força.",
+                Choice("Até logo.", -1)),
+            Node("Pão e cerveja de cevada, todo dia. Muita gente recebe o pagamento em cevada, sabia?",
+                Choice("Até logo.", -1))
+        };
+
+        // ------------------------------------------------ Linha A · Escrita
+
+        public static DialogueNode[] ApprenticeDialogue() => new[]
+        {
+            Node("Psiu, o mestre está olhando. Eu copio sinais na argila o dia inteiro, até a mão decorar.",
+                Choice("Para que servem os sinais?", 1), Choice("Faz tempo que você estuda?", 2),
+                Choice("Até logo.", -1)),
+            Node("Para contar! Cevada entregue, ovelhas, trabalhadores. A escrita começou assim, fazendo contas. " +
+                 "O mestre diz que as tábuas mais velhas que ele conhece vêm do Eanna.",
+                Choice("Faz tempo que você estuda?", 2), Choice("Até logo.", -1)),
+            Node("Anos. Os escribas estudam por anos. E agora as tábuas estão ficando lisas, como se a cidade " +
+                 "estivesse esquecendo tudo.",
+                Choice("Para que servem os sinais?", 1), Choice("Até logo.", -1))
         };
 
         public static DialogueNode[] ScribeDialogue() => new[]
         {
-            Node("Cuidado, essa tábua ainda está molhada! Eu sou escriba. Aprendi a escrever na edubba, a casa das tábuas.",
-                Choice("O que você está escrevendo?", 1), Choice("Como se escreve na argila?", 2),
-                Choice("Você parece preocupado.", 4), Choice("Até logo.", -1)),
-            Node("Recibos, quase sempre. Cevada entregue ao templo, ovelhas contadas, trabalhadores pagos. A escrita aqui começou como um jeito de fazer contas.",
-                Choice("Como se escreve na argila?", 2), Choice("Quem aprende a escrever?", 3), Choice("Até logo.", -1)),
-            Node("Eu pressiono um junco cortado na argila mole. Cada toque deixa uma marca em forma de cunha. Muito tempo depois, essa escrita ganhou o nome de cuneiforme, da palavra latina para cunha.",
-                Choice("O que você está escrevendo?", 1), Choice("Quem aprende a escrever?", 3), Choice("Até logo.", -1)),
-            Node("Pouquíssimas pessoas. Os alunos passam anos copiando sinais e longas listas de palavras. São centenas de sinais para aprender!",
-                Choice("Tenho outra pergunta.", 0), Choice("Você parece preocupado.", 4), Choice("Obrigado, escriba.", -1)),
-            // Decisão da linha A. A recompensa não está no nó: cada ramo concede a sua.
-            Node("Estou. O rei mandou gravar nesta tábua que ele nunca vai morrer. Mas o meu ofício é " +
-                 "registrar o que aconteceu, não o que alguém queria que tivesse acontecido. O que eu escrevo?",
-                Choice("Escreva a verdade.", 5,
+            Node("Olhe isto: as tábuas estão ficando lisas. Os sinais somem da argila, como se a cidade " +
+                 "estivesse esquecendo.",
+                Choice("O que você escreve?", 1), Choice("Como se escreve na argila?", 2),
+                Choice("Como posso ajudar?", 3, nodes: new[] { "!line_a.clay" }),
+                Choice("O recibo está pronto.", 4, nodes: new[] { "line_a.puzzle", "!line_a.complete" }),
+                Choice("Até logo.", -1)),
+            Node("Recibos, quase sempre: rações entregues, ovelhas contadas, trabalhadores pagos. A escrita aqui " +
+                 "começou como um jeito de fazer contas.",
+                Choice("Como se escreve na argila?", 2), Choice("Até logo.", -1)),
+            Node("Eu aperto a ponta de um junco cortado na argila mole. Para os números, uso uma ponta " +
+                 "redonda: um entalhe pequeno, um círculo, um entalhe grande.",
+                Choice("O que você escreve?", 1), Choice("Até logo.", -1)),
+            Node("Preciso refazer o recibo de rações antes que ele suma de vez, mas a minha argila secou. " +
+                 "Argila fresca tem na margem do canal, aqui ao lado. Traga e ponha na minha mesa.",
+                Choice("Vou buscar.", -1)),
+            // 4: a decisão. Só aparece depois do recibo, e "Ainda não sei" é a saída sem condição.
+            Node("Ficou certo, conta por conta. Agora o problema: o rei mandou gravar nesta tábua que ele nunca " +
+                 "vai morrer. Mas o meu ofício é registrar o que aconteceu. O que eu escrevo?",
+                Choice("Escreva a verdade.", 5, nodes: new[] { "line_a.puzzle", "!line_a.complete" },
                     setsFlags: new[] { "memoria_fiel" },
                     reachesNodes: new[] { "line_a.complete" }),
-                Choice("Escreva o que o rei mandou.", 6,
+                Choice("Escreva o que o rei mandou.", 6, nodes: new[] { "line_a.puzzle", "!line_a.complete" },
                     setsFlags: new[] { "memoria_fiel=false" },
-                    reachesNodes: new[] { "line_a.complete" })),
-            Node("Então fica registrado o que aconteceu, e a tábua vai durar mais que nós dois. " +
-                 "Leve estas fichas de argila: era com elas que se contava antes de existirem sinais.",
+                    reachesNodes: new[] { "line_a.complete" }),
+                Choice("Ainda não sei.", -1)),
+            Node("Então fica registrado o que aconteceu, e a tábua vai durar mais que nós dois. Leve isto: " +
+                 "estava debaixo da argila velha. É azul como o céu da noite.",
                 Choice("Obrigado, escriba.", -1)),
-            Node("Que seja. Olhe os sinais: saíram tortos, e a argila rachou no meio enquanto eu escrevia. " +
-                 "Leve a tábua, se quiser. Eu não consigo mais olhar para ela.",
+            Node("Que seja. Olhe os sinais: saíram tortos, como se a argila não quisesse. Leve isto, estava " +
+                 "debaixo da argila velha.",
                 Choice("Até logo.", -1))
         };
 
+        public static DialogueNode[] ClayBankDialogue() => new[]
+        {
+            Node("Na margem do canal, o barro está mole e escuro, bom de moldar.",
+                Choice("Pegar um bolo de argila.", -1, grantsItems: new[] { "item.clay" },
+                    nodes: new[] { "line_a.contact", "!line_a.clay" }),
+                Choice("Devolver a argila ao canal.", -1, requiresItems: new[] { "item.clay" },
+                    removesItems: new[] { "item.clay" }),
+                Choice("Deixar.", -1))
+        };
+
+        public static DialogueNode[] ScribeDeskDialogue() => new[]
+        {
+            Node("A mesa do Escriba: tábuas lisas, um junco de ponta redonda e um lugar vazio para argila nova.",
+                Choice("Pôr a argila fresca na mesa.", 1, requiresItems: new[] { "item.clay" },
+                    reachesNodes: new[] { "line_a.clay" }),
+                Choice("Voltar.", -1)),
+            Node("A argila assenta, úmida e lisa. Agora dá para refazer o recibo na tábua ao lado.",
+                Choice("Voltar.", -1))
+        };
+
+        // ------------------------------------------------ Linha B · Cevada
+
         public static DialogueNode[] FarmerDialogue() => new[]
         {
-            Node("Que a paz esteja com você! O rio alimenta estes campos, mas só porque cavamos e limpamos os canais todo ano.",
-                Choice("O que vocês plantam?", 1), Choice("Por que precisam dos canais?", 2), Choice("Até logo.", -1)),
-            Node("Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo. Fazemos pão e cerveja com ela, e muitos trabalhadores recebem o pagamento em cevada.",
-                Choice("Por que precisam dos canais?", 2), Choice("Que vara de madeira é aquela?", 3), Choice("Até logo.", -1)),
-            Node("Quase não chove aqui. Sem os canais, estes campos seriam só poeira. O rio enche na primavera, às vezes com força demais, então vigiamos as margens.",
-                Choice("O que vocês plantam?", 1), Choice("Que vara de madeira é aquela?", 3), Choice("Até logo.", -1)),
-            Node("Aquilo é um shaduf. Um balde fica pendurado numa ponta e um peso na outra, assim uma pessoa sozinha consegue erguer a água do canal até o campo.",
-                Choice("Tenho outra pergunta.", 0), Choice("Posso ajudar com a água?", 4), Choice("Boa colheita!", -1)),
-            // Decisão da linha B. A cimitarra vem do nó e sai nos dois ramos; a esteira é o extra.
-            Node("Pode, e logo. A comporta emperrou e só abre para um lado. Os campos da cidade estão " +
-                 "pedindo água, mas a aldeia de junco, rio abaixo, está seca faz dias. Para onde eu mando?",
-                Choice("Primeiro os campos da cidade.", 5,
+            Node("Que a paz esteja com você. Olhe estes campos: a água parou, e a cevada está secando no pé.",
+                Choice("O que vocês plantam?", 1), Choice("Por que precisam dos canais?", 2),
+                Choice("Como posso ajudar?", 3, nodes: new[] { "!line_b.water" }),
+                Choice("A água voltou!", 4, nodes: new[] { "line_b.water", "!line_b.complete" }),
+                Choice("Até logo.", -1)),
+            Node("Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo. Fazemos pão e cerveja " +
+                 "com ela, e muitos trabalhadores recebem o pagamento em cevada.",
+                Choice("Por que precisam dos canais?", 2), Choice("Até logo.", -1)),
+            Node("Quase não chove aqui. Sem os canais, estes campos seriam só poeira. E os canais enchem de " +
+                 "lama: precisam ser limpos sempre.",
+                Choice("O que vocês plantam?", 1), Choice("Até logo.", -1)),
+            Node("As comportas entupiram de lama e a água não passa. Eu tiraria a lama com um balde, mas o meu " +
+                 "rachou. Na aldeia de junco, a oeste, eles têm baldes de junco vedados com betume.",
+                Choice("Vou buscar um balde.", -1)),
+            Node("Ouça só a água correndo! Minha avó contava que Enkidu, o amigo do rei, foi criado entre os " +
+                 "animais. Ele só passou a viver como gente quando os pastores lhe deram pão e cerveja. Os " +
+                 "dois feitos de cevada, como esta.",
+                Choice("E agora?", 5)),
+            // 5: a decisão. "Ainda não sei" é a saída sem condição.
+            Node("Agora a água ainda é pouca, e a comporta só abre para um lado. Os campos da cidade estão " +
+                 "pedindo, e a aldeia de junco, que te emprestou o balde, está seca faz dias. Para onde eu mando?",
+                Choice("Primeiro os campos da cidade.", 6, nodes: new[] { "line_b.water", "!line_b.complete" },
                     setsFlags: new[] { "partilha=false" },
                     reachesNodes: new[] { "line_b.complete" }),
-                Choice("Divida a água com a aldeia.", 6,
+                Choice("Divida a água com a aldeia.", 7, nodes: new[] { "line_b.water", "!line_b.complete" },
                     setsFlags: new[] { "partilha" },
-                    reachesNodes: new[] { "line_b.complete" })),
-            Node("Assim será: a cidade come primeiro. É o que quase todo mundo responde. " +
-                 "Leve esta lâmina, viajante, você vai precisar dela mais que eu.",
+                    reachesNodes: new[] { "line_b.complete" }),
+                Choice("Ainda não sei.", -1)),
+            Node("Assim será: a cidade come primeiro. Tome, isto apareceu na lama da comporta, um pedaço de " +
+                 "pedra azul. E leve esta lâmina estranha: é longa demais para a colheita, e ninguém aqui sabe " +
+                 "de onde ela veio.",
                 Choice("Boa colheita!", -1)),
-            Node("A água desce para os dois lados, então. Eles vão lembrar disso. " +
-                 "Leve esta lâmina, e leve também uma esteira que eles trançaram lá na aldeia.",
+            Node("A água desce para os dois lados, então. A aldeia vai lembrar disso. Tome, isto apareceu na " +
+                 "lama da comporta, um pedaço de pedra azul. E leve esta lâmina estranha: é longa demais para " +
+                 "a colheita, e ninguém aqui sabe de onde ela veio.",
                 Choice("Boa colheita!", -1))
         };
 
-        public static DialogueNode[] MerchantDialogue() => new[]
+        public static DialogueNode[] ReedBucketDialogue() => new[]
         {
-            Node("Bem-vindo, bem-vindo! Tecidos, cerâmica, tâmaras... e tesouros que vêm de muito longe.",
-                Choice("De muito longe?", 1), Choice("Como as pessoas pagam?", 3), Choice("Até logo.", -1)),
-            Node("Nossa terra tem solo fértil, mas pouca pedra, madeira e metal. Por isso trocamos grãos e tecidos por cobre, madeira e pedras preciosas.",
-                Choice("Que pedra azul é essa?", 2), Choice("Como as pessoas pagam?", 3), Choice("Até logo.", -1)),
-            Node("Lápis-lazúli! Ele vem de montanhas muito a leste, onde hoje fica o Afeganistão. Templos e reis adoram essa pedra.",
-                Choice("Como as pessoas pagam?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("Com cevada, nas compras pequenas. Nos negócios maiores, com prata pesada na balança. O siclo é um peso de prata, não uma moeda. As moedas só surgiram muito depois.",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, mercador.", -1))
+            Node("Um balde de junco trançado, vedado com betume, encostado numa casa de junco. Uma moradora " +
+                 "da aldeia acena: pode levar, se for para a água voltar.",
+                Choice("Levar o balde.", -1, grantsItems: new[] { "item.bucket" },
+                    nodes: new[] { "line_b.contact", "!line_b.water" }),
+                Choice("Devolver o balde.", -1, requiresItems: new[] { "item.bucket" },
+                    removesItems: new[] { "item.bucket" }),
+                Choice("Deixar.", -1))
         };
 
-        public static DialogueNode[] BoatmanDialogue() => new[]
+        public static DialogueNode[] SluicesDialogue() => new[]
         {
-            Node("Cuidado onde pisa, o cais está molhado. Este é o Eufrates, o rio que mantém a cidade inteira viva.",
-                Choice("Me fale do rio.", 1), Choice("Que barco redondo é aquele?", 2), Choice("Até logo.", -1)),
-            Node("Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo depois, os gregos a chamaram de Mesopotâmia, a terra entre rios.",
-                Choice("Que barco redondo é aquele?", 2), Choice("O que os barcos levam?", 3), Choice("Até logo.", -1)),
-            Node("Um quffa. Junco trançado e vedado com betume, para a água não entrar. Barcos redondos são lentos e difíceis de guiar, mas carregam muito peso.",
-                Choice("O que os barcos levam?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("Grãos, tijolos, cerâmica, gente! Levar carga pesada pelo rio é muito mais fácil do que carregar por terra.",
-                Choice("Tenho outra pergunta.", 0), Choice("Boa viagem!", -1))
+            Node("As comportas do canal estão entupidas de lama. A água para logo antes delas.",
+                Choice("Tirar a lama com o balde.", 1, requiresItems: new[] { "item.bucket" },
+                    reachesNodes: new[] { "line_b.water" }),
+                Choice("Voltar.", -1)),
+            Node("Balde após balde, a lama sai. A comporta range, e a água volta a correr para os campos.",
+                Choice("Voltar.", -1))
         };
 
-        public static DialogueNode[] PriestessDialogue() => new[]
+        // ------------------------------------------------ Linha C · Céu
+
+        public static DialogueNode[] AnuPriestDialogue() => new[]
         {
-            Node("Você está diante do Eanna, a grande casa da deusa Inanna. Fale baixo aqui.",
-                Choice("O que é um zigurate?", 1), Choice("Como ele foi construído?", 2), Choice("Até logo.", -1)),
-            Node("Uma grande torre em degraus, com um templo no topo. Não é uma tumba: faz parte do templo, erguido bem acima da cidade.",
-                Choice("Como ele foi construído?", 2), Choice("Qualquer um pode subir?", 3), Choice("Até logo.", -1)),
-            Node("Com incontáveis tijolos. O núcleo é de tijolo de barro seco ao sol. Por fora, tijolo cozido assentado com betume, que resiste muito melhor à chuva.",
-                Choice("Qualquer um pode subir?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("O santuário lá no alto pertence à deusa e aos sacerdotes que a servem. O povo se reúne nos pátios lá embaixo para oferendas e festas.",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, sacerdotisa.", -1))
+            Node("Bem-vindo à casa de Anu, o deus do céu. Mas olhe: o fogo do altar apagou, e o Templo Branco " +
+                 "ficou mudo.",
+                Choice("Por que o templo é branco?", 1),
+                Choice("Por que o fogo apagou?", 3, nodes: new[] { "!line_c.lit" }),
+                Choice("O fogo voltou a queimar.", 4, nodes: new[] { "line_c.lit", "!line_c.complete" }),
+                Choice("Até logo.", -1)),
+            Node("As paredes são cobertas de gesso branco. Brilhando no alto deste terraço, o templo pode ser " +
+                 "visto de muito longe na planície.",
+                Choice("E esses recortes nas paredes?", 2), Choice("Até logo.", -1)),
+            Node("São reentrâncias e saliências. Os templos sumérios eram construídos com paredes que entram " +
+                 "e saem assim.",
+                Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
+            Node("Por causa de Inanna, eu digo. Anu mandou o Touro do Céu contra o rei Gilgamesh, e sabe por " +
+                 "quê? Porque Inanna pediu. Agora o fogo de Anu apagou, e para mim a culpa é do santuário dela, " +
+                 "lá embaixo. O único fogo vivo da cidade queima no braseiro diante do portão do Eanna. Traga " +
+                 "brasas até este altar, e ande: correndo, o vento apaga.",
+                Choice("Vou buscar as brasas.", -1)),
+            // 4: a decisão. A segunda opção só aparece para quem ouviu a Sacerdotisa.
+            Node("O altar queima de novo, e o gesso devolve a luz. Agora diga: você aceita a minha versão? A " +
+                 "culpa é do santuário de Inanna.",
+                Choice("Aceito a sua versão.", 5, nodes: new[] { "line_c.lit", "!line_c.complete" },
+                    setsFlags: new[] { "ouviu_os_dois=false" },
+                    reachesNodes: new[] { "line_c.complete" }),
+                Choice("Ouvi também a Sacerdotisa.", 6, flags: new[] { "ouviu_sacerdotisa" },
+                    nodes: new[] { "line_c.lit", "!line_c.complete" },
+                    setsFlags: new[] { "ouviu_os_dois" }, reachesNodes: new[] { "line_c.complete" }),
+                Choice("Ainda não sei.", -1)),
+            Node("Bom. Então leve isto: estava debaixo da cinza do altar. Um pedaço de pedra azul.",
+                Choice("Obrigado, sacerdote.", -1)),
+            Node("Ouviu, é? Então já sabe que a história é a mesma, e o que muda é de quem é a culpa. Talvez um " +
+                 "templo sozinho não conte tudo. Leve isto: estava debaixo da cinza do altar.",
+                Choice("Obrigado, sacerdote.", -1))
         };
 
-        private static DialogueChoice Choice(string text, int target) => new DialogueChoice { text = text, nextNode = target };
-
-        /// <summary>
-        /// Uma escolha que decide algo: grava flags, concede itens e alcança nós de quest.
-        /// Em setsFlags, "partilha" grava true e "memoria_fiel=false" grava false — uma decisão
-        /// tomada contra ainda é uma decisão, e a batalha depois lê as duas.
-        /// </summary>
-        private static DialogueChoice Choice(string text, int target, string[] setsFlags = null,
-            string[] grantsItems = null, string[] reachesNodes = null,
-            string[] removesItems = null, string[] requiresItems = null) => new DialogueChoice
-        {
-            text = text,
-            nextNode = target,
-            setsFlags = setsFlags ?? new string[0],
-            grantsItems = grantsItems ?? new string[0],
-            removesItems = removesItems ?? new string[0],
-            requiresItems = requiresItems ?? new string[0],
-            reachesNodes = reachesNodes ?? new string[0]
-        };
-
-        /// <summary>
-        /// O braseiro do Eanna: a única chama viva que sobrou na cidade, e por isso o começo da
-        /// linha C. O Sacerdote lá em cima não tem fogo nenhum para dar.
-        /// </summary>
+        /// <summary>O braseiro diante do portão do Eanna, do lado de fora: o único fogo vivo da cidade.</summary>
         public static DialogueNode[] EannaBrazierDialogue() => new[]
         {
-            Node("As brasas do braseiro do Eanna ainda queimam, vermelhas sob a cinza. " +
-                 "Um pote de boca larga caberia bem aqui.",
-                Choice("Encher o pote de brasas.", -1, grantsItems: new[] { "item.eanna_ember" }),
+            Node("As brasas do braseiro diante do portão do Eanna ainda queimam, vermelhas sob a cinza. Um " +
+                 "pote de boca larga caberia bem aqui.",
+                Choice("Encher o pote de brasas.", -1, grantsItems: new[] { "item.eanna_ember" },
+                    nodes: new[] { "line_c.contact", "!line_c.lit" }),
+                Choice("Devolver as brasas ao braseiro.", -1, requiresItems: new[] { "item.eanna_ember" },
+                    removesItems: new[] { "item.eanna_ember" }),
                 Choice("Deixar como está.", -1))
         };
 
-        /// <summary>
-        /// O altar do Templo Branco. A opção de acender só aparece com a brasa na mão — quem
-        /// esconde é o QuestChoiceGate, porque o diálogo não sabe o que é um item.
-        /// </summary>
+        /// <summary>O altar do Templo Branco. Acender só aparece com a brasa na mão.</summary>
         public static DialogueNode[] AnuAltarDialogue() => new[]
         {
-            Node("O altar de Anu está frio. Resta cinza velha, e o vento do terraço passa por ela " +
-                 "sem acender nada.",
-                Choice("Despejar as brasas no altar.", 1,
-                    requiresItems: new[] { "item.eanna_ember" },
-                    removesItems: new[] { "item.eanna_ember" },
-                    setsFlags: new[] { "fogo_aceso" },
+            Node("O altar de Anu está frio. Resta cinza velha, e o vento do terraço passa por ela sem acender " +
+                 "nada.",
+                Choice("Despejar as brasas no altar.", 1, requiresItems: new[] { "item.eanna_ember" },
                     reachesNodes: new[] { "line_c.lit" }),
                 Choice("Voltar.", -1)),
-            Node("A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das paredes " +
-                 "devolve a luz: lá da planície, dá para ver o templo de novo.",
+            Node("A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das paredes devolve a " +
+                 "luz: lá da planície, dá para ver o templo de novo.",
                 Choice("Falar com o Sacerdote.", -1))
         };
+
+        // ------------------------------------------------ Eanna
+
+        /// <summary>
+        /// A Sacerdotisa fica diante do portão até <c>eanna_gate</c> e depois entra no pátio (QuestNodeRelocator).
+        /// Antes: a versão dela do Touro do Céu. Depois: Utnapishtim e o mosaico.
+        /// </summary>
+        public static DialogueNode[] PriestessDialogue() => new[]
+        {
+            Node("Fale baixo: aqui é a casa de Inanna.",
+                Choice("O Sacerdote de Anu culpa Inanna pelo fogo apagado.", 1,
+                    nodes: new[] { "line_c.contact", "!line_c.complete" }, setsFlags: new[] { "ouviu_sacerdotisa" }),
+                Choice("Conte o resto da história do rei.", 3, nodes: new[] { "eanna_gate", "!courtyard" },
+                    reachesNodes: new[] { "courtyard" }),
+                Choice("O que é um zigurate?", 2),
+                Choice("Até logo.", -1)),
+            Node("Ele contou do Touro do Céu? Então contou certo: Inanna pediu, e Anu deu o Touro. Mas repare: " +
+                 "quem tinha o Touro para dar era Anu. Lá em cima, dizem que a culpa é da deusa; aqui embaixo, " +
+                 "que o céu soltou o que quis. A história é a mesma, só muda o lado de quem conta.",
+                Choice("Vou contar isso ao Sacerdote.", -1)),
+            Node("Uma grande torre em degraus, com um templo no topo. Não é uma tumba: faz parte do templo, " +
+                 "erguido bem acima da cidade.",
+                Choice("Até logo.", -1)),
+            Node("Depois que Enkidu morreu, o rei passou a ter medo da morte. Foi procurar Utnapishtim, o homem " +
+                 "que sobreviveu ao dilúvio, para aprender a não morrer. Foi até o fim do mundo, e voltou sem o " +
+                 "que foi buscar.",
+                Choice("Por isso ele congelou a cidade?", 4)),
+            Node("O que não muda não morre, ele pensa. Olhe o mosaico do pátio: faltam cones. Complete o " +
+                 "desenho, e a tábua inteira vai poder falar com ele.",
+                Choice("Vou completar o mosaico.", -1))
+        };
+
+        public static DialogueNode[] TempleGuardDialogue() => new[]
+        {
+            Node("Este é o portão do Eanna, a casa do céu, sagrada para a deusa Inanna. Ninguém entra enquanto " +
+                 "a tábua da cidade estiver partida.",
+                Choice("Trouxe os três pedaços da tábua.", 3,
+                    requiresItems: new[] { "fragment_a", "fragment_b", "fragment_c" },
+                    nodes: new[] { "!eanna_gate" }, reachesNodes: new[] { "eanna_gate" }),
+                Choice("Quem é Inanna?", 1), Choice("Que paredes coloridas são essas?", 2),
+                Choice("Até logo.", -1)),
+            Node("Inanna é a deusa do amor e da guerra. Uruk a honra aqui há muitos séculos, reconstruindo seus " +
+                 "templos de novo e de novo.",
+                Choice("Que paredes coloridas são essas?", 2), Choice("Até logo.", -1)),
+            Node("São milhares de cones de argila com as pontas pintadas de vermelho, preto e branco, " +
+                 "encaixados na parede formando desenhos.",
+                Choice("Quem é Inanna?", 1), Choice("Até logo.", -1)),
+            Node("Os três pedaços... encaixam. Azul como o céu da noite. O portão é seu. A Sacerdotisa espera " +
+                 "você no pátio.",
+                Choice("Obrigado, guarda.", -1))
+        };
+
+        /// <summary>
+        /// O fim, no topo do zigurate, ao lado do portal: o rei aponta a muralha e faz ao Barqueiro o
+        /// convite com que a epopeia termina. Paráfrase nossa; nunca colar uma tradução publicada.
+        /// </summary>
+        public static DialogueNode[] GilgameshDialogue() => new[]
+        {
+            Node("Você me venceu com o que esta cidade lembra. Olhe lá embaixo: os canais correm de novo.",
+                Choice("O Barqueiro está aqui com você.", 1, nodes: new[] { "battle", "!ending" },
+                    reachesNodes: new[] { "ending" }),
+                Choice("Até logo.", -1)),
+            Node("Barqueiro, você que me trouxe de volta: está vendo aquela muralha? Vá até ela, suba e ande " +
+                 "por cima. Olhe os tijolos, um por um. Olhe os jardins, as tamareiras, os campos, os templos. " +
+                 "Isto é o que fica quando o rei vai embora.",
+                Choice("E a tábua?", 2)),
+            Node("Volta para a sua caixa. Quem quiser saber de mim, que suba na muralha e leia.",
+                Choice("Até logo, rei.", -1))
+        };
+
+        // ------------------------------------------------ Minijogos
+
+        public static DialogueNode[] ReceiptStationDialogue() => new[]
+        {
+            Node("Uma tábua de argila fresca, ainda lisa, e um junco de ponta redonda. O recibo de rações espera " +
+                 "para ser refeito.",
+                Choice("Começar.", -1))
+        };
+
+        public static DialogueNode[] ConeMosaicDialogue() => new[]
+        {
+            Node("Uma parede de cones de argila com as pontas em vermelho, preto e branco. No meio do desenho, " +
+                 "faltam cones.",
+                Choice("Começar.", -1))
+        };
+
+        // ------------------------------------------------ Construção
+
+        /// <summary>
+        /// Uma opção de diálogo. <paramref name="nodes"/> e <paramref name="flags"/> escondem a opção até a
+        /// condição valer: "line_a.puzzle" = nó alcançado, "!line_a.complete" = ainda não; "x" = flag
+        /// verdadeira, "x=false" = gravada falsa, "!x" = não verdadeira. Em setsFlags, "partilha" grava
+        /// true e "memoria_fiel=false" grava false: uma decisão tomada contra ainda é uma decisão.
+        /// Todo nó precisa de uma saída sem condição.
+        /// </summary>
+        private static DialogueChoice Choice(string text, int target, string[] setsFlags = null,
+            string[] grantsItems = null, string[] reachesNodes = null, string[] removesItems = null,
+            string[] requiresItems = null, string[] nodes = null, string[] flags = null)
+        {
+            var choice = new DialogueChoice
+            {
+                text = text,
+                nextNode = target,
+                setsFlags = setsFlags ?? new string[0],
+                grantsItems = grantsItems ?? new string[0],
+                removesItems = removesItems ?? new string[0],
+                requiresItems = requiresItems ?? new string[0],
+                reachesNodes = reachesNodes ?? new string[0]
+            };
+            Require(choice, "requiresNodes", nodes);
+            Require(choice, "requiresFlags", flags);
+            return choice;
+        }
+
+        // shortcut: reflection until meso-systems' requiresNodes/requiresFlags merge; then assign the fields
+        // in Choice directly. Until then the gate is dropped, so rerun Update NPC Dialogues after that merge.
+        private static void Require(DialogueChoice choice, string field, string[] tokens)
+        {
+            if (tokens == null) return;
+            var info = typeof(DialogueChoice).GetField(field);
+            if (info != null) info.SetValue(choice, tokens);
+            else UnityEngine.Debug.LogWarning($"[Diálogos] DialogueChoice.{field} ainda não existe; '{choice.text}' fica sem condição.");
+        }
 
         private static DialogueNode Node(string text, params DialogueChoice[] choices) => new DialogueNode { text = text, choices = choices };
     }

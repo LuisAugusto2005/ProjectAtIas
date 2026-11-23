@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Agricultor
   nodes:
-  - text: "Que a paz esteja com voc\xEA! O rio alimenta estes campos, mas s\xF3 porque
-      cavamos e limpamos os canais todo ano."
+  - text: "Que a paz esteja com voc\xEA. Olhe estes campos: a \xE1gua parou, e a
+      cevada est\xE1 secando no p\xE9."
     choices:
     - text: "O que voc\xEAs plantam?"
       nextNode: 1
@@ -26,6 +26,20 @@ MonoBehaviour:
       reachesNodes: []
     - text: Por que precisam dos canais?
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+    - text: "A \xE1gua voltou!"
+      nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -49,13 +63,6 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-    - text: "Que vara de madeira \xE9 aquela?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -64,18 +71,10 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes: []
   - text: "Quase n\xE3o chove aqui. Sem os canais, estes campos seriam s\xF3 poeira.
-      O rio enche na primavera, \xE0s vezes com for\xE7a demais, ent\xE3o vigiamos
-      as margens."
+      E os canais enchem de lama: precisam ser limpos sempre."
     choices:
     - text: "O que voc\xEAs plantam?"
       nextNode: 1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: "Que vara de madeira \xE9 aquela?"
-      nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -88,37 +87,34 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Aquilo \xE9 um shaduf. Um balde fica pendurado numa ponta e um peso na
-      outra, assim uma pessoa sozinha consegue erguer a \xE1gua do canal at\xE9 o
-      campo."
+  - text: "As comportas entupiram de lama e a \xE1gua n\xE3o passa. Eu tiraria a
+      lama com um balde, mas o meu rachou. Na aldeia de junco, a oeste, eles t\xEAm
+      baldes de junco vedados com betume."
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: "Posso ajudar com a \xE1gua?"
-      nextNode: 4
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-    - text: Boa colheita!
+    - text: Vou buscar um balde.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "Pode, e logo. A comporta emperrou e s\xF3 abre para um lado. Os campos
-      da cidade est\xE3o pedindo \xE1gua, mas a aldeia de junco, rio abaixo, est\xE1
-      seca faz dias. Para onde eu mando?"
+  - text: "Ou\xE7a s\xF3 a \xE1gua correndo! Minha av\xF3 contava que Enkidu, o amigo
+      do rei, foi criado entre os animais. Ele s\xF3 passou a viver como gente quando
+      os pastores lhe deram p\xE3o e cerveja. Os dois feitos de cevada, como esta."
+    choices:
+    - text: E agora?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Agora a \xE1gua ainda \xE9 pouca, e a comporta s\xF3 abre para um lado.
+      Os campos da cidade est\xE3o pedindo, e a aldeia de junco, que te emprestou
+      o balde, est\xE1 seca faz dias. Para onde eu mando?"
     choices:
     - text: Primeiro os campos da cidade.
-      nextNode: 5
+      nextNode: 6
       setsFlags:
       - partilha=false
       grantsItems: []
@@ -127,7 +123,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.complete
     - text: "Divida a \xE1gua com a aldeia."
-      nextNode: 6
+      nextNode: 7
       setsFlags:
       - partilha
       grantsItems: []
@@ -135,8 +131,16 @@ MonoBehaviour:
       requiresItems: []
       reachesNodes:
       - line_b.complete
-  - text: "Assim ser\xE1: a cidade come primeiro. \xC9 o que quase todo mundo responde.
-      Leve esta l\xE2mina, viajante, voc\xEA vai precisar dela mais que eu."
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      reachesNodes: []
+  - text: "Assim ser\xE1: a cidade come primeiro. Tome, isto apareceu na lama da
+      comporta, um peda\xE7o de pedra azul. E leve esta l\xE2mina estranha: \xE9
+      longa demais para a colheita, e ningu\xE9m aqui sabe de onde ela veio."
     choices:
     - text: Boa colheita!
       nextNode: -1
@@ -145,9 +149,10 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       reachesNodes: []
-  - text: "A \xE1gua desce para os dois lados, ent\xE3o. Eles v\xE3o lembrar disso.
-      Leve esta l\xE2mina, e leve tamb\xE9m uma esteira que eles tran\xE7aram l\xE1
-      na aldeia."
+  - text: "A \xE1gua desce para os dois lados, ent\xE3o. A aldeia vai lembrar disso.
+      Tome, isto apareceu na lama da comporta, um peda\xE7o de pedra azul. E leve
+      esta l\xE2mina estranha: \xE9 longa demais para a colheita, e ningu\xE9m aqui
+      sabe de onde ela veio."
     choices:
     - text: Boa colheita!
       nextNode: -1

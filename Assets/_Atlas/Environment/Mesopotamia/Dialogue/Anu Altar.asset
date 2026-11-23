@@ -19,11 +19,9 @@ MonoBehaviour:
     choices:
     - text: Despejar as brasas no altar.
       nextNode: 1
-      setsFlags:
-      - fogo_aceso
+      setsFlags: []
       grantsItems: []
-      removesItems:
-      - item.eanna_ember
+      removesItems: []
       requiresItems:
       - item.eanna_ember
       reachesNodes:
