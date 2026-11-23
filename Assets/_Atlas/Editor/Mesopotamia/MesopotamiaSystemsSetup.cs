@@ -31,9 +31,17 @@ namespace Atlas.EditorTools.Mesopotamia
         private static readonly Vector3 Ziggurat = Eanna + new Vector3(0f, 0f, 74f);
         private static readonly Vector2 ScribeCorner = new Vector2(47f, 95f);
 
-        // Receipt lines: TODO(content) PT-BR labels and counts from meso-content (one >= 60; discrete things only).
-        private static readonly string[] ReceiptLabels = { "Rações de cevada para os pedreiros", "Jarros de cerveja para o templo" };
-        private static readonly int[] ReceiptCounts = { 75, 12 };
+        // Receipt lines from meso-content: discrete things only (proto-cuneiform system S counts objects).
+        private static readonly string[] ReceiptLabels =
+            { "Rações para os pedreiros da muralha", "Jarras de cerveja para o templo", "Trabalhadores do canal" };
+        private static readonly int[] ReceiptCounts = { 75, 23, 132 };
+
+        // Ziggurat top terrace (floor 20 m above the courtyard): the shrine fills x ±4.5, z 5.75..11.25 around the
+        // ziggurat centre; the free floor runs to x ±7.25. Gilgamesh and the Boatman stand on either side of the
+        // shrine door, outside the portal trigger (x ±3), facing the city and its wall.
+        private static readonly Vector3 GilgameshSpot = new Vector3(-5.8f, 0f, 6f);
+        private static readonly Vector3 BoatmanSpot = new Vector3(5.8f, 0f, 6f);
+        private const float UnderShrineRoof = 22.5f; // ray start above the courtyard: below the roof, above the floor
 
         // Batch mode entry point: -executeMethod Atlas.EditorTools.Mesopotamia.MesopotamiaSystemsSetup.SetupMesopotamia
         public static void SetupMesopotamia()
@@ -64,7 +72,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Count(Relocate("Sacerdotisa", "eanna_gate", Marker(root, "Alvo: Sacerdotisa no pátio", Eanna + new Vector3(-7f, 0f, 6f), 180f), false));
             var gilgamesh = SetupGilgamesh(root);
             Count(gilgamesh != null);
-            Count(Relocate("Barqueiro", "battle", Marker(root, "Alvo: Barqueiro no zigurate", Ziggurat + new Vector3(3f, 0f, 1.5f), 180f), false));
+            Count(Relocate("Barqueiro", "battle", Marker(root, "Alvo: Barqueiro no zigurate", Ziggurat + BoatmanSpot, 180f, TopTerraceRay()), false));
             Count(SetupStation(root, "Estação: Recibo", MinigameKind.Receipt, "line_a.puzzle", "Receipt Station",
                 Ground(ScribeCorner + new Vector2(2.2f, -1.2f)), 270f, "Aperte E / X para escrever o recibo", true));
             Count(SetupStation(root, "Estação: Mosaico", MinigameKind.Mosaic, "final_puzzle", "Cone Mosaic",
@@ -189,12 +197,12 @@ namespace Atlas.EditorTools.Mesopotamia
         }
 
         /// <summary>
-        /// The king after the duel, on the ziggurat's second terrace with the Boatman, looking out over the city.
+        /// The king after the duel, on the ziggurat's top terrace beside the portal with the Boatman, pointing at the wall.
         /// Hidden until <c>battle</c>; content's <c>Gilgamesh.asset</c> reaches <c>ending</c>.
         /// </summary>
         private static GameObject SetupGilgamesh(Transform root)
         {
-            var target = Marker(root, "Alvo: Gilgamesh no zigurate", Ziggurat + new Vector3(-3f, 0f, 1.5f), 180f);
+            var target = Marker(root, "Alvo: Gilgamesh no zigurate", Ziggurat + GilgameshSpot, 180f, TopTerraceRay());
             var npc = Child(root, "Gilgamesh (Muralha)");
             npc.transform.SetPositionAndRotation(target.position, target.rotation);
 
@@ -279,9 +287,7 @@ namespace Atlas.EditorTools.Mesopotamia
         private static bool SetupPortal(Transform root)
         {
             var go = Child(root, "Portal de Saída");
-            // Cast from under the shrine roof (24.35 m above the courtyard), onto the 20 m top floor.
-            float courtyard = GroundY(new Vector2(EannaX, EannaSouthZ - 7f));
-            float floor = GroundY(new Vector2(Ziggurat.x, Ziggurat.z + 8.6f), courtyard + 22.5f);
+            float floor = GroundY(new Vector2(Ziggurat.x, Ziggurat.z + 8.6f), TopTerraceRay());
             go.transform.SetPositionAndRotation(new Vector3(Ziggurat.x, floor, Ziggurat.z + 8.6f), Quaternion.identity);
 
             if (!go.TryGetComponent(out BoxCollider box)) box = go.AddComponent<BoxCollider>();
@@ -313,12 +319,15 @@ namespace Atlas.EditorTools.Mesopotamia
             return go;
         }
 
-        private static Transform Marker(Transform root, string name, Vector3 xz, float yaw)
+        private static Transform Marker(Transform root, string name, Vector3 xz, float yaw, float fromY = 200f)
         {
             var t = Child(root, name).transform;
-            t.SetPositionAndRotation(new Vector3(xz.x, GroundY(new Vector2(xz.x, xz.z)), xz.z), Quaternion.Euler(0f, yaw, 0f));
+            t.SetPositionAndRotation(new Vector3(xz.x, GroundY(new Vector2(xz.x, xz.z), fromY), xz.z), Quaternion.Euler(0f, yaw, 0f));
             return t;
         }
+
+        /// <summary>Ray start for the top terrace: under the shrine roof (24.35 m), above the 20 m floor.</summary>
+        private static float TopTerraceRay() => GroundY(new Vector2(EannaX, EannaSouthZ - 7f)) + UnderShrineRoof;
 
         /// <summary>Adds the primitive's mesh to an existing object instead of creating a second one.</summary>
         private static GameObject Primitive(GameObject go, PrimitiveType type, Material material)
