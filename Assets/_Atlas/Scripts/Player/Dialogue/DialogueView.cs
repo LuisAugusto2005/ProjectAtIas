@@ -234,7 +234,7 @@ namespace Atlas.Dialogue
             responsesStarted = false;
             panel.SetActive(true);
             speakerText.text = session.Asset.speakerName;
-            bodyText.text = session.CurrentNode.text;
+            bodyText.text = session.CurrentText;
             var options = session.VisibleChoices();
             if (options != null)
                 for (int i = 0; i < options.Length; i++)
@@ -245,13 +245,15 @@ namespace Atlas.Dialogue
                     colors.disabledColor = colors.normalColor;
                     button.colors = colors;
                     button.gameObject.SetActive(true);
-                    button.GetComponentInChildren<TMP_Text>().text = $"{i + 1}   {options[i].text}";
+                    var label = button.GetComponentInChildren<TMP_Text>();
+                    label.text = $"{i + 1}   {options[i].text}";
+                    if (session.IsRead(options[i])) label.alpha = 0.5f; // already heard: dimmed, still pickable
                     button.onClick.AddListener(() => owner.Choose(index));
                     choices.Add(button);
                 }
             LayoutBubble(bubbleWidth);
             choiceRoot.anchoredPosition = Vector2.zero;
-            textReveal.Begin(session.CurrentNode.text);
+            textReveal.Begin(session.CurrentText);
             SetChoicesAvailable(false);
             UpdateResponsePresentation();
         }

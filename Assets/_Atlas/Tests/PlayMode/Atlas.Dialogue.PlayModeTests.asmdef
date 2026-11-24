@@ -4,6 +4,7 @@
     "Atlas.Exploration",
     "Atlas.UI",
     "Atlas.Core",
+    "Atlas.Navigator",
     "Unity.InputSystem",
     "Unity.ugui",
     "Unity.TextMeshPro",

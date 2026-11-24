@@ -19,12 +19,16 @@ namespace Atlas.Core
         public string id;
         [Tooltip("Titulo foda")]
         public string title;
+        // Keep "main" on the false side: quests saved before this field existed load as main quests.
+        [Tooltip("Missao secundaria: so aparece no log depois de comecar. Desmarcado = principal.")]
+        public bool sideQuest;
         public SubQuestDefinition[] subQuests = Array.Empty<SubQuestDefinition>();
     }
 
     public enum QuestStageStatus
     {
         Locked,
+        Available,
         Active,
         Complete
     }

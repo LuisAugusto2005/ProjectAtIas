@@ -36,12 +36,16 @@ namespace Atlas.Dialogue
             (requiresNodes == null || requiresNodes.Length == 0);
         [Tooltip("Ids de QuestNodeDefinition alcançados ao escolher, em ordem.")]
         public string[] reachesNodes = Array.Empty<string>();
+        [Tooltip("Opção só de informação: depois de escolhida uma vez, aparece esmaecida (ainda dá para repetir).")]
+        public bool dimWhenRead;
     }
 
     [Serializable]
     public sealed class DialogueNode
     {
         [TextArea(2, 6)] public string text;
+        [Tooltip("Dito no lugar de 'text' quando o jogador volta a este nó. Vazio: repete 'text'.")]
+        [TextArea(2, 6)] public string againText;
         public DialogueChoice[] choices = Array.Empty<DialogueChoice>();
     }
 
@@ -50,6 +54,9 @@ namespace Atlas.Dialogue
     {
         public string speakerName = "Guide";
         public DialogueNode[] nodes = Array.Empty<DialogueNode>();
+        [Tooltip("Aberturas em ordem: a primeira cujas condições valem escolhe o nó de entrada (nextNode) e aplica " +
+                 "seus efeitos. O texto é ignorado. Nenhuma vale: nó 0.")]
+        public DialogueChoice[] openers = Array.Empty<DialogueChoice>();
 
         public bool IsValid(out string error)
         {
@@ -77,6 +84,13 @@ namespace Atlas.Dialogue
                     }
                 }
             }
+            if (openers != null)
+                for (int i = 0; i < openers.Length; i++)
+                    if (openers[i] == null || openers[i].nextNode < 0 || openers[i].nextNode >= nodes.Length)
+                    {
+                        error = $"Opener {i} needs a valid entry node.";
+                        return false;
+                    }
             error = null;
             return true;
         }

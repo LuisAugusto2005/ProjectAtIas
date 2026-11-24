@@ -18,6 +18,8 @@ namespace Atlas.Core
     {
         public readonly HashSet<string> reachedNodes = new HashSet<string>();
         public readonly Dictionary<string, bool> flags = new Dictionary<string, bool>();
+        /// <summary>How many times the player asked "where is X" per item id: the first answer is vague, the next direct.</summary>
+        public readonly Dictionary<string, int> hintsAsked = new Dictionary<string, int>();
         public readonly HashSet<string> items = new HashSet<string>();
         public readonly List<VisitedPoi> visitedPois = new List<VisitedPoi>();
 
@@ -25,13 +27,16 @@ namespace Atlas.Core
         public event Action<string, bool> FlagChanged;
         public event Action<string> ItemAdded;
         public event Action<VisitedPoi> PoiVisited;
-        public event Action<string> TrackedQuestChanged;
+        public event Action<string> TrackedChanged;
+        /// <summary>Quest progress notice (new quest, objective updated, completed). The HUD shows it.</summary>
+        public event Action<QuestToast> Toast;
 
-        /// <summary>The mission item just picked up, or dropped. The HUD listens.</summary>
+        /// <summary>A mission item just went into the bag. The HUD listens.</summary>
         public event Action<string> ItemCarried;
-        public event Action<string> ItemDropped;
-        /// <summary>Hands already full: the id that was refused. The NPC answers in fiction.</summary>
-        public event Action<string> CarryRefused;
+        /// <summary>An item left the player for any reason (delivered, burnt out, discarded).</summary>
+        public event Action<string> ItemRemoved;
+        /// <summary>The player chose to put a mission item down. The drop spawner listens.</summary>
+        public event Action<string> ItemDiscarded;
 
         /// <summary>
         /// The level this session is playing. Set by <see cref="LevelSession"/>; it is what tells a
@@ -39,8 +44,15 @@ namespace Atlas.Core
         /// </summary>
         public LevelDefinition Level { get; set; }
 
-        /// <summary>The one mission item in hand, or null. Objective items never land here.</summary>
-        public string CarriedItem { get; private set; }
+        private readonly List<string> carried = new List<string>();
+
+        /// <summary>Mission items in the bag, oldest first. Objective items never land here.</summary>
+        public IReadOnlyList<string> Carried => carried;
+
+        public bool IsCarried(string id) => carried.Contains(id);
+
+        /// <summary>The mission item picked up last, or null.</summary>
+        public string NewestCarried => carried.Count > 0 ? carried[carried.Count - 1] : null;
 
         /// <summary>
         /// How much of the carried item is left, 1 to 0, for the things that do not wait — the
@@ -54,6 +66,9 @@ namespace Atlas.Core
         /// </summary>
         public float CarriedRemaining01 { get; set; } = 1f;
 
+        /// <summary>The carried item <see cref="CarriedRemaining01"/> belongs to, or null.</summary>
+        public string BurningItem { get; set; }
+
         public bool IsMissionItem(string id)
         {
             if (Level == null || string.IsNullOrEmpty(id)) return false;
@@ -61,15 +76,23 @@ namespace Atlas.Core
             return item != null && item.missionItem;
         }
 
-        /// <summary>Quest the tracker follows. NPCs, dialogue and the pause menu set it; the HUD only reads it.</summary>
-        public string TrackedQuestId { get; private set; }
+        /// <summary>The child quest the tracker follows. Reaching a node of a child tracks it; the pause log can pick another.</summary>
+        public string TrackedChildId { get; private set; }
 
-        public void TrackQuest(string questId)
+        public void TrackChild(string childId)
         {
-            if (string.IsNullOrEmpty(questId) || questId == TrackedQuestId) return;
-            TrackedQuestId = questId;
-            TrackedQuestChanged?.Invoke(questId);
+            if (string.IsNullOrEmpty(childId) || childId == TrackedChildId) return;
+            TrackedChildId = childId;
+            TrackedChanged?.Invoke(childId);
         }
+
+        /// <summary>Flags written by the world, not by a player decision (e.g. the ember going out). Registered by whatever sets them.</summary>
+        public readonly HashSet<string> worldFlags = new HashSet<string>();
+
+        /// <summary>True for a flag the player decided: not game memory (<c>dlg.</c>), not world state (<c>world.</c> or registered).</summary>
+        public bool IsDecision(string flag) =>
+            !string.IsNullOrEmpty(flag) && !flag.StartsWith("dlg.", StringComparison.Ordinal) &&
+            !flag.StartsWith("world.", StringComparison.Ordinal) && !worldFlags.Contains(flag);
 
         public bool HasReached(string nodeId) => reachedNodes.Contains(nodeId);
 
@@ -83,14 +106,45 @@ namespace Atlas.Core
 
         public bool Reach(QuestNodeDefinition node)
         {
-            if (node == null || !reachedNodes.Add(node.id)) return false;
+            if (node == null || HasReached(node.id)) return false;
+            QuestDefinition quest = null;
+            SubQuestDefinition child = null;
+            var was = QuestStageStatus.Locked;
+            var questWas = QuestStageStatus.Locked;
+            bool owned = Level != null && QuestProgress.FindChild(Level, node.id, out quest, out child);
+            if (owned)
+            {
+                was = QuestProgress.SubQuestStatus(Level, this, child);
+                questWas = QuestProgress.Status(Level, this, quest);
+            }
+            reachedNodes.Add(node.id);
             ApplyFlagTokens(node.setsFlags);
-            // Remove before granting: a node that ends one mission and starts the next must free the
-            // hands first, or the grant is refused.
+            // Remove before granting: a node that swaps one item for another reads naturally.
             RemoveItems(node.removesItems);
             GrantItems(node.grantsItems);
             NodeReached?.Invoke(node.id);
+            if (owned) AfterReach(quest, child, was, questWas);
             return true;
+        }
+
+        // Auto-track the child that owns the node, and say what changed.
+        private void AfterReach(QuestDefinition quest, SubQuestDefinition child, QuestStageStatus was, QuestStageStatus questWas)
+        {
+            if (QuestProgress.SubQuestStatus(Level, this, child) == QuestStageStatus.Complete)
+            {
+                bool questDone = QuestProgress.Status(Level, this, quest) == QuestStageStatus.Complete && questWas != QuestStageStatus.Complete;
+                Toast?.Invoke(new QuestToast(ToastKind.Completed, questDone ? quest.title : child.title));
+                if (TrackedChildId == child.id) { TrackedChildId = null; TrackedChanged?.Invoke(null); }
+                return;
+            }
+            TrackChild(child.id);
+            if (was != QuestStageStatus.Active)
+                Toast?.Invoke(new QuestToast(ToastKind.NewQuest, quest.sideQuest ? quest.title : child.title));
+            else
+            {
+                var step = QuestProgress.StepOf(Level, this, child);
+                if (step != null) Toast?.Invoke(new QuestToast(ToastKind.ObjectiveUpdated, step.objectiveText));
+            }
         }
 
         /// <summary>
@@ -132,8 +186,7 @@ namespace Atlas.Core
         }
 
         /// <summary>
-        /// Gives one item. A mission item goes to the hand and is refused when the hand is full —
-        /// one per mission is the rule, and the refusal is what teaches it. Anything else is kept.
+        /// Gives one item. A mission item goes into the bag (any number); anything else is kept.
         /// Returns false when nothing changed.
         /// </summary>
         public bool GrantItem(string id)
@@ -141,36 +194,40 @@ namespace Atlas.Core
             if (string.IsNullOrEmpty(id)) return false;
             if (!IsMissionItem(id)) return AddItem(id);
 
-            if (CarriedItem == id) return false;
-            if (CarriedItem != null)
-            {
-                CarryRefused?.Invoke(id);
-                return false;
-            }
-            CarriedItem = id;
-            CarriedRemaining01 = 1f;
+            if (carried.Contains(id)) return false;
+            carried.Add(id);
             ItemCarried?.Invoke(id);
             return true;
         }
 
-        /// <summary>Takes one item back: the carried one, or a kept one.</summary>
+        /// <summary>Takes one item back: a carried one or a kept one.</summary>
         public bool RemoveItem(string id)
         {
             if (string.IsNullOrEmpty(id)) return false;
-            if (CarriedItem == id)
+            if (carried.Remove(id))
             {
-                CarriedItem = null;
-                CarriedRemaining01 = 1f;
-                ItemDropped?.Invoke(id);
+                if (BurningItem == id) { BurningItem = null; CarriedRemaining01 = 1f; }
+                ItemRemoved?.Invoke(id);
                 return true;
             }
             if (!items.Remove(id)) return false;
-            ItemDropped?.Invoke(id);
+            ItemRemoved?.Invoke(id);
+            return true;
+        }
+
+        /// <summary>
+        /// The player puts a mission item down. Mission items only: objective and kept items cannot be
+        /// thrown away. Raises <see cref="ItemDiscarded"/> after the removal.
+        /// </summary>
+        public bool Discard(string id)
+        {
+            if (!carried.Contains(id) || !RemoveItem(id)) return false;
+            ItemDiscarded?.Invoke(id);
             return true;
         }
 
         /// <summary>True when the player holds this item, whether carried or kept.</summary>
-        public bool Has(string id) => CarriedItem == id || items.Contains(id);
+        public bool Has(string id) => carried.Contains(id) || items.Contains(id);
 
         public bool AddItem(string item)
         {

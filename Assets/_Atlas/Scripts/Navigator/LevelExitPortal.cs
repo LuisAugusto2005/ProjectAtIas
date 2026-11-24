@@ -54,7 +54,11 @@ public sealed class LevelExitPortal : MonoBehaviour
         if (!IsOpen || leaving || BattleStatus.InBattle || session == null || session.Definition == null) return;
         if (!other.CompareTag(playerTag) && other.GetComponentInParent<PlayerController>() == null) return;
         leaving = true;
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(session.Definition.levelSelectScene);
+        string next = session.Definition.levelSelectScene;
+        LevelExit.Leave(() =>
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(next);
+        });
     }
 }

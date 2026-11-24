@@ -3,7 +3,7 @@ namespace Atlas.Core
     /// <summary>
     /// Whether a dialogue option may be shown, from the opaque strings the dialogue carries.
     /// <para>
-    /// Items: every id held (carried or kept). Flags, in <see cref="FlagToken"/> syntax: <c>"x"</c> needs x true,
+    /// Items: every id held (carried or kept); <c>"!id"</c> = not held. Flags, in <see cref="FlagToken"/> syntax: <c>"x"</c> needs x true,
     /// <c>"x=false"</c> needs x recorded false (a decision taken against; absent is not false), <c>"!x"</c> needs
     /// x not true (absent or false). Nodes: <c>"id"</c> needs the node reached, <c>"!id"</c> needs it not reached.
     /// A malformed token hides the option: a typo must not open a path the author meant to close.
@@ -16,7 +16,7 @@ namespace Atlas.Core
             if (state == null) return true; // outside a level nothing is hidden
             if (items != null)
                 foreach (var id in items)
-                    if (!state.Has(id)) return false;
+                    if (!ItemMet(state, id)) return false;
             if (flags != null)
                 foreach (var token in flags)
                     if (!FlagMet(state, token)) return false;
@@ -24,6 +24,16 @@ namespace Atlas.Core
                 foreach (var token in nodes)
                     if (!NodeMet(state, token)) return false;
             return true;
+        }
+
+        /// <summary><c>"item.x"</c> needs x owned; <c>"!item.x"</c> needs it NOT owned (a repeatable grant uses it).</summary>
+        public static bool ItemMet(QuestState state, string token)
+        {
+            if (string.IsNullOrWhiteSpace(token)) return false;
+            string t = token.Trim();
+            if (t[0] != '!') return state.Has(t);
+            string id = t.Substring(1).Trim();
+            return id.Length > 0 && !state.Has(id);
         }
 
         public static bool FlagMet(QuestState state, string token)

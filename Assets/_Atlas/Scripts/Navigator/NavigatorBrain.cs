@@ -30,6 +30,16 @@ public class NavigatorBrain : MonoBehaviour
     private readonly HashSet<string> visited = new HashSet<string>();
     private readonly Dictionary<string, string> cache = new Dictionary<string, string>();
     private bool busy;
+    private PlayerController player;
+
+    private bool PlayerBusy
+    {
+        get
+        {
+            if (player == null) player = FindFirstObjectByType<PlayerController>();
+            return player != null && (player.IsDialogueActive || player.ScriptedControl);
+        }
+    }
 
     private void Awake()
     {
@@ -94,6 +104,8 @@ public class NavigatorBrain : MonoBehaviour
         {
             if (lines.Count > 0)
             {
+                // Fixed lines wait while a dialogue or minigame owns the player (ScriptedControl covers both).
+                yield return new WaitUntil(() => !PlayerBusy);
                 yield return bubble.Say(lines.Dequeue());
                 continue;
             }

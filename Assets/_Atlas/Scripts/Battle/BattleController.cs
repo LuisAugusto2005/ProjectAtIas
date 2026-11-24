@@ -212,7 +212,10 @@ namespace Atlas.Battle
             onBattleStarted?.Invoke();
             EnsureRuntime();
             LockPlayer();
-            Model = new BattleModel(Def, Environment.TickCount, OwnedItems(), FlagOf, VisitedPois());
+            Model = new BattleModel(Def, Environment.TickCount, OwnedItems(), FlagOf, VisitedPois(),
+                id => session != null && session.State.HasReached(id));
+            attempts++;
+            firstAttackDone = false;
             hud.SetupBars(Def.bossName, Def.bossBarLabel, Def.playerBarLabel, Model.PhaseMarks(), Model.BossMax, Model.PlayerMax);
 
             yield return hud.FadeTo(1f, 0.35f);
@@ -229,7 +232,9 @@ namespace Atlas.Battle
             ShotPlayerTurn(1.1f);
             hud.ShowBars(true);
             yield return Wait(0.6f);
-            yield return NavinSays("A barra lá em cima é o Medo dele. Atacar tira pouco; lembrar o que você viveu em Uruk tira muito. E quando ele fraquejar, vai te testar com perguntas.");
+            // After a defeat the explanation is not repeated: Navin acknowledges the retry instead.
+            if (attempts > 1 && !string.IsNullOrWhiteSpace(Def.retryNavigatorLine)) yield return NavinSays(Def.retryNavigatorLine);
+            else yield return NavinSays("A barra lá em cima é o Medo dele. Atacar tira pouco; lembrar o que você viveu em Uruk tira muito. E quando ele fraquejar, vai te testar com perguntas.");
             hud.HideLine();
 
             while (Model.Outcome == BattleOutcome.Ongoing)
@@ -312,6 +317,9 @@ namespace Atlas.Battle
 
         // ---------- player actions ----------
 
+        private int attempts;
+        private bool firstAttackDone;
+
         private IEnumerator DoAttack()
         {
             var hit = Model.Attack();
@@ -328,6 +336,11 @@ namespace Atlas.Battle
             if (hit.blocked > 0) hud.PopNumber(boss.Chest - Vector3.up * 0.3f, $"muralha −{hit.blocked}", 4);
             hud.SetBoss(Model.Boss, Model.BossMax);
             yield return Wait(0.45f);
+            if (!firstAttackDone)
+            {
+                firstAttackDone = true;
+                yield return NavinSays(Def.firstAttackNavigatorLine); // empty line = nothing said
+            }
             yield return RunTo(duelSpot, SprintSpeed);
             yield return TurnTo(bossHome, 0.25f);
         }
@@ -357,6 +370,8 @@ namespace Atlas.Battle
             yield return Wait(0.7f);
             hud.HideBanner();
 
+            if (hit.strong && memory.bonusIfFlagTrue == MemoryBonus.ExtraPower)
+                yield return NavinSays(memory.bonusLine); // the decision pays off: Navin says why the hit was strong
             if (hit.assistDamage > 0)
             {
                 yield return NavinSays(memory.bonusLine);
@@ -598,6 +613,9 @@ namespace Atlas.Battle
             Debug.Log($"[Battle] Won. Questions right: {Model.CorrectAnswers} of {Model.QuestionsAsked}.");
             yield return hud.TitleCard("MEMÓRIA RESTAURADA", $"{Model.CorrectAnswers} de {Model.QuestionsAsked} perguntas certas", 2.2f);
             Won = true;
+            // Spent consumables are gone for good; the fight is over.
+            if (session != null)
+                foreach (var used in Model.UsedItems) session.State.RemoveItem(used.itemId);
             if (session != null) session.ReachNode(battleNode);
             End();
             // The beaten king leaves the arena: the one the story meets next (reached `battle`) stands elsewhere,
@@ -611,6 +629,7 @@ namespace Atlas.Battle
             hud.HideMenu();
             cam.Move(At(duelSpot, 2.6f, 2.2f, 1.3f), Chest(duelSpot), 0.8f, 42f);
             yield return BossSays(Def.defeatLine);
+            yield return NavinSays(Def.navigatorDefeatLine);
             hud.HideLine();
             yield return hud.FadeTo(1f, 0.9f);
             Debug.Log($"[Battle] Lost. Questions right: {Model.CorrectAnswers} of {Model.QuestionsAsked}.");

@@ -117,4 +117,23 @@ public class ChoiceRequirementsTests
     {
         Assert.IsFalse(Nodes(token));
     }
+
+    [Test]
+    public void NotOwnedItemToken_IsTheMirrorOfOwned()
+    {
+        Assert.IsTrue(ChoiceRequirements.Met(state, new[] { "!item.pote" }, null, null));
+        Assert.IsFalse(ChoiceRequirements.Met(state, new[] { "item.pote" }, null, null));
+
+        state.AddItem("item.pote");
+
+        Assert.IsFalse(ChoiceRequirements.Met(state, new[] { "!item.pote" }, null, null));
+        Assert.IsTrue(ChoiceRequirements.Met(state, new[] { "item.pote" }, null, null));
+    }
+
+    [TestCase("!")]
+    [TestCase("")]
+    public void MalformedItemToken_Hides(string token)
+    {
+        Assert.IsFalse(ChoiceRequirements.Met(state, new[] { token }, null, null));
+    }
 }
