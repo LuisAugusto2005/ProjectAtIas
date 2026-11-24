@@ -53,7 +53,7 @@ namespace Atlas.UI
         private CanvasGroup group;
         private RawImage scanlines;
         private LineRenderer beam;
-        private GameObject homePage, questsPage, itemsPage, chatPage, exitPage;
+        private GameObject homePage, questsPage, itemsPage, chatPage, exitPage, journalPage;
         private TextMeshProUGUI objectiveText, chatLog, itemDetail;
         private Button discardButton;
         private TMP_InputField input;
@@ -329,7 +329,7 @@ namespace Atlas.UI
         /// <summary>Mouse wheel / stick scroll for the mission log, and keep the selected row in view for gamepad.</summary>
         private void ScrollQuests()
         {
-            if (questContent == null || questViewport == null || !questsPage.activeInHierarchy) return;
+            if (questContent == null || questViewport == null || !(questsPage.activeInHierarchy || journalPage.activeInHierarchy)) return;
             float max = Mathf.Max(0f, questContent.sizeDelta.y - questViewport.rect.height);
             float pos = questContent.anchoredPosition.y;
             float wheel = Mouse.current != null ? Mouse.current.scroll.ReadValue().y : 0f;
@@ -347,6 +347,43 @@ namespace Atlas.UI
                 }
             }
             questContent.anchoredPosition = new Vector2(0f, Mathf.Clamp(pos, 0f, max));
+        }
+
+        /// <summary>The diary: what Navin wrote down, one entry per reached node that has journal text.</summary>
+        private void ShowJournal()
+        {
+            SetPage(journalPage);
+            foreach (Transform child in journalPage.transform)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
+            questContent = questViewport = null;
+            if (Session == null || Session.Definition == null)
+            {
+                Label(journalPage.transform, "Jogo pausado.", 18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+                Select(continueButton);
+                return;
+            }
+            var entries = ProgressSummary.Journal(Session.Definition, Session.State);
+            if (entries.Count == 0)
+            {
+                Label(journalPage.transform, "<color=#9FB8C0>O diário do Navin está vazio. Explore, converse e ele anota.</color>",
+                    18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+                Select(continueButton);
+                return;
+            }
+            questViewport = Box(journalPage.transform, "Viewport", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, Color.clear);
+            questViewport.gameObject.AddComponent<RectMask2D>();
+            questContent = Box(questViewport, "Content", new Vector2(0f, 1f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero, Color.clear);
+            questContent.pivot = new Vector2(0.5f, 1f);
+            var text = new System.Text.StringBuilder();
+            foreach (var entry in entries)
+                text.Append($"<color=#9FEFFF><b>{entry.title}</b></color>\n<color=#C8D6DA>{entry.journalText.Trim()}</color>\n\n");
+            var label = Label(questContent, text.ToString(), 16, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+            float height = label.GetPreferredValues(label.text, Width - 270f, 0f).y + 12f;
+            questContent.sizeDelta = new Vector2(0f, height);
+            Select(continueButton);
         }
 
         private void ShowChat()
@@ -493,6 +530,7 @@ namespace Atlas.UI
             itemsPage.SetActive(page == itemsPage);
             chatPage.SetActive(page == chatPage);
             exitPage.SetActive(page == exitPage);
+            journalPage.SetActive(page == journalPage);
         }
 
         private static void Select(Selectable selectable)
@@ -528,6 +566,7 @@ namespace Atlas.UI
 
         private void OnReply(string reply)
         {
+            if (!string.IsNullOrEmpty(chat.Notice)) log.Append($"<color=#9FB8C0><i>{chat.Notice}</i></color>\n\n");
             AppendLine(NavigatorName, reply);
             RefreshChatControls();
             if (IsOpen && chatPage.activeSelf) input.ActivateInputField();
@@ -593,7 +632,8 @@ namespace Atlas.UI
             MenuButton(frame, "Quests", 1, ShowQuests);
             MenuButton(frame, "Itens", 2, ShowItems);
             navigatorButton = MenuButton(frame, "Navegador", 3, ShowChat);
-            MenuButton(frame, "Sair do nível", 4, ShowExit);
+            MenuButton(frame, "Diário", 4, ShowJournal);
+            MenuButton(frame, "Sair do nível", 5, ShowExit);
 
             homePage = Page(frame, "Home");
             objectiveText = Label(homePage.transform, "", 20, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
@@ -601,6 +641,7 @@ namespace Atlas.UI
 
             questsPage = Page(frame, "Quests");
             itemsPage = Page(frame, "Items");
+            journalPage = Page(frame, "Journal");
 
             chatPage = Page(frame, "Navigator");
             var logArea = Box(chatPage.transform, "Log", Vector2.zero, Vector2.one, new Vector2(0f, 96f), Vector2.zero, Tint(0.06f));

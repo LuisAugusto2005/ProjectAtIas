@@ -18,6 +18,8 @@ namespace Atlas.Core
     {
         public readonly HashSet<string> reachedNodes = new HashSet<string>();
         public readonly Dictionary<string, bool> flags = new Dictionary<string, bool>();
+        /// <summary>How many times the player asked "where is X" per item id: the first answer is vague, the next direct.</summary>
+        public readonly Dictionary<string, int> hintsAsked = new Dictionary<string, int>();
         public readonly HashSet<string> items = new HashSet<string>();
         public readonly List<VisitedPoi> visitedPois = new List<VisitedPoi>();
 

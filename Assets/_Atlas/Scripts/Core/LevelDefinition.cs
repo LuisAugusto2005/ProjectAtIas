@@ -25,6 +25,9 @@ namespace Atlas.Core
         [TextArea(1, 4)] public string hintDirect;
         [Tooltip("PT-BR sentence telling the player how to reach this node.")]
         [TextArea(1, 4)] public string objectiveText;
+        [Tooltip("O que o jogador aprendeu ao alcançar este nó, em uma ou duas frases (PT-BR, voz do diário do Navin). " +
+                 "Vazio: o nó não aparece no Diário nem em 'O que já aprendi?'.")]
+        [TextArea(1, 4)] public string journalText;
         [Tooltip("Fala fixa (PT-BR) que o Navin diz no balão ao alcançar este nó, sem Gemini. " +
                  "Uma linha em branco separa balões; até ~200 caracteres cada.")]
         [TextArea(2, 8)] public string navigatorLine;
