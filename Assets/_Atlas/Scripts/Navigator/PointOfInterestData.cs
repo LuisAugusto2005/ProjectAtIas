@@ -13,4 +13,7 @@ public class PointOfInterestData : ScriptableObject
     [TextArea(2, 5)] public string fallbackText;
 
     public bool onlyOnce = true;
+
+    [Tooltip("Quest node that must be reached before this place counts. Empty: always (a stale quest POI is gated, not deleted).")]
+    public string requiresNode = "";
 }

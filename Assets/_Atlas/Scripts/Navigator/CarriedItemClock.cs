@@ -107,7 +107,18 @@ public sealed class CarriedItemClock : MonoBehaviour
         var burn = Find(id);
         if (burn == null) return;
         if (!string.IsNullOrEmpty(burn.expiredFlag)) session.State.SetFlag(burn.expiredFlag, true);
+        WentOut(id);
+    }
+
+    private readonly System.Collections.Generic.Dictionary<string, int> timesOut = new System.Collections.Generic.Dictionary<string, int>();
+
+    // Navin comments every time: the first line explains, the next ones are drier (KeyItem.expiredLine / expiredLineAgain).
+    private void WentOut(string id)
+    {
+        timesOut.TryGetValue(id, out int times);
+        timesOut[id] = ++times;
         Expired?.Invoke(id);
+        NavigatorBrain.Instance?.SayFixed(session.Definition.FindItem(id)?.ExpiredBubbles(times));
     }
 
     private Burn Find(string id)
@@ -140,7 +151,7 @@ public sealed class CarriedItemClock : MonoBehaviour
         if (!string.IsNullOrEmpty(expired.expiredFlag))
             session.State.SetFlag(expired.expiredFlag, true);
         session.State.RemoveItem(spent); // isto também limpa a HUD (e o BurningItem)
-        Expired?.Invoke(spent);
+        WentOut(spent);
     }
 
     private bool IsRunning =>

@@ -33,10 +33,13 @@ namespace Atlas.Core
         [TextArea(2, 8)] public string navigatorLine;
 
         /// <summary>The bubbles of <see cref="navigatorLine"/>, split on blank lines, trimmed, empty ones dropped.</summary>
-        public string[] NavigatorBubbles()
+        public string[] NavigatorBubbles() => Split(navigatorLine);
+
+        /// <summary>Splits fixed text into bubbles on blank lines; trimmed, empty ones dropped.</summary>
+        public static string[] Split(string text)
         {
-            if (string.IsNullOrWhiteSpace(navigatorLine)) return Array.Empty<string>();
-            var parts = System.Text.RegularExpressions.Regex.Split(navigatorLine.Trim(), @"\r?\n[ \t]*\r?\n");
+            if (string.IsNullOrWhiteSpace(text)) return Array.Empty<string>();
+            var parts = System.Text.RegularExpressions.Regex.Split(text.Trim(), @"\r?\n[ \t]*\r?\n");
             return Array.FindAll(Array.ConvertAll(parts, p => p.Trim()), p => p.Length > 0);
         }
     }
@@ -71,6 +74,17 @@ namespace Atlas.Core
         [Tooltip("Item guardado: fica com o jogador para sempre (arma, itens da batalha), mas não é objetivo, " +
                  "não aparece nos fragmentos nem em \"o que está faltando?\". Ignorado se missionItem estiver marcado.")]
         public bool keptItem;
+        [Tooltip("Fala fixa do Navin quando este item se apaga (queimou até o fim ou foi largado). Linha em branco separa balões.")]
+        [TextArea(1, 4)] public string expiredLine;
+        [Tooltip("Fala fixa quando se apaga pela segunda vez em diante (mais seca que a primeira). Vazio: repete a primeira.")]
+        [TextArea(1, 4)] public string expiredLineAgain;
+
+        /// <summary>The bubbles Navin says when this item goes out; <paramref name="times"/> is 1 the first time.</summary>
+        public string[] ExpiredBubbles(int times)
+        {
+            string text = times > 1 && !string.IsNullOrWhiteSpace(expiredLineAgain) ? expiredLineAgain : expiredLine;
+            return QuestNodeDefinition.Split(text);
+        }
 
         /// <summary>What the level asks for: neither carried mission material nor a kept extra.</summary>
         public bool IsObjective => !missionItem && !keptItem;
