@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Atlas.Core;
+using Atlas.Dialogue;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -665,9 +666,20 @@ namespace Atlas.EditorTools.Mesopotamia
         }
 
         /// <summary>
-        /// Hoje os três NPCs de linha alcançam <c>line_X.contact</c> E <c>line_X.complete</c> ao
-        /// iniciar a conversa, então dizer "olá" fecha a linha inteira e não sobra momento nenhum
-        /// para a decisão. Este menu deixa só o contato; a conclusão passa a vir da escolha.
+        /// Religa os NPCs de quest da cena. Faz três coisas:
+        /// <list type="number">
+        /// <item>Os três NPCs de linha alcançam só <c>line_X.contact</c> ao iniciar a conversa,
+        /// não <c>line_X.complete</c> também — dizer "olá" fechava a linha inteira e não sobrava
+        /// momento para a decisão, que agora vem da escolha.</item>
+        /// <item><b>Garante um <see cref="QuestNpcTrigger"/> em todo NPC cujo diálogo alcança
+        /// algum nó.</b> O <c>Npc()</c> do Build Map só põe <c>NpcDialogue</c>, então um NPC
+        /// autorado com <c>reachesNodes</c> nas escolhas alcança o nó NO VAZIO e falha calado. Era
+        /// o caso do <c>Guarda do Portão</c> (<c>city_gate</c>) e do <c>Barqueiro</c>
+        /// (<c>access_quest</c>): sem <c>city_gate</c> não há <c>hub</c>, e sem <c>hub</c> os três
+        /// contatos ficam trancados — a fase inteira era impossível de começar.</item>
+        /// <item>Arma o <c>Guide NPC</c> para alcançar <c>city_gate</c> e <c>hub</c>. Ele é a
+        /// primeira pessoa depois do portão, e é por ele que as linhas abrem.</item>
+        /// </list>
         /// </summary>
         [MenuItem("Atlas/Mesopotamia/Rewire Quest NPCs")]
         public static void RewireQuestNpcs()
@@ -679,20 +691,56 @@ namespace Atlas.EditorTools.Mesopotamia
                 { "Sacerdote de Anu", "line_c.contact" }
             };
 
-            int changed = 0, found = 0, disarmed = 0;
+            // O Guia abre a cidade e o mercado. Ele fica logo depois do portão e é a primeira
+            // pessoa que o jogador encontra; alcançar os dois nós aqui significa que conversar com
+            // ele destranca as três linhas, mesmo que o jogador tenha passado reto pelo Guarda.
+            var guideReaches = new[] { "city_gate", "hub" };
+
+            int changed = 0, found = 0, armed = 0, added = 0;
+
+            // Primeiro o buraco que não aparece: um NPC cujo diálogo alcança nós mas que não tem
+            // QuestNpcTrigger nenhum. A escolha é relatada e não há ninguém escutando.
+            foreach (var talk in UnityEngine.Object.FindObjectsByType<NpcDialogue>(FindObjectsSortMode.None))
+            {
+                if (talk.dialogue == null) continue;
+                if (talk.TryGetComponent(out QuestNpcTrigger _)) continue;
+                if (!ReachesAnyNode(talk.dialogue)) continue;
+
+                Undo.AddComponent<QuestNpcTrigger>(talk.gameObject);
+                EditorUtility.SetDirty(talk.gameObject);
+                added++;
+                Debug.Log($"[Itens] '{talk.gameObject.name}' alcançava nós pelo diálogo " +
+                          $"'{talk.dialogue.name}' e não tinha QuestNpcTrigger. Acrescentado.");
+            }
+
             foreach (var trigger in UnityEngine.Object.FindObjectsByType<QuestNpcTrigger>(FindObjectsSortMode.None))
             {
-                // O Guia antigo do mercado alcançava city_gate e hub só por conversar. Agora que o
-                // portão tem pergunta, isso é uma segunda entrada que não pergunta nada: dava para
-                // pular o Guarda. Ele continua na cena (sair ou não é decisão do time), mas não
-                // abre mais a cidade.
                 if (trigger.gameObject.name == "Guide NPC")
                 {
-                    if (trigger.reachesNodes == null || trigger.reachesNodes.Length == 0) continue;
-                    Undo.RecordObject(trigger, "Disarm Guide NPC");
-                    trigger.reachesNodes = new string[0];
+                    // A fala dele era o tutorial de uma fase de testes e nao dizia nada das tres
+                    // linhas, que e por onde o jogador se perde. Aponta para a de Uruk.
+                    if (trigger.TryGetComponent(out NpcDialogue guideTalk))
+                    {
+                        var uruk = AssetDatabase.LoadAssetAtPath<DialogueAsset>(
+                            "Assets/_Atlas/Environment/Mesopotamia/Dialogue/Guide.asset");
+                        if (uruk == null)
+                            Debug.LogWarning("[Itens] 'Guide.asset' nao existe. Rode " +
+                                             "Atlas > Mesopotamia > Update NPC Dialogues primeiro.");
+                        else if (guideTalk.dialogue != uruk)
+                        {
+                            Undo.RecordObject(guideTalk, "Point Guide at Uruk dialogue");
+                            guideTalk.dialogue = uruk;
+                            EditorUtility.SetDirty(guideTalk);
+                            armed++;
+                        }
+                    }
+
+                    if (trigger.reachesNodes != null &&
+                        trigger.reachesNodes.SequenceEqual(guideReaches)) continue;
+                    Undo.RecordObject(trigger, "Arm Guide NPC");
+                    trigger.reachesNodes = guideReaches.ToArray();
                     EditorUtility.SetDirty(trigger);
-                    disarmed++;
+                    armed++;
                     continue;
                 }
 
@@ -712,13 +760,128 @@ namespace Atlas.EditorTools.Mesopotamia
                 Debug.LogWarning("[Itens] nenhum NPC de linha na cena aberta. Abra Mesopotamia.unity.");
                 return;
             }
-            if (changed > 0 || disarmed > 0)
+            if (changed > 0 || armed > 0 || added > 0)
             {
                 EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
                 EditorSceneManager.SaveOpenScenes();
             }
             Debug.Log($"[Itens] {found} NPCs de linha, {changed} religados para alcançar só o " +
-                      $"contato, {disarmed} Guia antigo desarmado.");
+                      $"contato, {added} QuestNpcTrigger que faltavam, {armed} Guia armado.");
         }
+
+        /// <summary>
+        /// A cor passa a significar uma coisa só: <b>esta pessoa fala</b>.
+        /// <para>
+        /// O <c>BuildNpcs</c> sorteia o manto dos habitantes da mesma paleta que veste os NPCs de
+        /// quest, então dezenas de figurantes coloridos ficavam indistinguíveis de quem tem
+        /// diálogo — e procurar com quem falar virava tentativa e erro, apertando E em todo mundo.
+        /// Aqui quem tem <see cref="NpcDialogue"/> com asset recebe um manto tingido e quem não
+        /// tem recebe o <c>Robe Plain</c>, um linho cru de propósito apagado.
+        /// </para>
+        /// <para>
+        /// Idempotente, e não depende do <c>Build Map</c> (que não pode rodar nesta cena): o menu
+        /// percorre a cena aberta e só troca o material dos renderers de cada NPC.
+        /// </para>
+        /// </summary>
+        [MenuItem("Atlas/Mesopotamia/Color Speaking NPCs")]
+        public static void ColorSpeakingNpcs()
+        {
+            // O linho cru dos mudos: claro, dessaturado, e nunca usado por quem fala.
+            var plain = RobeMaterial("Robe Plain", new Color(0.74f, 0.71f, 0.64f));
+
+            // Quem fala é tingido, e o manto é escolhido de propósito, não por hash: sortear
+            // deixou três NPCs verdes e tirou o azul do Guia, que é como o jogador o reconhece.
+            // Duas pessoas só repetem cor se estiverem longe uma da outra — os dois guardas de
+            // ocre leem como farda, o que ajuda em vez de confundir.
+            var byDialogue = new Dictionary<string, Material>
+            {
+                { "Guide",            RobeMaterial("Robe Indigo",    new Color(0.28f, 0.33f, 0.48f)) },
+                { "Gate Guard",       RobeMaterial("Robe Ochre",     new Color(0.75f, 0.55f, 0.27f)) },
+                { "Temple Guard",     RobeMaterial("Robe Ochre",     new Color(0.75f, 0.55f, 0.27f)) },
+                { "Merchant",         RobeMaterial("Robe Madder",    new Color(0.60f, 0.25f, 0.18f)) },
+                { "Boatman",          RobeMaterial("Robe Lapis",     new Color(0.20f, 0.34f, 0.60f)) },
+                { "Scribe",           RobeMaterial("Robe Saffron",   new Color(0.80f, 0.64f, 0.22f)) },
+                { "Priestess",        RobeMaterial("Robe Saffron",   new Color(0.80f, 0.64f, 0.22f)) },
+                { "Scribe Apprentice",RobeMaterial("Robe Plum",      new Color(0.45f, 0.27f, 0.40f)) },
+                { "Priest of Anu",    RobeMaterial("Robe Plum",      new Color(0.45f, 0.27f, 0.40f)) },
+                { "Farmer",           RobeMaterial("Robe Verdigris", new Color(0.29f, 0.47f, 0.42f)) }
+            };
+
+            // Para um falante que apareça depois e ninguém tenha vestido ainda: tingido de
+            // qualquer jeito, porque o que a regra promete é que cor significa fala.
+            var fallback = byDialogue.Values.Distinct().ToArray();
+
+            int spoke = 0, muted = 0, skipped = 0;
+            foreach (var talk in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None))
+            {
+                // Só raízes de NPC, e o marcador é o Animator do modelo animado — NÃO a cápsula:
+                // 560 tamareiras e 24 potes deste mapa têm CapsuleCollider, e filtrar por ela
+                // repintou as palmeiras de linho cru. Gente anda; palmeira não.
+                if (!talk.TryGetComponent(out CapsuleCollider _)) continue;
+                var body = talk.GetComponentInChildren<Animator>();
+                if (body == null) continue;
+
+                var renderers = body.GetComponentsInChildren<Renderer>();
+                if (renderers.Length == 0) { skipped++; continue; }
+
+                bool speaks = talk.TryGetComponent(out NpcDialogue voice) && voice.dialogue != null;
+                Material robe;
+                if (!speaks) robe = plain;
+                else if (byDialogue.TryGetValue(voice.dialogue.name, out var chosen)) robe = chosen;
+                else
+                {
+                    robe = fallback[Mathf.Abs(voice.dialogue.name.GetHashCode()) % fallback.Length];
+                    Debug.LogWarning($"[Itens] '{voice.gameObject.name}' fala pelo diálogo " +
+                                     $"'{voice.dialogue.name}', que não tem manto escolhido. " +
+                                     "Acrescente-o ao mapa em ColorSpeakingNpcs.");
+                }
+
+                foreach (var renderer in renderers)
+                {
+                    var mats = renderer.sharedMaterials;
+                    bool changed = false;
+                    for (int i = 0; i < mats.Length; i++)
+                        if (mats[i] != robe) { mats[i] = robe; changed = true; }
+                    if (!changed) continue;
+                    Undo.RecordObject(renderer, "Color NPC by dialogue");
+                    renderer.sharedMaterials = mats;
+                    EditorUtility.SetDirty(renderer);
+                }
+
+                if (speaks) spoke++; else muted++;
+            }
+
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            EditorSceneManager.SaveOpenScenes();
+            Debug.Log($"[Itens] cor por fala: {spoke} NPCs com diálogo tingidos, " +
+                      $"{muted} sem diálogo em linho cru, {skipped} sem renderer.");
+        }
+
+        /// <summary>Carrega ou cria o material de um manto, no mesmo lugar que o Build Map usa.</summary>
+        private static Material RobeMaterial(string name, Color color)
+        {
+            const string folder = "Assets/_Atlas/Environment/Mesopotamia/Materials";
+            string path = $"{folder}/{name}.mat";
+            var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (existing != null) return existing;
+
+            if (!AssetDatabase.IsValidFolder(folder))
+                AssetDatabase.CreateFolder("Assets/_Atlas/Environment/Mesopotamia", "Materials");
+            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var material = new Material(shader) { color = color };
+            if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", 0.12f);
+            AssetDatabase.CreateAsset(material, path);
+            return material;
+        }
+
+        /// <summary>
+        /// Se alguma escolha deste diálogo alcança algum nó de quest. É o que diz se o NPC precisa
+        /// de um <see cref="QuestNpcTrigger"/> para alguém escutar a escolha.
+        /// </summary>
+        private static bool ReachesAnyNode(DialogueAsset dialogue) =>
+            dialogue.nodes != null && dialogue.nodes.Any(n =>
+                n.choices != null && n.choices.Any(c =>
+                    c.reachesNodes != null && c.reachesNodes.Length > 0));
     }
 }

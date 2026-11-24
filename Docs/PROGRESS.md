@@ -404,12 +404,82 @@ desde novembro. O que mudou é que ele não abre mais a cidade.
 #### Ainda aberto
 
 - **Tirar ou não o `Guide NPC`** da cena, já que ele se sobrepõe ao Navin. Desarmado, ele é só um
-  NPC a mais; a decisão continua sendo do time.
+  NPC a mais; a decisão continua sendo do time. **(Respondido no checkpoint 18: ele fica, rearmado,
+  e passa a ser o início das quests.)**
 - Nada disto foi visto em movimento: o painel do recibo, a prancha da comporta, o prompt
   recusando fora de ordem, correr com o jarro, a pergunta do portão. O `PuzzleFlowTests` de
   PlayMode continua não existindo.
 
+### 18. O bloqueio que eu mesmo criei, e a cor como sinal (2026-11-24, branch `feat-merge`)
+
+Veredito do teste: *"nao consegui iniciar nem concluir nenhuma questa. (nao sei como iniciar elas)
+com qual npc preciso falar?"* — e as duas metades da frase tinham causas diferentes.
+
+#### A fase era impossível de começar, por causa do checkpoint 17
+
+**O `Guarda do Portão` e o `Barqueiro` não tinham `QuestNpcTrigger`.** O `Npc()` do builder só põe
+`NpcDialogue`, então as escolhas deles alcançavam `city_gate` e `access_quest` **no vazio** — a
+escolha é relatada e não há ninguém escutando. Sem erro, sem log, sem nada.
+
+Isso era inofensivo até ontem, porque o POI do mercado alcançava `city_gate` e o `Guide NPC`
+alcançava `city_gate` e `hub` só por conversar. **No checkpoint 17 eu tirei os dois**: removi o
+`triggerPoiId` do portão e desarmei o Guia, justamente para a pergunta do Guarda passar a decidir
+algo. Com isso o Guarda virou a única entrada — e ele era a entrada que não funcionava. Sem
+`city_gate` não há `hub`, e sem `hub` os três `line_*.contact` ficam trancados: **nenhuma quest
+podia começar.** Um bug latente que eu promovi a bloqueio total, e que nenhum dos 182 testes pega,
+porque todos eles montam o estado em memória em vez de ler a cena.
+
+O conserto é geral e não nominal: o *Rewire Quest NPCs* agora varre os `NpcDialogue` da cena e
+**acrescenta um `QuestNpcTrigger` em todo NPC cujo diálogo alcança algum nó**. Pega estes dois e
+qualquer próximo.
+
+#### O Guia passa a ser o início, por decisão do usuário
+
+*"o ideal é o npc guia iniciar ela"*, e ele fica logo depois do portão — é a primeira pessoa que o
+jogador encontra. Mas a fala dele era **o tutorial de uma fase de testes**
+(`Assets/_Atlas/Dialogue/GuideDialogue.asset`): explicava WASD e dizia "este lugar é o nosso campo
+de testes", sem mencionar nenhuma das três linhas. Daí "não sei como iniciar elas": o jogo nunca
+dizia.
+
+Agora ele tem fala de Uruk (`Guide` em `MesopotamiaContent`), e o nó 0 enuncia a tarefa inteira
+antes de qualquer pergunta: três memórias, três pessoas, em qualquer ordem. O nó 1 dá a geografia
+— Escriba a leste, Agricultor a nordeste, Sacerdote a oeste — **copiada do `unlockedContext` do
+`hub`**, para o Navin e o Guia não apontarem lugares diferentes. Os controles continuam, num ramo.
+E ele alcança `city_gate` e `hub`, então conversar com ele destranca as três linhas mesmo que o
+jogador tenha passado reto pelo Guarda.
+
+Isto reverte a decisão do checkpoint 17 de desarmá-lo, e com conhecimento: o portão continua
+perguntando e continua sendo a rota "correta", mas não é mais a única, e o Guia é o caminho
+sinalizado. O item aberto "tirar ou não o `Guide NPC`" está respondido — ele fica, e com papel.
+
+#### Cor significa uma coisa só: esta pessoa fala
+
+Decisão de design do usuário. O `BuildNpcs` sorteia o manto dos habitantes **da mesma paleta** que
+veste os NPCs de quest, então 47 moradores coloridos ficavam indistinguíveis de quem tem diálogo, e
+achar com quem falar era apertar E em todo mundo.
+
+**Atlas > Mesopotamia > Color Speaking NPCs**: manto tingido para quem tem `NpcDialogue` com asset,
+`Robe Plain` (linho cru) para os mudos. A cor de cada falante é **escolhida, não sorteada** — a
+primeira versão usava hash do nome do diálogo e saiu com três NPCs verdes e o Guia sem o azul por
+que o usuário o reconhece. Duas pessoas só repetem cor se estiverem longe uma da outra, e os dois
+guardas compartilham ocre de propósito, que lê como farda.
+
+**O filtro de "o que é um NPC" errou feio primeiro:** usei `CapsuleCollider`, e **560 tamareiras e
+24 potes deste mapa têm uma** — repintei as palmeiras de linho cru. Revertido pelo commit (era
+exatamente para isso que ele estava lá) e refeito com o `Animator` do modelo animado como
+marcador. Gente anda; palmeira não.
+
+EditMode **147/147**, PlayMode **35/35**.
+
+#### Ainda não verificado
+
+O mesmo de sempre, e agora com um motivo concreto para incomodar: **o bloqueio acima passou por
+EditMode, PlayMode e pela minha leitura da cena sem ser notado.** Só apareceu quando alguém tentou
+jogar. O `PuzzleFlowTests` e o teste de cena em EditMode que estão nos TODOs são o que teria
+pegado isso.
+
 ## Scene changes
+- `Mesopotamia.unity` (2026-11-24), por **Atlas > Mesopotamia > Rewire Quest NPCs** e **Color Speaking NPCs**: `QuestNpcTrigger` acrescentado no `Guarda do Portão` e no `Barqueiro` (não tinham, e sem eles `city_gate` e `access_quest` eram alcançados no vazio — era o que trancava a fase inteira); o `Guide NPC` rearmado com `reachesNodes: [city_gate, hub]` e seu `NpcDialogue` apontado para `Dialogue/Guide.asset` em vez do tutorial antigo `Assets/_Atlas/Dialogue/GuideDialogue.asset`; e o manto de todos os NPCs trocado pela regra "cor = tem fala" — 10 falantes tingidos (o Guia em `Robe Indigo`), 47 moradores em `Robe Plain`. Os dois menus gravam a cena sozinhos e são idempotentes.
 - `Mesopotamia.unity` (2026-11-23), por **Atlas > Mesopotamia > Setup Brickworks POI** e **Setup Side Quests**: `POI - Olaria` sob o container de POIs, `Forma de Tijolo` sob `Puzzles (Setup)` em (−44, chão, 6), e `NpcDialogue` + `QuestNpcTrigger` no `Aprendiz de Escriba`, que nasceu sem diálogo. *Rewire Quest NPCs* zerou o `reachesNodes` do `Guide NPC`. Os três menus gravam a cena sozinhos.
 - `Mesopotamia.unity` (2026-11-23), por **Atlas > Mesopotamia > Setup Line Puzzles**: `Poço do Mercado` (−6, chão, 34) e as três comportas sob `Puzzles (Setup)` — `Comporta da Cabeceira` (132.6, chão, 202.5), `Comporta dos Campos` (132.6, chão, 140.5), `Comporta da Aldeia` (98.6, chão, 128.5) — cada uma com uma `Prancha` de cubo que gira; `ScribeReceiptPuzzle` na `Mesa do Escriba`, `ShadufWaterPuzzle` no `Shaduf`, e o burn do `item.water_jar` no `Level Session`. Os deslocamentos das comportas saem do Shaduf (±40 m ao longo do canal), **derivados e não vistos no editor** — confira os gizmos. O menu grava a cena sozinho.
 - `Greece.unity` (2026-11-22): regenerated by **Atlas > Greece > Build Greece Scene** (batch `BuildBatch`); no hand edits.
@@ -436,7 +506,7 @@ desde novembro. O que mudou é que ele não abre mais a cidade.
 - [ ] Ask the team: remove the old `Guide NPC` in the market (overlaps with Navin)?
 - [ ] Checkpoint group 2 (handoff section 7): dialogue flags/events, Gate Guard question, Eanna gate, tracker UI.
 - [x] O `Mercador` existe na cena, criado pelo *Setup Side Quests* em `Mesopotamia/NPCs`. **Não rode `Build Map` nesta cena**: ele constrói em `Mesopotamia (Gerado)` e não toca no que já existe, então duplica o mapa inteiro em vez de reconstruir (ver checkpoint 17). Qualquer objeto novo que a fase precise tem de vir de um menu de setup, como este.
-- [ ] **Decidir se o `Guide NPC` sai da cena.** Ele está desarmado (não alcança mais nó nenhum), mas continua se sobrepondo ao Navin.
+- [x] O `Guide NPC` fica, e com papel: é ele que inicia as quests (checkpoint 18). Alcança `city_gate` e `hub`, e a fala dele é a de Uruk (`Guide`), não o tutorial antigo.
 - [ ] **`PuzzleFlowTests` (PlayMode)** não existe: abrir no `ConversationEnded` e não no `ChoiceMade`, `ScriptedControl` sobrevivendo ao `EndDialogue` e sendo restaurado ao valor anterior, o prop desabilitado para o E não reabrir, `PuzzleStatus` impedindo o Esc de abrir o pause, errar reabrindo com as mesmas marcas, e timings zerados re-defaultados no `Start`.
 
 

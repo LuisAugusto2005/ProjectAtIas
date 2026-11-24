@@ -230,7 +230,8 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Sluice", "Comporta", SluiceDialogue),
             ("Shaduf", "Shaduf", ShadufDialogue),
             ("Scribe Apprentice", "Aprendiz de Escriba", ApprenticeDialogue),
-            ("Brick Mould", "Forma de Tijolo", BrickMouldDialogue)
+            ("Brick Mould", "Forma de Tijolo", BrickMouldDialogue),
+            ("Guide", "Guia", GuideDialogue)
         };
 
         /// <summary>
@@ -604,6 +605,51 @@ namespace Atlas.EditorTools.Mesopotamia
                     requiresItems: new[] { "item.shaduf_bucket" },
                     opensPuzzle: "line_b"),
                 Choice("Voltar.", -1))
+        };
+
+        /// <summary>
+        /// O Guia, logo depois do portao: a primeira pessoa que o jogador encontra dentro da
+        /// cidade, e por isso a que tem de dizer para onde ir. O diálogo antigo dele era o
+        /// tutorial de uma fase de testes — explicava WASD e dizia "este lugar é o nosso campo de
+        /// testes" — e nao mencionava nenhuma das tres linhas, o que deixava o jogador dentro de
+        /// Uruk sem nada para fazer.
+        /// <para>
+        /// O no 0 enuncia a tarefa inteira antes de qualquer pergunta: tres memorias, tres
+        /// pessoas, em qualquer ordem. Os controles continuam aqui, num ramo, porque quem precisa
+        /// deles precisa, mas nao sao mais a primeira coisa que ele diz.
+        /// </para>
+        /// <para>
+        /// A geografia e a mesma do <c>unlockedContext</c> do no <c>hub</c>, para o Navin e o Guia
+        /// nao apontarem lugares diferentes.
+        /// </para>
+        /// </summary>
+        private static DialogueNode[] GuideDialogue() => new[]
+        {
+            Node("Você entrou em Uruk, explorador. Esta cidade guarda três memórias, e cada " +
+                 "uma está com uma pessoa. Procure as três, em qualquer ordem — elas não " +
+                 "esperam uma pela outra.",
+                Choice("Quem são essas três pessoas?", 1),
+                Choice("Como eu ando e converso?", 2),
+                Choice("Até logo.", -1)),
+
+            Node("O Escriba, na Casa das Tábuas, a leste: a escrita. O Agricultor, nos campos " +
+                 "a nordeste: a cevada. E o Sacerdote de Anu, no Templo Branco a oeste: o céu. " +
+                 "Fale com qualquer um deles e ele te diz o que falta.",
+                Choice("E o que eu faço com as memórias?", 3),
+                Choice("Como eu ando e converso?", 2),
+                Choice("Vou procurar.", -1)),
+
+            Node("WASD ou o analógico esquerdo para andar, Shift para correr. O mouse olha em " +
+                 "volta e a rodinha ajusta a câmera. Chegue perto de alguém e aperte E, ou X no " +
+                 "controle; escolha com o mouse, ou com as setas e Enter. Esc ou B sai.",
+                Choice("Quem são essas três pessoas?", 1),
+                Choice("Obrigado. Vou explorar.", -1)),
+
+            Node("Guarde-as. No fim desta cidade há alguém que vai querer disputar cada uma " +
+                 "com você, e só o que você tiver visto com os próprios olhos vai servir de " +
+                 "resposta. Quem andou mais chega mais forte.",
+                Choice("Quem são essas três pessoas?", 1),
+                Choice("Entendi.", -1))
         };
 
         private static DialogueNode Node(string text, params DialogueChoice[] choices) => new DialogueNode { text = text, choices = choices };
