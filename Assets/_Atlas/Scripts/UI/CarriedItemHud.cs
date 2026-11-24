@@ -29,6 +29,10 @@ namespace Atlas.UI
         private TextMeshProUGUI nameLabel;
         private TextMeshProUGUI refusalLabel;
         private readonly Dictionary<string, Image> icons = new Dictionary<string, Image>();
+        private readonly Dictionary<string, RectTransform> tiles = new Dictionary<string, RectTransform>();
+        private RectTransform burnFill;
+        private Image burnFillImage;
+        private string burnFor;
         private float flashUntil = -1f, refusalUntil = -1f;
 
         private void Start()
@@ -95,6 +99,7 @@ namespace Atlas.UI
             string burning = session.State.BurningItem;
             if (burning == null || !icons.TryGetValue(burning, out var icon) || icon == null) return;
             float t = session.State.CarriedRemaining01;
+            UpdateBurnBar(burning, t);
             if (t >= 1f)
             {
                 icon.color = Color.white;
@@ -105,6 +110,24 @@ namespace Atlas.UI
             icon.color = Color.Lerp(cold, Color.white, t) * urgency;
         }
 
+        // A thin bar under the burning tile: the only readable warning before the ember dies. Orange, red and pulsing when low.
+        private void UpdateBurnBar(string id, float t)
+        {
+            if ((burnFill == null || burnFor != id) && tiles.TryGetValue(id, out var tile) && tile != null)
+            {
+                var back = HoloStyle.Box(tile, "BurnBar", new Vector2(0f, 0f), new Vector2(1f, 0f),
+                    new Vector2(6f, 6f), new Vector2(-6f, 13f), new Color(0f, 0f, 0f, 0.65f));
+                burnFill = HoloStyle.Box(back, "Fill", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, Color.white);
+                burnFillImage = burnFill.GetComponent<Image>();
+                burnFor = id;
+            }
+            if (burnFill == null) return;
+            burnFill.anchorMax = new Vector2(Mathf.Clamp01(t), 1f);
+            var color = Color.Lerp(new Color(1f, 0.25f, 0.15f), new Color(1f, 0.65f, 0.15f), Mathf.Clamp01(t * 2f));
+            if (t < 0.25f) color.a = 0.6f + 0.4f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 6f));
+            burnFillImage.color = color;
+        }
+
         public void Refresh()
         {
             foreach (Transform child in row)
@@ -113,6 +136,9 @@ namespace Atlas.UI
                 Destroy(child.gameObject);
             }
             icons.Clear();
+            tiles.Clear();
+            burnFill = null;
+            burnFor = null;
 
             var carried = ProgressSummary.CarriedItems(session.Definition, session.State);
             row.gameObject.SetActive(carried.Count > 0);
@@ -134,6 +160,7 @@ namespace Atlas.UI
                 icon.sprite = item.icon;
                 icon.enabled = item.icon != null;
                 icons[item.id] = icon;
+                tiles[item.id] = tile;
             }
             nameLabel.text = $"<color={HoloStyle.AccentHex}>{carried[carried.Count - 1].displayName}</color>";
         }
