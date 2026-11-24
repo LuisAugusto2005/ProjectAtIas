@@ -244,6 +244,67 @@ public class MesopotamiaSceneWiringTests
             "simplesmente nunca dispara. " + string.Join("; ", broken));
     }
 
+    // ---------------------------------------------------------------- cor = fala
+
+    /// <summary>
+    /// The undyed linen of the mute. Repeated from <c>MesopotamiaNpcColors.PlainRobe</c> rather
+    /// than shared, because that menu lives in the editor assembly and this suite does not see it.
+    /// </summary>
+    private const string PlainRobe = "Robe Plain";
+
+    /// <summary>The Guide keeps the material he was built with, so the rule skips him by name.</summary>
+    private static readonly string[] OwnMaterial = { "GuideDialogue" };
+
+    /// <summary>Is this transform a person? The animated model's Animator is what says so.</summary>
+    private static bool IsPerson(Transform t) =>
+        t.GetComponent<CapsuleCollider>() != null && t.GetComponentInChildren<Animator>() != null;
+
+    [Test]
+    public void ColourMeansDialogue_AndNothingElse()
+    {
+        var wrong = new List<string>();
+
+        foreach (var person in InScene<Transform>().Where(IsPerson))
+        {
+            var body = person.GetComponentInChildren<Animator>();
+            var renderer = body == null ? null : body.GetComponentInChildren<Renderer>();
+            if (renderer == null || renderer.sharedMaterial == null) continue;
+
+            var voice = person.GetComponent<NpcDialogue>();
+            bool speaks = voice != null && voice.dialogue != null;
+            if (speaks && OwnMaterial.Contains(voice.dialogue.name)) continue;
+
+            bool dyed = renderer.sharedMaterial.name != PlainRobe;
+
+            if (speaks && !dyed)
+                wrong.Add($"{person.name} fala e está em linho cru");
+            else if (!speaks && dyed)
+                wrong.Add($"{person.name} não fala e está tingido de '{renderer.sharedMaterial.name}'");
+        }
+
+        Assert.IsEmpty(wrong,
+            "A cor tem um significado só: esta pessoa fala. Com os mudos vestidos da mesma paleta " +
+            "dos falantes, achar com quem conversar volta a ser apertar E em todo mundo. Rode " +
+            "Atlas > Mesopotamia > Color Speaking NPCs. " + string.Join("; ", wrong));
+    }
+
+    [Test]
+    public void NoPropWearsARobe()
+    {
+        // A primeira versão do menu de cor identificava NPC pela CapsuleCollider, e as 560
+        // tamareiras e 24 potes deste mapa têm uma: as palmeiras ficaram bege.
+        var dressed = InScene<Renderer>()
+            .Where(r => r.sharedMaterial != null && r.sharedMaterial.name.StartsWith("Robe"))
+            .Where(r => r.GetComponentInParent<Animator>() == null)
+            .Select(r => r.gameObject.name)
+            .Distinct()
+            .ToArray();
+
+        Assert.IsEmpty(dressed,
+            "Algo que não é gente está vestindo um manto. Gente anda; palmeira não. " +
+            string.Join(", ", dressed));
+    }
+
     // ---------------------------------------------------------------- o mapa duplicado
 
     [Test]

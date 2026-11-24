@@ -22,6 +22,14 @@ Short version of the plan, in order:
 - The Navigator is Navin in every level. His persona lives only in `Atlas.Core.NavigatorPersona`; do not add persona text to scenes, prefabs or level assets.
 - Never commit a Gemini key. It comes from `GEMINI_API_KEY` or `UserSettings/GeminiSettings.json` (git-ignored).
 - Prefer prefabs and editor setup menus over hand edits to `.unity` files; describe any scene change in the PR.
+- **Do not run `Atlas > Mesopotamia > Build Map` on `Mesopotamia.unity`.** The builder owns a root
+  named `Mesopotamia (Gerado)` and deliberately leaves pre-existing objects alone
+  (`MesopotamiaMapBuilder.cs:20`; line 167 only destroys a previous `(Gerado)` root). This scene's
+  root is named `Mesopotamia`, so a run adds a second complete map beside the first instead of
+  rebuilding — duplicated terrain, NPCs, POIs and props, and the setup menus then wire both copies.
+  Anything the level needs in the scene comes from a setup menu (see
+  `MesopotamiaMapBuilder.BuildStandaloneNpc` for the pattern), and
+  `MesopotamiaSceneWiringTests.TheSceneHasNoGeneratedDuplicateOfItself` fails if it happens anyway.
 - Anything that must run while paused uses `Time.unscaledDeltaTime` / `WaitForSecondsRealtime`.
 - Changing a serialized field's default in code does not update scenes that already have the component; edit the scene object too.
 - To freeze the player from a script use `PlayerController.ScriptedControl`, not `enabled = false` (the intro's `EndIntro` event re-enables the component).
@@ -48,6 +56,7 @@ Short version of the plan, in order:
 | `Atlas.Navigator` | `Assets/_Atlas/Scripts/Navigator` | POI narration; refs Core |
 | `Atlas.UI` | `Assets/_Atlas/Scripts/UI` | pause menu, wrist pose, chat |
 | `Atlas.Battle` | `Assets/_Atlas/Scripts/Battle` | boss fight scene side (rules are `Atlas.Core.BattleModel`) |
+| `Atlas.Puzzles` | `Assets/_Atlas/Scripts/Puzzles` | the canal of line B, scene side (rules are `Atlas.Core.Puzzles`). A leaf: nothing references it |
 
 ## Running tests from the command line
 
@@ -60,6 +69,24 @@ unity command run_tests --mode EditMode           # EditMode in place
 unity command run_tests --mode PlayMode --async_tests true   # then poll: unity command test_status
 unity command menu --path "Atlas/..." --timeout 180          # 30 s default is too short for reimports
 ```
+
+Easier, and the only form that reads the result correctly:
+
+```bash
+Tools/unity-tests.sh editmode | playmode | both
+```
+
+Two traps it exists to close. The status payload is not one shape — `test_status` capitalises
+`"Summary"` while `Temp/pipeline_test_status.json` is pretty-printed with lowercase keys and a space
+after the colon — so a grep that guesses one shape waits forever on the other. And starting a run
+on top of a live one **kills the first**: the framework logs "Playmode tests were aborted because
+the player was stopped" and leaves `test_status` stuck on `"running"`, reporting a run that is
+already dead. The script normalises before looking, and refuses to start while a run is in flight.
+
+A **new script file is not compiled until it is imported**, and `unity recompile` does not import
+it: a brand-new test file silently does not exist, and the suite passes with the old count. After
+adding a file, refresh the AssetDatabase (or let the Editor regain focus) and check the count went
+up before trusting a green run.
 
 With the Editor closed, batch mode still works (the project gets locked otherwise):
 
