@@ -14,39 +14,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Escriba
   nodes:
-  - text: "Olhe isto: as t\xE1buas est\xE3o ficando lisas. Os sinais somem da argila,
-      como se a cidade estivesse esquecendo."
+  - text: "Pois n\xE3o?"
     choices:
-    - text: "O que voc\xEA escreve?"
-      nextNode: 1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-    - text: Como se escreve na argila?
-      nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
     - text: Como posso ajudar?
-      nextNode: 3
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
     - text: "O recibo est\xE1 pronto."
-      nextNode: 4
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -65,17 +88,71 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
-  - text: "Recibos, quase sempre: ra\xE7\xF5es entregues, ovelhas contadas, trabalhadores
-      pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
+  - text: "Olhe isto: as t\xE1buas est\xE3o ficando lisas. Os sinais somem da argila,
+      como se a cidade estivesse esquecendo."
     choices:
-    - text: Como se escreve na argila?
-      nextNode: 2
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -86,17 +163,671 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
-  - text: "Eu aperto a ponta de um junco cortado na argila mole. Para os n\xFAmeros,
-      uso uma ponta redonda: um entalhe pequeno, um c\xEDrculo, um entalhe grande."
+  - text: "Ainda sem a argila fresca? A margem do canal fica a nordeste daqui. Sem
+      ela eu n\xE3o refa\xE7o o recibo."
     choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
     - text: "O que voc\xEA escreve?"
-      nextNode: 1
+      nextNode: 13
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
       requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Argila fresca! Perfeita: mole e escura, ainda aceita qualquer marca. Ponha
+      na minha mesa, ali, e depois refa\xE7a o recibo na t\xE1bua."
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A argila j\xE1 est\xE1 na mesa. Falta s\xF3 refazer o recibo de ra\xE7\xF5es,
+      na t\xE1bua ao lado."
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O recibo ficou certo, conta por conta. Agora falta o que escrever na t\xE1bua
+      do rei."
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A t\xE1bua guarda a verdade, e a minha m\xE3o est\xE1 mais leve. Obrigado
+      por me ajudar a escolher. Como est\xE3o as suas?"
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "A t\xE1bua guarda o que o rei mandou. Os sinais sa\xEDram tortos, mas
+      escrevi como pediram. N\xE3o me pergunte mais."
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O Eanna abriu o port\xE3o! Se a t\xE1bua inteira voltar a falar, vou querer
+      ler cada sinal dela."
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: O rei sorriu, dizem. Hoje copiei os recibos sem uma mancha. A cidade lembra
+      de si mesma.
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Isso que voc\xEA leva n\xE3o \xE9 argila, e n\xE3o \xE9 meu. A minha mesa
+      \xE9 s\xF3 de argila e junco. Mas fale."
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+    - text: "O que voc\xEA precisa de novo?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
       reachesNodes: []
     - text: "At\xE9 logo."
       nextNode: -1
@@ -120,12 +851,79 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+  - text: Argila fresca, da margem do canal da cidade, a nordeste daqui. Ponha na
+      minha mesa, ali ao lado.
+    choices:
+    - text: Vou buscar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Recibos, quase sempre: ra\xE7\xF5es entregues, ovelhas contadas, trabalhadores
+      pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
+    choices:
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "Eu aperto a ponta de um junco cortado na argila mole. Para os n\xFAmeros,
+      uso uma ponta redonda: um entalhe pequeno, um c\xEDrculo, um entalhe grande."
+    choices:
+    - text: "O que voc\xEA escreve?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.writing_use
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "J\xE1. Use a t\xE1bua de argila fresca, ali na mesa: o recibo precisa
+      ser refeito do jeito antigo, com os sinais de contar."
+    choices:
+    - text: Vou fazer.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
   - text: "Ficou certo, conta por conta. Agora o problema: o rei mandou gravar nesta
       t\xE1bua que ele nunca vai morrer. Mas o meu of\xEDcio \xE9 registrar o que
       aconteceu. O que eu escrevo?"
     choices:
     - text: Escreva a verdade.
-      nextNode: 5
+      nextNode: 17
       setsFlags:
       - memoria_fiel
       grantsItems: []
@@ -136,9 +934,10 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes:
+      - decision.a.truth
       - line_a.complete
     - text: Escreva o que o rei mandou.
-      nextNode: 6
+      nextNode: 18
       setsFlags:
       - memoria_fiel=false
       grantsItems: []
@@ -149,6 +948,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes:
+      - decision.a.order
       - line_a.complete
     - text: "Ainda n\xE3o sei."
       nextNode: -1

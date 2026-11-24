@@ -1196,7 +1196,6 @@ namespace Atlas.EditorTools.Mesopotamia
         /// <summary>Cria ou atualiza o asset do diálogo com o texto de MesopotamiaContent (o arquivo mantém o nome, as referências continuam valendo)</summary>
         private static DialogueAsset Dialogue(string file)
         {
-            var (_, speaker, nodes) = MesopotamiaContent.Dialogues.First(d => d.file == file);
             string path = $"{Folder}/Dialogue/{file}.asset";
             var asset = AssetDatabase.LoadAssetAtPath<DialogueAsset>(path);
             if (asset == null)
@@ -1204,8 +1203,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 asset = ScriptableObject.CreateInstance<DialogueAsset>();
                 AssetDatabase.CreateAsset(asset, path);
             }
-            asset.speakerName = speaker;
-            asset.nodes = nodes();
+            MesopotamiaContent.Apply(asset, file); // speaker, nodes and openers
             EditorUtility.SetDirty(asset);
             return asset;
         }

@@ -18,16 +18,104 @@ MonoBehaviour:
       passa por ela sem acender nada."
     choices:
     - text: Despejar as brasas no altar.
-      nextNode: 1
+      nextNode: 5
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems:
       - item.eanna_ember
       requiresFlags: []
-      requiresNodes: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
       reachesNodes:
       - line_c.lit
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O altar de Anu est\xE1 frio. Resta cinza velha, e o vento do terra\xE7o
+      passa por ela sem acender nada."
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: 'Frio, sem sinal de fogo. O Sacerdote de Anu sabe o que fazer: falar com
+      ele ajuda.'
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: O altar espera as brasas. Se estiverem vivas, despeje-as sobre a cinza.
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+  - text: "O altar queima alto. O gesso branco devolve a luz, e l\xE1 da plan\xEDcie
+      o templo se v\xEA de novo."
+    choices:
     - text: Voltar.
       nextNode: -1
       setsFlags: []
