@@ -246,16 +246,20 @@ namespace Atlas.Core
                 if (q != null && q.IsValid) valid.Add(q);
             if (valid.Count == 0) return null;
 
-            var fresh = valid.FindAll(q => !asked.Contains(q));
+            // Only taught questions are drawn (teaching node reached, or none set). Untaught ones come in only when
+            // nothing at all is taught, so a fight never runs dry. Recycling happens inside the taught set first.
+            bool Taught(BattleQuestion q) => string.IsNullOrEmpty(q.teachingNode) || nodeReached(q.teachingNode);
+            var candidates = valid.FindAll(Taught);
+            if (candidates.Count == 0) candidates = valid;
+
+            var fresh = candidates.FindAll(q => !asked.Contains(q));
             if (fresh.Count == 0)
             {
-                asked.Clear();
-                fresh = valid;
+                asked.RemoveWhere(candidates.Contains);
+                fresh = candidates;
             }
-            // Taught first: a question whose teaching node was reached, about a place visited; then any taught one; then anything.
-            bool Taught(BattleQuestion q) => string.IsNullOrEmpty(q.teachingNode) || nodeReached(q.teachingNode);
-            var known = fresh.FindAll(q => Taught(q) && (string.IsNullOrEmpty(q.poiId) || visitedPois.Contains(q.poiId)));
-            if (known.Count == 0) known = fresh.FindAll(Taught);
+            // Among them, prefer places the player visited (general ones count as visited).
+            var known = fresh.FindAll(q => string.IsNullOrEmpty(q.poiId) || visitedPois.Contains(q.poiId));
             var pool = known.Count > 0 ? known : fresh;
             var pick = pool[rng.Next(pool.Count)];
             asked.Add(pick);

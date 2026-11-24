@@ -103,6 +103,18 @@ namespace Atlas.Core
             return false;
         }
 
+        /// <summary>The quest and child with this CHILD id (child ids are unique within a level).</summary>
+        public static bool FindChildById(LevelDefinition level, string childId, out QuestDefinition quest, out SubQuestDefinition child)
+        {
+            quest = null;
+            child = null;
+            if (level == null || string.IsNullOrEmpty(childId)) return false;
+            foreach (var q in level.quests)
+                foreach (var c in q.subQuests)
+                    if (c.id == childId) { quest = q; child = c; return true; }
+            return false;
+        }
+
         /// <summary>The child's next node when it has an objective to show, else null.</summary>
         public static QuestNodeDefinition StepOf(LevelDefinition level, QuestState state, SubQuestDefinition child)
         {
@@ -117,7 +129,7 @@ namespace Atlas.Core
         /// </summary>
         public static TrackerView Tracker(LevelDefinition level, QuestState state)
         {
-            if (FindChild(level, state.TrackedChildId, out var tq, out var tc))
+            if (FindChildById(level, state.TrackedChildId, out var tq, out var tc))
             {
                 var status = SubQuestStatus(level, state, tc);
                 if (status == QuestStageStatus.Active || status == QuestStageStatus.Available) return ViewOf(level, state, tq, tc);

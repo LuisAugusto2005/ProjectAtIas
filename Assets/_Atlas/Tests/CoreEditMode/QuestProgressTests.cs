@@ -145,6 +145,21 @@ public class QuestProgressTests
     }
 
     [Test]
+    public void Tracker_FollowsTheLastTouchedChild_AndRastrearWorks()
+    {
+        state.Reach(level.FindNode("a1"));
+        state.Reach(level.FindNode("b1"));
+        Assert.AreEqual("line_b", QuestProgress.Tracker(level, state).Child.id, "The tracked CHILD id must resolve, not fall back to line A.");
+
+        state.TrackChild("line_a"); // the log's Rastrear
+        Assert.AreEqual("line_a", QuestProgress.Tracker(level, state).Child.id);
+
+        state.TrackChild("line_b");
+        state.Reach(level.FindNode("b2")); // the tracked child completes
+        Assert.AreEqual("line_a", QuestProgress.Tracker(level, state).Child.id, "Falls back to the remaining active child.");
+    }
+
+    [Test]
     public void Tracker_ChooseAPath_WhenSeveralChildrenAreOpenAndNoneStarted()
     {
         var view = QuestProgress.Tracker(level, state);

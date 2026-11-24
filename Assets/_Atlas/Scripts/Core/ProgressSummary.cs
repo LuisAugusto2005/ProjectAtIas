@@ -63,13 +63,16 @@ namespace Atlas.Core
         }
 
         /// <summary>
-        /// Where to get an item, from nodes that grant it and can be reached now: a vague hint first, the direct one
+        /// Where to get an item, from reachable nodes that grant or consume it: a vague hint first, the direct one
         /// when asked again. Owned items and items nothing reachable grants are answered honestly.
         /// </summary>
         public static string WhereIs(LevelDefinition level, QuestState state, KeyItem item)
         {
             if (state.Has(item.id)) return $"Você já está com {item.displayName.ToLowerInvariant()}.";
-            var source = level.nodes.FirstOrDefault(n => state.CanReach(n) && n.grantsItems != null && Array.IndexOf(n.grantsItems, item.id) >= 0);
+            // A node that grants it, else the reachable node that consumes it (a prop's dialogue grants most mission
+            // items, so the quest step that uses the item is the one that knows where it comes from).
+            var source = level.nodes.FirstOrDefault(n => state.CanReach(n) && n.grantsItems != null && Array.IndexOf(n.grantsItems, item.id) >= 0)
+                      ?? level.nodes.FirstOrDefault(n => state.CanReach(n) && n.removesItems != null && Array.IndexOf(n.removesItems, item.id) >= 0);
             if (source == null) return $"Ainda não sei onde achar {item.displayName.ToLowerInvariant()}. Vamos conversar com mais gente.";
             state.hintsAsked.TryGetValue(item.id, out int asked);
             state.hintsAsked[item.id] = asked + 1;

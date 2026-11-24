@@ -88,9 +88,16 @@ namespace Atlas.Dialogue
             Remember(Asset, node, -1);
         }
 
-        /// <summary>An information option already picked once: drawn dimmed.</summary>
-        public bool IsRead(DialogueChoice choice) =>
-            choice != null && choice.dimWhenRead && IsOpen && WasSeen(Asset, NodeIndex, Array.IndexOf(CurrentNode.choices, choice));
+        /// <summary>
+        /// Read means its answer was heard: the destination node was seen (so the same option repeated on another
+        /// greeting node dims too), or, for an option that ends the talk, this very option was picked.
+        /// </summary>
+        public bool IsRead(DialogueChoice choice)
+        {
+            if (choice == null || !choice.dimWhenRead || !IsOpen) return false;
+            if (choice.nextNode >= 0 && WasSeen(Asset, choice.nextNode, -1)) return true;
+            return WasSeen(Asset, NodeIndex, Array.IndexOf(CurrentNode.choices, choice));
+        }
 
         public void Close()
         {

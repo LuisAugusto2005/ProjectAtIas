@@ -41,6 +41,9 @@ namespace Atlas.UI
         private IEnumerator Sequence(LevelSession session, Action load)
         {
             running = true;
+            // The player cannot walk, press E on the king beside the portal, or open the pause menu while the card shows.
+            var player = FindFirstObjectByType<PlayerController>();
+            if (player != null) player.ScriptedControl = true;
             BuildUi();
             var lines = session.Definition.RecapFor(session.State);
             var holder = canvas.transform.Find("Card");

@@ -278,4 +278,17 @@ public class BattleModelTests
         var model = new BattleModel(def, 1, new string[0], null, null, _ => false);
         Assert.AreEqual("A?", model.NextQuestion().question, "A fight must never run out of questions.");
     }
+
+    [Test]
+    public void Questions_NeverDrawUntaughtOnesWhileATaughtOneExists()
+    {
+        def.questions = new[]
+        {
+            new BattleQuestion { question = "Taught?", answers = new[] { "x", "y" }, correctIndex = 0, teachingNode = "lore.a" },
+            new BattleQuestion { question = "Untaught?", answers = new[] { "x", "y" }, correctIndex = 0, teachingNode = "lore.z" },
+        };
+        var model = new BattleModel(def, 3, new string[0], null, null, id => id == "lore.a");
+        for (int i = 0; i < 3; i++)
+            Assert.AreEqual("Taught?", model.NextQuestion().question, "The taught set recycles; the untaught question never comes in.");
+    }
 }

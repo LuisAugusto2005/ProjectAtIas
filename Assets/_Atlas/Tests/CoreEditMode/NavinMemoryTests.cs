@@ -95,4 +95,18 @@ public class NavinMemoryTests
         StringAssert.Contains("Pegue o jarro.", answer);
         StringAssert.Contains("O mercador deve ter algo", answer);
     }
+
+    [Test]
+    public void WhereIs_UsesTheReachableNodeThatConsumesTheItem_WhenNoNodeGrantsIt()
+    {
+        level.nodes = new System.Collections.Generic.List<QuestNodeDefinition>(level.nodes)
+        {
+            new QuestNodeDefinition { id = "line_a.clay", requiredNodes = new[] { "start" }, removesItems = new[] { "item.clay" },
+                hintVague = "A margem do canal tem barro.", hintDirect = "Pegue argila na margem leste." },
+        }.ToArray();
+        level.nodes[4].grantsItems = null; // "unreachable" no longer grants clay
+
+        Assert.AreEqual("A margem do canal tem barro.", ProgressSummary.AnswerOffline(level, state, "Onde acho argila?"));
+        Assert.AreEqual("Pegue argila na margem leste.", ProgressSummary.AnswerOffline(level, state, "Onde acho argila?"));
+    }
 }

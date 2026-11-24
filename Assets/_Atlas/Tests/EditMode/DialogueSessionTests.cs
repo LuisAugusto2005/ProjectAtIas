@@ -250,4 +250,34 @@ public sealed class DialogueSessionTests
         Assert.IsTrue(session.IsRead(asset.nodes[0].choices[0]));
         Assert.IsFalse(session.IsRead(asset.nodes[0].choices[1]), "Only options marked dimWhenRead dim.");
     }
+
+    [Test]
+    public void AnInfoOption_ReadFromOneNode_IsDimmedWhereverItRepeats()
+    {
+        var seen = new System.Collections.Generic.HashSet<string>();
+        DialogueSession.WasSeen = (a, n, c) => seen.Contains($"{n}.{c}");
+        DialogueSession.Remember = (a, n, c) => seen.Add($"{n}.{c}");
+        // Two greeting nodes (0 and 2) share the same info option leading to node 1.
+        var info = new DialogueChoice { text = "De muito longe?", nextNode = 1, dimWhenRead = true };
+        asset.nodes = new[]
+        {
+            new DialogueNode { text = "Oi", choices = new[] { info, new DialogueChoice { text = "Tchau" } } },
+            new DialogueNode { text = "Resposta", choices = new[] { new DialogueChoice { text = "Sair" } } },
+            new DialogueNode { text = "De novo", choices = new[] { info, new DialogueChoice { text = "Tchau" } } },
+        };
+        asset.openers = new[] { new DialogueChoice { nextNode = 2, requiresFlags = new[] { "done" } } };
+        var session = new DialogueSession();
+        session.Begin(asset);
+        session.Choose(0); // read the info from node 0
+        session.Choose(0); // leave
+        DialogueSession.Available = c => true;
+
+        session.Begin(asset); // starts at node 0 again here; a different entry node would behave the same
+        Assert.IsTrue(session.IsRead(info));
+        asset.openers[0].requiresFlags = new string[0]; // now the opener applies: entry node 2
+        session.Close();
+        session.Begin(asset);
+        Assert.AreEqual(2, session.NodeIndex);
+        Assert.IsTrue(session.IsRead(info), "Read in node 0, dimmed in node 2.");
+    }
 }
