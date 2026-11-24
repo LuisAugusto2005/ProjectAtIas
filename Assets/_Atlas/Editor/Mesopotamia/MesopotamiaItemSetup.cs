@@ -69,6 +69,18 @@ namespace Atlas.EditorTools.Mesopotamia
         /// </summary>
         private static readonly (string node, string item)[] Spoils =
         {
+            ("side.merchant", "item.cylinder_seal"),
+            ("side.residents", "item.dates"),
+            ("side.brickworks", "item.brick")
+        };
+
+        /// <summary>
+        /// De onde os consumíveis saíram. Ficavam nas conclusões de linha, o que dava ao jogador o
+        /// duelo inteiro equipado sem sair do caminho principal; agora quem explora é que entra
+        /// mais forte, que era a intenção do design.
+        /// </summary>
+        private static readonly (string node, string item)[] UnSpoils =
+        {
             ("line_a.complete", "item.cylinder_seal"),
             ("line_b.complete", "item.dates"),
             ("line_c.complete", "item.brick")
@@ -103,25 +115,96 @@ namespace Atlas.EditorTools.Mesopotamia
         };
 
         /// <summary>
-        /// Ferramenta entregue pelo NPC ao iniciar a missão.
+        /// Material entregue pelo nó de INVESTIGAÇÃO, nunca pelo contato.
         /// <para>
-        /// A linha C não está aqui de propósito: o Sacerdote de Anu não tem fogo nenhum para dar —
-        /// é esse o problema dele. A brasa vem do braseiro do Eanna, 95 m morro abaixo, e é essa
-        /// ida que transforma a linha num puzzle em vez de duas conversas.
+        /// Uma ferramenta que aparece quando você diz "olá" deixa a linha sem nada dentro: o NPC
+        /// enuncia a falta, e o objeto que resolve está em outro lugar. O jarro d'água vem do poço
+        /// do mercado, a ~65 m da mesa do Escriba; o balde do shaduf está esquecido na comporta da
+        /// cabeceira, canal acima. A linha C nunca esteve aqui pelo mesmo motivo, e agora as três
+        /// seguem a mesma regra: a brasa vem do braseiro do Eanna.
+        /// </para>
+        /// <para>
+        /// O estilete não está aqui: ele nasce na própria mesa, quando o jarro é despejado na
+        /// argila. A troca acontece na escolha do prop, então a mão continua com um item só.
         /// </para>
         /// </summary>
         private static readonly (string node, string item)[] Tools =
         {
-            ("line_a.contact", "item.stylus"),
-            ("line_b.contact", "item.shaduf_bucket")
+            ("line_a.investigate", "item.water_jar"),
+            ("line_b.investigate", "item.shaduf_bucket")
         };
 
-        /// <summary>Fim da missão: o material volta.</summary>
+        /// <summary>
+        /// Fim do puzzle: o material volta. A devolução fica no nó do PUZZLE, não no da conclusão,
+        /// porque é resolver que encerra o uso da ferramenta — e porque a decisão vem depois, e um
+        /// jogador não deve atravessar a decisão com o estilete ainda na mão.
+        /// <para>
+        /// A brasa não está aqui: <c>line_c.lit</c> já a remove. Listá-la de novo removia duas vezes.
+        /// </para>
+        /// </summary>
         private static readonly (string node, string item)[] Revokes =
         {
-            ("line_a.complete", "item.stylus"),
-            ("line_b.complete", "item.shaduf_bucket"),
-            ("line_c.complete", "item.eanna_ember")
+            ("line_a.puzzle", "item.stylus"),
+            ("line_b.puzzle", "item.shaduf_bucket")
+        };
+
+        /// <summary>
+        /// Os nós cujo <c>triggerPoiId</c> precisa sair: fechar uma linha andando em cima de um POI
+        /// pula a decisão. Os três POIs de quest continuam existindo como narração do Navin.
+        /// </summary>
+        private static readonly string[] QuestPoiNodes =
+        {
+            "line_a.complete", "line_b.complete", "line_c.complete"
+        };
+
+        /// <summary>
+        /// A cadeia de cada linha, exatamente como fica: contato → investigação → puzzle → decisão
+        /// → conclusão. Substitui <c>requiredNodes</c> em vez de acrescentar, porque o que estava
+        /// gravado ligava a conclusão direto no contato.
+        /// <para>
+        /// A linha C mantém o id <c>line_c.lit</c> no lugar de <c>line_c.puzzle</c>: renomear
+        /// orfanaria o <c>reachesNodes</c> do Altar de Anu, que já está salvo em asset.
+        /// </para>
+        /// </summary>
+        private static readonly (string node, string[] requires)[] Chain =
+        {
+            ("line_a.investigate", new[] { "line_a.contact" }),
+            ("line_a.puzzle", new[] { "line_a.investigate" }),
+            ("line_a.decision", new[] { "line_a.puzzle" }),
+            ("line_a.complete", new[] { "line_a.decision" }),
+
+            ("line_b.investigate", new[] { "line_b.contact" }),
+            ("line_b.puzzle", new[] { "line_b.investigate" }),
+            ("line_b.decision", new[] { "line_b.puzzle" }),
+            ("line_b.complete", new[] { "line_b.decision" }),
+
+            ("line_c.lit", new[] { "line_c.contact" }),
+            ("line_c.decision", new[] { "line_c.lit" }),
+            ("line_c.complete", new[] { "line_c.decision" })
+        };
+
+        /// <summary>
+        /// O que cada sub-quest mostra no rastreador. Estava listando dois nós por linha, então o
+        /// rastreador escondia as etapas — inclusive a da brasa, a única que já existia de verdade.
+        /// </summary>
+        /// <summary>
+        /// O que a conclusão de cada linha pede, agora que o puzzle tem nó próprio. Estava dizendo
+        /// "Resolva o enigma do recibo" e "Faça a água voltar" — tarefas que já aconteceram.
+        /// </summary>
+        private static readonly (string node, string text)[] CompleteObjectives =
+        {
+            ("line_a.complete", "Volte ao Escriba e ouça o que ficou gravado."),
+            ("line_b.complete", "Volte ao Agricultor e veja a água chegar aos campos."),
+            ("line_c.complete", "Volte ao Sacerdote de Anu, com o templo aceso atrás de você.")
+        };
+
+        private static readonly (string subQuest, string[] nodes)[] SubQuests =
+        {
+            ("line_a", new[] { "line_a.contact", "line_a.investigate", "line_a.puzzle",
+                               "line_a.decision", "line_a.complete" }),
+            ("line_b", new[] { "line_b.contact", "line_b.investigate", "line_b.puzzle",
+                               "line_b.decision", "line_b.complete" }),
+            ("line_c", new[] { "line_c.contact", "line_c.lit", "line_c.decision", "line_c.complete" })
         };
 
         /// <summary>
@@ -142,6 +225,195 @@ namespace Atlas.EditorTools.Mesopotamia
                 objectiveText = "Leve brasas vivas do Eanna até o Templo Branco — e não corra, ou elas apagam.",
                 hintVague = "O único fogo que restou na cidade queima no pátio do Eanna.",
                 hintDirect = "Desça o terraço, encha o pote no braseiro do Eanna e volte andando."
+            },
+
+            // --- Linha A: a água, o recibo, a ordem do rei.
+            new QuestNodeDefinition
+            {
+                id = "line_a.investigate",
+                title = "Água para a argila",
+                lineId = "line_a",
+                requiredNodes = new[] { "line_a.contact" },
+                grantsItems = new[] { "item.water_jar" },
+                unlockedContext = "O jogador soube que argila seca não aceita sinal nenhum, e foi " +
+                                  "buscar água no poço do mercado.",
+                objectiveText = "A argila do Escriba secou. Encha um jarro no poço do mercado.",
+                hintVague = "Sem água, nenhuma tábua se escreve.",
+                hintDirect = "O poço fica no mercado, a oeste da Casa das Tábuas. Volte andando: " +
+                             "jarro cheio não gosta de corrida."
+            },
+            new QuestNodeDefinition
+            {
+                id = "line_a.puzzle",
+                title = "O recibo de cevada",
+                lineId = "line_a",
+                requiredNodes = new[] { "line_a.investigate" },
+                setsFlags = new[] { "recibo_refeito" },
+                removesItems = new[] { "item.stylus" },
+                unlockedContext = "O jogador refez o recibo de cevada com os números antigos. " +
+                                  "Aprendeu que a escrita nasceu em Uruk para registrar contas, e " +
+                                  "que aquela base 60 sobrevive nos 60 minutos de uma hora e nos " +
+                                  "360 graus de uma volta.",
+                objectiveText = "Refaça o recibo na mesa do Escriba: o prego vale um, a cunha " +
+                                "deitada vale dez, e a coluna seguinte vale sessenta.",
+                hintVague = "O Escriba dita três entregas. O que vai na argila é a soma.",
+                hintDirect = "Some as três entregas. Passando de cinquenta e nove, um sinal sobe " +
+                             "para a coluna da esquerda — seis cunhas deitadas não cabem numa coluna."
+            },
+            new QuestNodeDefinition
+            {
+                id = "line_a.decision",
+                title = "A ordem do rei",
+                lineId = "line_a",
+                requiredNodes = new[] { "line_a.puzzle" },
+                unlockedContext = "O jogador decidiu o que o Escriba grava na tábua que o rei encomendou.",
+                objectiveText = "O Escriba pergunta o que gravar na tábua do rei. Decida.",
+                hintVague = "O ofício dele é registrar o que aconteceu. A encomenda é outra coisa.",
+                hintDirect = "Volte à mesa do Escriba e responda."
+            },
+
+            // --- Linha B: o balde, a água, a aldeia.
+            new QuestNodeDefinition
+            {
+                id = "line_b.investigate",
+                title = "O balde do shaduf",
+                lineId = "line_b",
+                requiredNodes = new[] { "line_b.contact" },
+                grantsItems = new[] { "item.shaduf_bucket" },
+                unlockedContext = "O jogador foi buscar o balde do shaduf, esquecido na comporta " +
+                                  "da cabeceira, canal acima.",
+                objectiveText = "O balde do shaduf ficou na comporta da cabeceira, canal acima.",
+                hintVague = "Sem balde, o shaduf sobe vazio.",
+                hintDirect = "Siga o canal de irrigação para cima, até a primeira comporta."
+            },
+            new QuestNodeDefinition
+            {
+                id = "line_b.puzzle",
+                title = "A água de volta",
+                lineId = "line_b",
+                requiredNodes = new[] { "line_b.investigate" },
+                setsFlags = new[] { "agua_correndo" },
+                removesItems = new[] { "item.shaduf_bucket" },
+                unlockedContext = "O jogador fez a água voltar aos campos de cevada, abrindo o " +
+                                  "canal na ordem em que ele aceita ser aberto. Aprendeu como a " +
+                                  "irrigação sustenta a cidade.",
+                objectiveText = "Abra o canal na ordem certa: a cabeceira, depois o shaduf, " +
+                                "depois os campos.",
+                hintVague = "Cada comporta só se mexe quando já existe água do lado dela.",
+                hintDirect = "Comece pela comporta da cabeceira. Sem ela, o shaduf não tem o que levantar."
+            },
+            new QuestNodeDefinition
+            {
+                id = "line_b.decision",
+                title = "A aldeia rio abaixo",
+                lineId = "line_b",
+                requiredNodes = new[] { "line_b.puzzle" },
+                unlockedContext = "O jogador decidiu para onde o Agricultor manda a água agora que " +
+                                  "ela corre.",
+                objectiveText = "O Agricultor pergunta para onde mandar a água. Decida.",
+                hintVague = "A aldeia de junco, rio abaixo, está seca faz dias.",
+                hintDirect = "Volte ao Agricultor, perto do shaduf, e responda."
+            },
+
+            // --- O portão e o que ensina a resposta dele.
+            new QuestNodeDefinition
+            {
+                id = "access_quest",
+                title = "O barqueiro e a quffa",
+                lineId = "main",
+                requiredNodes = new[] { "start" },
+                unlockedContext = "O jogador ajudou o Barqueiro a firmar uma quffa e aprendeu dele " +
+                                  "do que a cidade é feita: barro com palha, seco ao sol, porque " +
+                                  "aqui não há pedra. O Barqueiro também lembra de ter levado um " +
+                                  "rei triste até o fim do mundo e de volta.",
+                objectiveText = "O Guarda do Portão quer saber de que Uruk é feita. Pergunte ao " +
+                                "barqueiro, no porto.",
+                hintVague = "Quem carrega tijolo o dia inteiro sabe do que ele é feito.",
+                hintDirect = "O porto fica a sudeste da plataforma onde você acordou. " +
+                             "Procure o barqueiro nos cais."
+            },
+            new QuestNodeDefinition
+            {
+                id = "explore.brickworks",
+                title = "A olaria",
+                lineId = "main",
+                requiredNodes = new[] { "start" },
+                triggerPoiId = "mesopotamia_brickworks",
+                unlockedContext = "O jogador viu a olaria: fileiras de tijolo de barro secando ao " +
+                                  "sol, o material de que a cidade inteira é feita.",
+                objectiveText = "",
+                hintVague = "A olaria fica a oeste do mercado.",
+                hintDirect = "Siga para oeste a partir do mercado e procure os tijolos no chão, " +
+                             "em fileiras, secando."
+            },
+
+            // --- Side quests: é daqui que os consumíveis do duelo nascem agora.
+            new QuestNodeDefinition
+            {
+                id = "side.apprentice",
+                title = "A lição da casa das tábuas",
+                lineId = "side",
+                requiredNodes = new[] { "hub" },
+                unlockedContext = "O Aprendiz de Escriba explicou ao jogador por que se conta de " +
+                                  "sessenta em sessenta: sessenta se reparte em 2, 3, 4, 5 e 6, e " +
+                                  "quem divide cevada e terra o dia inteiro prefere isso a dez.",
+                objectiveText = "",
+                hintVague = "O aprendiz copia listas na Casa das Tábuas, ao lado do Escriba.",
+                hintDirect = "Ele está sentado junto à mesa, a leste do mercado."
+            },
+            new QuestNodeDefinition
+            {
+                id = "side.brickworks",
+                title = "Um tijolo seu",
+                lineId = "side",
+                requiredNodes = new[] { "hub" },
+                unlockedContext = "O jogador moldou um tijolo na olaria e levou um consigo. " +
+                                  "Entendeu de que a cidade é feita pelas próprias mãos.",
+                objectiveText = "",
+                hintVague = "Na olaria há uma forma largada no chão.",
+                hintDirect = "A olaria fica a oeste do mercado. Procure a forma de madeira " +
+                             "ao lado do barro amassado."
+            },
+            new QuestNodeDefinition
+            {
+                id = "side.residents",
+                title = "Os bairros de tijolo",
+                lineId = "side",
+                requiredNodes = new[] { "hub" },
+                triggerPoiId = "mesopotamia_houses",
+                unlockedContext = "O jogador andou pelos bairros de tijolo de barro e viu o dia a " +
+                                  "dia de Uruk: casas encostadas, terraços, tâmaras secando.",
+                objectiveText = "",
+                hintVague = "Os bairros ficam ao norte do mercado.",
+                hintDirect = "Siga para o norte a partir do mercado e ande entre as casas."
+            },
+            new QuestNodeDefinition
+            {
+                id = "side.merchant",
+                title = "Uma história pelo selo",
+                lineId = "side",
+                requiredNodes = new[] { "hub" },
+                unlockedContext = "O jogador contou ao Mercador uma coisa que viu em Uruk e ganhou " +
+                                  "um selo cilíndrico. O Mercador troca notícia por mercadoria: é " +
+                                  "assim que lápis-lazúli, cobre e madeira chegam a uma terra que " +
+                                  "não tem nenhum dos três.",
+                objectiveText = "",
+                hintVague = "O Mercador está no mercado e quer saber o que você viu.",
+                hintDirect = "Fale com o Mercador, no mercado, depois de visitar algum lugar da cidade."
+            },
+
+            // --- Linha C: a decisão que faltava entre acender e fechar.
+            new QuestNodeDefinition
+            {
+                id = "line_c.decision",
+                title = "As duas versões",
+                lineId = "line_c",
+                requiredNodes = new[] { "line_c.lit" },
+                unlockedContext = "O jogador decidiu se aceita a versão do Sacerdote de Anu ou se " +
+                                  "ouve também a Sacerdotisa de Inanna.",
+                objectiveText = "O Sacerdote de Anu pede que você aceite a versão dele. Decida.",
+                hintVague = "Um mito tem mais de uma versão, e há um santuário logo abaixo.",
+                hintDirect = "Volte ao Sacerdote, no terraço do Templo Branco, e responda."
             }
         };
 
@@ -187,16 +459,30 @@ namespace Atlas.EditorTools.Mesopotamia
                 level.nodes = nodes.ToArray();
                 added++;
             }
-            // A decisão do Sacerdote passa a exigir o templo aceso.
-            Require(level, "line_c.complete", "line_c.lit");
+            // 2b. A cadeia de cada linha, substituída: o que estava gravado ligava a conclusão
+            //     direto no contato, então a decisão e o puzzle não tinham onde existir.
+            int chained = 0;
+            foreach (var (node, requires) in Chain) if (Rechain(level, node, requires)) chained++;
 
-            // 3. Ferramentas no contato, devolução na conclusão.
+            // 2c. O rastreador só mostra o que a sub-quest lista.
+            int listed = 0;
+            foreach (var (subQuest, nodes) in SubQuests) if (SetSubQuest(level, subQuest, nodes)) listed++;
+
+            // 3. Material na investigação, devolução no puzzle.
             int wired = 0;
             foreach (var (node, item) in Tools) if (Grant(level, node, item)) wired++;
             foreach (var (node, item) in Revokes) if (Revoke(level, node, item)) wired++;
-            // A brasa não vem mais do contato: ela é tirada do braseiro do Eanna.
+            // A ferramenta não vem mais do contato: ela está no lugar que a tem.
+            if (Ungrant(level, "line_a.contact", "item.stylus")) wired++;
+            if (Ungrant(level, "line_b.contact", "item.shaduf_bucket")) wired++;
             if (Ungrant(level, "line_c.contact", "item.eanna_ember")) wired++;
-            // Fechar uma linha deixa também o que se gasta no duelo.
+            // A devolução agora é no puzzle. A entrada antiga na conclusão removia duas vezes —
+            // inofensivo em runtime, mas é dado mentindo sobre onde a ferramenta volta.
+            if (Unrevoke(level, "line_a.complete", "item.stylus")) wired++;
+            if (Unrevoke(level, "line_b.complete", "item.shaduf_bucket")) wired++;
+            if (Unrevoke(level, "line_c.complete", "item.eanna_ember")) wired++;
+            // Os consumíveis do duelo nascem nas side quests, não nas linhas.
+            foreach (var (node, item) in UnSpoils) if (Ungrant(level, node, item)) wired++;
             foreach (var (node, item) in Spoils) if (Grant(level, node, item)) wired++;
 
             // "Fragmento" era a tábua a montar; o que o duelo gasta é memória.
@@ -230,12 +516,38 @@ namespace Atlas.EditorTools.Mesopotamia
 
             // 5. Os POIs de quest fechavam a linha sem passar pela decisão. Viram narração pura.
             int unhooked = 0;
-            foreach (var (complete, _) in Revokes)
+            foreach (var complete in QuestPoiNodes)
             {
                 var node = level.FindNode(complete);
                 if (node == null || string.IsNullOrEmpty(node.triggerPoiId)) continue;
                 node.triggerPoiId = string.Empty;
                 unhooked++;
+            }
+
+            // 5b. O portão compartilhava o POI do mercado com o hub, então andar até o mercado
+            //     já "entrava na cidade" e a pergunta do Guarda não decidia nada. Agora city_gate
+            //     só é alcançado respondendo a ele.
+            var gate = level.FindNode("city_gate");
+            if (gate != null && !string.IsNullOrEmpty(gate.triggerPoiId))
+            {
+                gate.triggerPoiId = string.Empty;
+                gate.objectiveText = "O Guarda do Portão quer saber de que Uruk é feita, e quem " +
+                                     "ergueu a muralha. Olhe a cidade e responda.";
+                gate.hintVague = "O porto, a muralha, a olaria e as tamareiras contam todos a " +
+                                 "mesma coisa sobre o material desta terra.";
+                gate.hintDirect = "Não há pedra aqui. Se não souber, pergunte ao barqueiro no porto.";
+                unhooked++;
+            }
+
+            // 6. O objectiveText das conclusões ainda prometia os puzzles que agora têm nó próprio.
+            //    Deixado como estava, o rastreador pediria o recibo duas vezes.
+            int retold = 0;
+            foreach (var (node, text) in CompleteObjectives)
+            {
+                var target = level.FindNode(node);
+                if (target == null || target.objectiveText == text) continue;
+                target.objectiveText = text;
+                retold++;
             }
 
             EditorUtility.SetDirty(level);
@@ -244,7 +556,8 @@ namespace Atlas.EditorTools.Mesopotamia
                       $"{Items.Count(i => i.kind == ItemKind.Objective)} memórias, " +
                       $"{Items.Count(i => i.kind == ItemKind.Mission)} de missão, " +
                       $"{Items.Count(i => i.kind == ItemKind.Consumable)} consumíveis. " +
-                      $"{added} nós novos, {retitled} renomeados, {wired} ligações, " +
+                      $"{added} nós novos, {retitled} renomeados, {retold} objetivos reescritos, " +
+                      $"{chained} cadeias, {listed} sub-quests, {wired} ligações, " +
                       $"{purged} concessões aposentadas removidas, {unhooked} POIs desligados.");
         }
 
@@ -278,6 +591,50 @@ namespace Atlas.EditorTools.Mesopotamia
             if (kept.Length == node.grantsItems.Length) return false;
             node.grantsItems = kept;
             return true;
+        }
+
+        private static bool Unrevoke(LevelDefinition level, string nodeId, string itemId)
+        {
+            var node = level.FindNode(nodeId);
+            if (node?.removesItems == null) return false;
+            var kept = node.removesItems.Where(id => id != itemId).ToArray();
+            if (kept.Length == node.removesItems.Length) return false;
+            node.removesItems = kept;
+            return true;
+        }
+
+        /// <summary>
+        /// Substitui <c>requiredNodes</c>, em vez de acrescentar como <see cref="Require"/>.
+        /// Idempotente: compara a sequência antes de escrever.
+        /// </summary>
+        private static bool Rechain(LevelDefinition level, string nodeId, string[] requires)
+        {
+            var node = level.FindNode(nodeId);
+            if (node == null)
+            {
+                Debug.LogWarning($"[Itens] nó '{nodeId}' não existe; a cadeia não foi ligada.");
+                return false;
+            }
+            var current = node.requiredNodes ?? Array.Empty<string>();
+            if (current.SequenceEqual(requires)) return false;
+            node.requiredNodes = requires.ToArray();
+            return true;
+        }
+
+        /// <summary>Reescreve os nós de uma sub-quest, para o rastreador mostrar todas as etapas.</summary>
+        private static bool SetSubQuest(LevelDefinition level, string subQuestId, string[] nodeIds)
+        {
+            foreach (var quest in level.quests ?? Array.Empty<QuestDefinition>())
+            foreach (var subQuest in quest.subQuests ?? Array.Empty<SubQuestDefinition>())
+            {
+                if (subQuest.id != subQuestId) continue;
+                var current = subQuest.nodeIds ?? Array.Empty<string>();
+                if (current.SequenceEqual(nodeIds)) return false;
+                subQuest.nodeIds = nodeIds.ToArray();
+                return true;
+            }
+            Debug.LogWarning($"[Itens] sub-quest '{subQuestId}' não existe; as etapas não foram listadas.");
+            return false;
         }
 
         private static void Require(LevelDefinition level, string nodeId, string requiredId)
@@ -322,9 +679,23 @@ namespace Atlas.EditorTools.Mesopotamia
                 { "Sacerdote de Anu", "line_c.contact" }
             };
 
-            int changed = 0, found = 0;
+            int changed = 0, found = 0, disarmed = 0;
             foreach (var trigger in UnityEngine.Object.FindObjectsByType<QuestNpcTrigger>(FindObjectsSortMode.None))
             {
+                // O Guia antigo do mercado alcançava city_gate e hub só por conversar. Agora que o
+                // portão tem pergunta, isso é uma segunda entrada que não pergunta nada: dava para
+                // pular o Guarda. Ele continua na cena (sair ou não é decisão do time), mas não
+                // abre mais a cidade.
+                if (trigger.gameObject.name == "Guide NPC")
+                {
+                    if (trigger.reachesNodes == null || trigger.reachesNodes.Length == 0) continue;
+                    Undo.RecordObject(trigger, "Disarm Guide NPC");
+                    trigger.reachesNodes = new string[0];
+                    EditorUtility.SetDirty(trigger);
+                    disarmed++;
+                    continue;
+                }
+
                 if (!wanted.TryGetValue(trigger.gameObject.name, out var contact)) continue;
                 found++;
                 if (trigger.reachesNodes != null && trigger.reachesNodes.Length == 1 &&
@@ -341,8 +712,13 @@ namespace Atlas.EditorTools.Mesopotamia
                 Debug.LogWarning("[Itens] nenhum NPC de linha na cena aberta. Abra Mesopotamia.unity.");
                 return;
             }
-            if (changed > 0) EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-            Debug.Log($"[Itens] {found} NPCs de linha, {changed} religados para alcançar só o contato.");
+            if (changed > 0 || disarmed > 0)
+            {
+                EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+                EditorSceneManager.SaveOpenScenes();
+            }
+            Debug.Log($"[Itens] {found} NPCs de linha, {changed} religados para alcançar só o " +
+                      $"contato, {disarmed} Guia antigo desarmado.");
         }
     }
 }

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Scribe Desk
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Mesa do Escriba
+  nodes:
+  - text: "A mesa do Escriba: t\xE1buas em pilhas tortas, um junco cortado de fresco
+      e uma tigela seca. A argila da t\xE1bua de cima est\xE1 dura como tijolo cozido."
+    choices:
+    - text: "Despejar a \xE1gua na argila."
+      nextNode: 1
+      setsFlags: []
+      grantsItems:
+      - item.stylus
+      removesItems:
+      - item.water_jar
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: line_a
+    - text: Olhar o recibo.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "A argila bebe a \xE1gua e volta a ceder ao toque. O Escriba empurra o
+      junco cortado para o seu lado da mesa e espera."
+    choices:
+    - text: Pegar o estilete e escrever.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Tr\xEAs entregas anotadas na borda, e o total raspado fora com a unha.
+      Sem o total, o recibo n\xE3o vale nada: ningu\xE9m sabe quanta cevada entrou."
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 

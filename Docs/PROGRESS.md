@@ -157,7 +157,247 @@ Checkpoint 12 left three HUD surfaces on screen at all times. Seen in motion the
   - **Every item icon was a flat opaque square** — `fragment_a` was literally one colour. `Mathf.SmoothStep` in Unity is `(from, to, t)`, which interpolates *between* from and to; the icon generator used it as GLSL's `smoothstep(edge0, edge1, x)`, so every pixel outside a shape came back with alpha ~0.93 of outline ink. Fixed with a local `Smooth(edge0, edge1, x)`, plus a new **Atlas > Mesopotamia > Redraw Item Icons** that overwrites in place (same path keeps the .meta, and with it the guid the level asset points at). All 16 redrawn: they now run 11–42 % opaque with real silhouettes. This was checkpoint 13's bug, not the HUD's — but it is what made the new toast look like a black box.
   - **The frameless tracker lost its second line against the sky.** A ramp covers less than a slab, and the objective text is dim grey over bright Uruk daylight. `GradientTexture` went from quadratic to an S-curve and the wash got its own slightly denser `WashGlass`; the dissolve at the ends survives, the middle gained body.
 
+### 15. The other five edge ramps, and the PNGs that never redrew (2026-11-23, branch `feat-merge`)
+
+Checkpoint 14 fixed the `Mathf.SmoothStep` misuse in the item icons and left a list of five call sites "worth a look". They were all the same bug, and all five are now ramps.
+
+- `Smooth(edge0, edge1, x)` — `Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edge0, edge1, x))`, with the warning in its doc comment — added to `GreeceSceneBuilder.Visuals.cs`, `MesopotamiaMapBuilder.cs` and `MesopotamiaTextures.cs`. The sites that were already written `SmoothStep(0f, 1f, InverseLerp(...))` were correct and were left alone.
+- What each one was actually doing, since a Unity `SmoothStep(a, b, t)` never leaves `[a, b]`:
+  - **Greek limestone** (`Visuals.cs:226,228`): the dark→light lerp ran on `t` in 0.25–0.75, so the stone never reached either end and the contrast was halved; the warm stain mask returned 0.55–0.75 everywhere, so the whole texture carried a flat ~0.2 wash of stain instead of stains in places.
+  - **Uruk terrain variety** (`MesopotamiaMapBuilder.cs:610`): `Blend(w, Earth, …)` got 0.19–0.30 at every sample, i.e. a uniform quarter-earth wash over the sand, and the patchiness the noise was there to make did not exist.
+  - **Uruk grass** (`MesopotamiaTextures.cs:52`): green→dry on `t` in 0.35–0.75, so neither green nor dry ever appeared.
+  - **Smoke puff** (`MesopotamiaTextures.cs:213`): `SmoothStep(1f, 0.3f, d)` bottoms out at 0.3, so the alpha never reached zero and the particle was a translucent **square** with a hard edge. Rewritten as `1f - Smooth(0.3f, 1f, …)`, which is what a descending ramp has to be.
+- **The fix alone changes nothing on screen**, which is the other half of the lesson. `MesopotamiaTextures.GetOrCreate` writes a PNG and then returns the existing file forever after, so `Terrain Grass.png`, `Particle Smoke.png` and Greece's `Limestone.png` were still the versions drawn by the broken formula. `GetOrCreate` gained a `force` flag (overwriting at the same path keeps the `.meta`, and with it the guid the materials and terrain layers point at) and two menus redraw in place, the same shape as **Redraw Item Icons**: **Atlas > Mesopotamia > Redraw Ground Textures** and **Atlas > Greece > Redraw Limestone Texture**. The splatmap site needs no menu — it is painted during **Build Map**, not cached.
+- **The two menus were run**, and the three PNGs in the repo are the redrawn ones. Measured before → after: the smoke's alpha went from 54–219 to **0–238** (the floor of 54 *was* the square: a particle that never becomes transparent has a visible edge), the grass's luminance spread from 40 to **58**, the limestone's from 63 to **98**. No `.meta` was touched, so every guid held.
+- Nothing else changed: no scene edits, no other asset edits, no runtime code. EditMode **116/116**, PlayMode **35/35**, both against the open Editor and both re-run after the redraw.
+- Not run, on purpose: the Mesopotamia **Build Map** that the splatmap fix needs. A rebuild drops the Line C brazier's components (checkpoint 12), so **Setup Line C Puzzle** has to run right after it, and that is a checkpoint of its own.
+- Noticed, not changed: `LimestoneTexture` ends with `c * (0.92f + 0.14f * grain)`, and multiplying a `Color` scales its **alpha** too, so the PNG carries alpha 188–255 instead of 255. The material is opaque, so nothing shows it today; the same shape is in `MesopotamiaTextures.Ground`.
+
+### 16. As missões passam a usar os itens: rota, puzzle e decisão (2026-11-23, branch `feat-merge`)
+
+Veredito do teste: *"do jeito q esta eu apenas converso com eles"*. Estava pior que falta de
+puzzle — **os três NPCs mandavam o jogador levar seis itens que não existem mais.** Foram
+aposentados no checkpoint 13 e o texto nunca foi reescrito: o Escriba dizia "leve estas fichas de
+argila", o Agricultor "leve esta lâmina", o Sacerdote "traga um feixe de juncos do pátio dela".
+Nenhum ramo tinha `grantsItems`: os dois lados de cada decisão entregavam a mesma carga e
+diferiam num booleano.
+
+**Correção de rumo no próprio CLAUDE.md:** ele e o `PROGRESS.md:105` diziam que
+`MesopotamiaContent.cs` é a fonte da verdade das quests. **Não é.** Lá só há texto de POI e
+diálogo. O grafo são os nós serializados em `Levels/Mesopotamia.asset`, mutados por
+`MesopotamiaItemSetup.cs` (*Setup Items*). Quem confiar na linha errada edita o arquivo que não
+manda.
+
+#### Decisões de design (tomadas com o usuário)
+
+- **Rota + puzzle de verdade no destino**, estendendo "a linha é uma rota, não um minigame": a
+  caminhada continua sendo o conteúdo e o puzzle é o que acontece na chegada.
+- **Sem troféus**, regra mantida: a decisão é uma flag, e os ramos passam a diferir em palavra e
+  mundo, nunca em loot. As seis promessas saíram do texto.
+- **A cimitarra fica aposentada**, e com ela o anacronismo de ~3.500 anos. `Atacar` é uma ação do
+  duelo, sem item por trás.
+- **Linha A em painel, Linha B no mundo**, assimetria de propósito: a conta precisa de um total
+  legível e a câmera é orbital em terceira pessoa; as comportas precisam de canal.
+- **Erro no recibo não tem fail state**: tentativas infinitas, ajuda que escala (erro 1 a direção,
+  erro 2 a regra, erro 3 o Escriba escreve com você). Resolver um puzzle é como um nó é
+  alcançado, então um puzzle que travasse deixaria um nó inalcançável.
+
+#### `Atlas.Puzzles`, uma assembly folha (a sexta)
+
+`PuzzleBase` era promessa desde o handoff §7.4 e **não existia** — procurado no repo inteiro. Um
+puzzle precisa de `LevelSession.ReachNode` (Core) **e** de `HoloStyle` (`Atlas.UI`), e nada via as
+duas. A nova assembly referencia `Atlas.Core`, `Atlas.Exploration`, `Atlas.UI`, InputSystem, ugui
+e TMP — a lista do `Atlas.Battle` menos `Atlas.Navigator`. É **folha**: nada a referencia, nenhum
+ciclo possível, e **nenhum asmdef existente ganhou referência**. A fronteira `Atlas.Exploration` →
+sem Core fica intacta: o puzzle senta ao lado do `PropInteractable` e escuta seus eventos, como o
+`QuestNpcTrigger` faz um andar acima.
+
+- **Regras em `Atlas.Core`**, o mesmo corte de `BattleModel` vs `Atlas.Battle`, e por isso
+  EditMode-testáveis sem mexer em asmdef: `Core/Puzzles/Sexagesimal.cs`,
+  `Core/Puzzles/SluiceNetwork.cs`, `Core/Puzzles/PuzzleDefinition.cs` (ScriptableObject, para Japão
+  e Grécia autorarem outro recibo sem editar código) e `Core/Puzzles/PuzzleStatus.cs` (cópia
+  literal de `BattleStatus`).
+- **Cena:** `PuzzleBase` (armar, resolver, trava por ferramenta, o latch de resolvido,
+  `Attempts`), `ModalPuzzle` (congela, desenha, dona do Esc), `PuzzleSurface`,
+  `ScribeReceiptPuzzle`, `ShadufWaterPuzzle`, `SluiceGate`.
+- **`Open`/`Close` não estão na base.** A linha B não abre nada: ela é três props no mundo. Foi a
+  primeira versão e estava errada; o modal é que tem superfície.
+- **Duas mudanças de schema no diálogo**, ambas retrocompatíveis (entrada já serializada carrega
+  array vazio, e `DialogueSession.Available` continua liberando tudo por padrão):
+  `DialogueChoice.opensPuzzle` (string opaca, interpretada em `Atlas.Puzzles`) e `requiresFlags`,
+  que é o que o handoff §7.2 pedia desde o começo e o único jeito de barrar a decisão atrás do seu
+  puzzle. `DialogueSessionTests` passou intocado.
+
+#### As três sutilezas que fazem isso funcionar
+
+1. **Abrir no `ConversationEnded`, nunca no `ChoiceMade`.** `PlayerDialogueInteractor.Choose`
+   reporta a escolha **antes** de encerrar o diálogo (linhas 108 vs 110), e encerrar chama
+   `SetDialogueActive(false)`. Abrir no `ChoiceMade` pisca o painel sobre um diálogo vivo e o
+   congelamento é atropelado um quadro depois. `ChoiceMade` só marca `pendingOpen`.
+2. **Congelar com `ScriptedControl` salvando e restaurando o valor ANTERIOR**, não forçando
+   `false`: o `EndIntro` e o pause menu também escrevem essa flag.
+3. **`PropInteractable` é `sealed`**, então um puzzle não pode sobrescrever `CanTalk` para dizer
+   "ocupado". A única alavanca é `prop.enabled = false` enquanto aberto, que funciona porque
+   `CanTalk` checa `isActiveAndEnabled`.
+
+Canvas em **60**, que é o que o `BattleHud.cs:102` já usa para a mesma classe de coisa — acima do
+diálogo (50), abaixo do pause (100). O CLAUDE.md não tinha essa camada na lista.
+
+#### O grafo: contato → investigação → puzzle → decisão → conclusão
+
+Sete nós novos (`line_{a,b}.{investigate,puzzle,decision}` e `line_c.decision`). A ferramenta saiu
+do contato — "uma ferramenta que aparece quando você diz olá deixa a linha sem nada dentro":
+
+| linha | investigação | puzzle | rota |
+|---|---|---|---|
+| A | `item.water_jar` no **poço do mercado** | recibo em base 60 na Mesa do Escriba | ~65 m, e o jarro **derrama** correndo (70 s, 3×, `jarro_derramou`) |
+| B | `item.shaduf_bucket` na comporta da cabeceira | cabeceira → shaduf → campos, na ordem | ~110 m de canal: a ordem **é** a caminhada |
+| C | inalterada (a brasa) | `line_c.lit` | ~99 m, a brasa apaga correndo |
+
+- **`item.water_jar` era órfão** desde o checkpoint 13: declarado, com ícone, concedido por nada.
+  A linha A o adotou, e a troca jarro→estilete acontece na escolha da mesa, não num nó — `Apply`
+  remove antes de conceder, então a mão continua com um item só.
+- **O conteúdo do recibo**: 23 + 14 + 24 = **61**, o menor total que obriga a passar para a coluna
+  dos sessenta. `6 cunhas + 1 prego` é o total certo escrito errado, e as regras recusam como
+  `OverflowColumn` — a falha mais instrutiva do puzzle, e o ponto histórico (60 minutos, 360 graus)
+  virado mecânica.
+- **A comporta da aldeia é `order = 0`**, fora da solução de propósito: ela existe para a decisão
+  do Agricultor ter sobre o que ser. Mexer nela nunca conta erro e nunca trava o canal.
+- **Trabalhar fora de ordem** recusa pela fala da própria comporta — o feedback é o
+  `promptOverride` reescrito e a prancha visivelmente parada, sem popup e sem painel.
+- **`quests[].subQuests[].nodeIds`** passou a listar os cinco nós de cada linha. Listava dois,
+  então o rastreador escondia as etapas — inclusive a da brasa, a única que já existia.
+
+#### Bugs consertados no caminho
+
+1. **A decisão da Linha C não era barrada.** Dava para decidir antes de acender; `reachesNodes`
+   falhava em silêncio e **a linha nunca fechava**, sem aviso nenhum. Agora é `requiresFlags`.
+2. **`line_c.lit` não estava na sub-quest** — o rastreador não mostrava a etapa da brasa.
+3. **Ordem invertida no texto do Sacerdote**: o nó dizia "Reacenda o fogo lá em cima" como
+   instrução futura, mas só se chegava lá depois de acender. Os três NPCs agora enunciam a falta
+   primeiro e só oferecem a decisão depois do puzzle.
+4. **`objectiveText` mentindo** em `line_a/b.complete` ("Resolva o enigma do recibo", "Faça a água
+   voltar") — tarefas que agora têm nó próprio, e que o rastreador pediria duas vezes.
+5. **Remoção dupla**: a brasa saía em `line_c.lit` **e** no `Revokes` de `line_c.complete`. O
+   estilete e o balde ganharam o mesmo problema ao mover a devolução para o nó do puzzle, e os três
+   foram desfeitos com um `Unrevoke` novo.
+6. **O raycast de chão acertava campo de cevada**, e as três comportas nasceram flutuando 3,6 m
+   acima do canal. `MesopotamiaProps.GroundAt` agora procura o `TerrainCollider` entre os hits em
+   vez de aceitar o primeiro collider qualquer.
+7. **Os menus de setup só marcavam a cena como suja.** Rodando pela CLI não existe ninguém para
+   apertar Ctrl+S, e o wiring se perdia no reload: agora gravam com `SaveOpenScenes`.
+8. **`SetupSession` escrevia o array de `burns` inteiro**, o que apagaria o jarro ao acrescentar.
+   Virou um upsert por `itemId` (`MesopotamiaProps.Burn`).
+
+#### Menus e testes
+
+`MesopotamiaPuzzleSetup.Attach` foi extraído para `MesopotamiaProps` (com `Child`, `Dress`,
+`GroundAt`, `Burn`), e o novo `MesopotamiaLinePuzzleSetup.cs` traz **Setup Line A Puzzle**,
+**Setup Line B Puzzle** e **Setup Line Puzzles**. O poço e as três comportas nascem sob
+`Puzzles (Setup)` e sobrevivem a um **Build Map**; os componentes da `Mesa do Escriba` e do
+`Shaduf`, não — esses objetos são gerados.
+
+EditMode **147/147** (eram 116): `SexagesimalTests` (14), `SluiceNetworkTests` (10),
+`PuzzleQuestGraphTests` (7). Os de Core cobrem a lição — o total certo escrito errado, a crítica
+que nunca entrega a resposta, errar à vontade sem travar o canal — e os de grafo cobrem a ordem: a
+conclusão é inalcançável antes do puzzle, decisão e conclusão numa escolha resolvem em ordem, e o
+grant da investigação é recusado com a mão ocupada.
+
+#### Ainda não feito deste plano
+
+CP4 (portão da cidade com pergunta, quest de acesso com o Barqueiro, `explore.brickworks`, a
+decisão sobre o `Guide NPC` antigo) e CP5 (side quests e o Mercador — **é lá que os três
+consumíveis passam a nascer**, saindo dos `line_*.complete`). O `PuzzleFlowTests` de PlayMode
+também não existe ainda: o que está verificado é EditMode mais a cena montada, não o painel em
+movimento.
+
+### 17. O portão, a quest de acesso e as side quests (2026-11-23, branch `feat-merge`)
+
+Fecha o plano das missões: CP4 e CP5. Agora a fase tem porta de entrada, caminho para quem não
+sabe a resposta, e quatro side quests que são de onde os consumíveis do duelo nascem.
+
+#### O portão vira um portão
+
+`city_gate` e `hub` compartilhavam o mesmo `triggerPoiId: mesopotamia_market`, então **andar até o
+mercado já "entrava na cidade"** e a pergunta do Guarda não decidia nada. O `triggerPoiId` do
+portão saiu: ele só é alcançado respondendo.
+
+- O Guarda pergunta de que a muralha é feita e quem a ergueu. **As duas respostas ficam sempre
+  visíveis**, porque o saber está na cabeça do jogador e não numa flag: quem andou pelo porto,
+  pela muralha, pela olaria ou pelas tamareiras já leu o fato num POI. Nada de gate por flag — e
+  nada de OR entre flags, que o `requiresFlags` não faz.
+- Errar não tranca: manda falar com o barqueiro e a pergunta continua lá. **Sem fail state**, pela
+  mesma razão dos puzzles.
+- **`access_quest`** existe agora: o Barqueiro pede ajuda com a quffa e, de troco, ensina do que a
+  cidade é feita. É a quest de acesso que o handoff lista desde o começo.
+- **`explore.brickworks`** também, com um POI novo (`mesopotamia_brickworks`) para a
+  `Olaria (tijolos secando)`. Os fatos não inventam nada: barro com palha seco ao sol, tijolo
+  cozido onde a água chega, pedra e madeira vindas de longe — tudo já afirmado nos fatos do
+  zigurate e do mercado.
+
+#### Side quests: é daqui que os consumíveis vêm
+
+Os três consumíveis **saíram das conclusões de linha**. Ficando lá, o jogador chegava ao duelo
+equipado sem nunca sair do caminho principal; agora quem explora é que entra mais forte, que era a
+intenção do design doc.
+
+| nó | onde | dá |
+|---|---|---|
+| `side.apprentice` | Aprendiz de Escriba, na Casa das Tábuas | nada — a lição de por que se conta de sessenta em sessenta |
+| `side.brickworks` | `Forma de Tijolo`, nova, na olaria | `item.brick` |
+| `side.residents` | POI `mesopotamia_houses`, que não alcançava nó nenhum | `item.dates` |
+| `side.merchant` | Mercador, trocando notícia por mercadoria | `item.cylinder_seal` |
+
+- O `side.apprentice` não dá item de propósito: o que ele dá é entender que a base 60 do recibo
+  não é esquisitice (sessenta reparte em 2, 3, 4, 5 e 6), e isso o jogador leva na cabeça para o
+  puzzle da linha A.
+- `mesopotamia_houses` era narração morta. Virou side quest sem custo nenhum.
+- O Aprendiz **existia na cena sem `NpcDialogue`**: o `Build Map` o criava com `dialogue: null`.
+  Agora o builder passa `Dialogue("Scribe Apprentice")`, e o menu novo liga na cena atual sem
+  rebuild.
+
+#### O Mercador precisa de um Build Map
+
+Aqui o design doc estava desatualizado ao contrário: ele diz que "o Mercador tem diálogo pronto,
+mas não existe NPC dele no mercado". **O `Npc(group, "Mercador", …)` está no `Build Map` desde
+antes deste trabalho** (`MesopotamiaMapBuilder.Places.cs:1112`) — o que acontece é que a cena foi
+construída antes dessa linha entrar. Então `side.merchant` está autorado e ligado nos dados, mas
+**só fica alcançável depois de um rebuild do mapa**, e um rebuild derruba o braseiro da linha C e
+os componentes das linhas A e B.
+
+A ordem, quando houver rebuild: **Build Map** → *Rewire Quest NPCs* → *Setup Line C Puzzle* →
+*Setup Line Puzzles* → *Setup Side Quests* → *Setup Mesopotamia Quest POIs* → *Setup Items*. O
+POI da olaria e o Mercador saem do próprio Build Map.
+
+#### Menus novos
+
+**Atlas > Mesopotamia > Setup Brickworks POI** (cria o asset de dados e o gatilho sob o container
+que já existe, sem rebuild) e **Atlas > Mesopotamia > Setup Side Quests** (a fala do Aprendiz e a
+forma de tijolo). Os dois gravam a cena sozinhos.
+
+EditMode **147/147**, PlayMode **35/35**.
+
+#### O Guia antigo desarmado
+
+O `Guide NPC` do mercado alcançava **`city_gate` e `hub` só por conversar**, pelo seu próprio
+`QuestNpcTrigger`. Enquanto o portão não perguntava nada isso era inofensivo; com a pergunta no
+lugar, virou **uma segunda porta de entrada que não pergunta nada** — dava para pular o Guarda
+inteiro. O *Rewire Quest NPCs* agora zera o `reachesNodes` dele.
+
+Ele **continua na cena**: tirar ou não é decisão do time, e o design doc lista isso como pendente
+desde novembro. O que mudou é que ele não abre mais a cidade.
+
+#### Ainda aberto
+
+- **Tirar ou não o `Guide NPC`** da cena, já que ele se sobrepõe ao Navin. Desarmado, ele é só um
+  NPC a mais; a decisão continua sendo do time.
+- Nada disto foi visto em movimento: o painel do recibo, a prancha da comporta, o prompt
+  recusando fora de ordem, correr com o jarro, a pergunta do portão. O `PuzzleFlowTests` de
+  PlayMode continua não existindo.
+
 ## Scene changes
+- `Mesopotamia.unity` (2026-11-23), por **Atlas > Mesopotamia > Setup Brickworks POI** e **Setup Side Quests**: `POI - Olaria` sob o container de POIs, `Forma de Tijolo` sob `Puzzles (Setup)` em (−44, chão, 6), e `NpcDialogue` + `QuestNpcTrigger` no `Aprendiz de Escriba`, que nasceu sem diálogo. *Rewire Quest NPCs* zerou o `reachesNodes` do `Guide NPC`. Os três menus gravam a cena sozinhos.
+- `Mesopotamia.unity` (2026-11-23), por **Atlas > Mesopotamia > Setup Line Puzzles**: `Poço do Mercado` (−6, chão, 34) e as três comportas sob `Puzzles (Setup)` — `Comporta da Cabeceira` (132.6, chão, 202.5), `Comporta dos Campos` (132.6, chão, 140.5), `Comporta da Aldeia` (98.6, chão, 128.5) — cada uma com uma `Prancha` de cubo que gira; `ScribeReceiptPuzzle` na `Mesa do Escriba`, `ShadufWaterPuzzle` no `Shaduf`, e o burn do `item.water_jar` no `Level Session`. Os deslocamentos das comportas saem do Shaduf (±40 m ao longo do canal), **derivados e não vistos no editor** — confira os gizmos. O menu grava a cena sozinho.
 - `Greece.unity` (2026-11-22): regenerated by **Atlas > Greece > Build Greece Scene** (batch `BuildBatch`); no hand edits.
 - `Japan.unity` (2026-11-22): regenerated by **Atlas > Japan > Build Japan Scene** (batch `BuildBatch`); no hand edits.
 - `Mesopotamia.unity` (2026-11-20), added by **Atlas > Battle > Setup Mesopotamia Battle (open scene)** (batch: `-executeMethod Atlas.EditorTools.BattleSetup.SetupMesopotamia`): `Duelo de Memória` (BattleController) and the `Gilgamesh (Placeholder)` prefab at `Ponto do Chefe`, both under the Eanna group; `Arena do Chefe` events wired (onFightStarted -> Begin; onVictory -> Clear; onDefeat -> ResetArena; onUnlocked -> Arm). `duelDistance` set to 9 by hand. The save also wrote the `Meso Visual` fields that were missing from the scene (wrist and pause camera defaults).
@@ -174,12 +414,17 @@ Checkpoint 12 left three HUD surfaces on screen at all times. Seen in motion the
 - [ ] Ending after the win (`ending` node: the king on the wall, ziggurat portal) is not built; the arena just opens.
 - [ ] `feat-quest2` has not been compiled or tested yet: the EditMode run failed before compiling, with `ETIMEDOUT` against `packages.unity.com` while reverting the packages to the `main` versions (the `Library/` in the working copy was built by 6000.6.3f1). Needs network, or delete `Library/` and let 6000.3.2f1 rebuild.
 - [ ] Run the two editor menus listed under "Scene changes" and check the three POI gizmos in the Scene view.
+- [ ] Rebuild the Uruk terrain (**Atlas > Mesopotamia > Build Map**) so the splatmap fix of checkpoint 15 takes effect, then run **Setup Line C Puzzle** again — the rebuild drops the brazier's components.
 - [x] `line_*.complete` no longer fires by walking into a POI, nor by saying hello (checkpoint 7). It now comes from the decision in dialogue. The real completion is still handoff section 7 item 4 (`PuzzleBase` with a `Solved` event calling `LevelSession.ReachNode`): the decision is the stand-in until the puzzles exist, and the puzzle will slot in ahead of it.
 - [ ] Checkpoint 7 was never seen in play mode. Check in the editor: the **Itens** tab (five tiles per row, captions, the detail text under the grid), that the three decisions appear in each NPC's dialogue, and that line A's lie branch gives the false tablet **instead of** the tokens. The rail now has five buttons — confirm the last one is not clipped.
 - [ ] `Mesopotamia.asset` was rewritten by Unity on first save (quotes dropped, layout canonical), so its diff in `feat-items` is much larger than the item change itself. Review it with whitespace/quote noise in mind, or split the reformat into its own commit.
 - [ ] Check the pause menu in play mode in the editor (camera framing and arm pose were checked only in batch-mode renders).
 - [ ] Ask the team: remove the old `Guide NPC` in the market (overlaps with Navin)?
 - [ ] Checkpoint group 2 (handoff section 7): dialogue flags/events, Gate Guard question, Eanna gate, tracker UI.
+- [ ] **Um `Build Map` da Mesopotâmia**, que é o que falta para o `Mercador` existir na cena (ele já está no builder) e para o POI da olaria vir do próprio builder. Ordem depois do rebuild: *Rewire Quest NPCs* → *Setup Line C Puzzle* → *Setup Line Puzzles* → *Setup Side Quests* → *Setup Mesopotamia Quest POIs* → *Setup Items*.
+- [ ] **Decidir se o `Guide NPC` sai da cena.** Ele está desarmado (não alcança mais nó nenhum), mas continua se sobrepondo ao Navin.
+- [ ] **`PuzzleFlowTests` (PlayMode)** não existe: abrir no `ConversationEnded` e não no `ChoiceMade`, `ScriptedControl` sobrevivendo ao `EndDialogue` e sendo restaurado ao valor anterior, o prop desabilitado para o E não reabrir, `PuzzleStatus` impedindo o Esc de abrir o pause, errar reabrindo com as mesmas marcas, e timings zerados re-defaultados no `Start`.
+- [ ] **Jogar as linhas A e B no editor.** Nada dos puzzles foi visto em movimento: o painel do recibo, a leitura das três colunas, a prancha girando, o prompt da comporta recusando fora de ordem, e correr com o jarro.
 - [ ] `TODO(facts)`: Enkidu bread-and-beer episode and the lapis lazuli tablet in the prologue are not yet confirmed (handoff section 10); left out of the level data.
 - [ ] Save/load of `QuestState` (state resets when leaving the level).
 
@@ -195,5 +440,9 @@ Checkpoint 12 left three HUD surfaces on screen at all times. Seen in motion the
 - Serialized fields keep the values from when the component was added. Changing a default in code does not change `Mesopotamia.unity`; edit the `Level Session` object.
 - uGUI `Outline` on a filled `Image` tints the whole quad; the hologram draws edges as thin boxes instead.
 - Batch-mode tests need Unity closed; a throwaway PlayMode test that renders `Camera.main` to a PNG is a cheap way to check visuals. `WaitForEndOfFrame` does not run in batch mode, and overlay canvases are not in `Camera.Render`: switch the canvas to Screen Space Camera just past the near plane for the preview.
-- Unity's `Mathf.SmoothStep(from, to, t)` is **not** GLSL's `smoothstep(edge0, edge1, x)`: it interpolates between `from` and `to` by `t` (clamped), it does not ramp `x` around an edge. Using it for an edge produces a nearly constant value, which is how every procedurally drawn item icon came out as a flat square. For an edge, write `Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edge0, edge1, x))` — `BattleInk.Smooth` is the existing example. Call sites still written the GLSL way and worth a look: `GreeceSceneBuilder.Visuals.cs:226,228`, `MesopotamiaMapBuilder.cs:610`, `MesopotamiaTextures.cs:52,213`.
+- `Physics.Raycast` para achar o chão acerta o primeiro collider qualquer — campo de cevada, ponte, telhado. As três comportas da linha B nasceram flutuando 3,6 m acima do canal por isso. Para chão de terreno, varra `Physics.RaycastAll` e procure o `TerrainCollider` (`MesopotamiaProps.GroundAt`).
+- Um menu de editor que só chama `EditorSceneManager.MarkSceneDirty` não grava nada. Pela CLI não existe ninguém para apertar Ctrl+S, e o wiring se perde no próximo reload de domínio: chame `SaveOpenScenes`.
+- `PlayerDialogueInteractor.Choose` reporta a escolha **antes** de encerrar o diálogo, e encerrar chama `SetDialogueActive(false)`. Qualquer coisa que tome o controle do jogador a partir de uma escolha tem de esperar o `ConversationEnded`, ou o congelamento é atropelado um quadro depois.
+- `PropInteractable` é `sealed` e `CanTalk` não é sobrescrevível nele. Para dizer "ocupado", só `prop.enabled = false` — funciona porque `CanTalk` checa `isActiveAndEnabled`.
+- Unity's `Mathf.SmoothStep(from, to, t)` is **not** GLSL's `smoothstep(edge0, edge1, x)`: it interpolates between `from` and `to` by `t` (clamped), it does not ramp `x` around an edge. Using it for an edge produces a nearly constant value, which is how every procedurally drawn item icon came out as a flat square. For an edge, write `Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edge0, edge1, x))` — every file that needs it now has a local `Smooth(edge0, edge1, x)` helper with that body. The five other call sites written the GLSL way were fixed in checkpoint 15. **Second half of the same trap:** these generators save their result as a PNG and `GetOrCreate` never regenerates a file that exists, so fixing the formula changes nothing on disk. A fix to a procedural texture needs a redraw menu that overwrites in place.
 - The cube-guy hand is a rigid block rolled 90° in the idle pose; `WristPose` rolls it palm-down or it stands up vertically and looks like a bent wrist.

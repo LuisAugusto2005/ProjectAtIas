@@ -23,21 +23,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Quantos anos ele tem?
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "As paredes s\xE3o cobertas de gesso branco. Brilhando no alto deste terra\xE7o,
       o templo pode ser visto de muito longe na plan\xEDcie."
     choices:
@@ -47,21 +53,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Por que as paredes t\xEAm tantos recortes?"
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "\xC9 muito antigo! Foi erguido bem antes do zigurate do Eanna. Os historiadores
       datam o Templo Branco de cerca de 3500 a 3000 a.C."
     choices:
@@ -71,21 +83,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Tenho outra pergunta.
       nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "S\xE3o reentr\xE2ncias e sali\xEAncias. Os templos sum\xE9rios eram constru\xEDdos
       com paredes que entram e saem assim, brincando com a luz e a sombra."
     choices:
@@ -95,24 +113,78 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Obrigado, sacerdote.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
-  - text: "O fogo de Anu apagou, e eu sei de quem \xE9 a culpa: do santu\xE1rio de
-      Inanna, l\xE1 embaixo. Eles tomaram para si o que era do c\xE9u. \xC9 a minha
-      vers\xE3o, e eu a defendo. Voc\xEA aceita?"
+      opensPuzzle: 
+  - text: "O fogo de Anu apagou. N\xE3o restou brasa nenhuma neste distrito: o \xFAnico
+      fogo vivo em Uruk queima no p\xE1tio do Eanna, l\xE1 embaixo. Traga dele, e
+      devolva a luz ao altar."
+    choices:
+    - text: "O fogo est\xE1 aceso. E a culpa, de quem \xE9?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - fogo_aceso
+      reachesNodes: []
+      opensPuzzle: 
+    - text: Vou buscar o fogo.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Bom. Que fique registrado assim, e que a plan\xEDcie veja o templo aceso
+      de longe."
+    choices:
+    - text: Obrigado, sacerdote.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "V\xE1 ouvi-la, ent\xE3o. Um mito tem mais de uma vers\xE3o, e talvez a
+      dela explique o que a minha n\xE3o explica. Escutar os dois lados n\xE3o enfraquece
+      nenhum dos dois."
+    choices:
+    - text: Obrigado, sacerdote.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Minha: do santu\xE1rio de Inanna, l\xE1 embaixo. Eles tomaram para si
+      o que era do c\xE9u, e foi por isso que a chama morreu. \xC9 a minha vers\xE3o,
+      e eu a defendo. Voc\xEA aceita?"
     choices:
     - text: "Aceito a sua vers\xE3o."
       nextNode: 5
@@ -121,8 +193,11 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes:
+      - line_c.decision
       - line_c.complete
+      opensPuzzle: 
     - text: "Quero ouvir a Sacerdotisa tamb\xE9m."
       nextNode: 6
       setsFlags:
@@ -130,27 +205,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes:
+      - line_c.decision
       - line_c.complete
-  - text: "Bom. Reacenda o fogo l\xE1 em cima e leve este sinal: uma estrela de oito
-      pontas, a marca que a escrita usa para o nome de um deus."
-    choices:
-    - text: Obrigado, sacerdote.
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-  - text: "V\xE1 ouvi-la, ent\xE3o. Um mito tem mais de uma vers\xE3o, e talvez a
-      dela explique o que a minha n\xE3o explica. Leve o sinal da estrela, e traga
-      um feixe de juncos do p\xE1tio dela: carregar os dois diz que voc\xEA escutou
-      os dois lados."
-    choices:
-    - text: Obrigado, sacerdote.
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
+      opensPuzzle: 

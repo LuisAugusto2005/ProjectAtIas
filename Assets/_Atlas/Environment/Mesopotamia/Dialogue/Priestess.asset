@@ -23,21 +23,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Como ele foi constru\xEDdo?"
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Uma grande torre em degraus, com um templo no topo. N\xE3o \xE9 uma tumba:
       faz parte do templo, erguido bem acima da cidade."
     choices:
@@ -47,21 +53,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Qualquer um pode subir?
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Com incont\xE1veis tijolos. O n\xFAcleo \xE9 de tijolo de barro seco ao
       sol. Por fora, tijolo cozido assentado com betume, que resiste muito melhor
       \xE0 chuva."
@@ -72,21 +84,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Tenho outra pergunta.
       nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "O santu\xE1rio l\xE1 no alto pertence \xE0 deusa e aos sacerdotes que
       a servem. O povo se re\xFAne nos p\xE1tios l\xE1 embaixo para oferendas e festas."
     choices:
@@ -96,11 +114,15 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Obrigado, sacerdotisa.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Atlas.Core;
+using Atlas.Core.Puzzles;
 using Atlas.Dialogue;
 using TMPro;
 using UnityEngine;
@@ -96,7 +97,10 @@ namespace Atlas.UI
             }
             // An open NPC dialogue owns Esc: PlayerDialogueInteractor closes it this frame.
             // shortcut: the boss fight owns Esc too (it means "back" in its menus); no pause during a fight yet.
-            if ((esc || start) && !BattleStatus.InBattle && (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
+            // An open puzzle owns Esc as well (it means "leave the clay"), or the player ends up
+            // with two modal surfaces and the puzzle's freeze fighting the pause menu's.
+            if ((esc || start) && !BattleStatus.InBattle && !PuzzleStatus.InPuzzle &&
+                (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
         }
 
         public void Open()

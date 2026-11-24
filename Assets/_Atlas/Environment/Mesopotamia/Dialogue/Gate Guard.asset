@@ -23,21 +23,36 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Qual \xE9 o tamanho de Uruk?"
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
+    - text: Posso entrar na cidade?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "As hist\xF3rias dizem que foi o rei Gilgamesh. A epopeia dele convida
       os visitantes a subir na muralha e admirar seus tijolos. Um rei de verdade
       chamado Gilgamesh provavelmente governou aqui h\xE1 muito tempo."
@@ -48,21 +63,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Qual \xE9 o tamanho de Uruk?"
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "A muralha tem uns nove quil\xF4metros em volta da cidade. L\xE1 dentro
       vivem dezenas de milhares de pessoas, entre casas, templos, jardins e canais."
     choices:
@@ -72,21 +93,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Tenho outra pergunta.
       nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "A Epopeia de Gilgamesh \xE9 uma das hist\xF3rias mais antigas j\xE1 escritas.
       Ela conta a amizade dele com Enkidu e a busca por um jeito de viver para sempre."
     choices:
@@ -96,11 +123,81 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
+    - text: Posso entrar na cidade?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
     - text: Obrigado, guarda.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
+  - text: "Pode, se me disser uma coisa. Qualquer um que tenha olhado esta cidade
+      sabe: de que \xE9 feita a nossa muralha, e quem a ergueu?"
+    choices:
+    - text: De tijolo de barro, e dizem que foi Gilgamesh.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes:
+      - city_gate
+      opensPuzzle: 
+    - text: De pedra das montanhas, erguida pelos deuses.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+    - text: "N\xE3o sei."
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Isso mesmo. Barro, palha e sol \u2014 n\xE3o temos pedra nenhuma aqui,
+      e mesmo assim levantamos nove quil\xF4metros de muralha. Passe, viajante, e
+      olhe bem."
+    choices:
+    - text: Obrigado, guarda.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Ent\xE3o ainda n\xE3o olhou a cidade. Des\xE7a at\xE9 o porto e fale com
+      o barqueiro: ele carrega tijolo o dia inteiro e vai te contar do que ele \xE9
+      feito. Volte quando souber."
+    choices:
+    - text: Vou falar com ele.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 

@@ -5,6 +5,7 @@ Unity 6000.3.2f1, URP, new Input System only (code reads `Keyboard.current` / `G
 ## Current plan: Mesopotamia level flow
 
 The full spec lives in [Docs/HANDOFF_MESOPOTAMIA.md](Docs/HANDOFF_MESOPOTAMIA.md) (story, decision tree, node ids, pause menu, battle, historical notes).
+**The quest graph is NOT in `MesopotamiaContent.cs`** — that file holds only POI facts and dialogue. The graph is the serialized nodes in `Assets/_Atlas/Levels/Mesopotamia.asset`, mutated idempotently by `MesopotamiaItemSetup.cs` (**Atlas > Mesopotamia > Setup Items**). Never hand-edit the asset.
 Design of every level (Mesopotamia, Japan, Greece), same template, PT-BR: [Docs/design/README.md](Docs/design/README.md).
 Every agent working on this follows [Docs/WORKFLOW.md](Docs/WORKFLOW.md) and updates [Docs/PROGRESS.md](Docs/PROGRESS.md) at the end of each checkpoint.
 
@@ -31,11 +32,13 @@ Short version of the plan, in order:
 - Three kinds of item, told apart by `KeyItem.kind` (`ItemKind`). **Objective** = the three memories (`fragment_a/b/c`), kept for good in `QuestState.items`, top-centre HUD, spent by the duel as `Lembrar`. **Mission** = material in `QuestState.CarriedItem`: one at a time, granted when its mission starts, taken back by `removesItems` when it ends, bottom-right HUD. **Consumable** = kept, spent in the duel. `GrantItem` refuses a second mission item and raises `CarryRefused`; the NPC answers in fiction, never a popup. There are no trophies — a decision is recorded in a flag, not in an item you keep.
 - The duel has no door: `battle.requiredNodes` is empty. Doing the lines is rewarded, not required — each line is one more `Lembrar`, one consumable and one decision flag. Keep `grantTestRewards` **off** in the scene: it hands the player everything for free, which switches that reward off entirely.
 - Anything the player presses E on is an `InteractableTarget`: `NpcDialogue` for a person, `PropInteractable` for a brazier, a sluice, a pile of bricks. The target carries a `DialogueAsset` and relays the chosen `DialogueChoice`; it never reads quest state, because `Atlas.Exploration` does not reference `Atlas.Core`. `QuestNpcTrigger` (Atlas.Navigator) is where the opaque strings become flags, items and nodes.
-- Every HUD surface goes through `Atlas.UI.HoloStyle` — colour, alphas, `Box`/`Border`/`Label`/`Ghost`, the cached textures. Do not hand-roll a second look. Canvas sorting: bubble 10, HUDs 20, dialogue 50, pause 100.
+- Every HUD surface goes through `Atlas.UI.HoloStyle` — colour, alphas, `Box`/`Border`/`Label`/`Ghost`, the cached textures. Do not hand-roll a second look. Canvas sorting: bubble 10, HUDs 20, dialogue 50, **modal gameplay surface (battle, puzzle) 60**, pause 100.
 - Two surfaces, and they are not interchangeable. `HoloStyle.Panel` has a frame and belongs to the pause menu, a wrist device the player opens and closes. `HoloStyle.Holo` has **no border** and belongs to anything that stays on screen while playing: a glass wash that dissolves towards the centre, one 2 px accent tick on the screen edge, faint scrolling scanlines, a chromatic `Ghost` behind the text (same string, **no `<color>` tags**, or the ghost renders opaque on top), and `HoloGlitch` for the distortion.
 - **No HUD scales.** A panel that pulses reads as a broken interface. Appearing, disappearing, fading and sliding are the feedback; `HoloGlitch.Fire()` is how a change announces itself. The one exception is the carried item's burn clock, because a timer running out informs rather than decorates.
 - There is no permanent memory display: `MemoryToast` shows one memory as it is earned and then goes away. The full set lives in the pause menu's Itens tab and in the duel HUD.
-- A line's puzzle is a route, not a minigame: the NPC states a need, the thing you need is somewhere else, and the walk between them is the content. The tool comes from the place that has it, never from the contact node — a tool that appears when you say hello leaves the line with nothing in it.
+- A line is a route WITH a puzzle at the end of it: the NPC states a need, the thing you need is somewhere else, the walk between them is the content, and what happens on arrival is a real puzzle. The tool comes from the place that has it, never from the contact node — a tool that appears when you say hello leaves the line with nothing in it. Each line is `contact → investigate → puzzle → decision → complete`.
+- Puzzle rules live in `Atlas.Core.Puzzles` (EditMode-testable, like `BattleModel`); the scene side lives in `Atlas.Puzzles`. A puzzle **never** has a fail state — solving it is how a node is reached, so one that could lock would make a quest node unreachable. Wrong answers escalate help instead.
+- A puzzle opened from a dialogue choice MUST open on `ConversationEnded`, never on `ChoiceMade`: `PlayerDialogueInteractor.Choose` reports the choice first and *then* ends the dialogue, which calls `SetDialogueActive(false)` and would stomp the freeze.
 - `DialogueChoice.requiresItems` hides an option the player cannot act on; `DialogueSession.Choose(index)` indexes `VisibleChoices()`, so a hidden option can never be picked. **Every node needs at least one unconditional exit**, or the player is stranded with no option at all.
 - Player outfits (Greek, Meso, next levels) share one humanoid skeleton and `AtlasPlayer.controller`. `PlayerGreek.fbx`, `PlayerMeso.fbx` and `PlayerLocomotion.fbx` are generated by `Tools/Blender/` (see its README): re-run the scripts instead of editing them, then **Atlas > Player > Rebuild Player Animation Assets**. Gait speeds must match in `build_player_animations.py`, `PlayerCharacterAssets` and `PlayerAnimationAssetTests`.
 
@@ -49,6 +52,7 @@ Short version of the plan, in order:
 | `Atlas.Navigator` | `Assets/_Atlas/Scripts/Navigator` | POI narration; refs Core |
 | `Atlas.UI` | `Assets/_Atlas/Scripts/UI` | pause menu, wrist pose, chat |
 | `Atlas.Battle` | `Assets/_Atlas/Scripts/Battle` | boss fight scene side (rules are `Atlas.Core.BattleModel`) |
+| `Atlas.Puzzles` | `Assets/_Atlas/Scripts/Puzzles` | line puzzles, scene side (rules are `Atlas.Core.Puzzles`). A leaf: nothing references it |
 
 ## Running tests from the command line
 

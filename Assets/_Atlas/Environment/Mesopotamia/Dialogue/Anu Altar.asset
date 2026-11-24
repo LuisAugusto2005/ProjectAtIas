@@ -26,15 +26,19 @@ MonoBehaviour:
       - item.eanna_ember
       requiresItems:
       - item.eanna_ember
+      requiresFlags: []
       reachesNodes:
       - line_c.lit
+      opensPuzzle: 
     - text: Voltar.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das
       paredes devolve a luz: l\xE1 da plan\xEDcie, d\xE1 para ver o templo de novo."
     choices:
@@ -44,4 +48,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 

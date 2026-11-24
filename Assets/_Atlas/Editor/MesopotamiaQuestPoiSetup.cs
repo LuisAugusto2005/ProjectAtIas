@@ -116,6 +116,68 @@ namespace Atlas.EditorTools
             EditorSceneManager.MarkSceneDirty(container.gameObject.scene);
         }
 
+        /// <summary>
+        /// O POI da olaria, que o <c>explore.brickworks</c> precisa para existir.
+        /// <para>
+        /// <b>Build Map</b> passou a gerar este POI junto com os outros, mas rodar o Build Map
+        /// derruba o braseiro da linha C e os componentes das linhas A e B. Este menu faz o mesmo
+        /// trabalho sem rebuild: cria o asset de dados e o gatilho sob o container que já existe.
+        /// </para>
+        /// </summary>
+        [MenuItem("Atlas/Mesopotamia/Setup Brickworks POI")]
+        public static void SetupBrickworksPoi()
+        {
+            var container = FindPoiContainer();
+            if (container == null)
+            {
+                Debug.LogWarning("[QuestPOI] nenhum PointOfInterestTrigger na cena; " +
+                                 "abra Mesopotamia.unity antes de rodar isto.");
+                return;
+            }
+
+            var info = Mesopotamia.MesopotamiaContent.Brickworks;
+            string path = PoiFolder + info.Id + ".asset";
+            var data = AssetDatabase.LoadAssetAtPath<PointOfInterestData>(path);
+            if (data == null)
+            {
+                data = ScriptableObject.CreateInstance<PointOfInterestData>();
+                AssetDatabase.CreateAsset(data, path);
+            }
+            data.id = info.Id;
+            data.displayName = info.Name;
+            data.facts = info.Facts;
+            data.fallbackText = info.Fallback;
+            data.onlyOnce = true;
+            EditorUtility.SetDirty(data);
+
+            // A olaria fica em (-44, 6); o POI segue o padrão da cena: caixa de 8 de altura,
+            // centro 3 m acima do chão.
+            var existing = container.Find("POI - " + info.Name);
+            var go = existing != null ? existing.gameObject : new GameObject("POI - " + info.Name);
+            go.transform.SetParent(container, false);
+            var spot = new Vector2(-44f, 6f);
+            float groundY = Mesopotamia.MesopotamiaProps.GroundAt(spot, 0f);
+            go.transform.position = new Vector3(spot.x, groundY + 3f, spot.y);
+            go.transform.localRotation = Quaternion.identity;
+            go.transform.localScale = Vector3.one;
+
+            if (!go.TryGetComponent<BoxCollider>(out var box)) box = go.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.center = Vector3.zero;
+            box.size = new Vector3(10f, 8f, 10f);
+
+            if (!go.TryGetComponent<PointOfInterestTrigger>(out var trigger))
+                trigger = go.AddComponent<PointOfInterestTrigger>();
+            var serialized = new SerializedObject(trigger);
+            serialized.FindProperty("data").objectReferenceValue = data;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(go.scene);
+            EditorSceneManager.SaveOpenScenes();
+            Debug.Log($"[QuestPOI] '{go.name}' em {go.transform.position} com dados '{info.Id}'.", go);
+        }
+
         /// <summary>The transform that already parents every "POI - *" object in the scene.</summary>
         private static Transform FindPoiContainer()
         {

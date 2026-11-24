@@ -23,21 +23,36 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Como as pessoas pagam?
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
+    - text: "O que voc\xEA aceita em troca?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Nossa terra tem solo f\xE9rtil, mas pouca pedra, madeira e metal. Por
       isso trocamos gr\xE3os e tecidos por cobre, madeira e pedras preciosas."
     choices:
@@ -47,21 +62,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Como as pessoas pagam?
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "L\xE1pis-laz\xFAli! Ele vem de montanhas muito a leste, onde hoje fica
       o Afeganist\xE3o. Templos e reis adoram essa pedra."
     choices:
@@ -71,21 +92,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Tenho outra pergunta.
       nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Com cevada, nas compras pequenas. Nos neg\xF3cios maiores, com prata pesada
       na balan\xE7a. O siclo \xE9 um peso de prata, n\xE3o uma moeda. As moedas s\xF3
       surgiram muito depois."
@@ -96,11 +123,61 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
+    - text: "O que voc\xEA aceita em troca?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
     - text: Obrigado, mercador.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
+  - text: "Hist\xF3ria, viajante. Ando por estradas e rios e volto sem not\xEDcia
+      nenhuma de quem mora aqui. Me conte uma coisa que voc\xEA viu nesta cidade,
+      com seus olhos, e eu te dou um selo cil\xEDndrico \u2014 rolado na argila,
+      ele deixa a marca de quem assinou. Serve para dizer: isto aqui \xE9 meu, e
+      eu estive aqui."
+    choices:
+    - text: Contar o que vi.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes:
+      - side.merchant
+      opensPuzzle: 
+    - text: "Fica para a pr\xF3xima."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Ent\xE3o \xE9 isso que esta cidade \xE9. Fico com a hist\xF3ria, voc\xEA
+      fica com o selo. Os dois duram mais que n\xF3s."
+    choices:
+    - text: Obrigado, mercador.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 

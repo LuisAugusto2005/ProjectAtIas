@@ -23,8 +23,15 @@ namespace Atlas.Dialogue
         [Tooltip("A opção só aparece se o jogador tiver estes itens. Todo nó precisa de pelo menos " +
                  "uma saída sem condição, ou o jogador fica sem opção nenhuma.")]
         public string[] requiresItems = Array.Empty<string>();
+        [Tooltip("A opção só aparece se estas flags estiverem como pedido — mesma gramática de " +
+                 "setsFlags. É assim que uma decisão fica atrás do seu puzzle. Vale a mesma " +
+                 "regra: todo nó precisa de uma saída sem condição.")]
+        public string[] requiresFlags = Array.Empty<string>();
         [Tooltip("Ids de QuestNodeDefinition alcançados ao escolher, em ordem.")]
         public string[] reachesNodes = Array.Empty<string>();
+        [Tooltip("Id de um PuzzleDefinition a abrir depois da conversa. Opaco aqui: quem " +
+                 "interpreta é Atlas.Puzzles, pelo mesmo motivo das flags e dos itens.")]
+        public string opensPuzzle = "";
     }
 
     [Serializable]

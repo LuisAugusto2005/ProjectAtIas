@@ -161,7 +161,7 @@ A epopeia começa e termina convidando o leitor a subir na muralha de Uruk e cit
 | B | Cimitarra | Arma (Linha B) | Lâmina curva de um gume, alargando perto da ponta, 80 a 90 cm, guarda curta e reta, cabo em couro, pomo simples. Metal escurecido com rachaduras emissivas em azul lápis-lazúli (efeito glitch: objeto fora do tempo). Modelo novo: a roupa mesopotâmica não tem arma. | Atacar, sempre disponível e fraco contra o Medo |
 | C | Fragmento do céu | Fragmento (Linha C) | Pedaço direito da mesma tábua. | Lembrar do céu. Se ouviu os dois lados, Sacerdote e Sacerdotisa também recuperam Determinação |
 
-Objetos de cenário dos puzzles, sem inventário: tábuas e estilete na mesa do Escriba, o shaduf e as comportas do canal, as brasas nos braseiros do Eanna.
+**Revisto em 2026-11-23 (checkpoint 16):** as ferramentas dos puzzles entram no inventário, uma por vez, e é justamente carregá-las que faz a linha existir — o jarro d'água até a mesa do Escriba, o balde até o shaduf, as brasas do Eanna até o Templo Branco. Duas delas estragam no caminho se o jogador correr. A cimitarra foi aposentada: `Atacar` é uma ação do duelo, sem item por trás, e com isso cai também o anacronismo de ~3.500 anos. Nenhuma decisão dá troféu — ela fica guardada numa flag.
 
 A cimitarra é uns 3.500 anos mais nova que Gilgamesh (os primeiros registros são do século IX d.C.). O grupo escolheu mantê-la; o anacronismo vira parte da história: o mundo é uma recriação com defeito, e Navin comenta ao pegar o item que a lâmina veio de muitos séculos depois. A arma da época seria a espada-foice, que aparece na Estela dos Abutres por volta de 2500 a.C.
 
@@ -231,15 +231,15 @@ O menu e o chat são iguais em todas as fases (ver README). O que muda é o cont
 
 ### Conteúdo
 
-- O Mercador tem diálogo pronto, mas não existe NPC dele no mercado.
-- O Aprendiz de Escriba e os 47 moradores não têm diálogo.
-- O Guia antigo do mercado se sobrepõe ao Navin. Falta decidir se sai.
-- Ainda não existem os nós `access_quest`, `explore.brickworks`, `*.investigate/puzzle/decision` e `side.*`.
+- ~~O Mercador tem diálogo pronto, mas não existe NPC dele no mercado.~~ **Corrigido em 2026-11-23 (checkpoint 17):** o `Npc(group, "Mercador", …)` está no `Build Map` desde antes disso; o que falta é reconstruir a cena, que foi montada antes dessa linha entrar.
+- ~~O Aprendiz de Escriba~~ e os 47 moradores não têm diálogo. **O Aprendiz ganhou fala no checkpoint 17** (`side.apprentice`: a lição de por que se conta de sessenta em sessenta). Os moradores continuam mudos, e `side.residents` passa pelo POI dos bairros em vez de por eles.
+- O Guia antigo do mercado se sobrepõe ao Navin. Falta decidir se sai. **Desarmado no checkpoint 17:** ele alcançava `city_gate` e `hub` só por conversar, o que virou um furo quando o portão passou a ter pergunta.
+- ~~Ainda não existem os nós `access_quest`, `explore.brickworks`, `*.investigate/puzzle/decision` e `side.*`.~~ **Todos existem desde os checkpoints 16 e 17.**
 - A roupa mesopotâmica não tem arma: a cimitarra é um modelo novo.
 
 ### Sistemas e cena
 
-- Hoje falar com o Escriba, o Agricultor ou o Sacerdote entrega o fragmento direto, sem puzzle nem decisão (tapa-buraco).
+- ~~Hoje falar com o Escriba, o Agricultor ou o Sacerdote entrega o fragmento direto, sem puzzle nem decisão (tapa-buraco).~~ **Refeito nos checkpoints 16 e 17:** cada linha é `contato → investigação → puzzle → decisão → conclusão`, a ferramenta vem do lugar que a tem, e a decisão fica atrás do puzzle.
 - O branch de quests entrou na main sem ter sido compilado nem testado.
 - Faltam: flags nas escolhas de diálogo, portões condicionais, os puzzles, inventário com itens e o duelo por turnos.
 - Ligar `armed` na BossArena só quando o duelo estiver conectado.

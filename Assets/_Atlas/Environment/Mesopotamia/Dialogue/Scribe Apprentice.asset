@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Scribe Apprentice
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Aprendiz de Escriba
+  nodes:
+  - text: "N\xE3o me atrapalhe, por favor. Se eu errar um sinal, copio a t\xE1bua
+      toda de novo."
+    choices:
+    - text: "O que voc\xEA est\xE1 copiando?"
+      nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: Listas. Listas de palavras, listas de sinais, listas de medidas. Copio,
+      o mestre risca, copio outra vez. Dizem que leva anos.
+    choices:
+    - text: Por que contar de sessenta em sessenta?
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+    - text: Vale a pena?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Porque sessenta se reparte bem: em dois, em tr\xEAs, em quatro, em cinco,
+      em seis. Tente repartir dez em tr\xEAs e veja o que sobra. Quem divide cevada
+      e terra o dia inteiro aprende r\xE1pido que sessenta d\xE1 menos dor de cabe\xE7a."
+    choices:
+    - text: Vale a pena?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+    - text: Obrigado.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes:
+      - side.apprentice
+      opensPuzzle: 
+  - text: "Meu pai carrega tijolo. Eu vou escrever quantos tijolos ele carregou,
+      e isso ainda vai estar escrito quando n\xF3s dois n\xE3o estivermos. Vale."
+    choices:
+    - text: Tenho outra pergunta.
+      nextNode: 1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+    - text: Obrigado.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes:
+      - side.apprentice
+      opensPuzzle: 

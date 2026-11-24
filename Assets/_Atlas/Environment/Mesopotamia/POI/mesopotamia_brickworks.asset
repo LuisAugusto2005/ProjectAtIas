@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: mesopotamia_brickworks
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: mesopotamia_brickworks
+  displayName: Olaria
+  facts: "Esta terra tem solo f\xE9rtil, mas quase nenhuma pedra e pouqu\xEDssima
+    madeira: constr\xF3i-se com o que h\xE1, que \xE9 barro.\nO tijolo comum \xE9
+    de barro misturado com palha, moldado e deixado secar ao sol.\nOnde a \xE1gua
+    chega \u2014 funda\xE7\xF5es, fachadas, calhas \u2014 usa-se tijolo cozido em
+    forno, que resiste muito melhor.\nPedra, madeira e metal vinham de longe, trocados
+    por gr\xE3os e tecidos."
+  fallbackText: "Fileiras de tijolos de barro secando ao sol. \xC9 deste material
+    que a cidade inteira \xE9 feita: sem pedra, constr\xF3i-se com barro."
+  onlyOnce: 1

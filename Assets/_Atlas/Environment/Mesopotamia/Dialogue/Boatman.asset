@@ -23,21 +23,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Que barco redondo \xE9 aquele?"
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo
       depois, os gregos a chamaram de Mesopot\xE2mia, a terra entre rios."
     choices:
@@ -47,21 +53,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: O que os barcos levam?
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Um quffa. Junco tran\xE7ado e vedado com betume, para a \xE1gua n\xE3o
       entrar. Barcos redondos s\xE3o lentos e dif\xEDceis de guiar, mas carregam
       muito peso."
@@ -72,21 +84,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Tenho outra pergunta.
       nextNode: 0
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Gr\xE3os, tijolos, cer\xE2mica, gente! Levar carga pesada pelo rio \xE9
       muito mais f\xE1cil do que carregar por terra."
     choices:
@@ -96,11 +114,39 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
+    - text: "Que tijolos s\xE3o esses?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
     - text: Boa viagem!
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
+  - text: "Me ajude a firmar esta quffa enquanto eu descarrego, e eu te conto. Pronto.
+      Olhe: barro com palha, moldado e seco no sol. \xC9 disso que \xE9 feita a muralha,
+      as casas, o templo, a cidade inteira \u2014 aqui n\xE3o h\xE1 pedra nenhuma.
+      E quem ergueu a muralha, dizem, foi o rei Gilgamesh."
+    choices:
+    - text: Obrigado, barqueiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes:
+      - access_quest
+      opensPuzzle: 

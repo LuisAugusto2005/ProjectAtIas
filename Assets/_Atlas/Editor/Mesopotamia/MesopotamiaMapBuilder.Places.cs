@@ -1119,7 +1119,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 Npc(group, "Barqueiro", boatmanSpot, boatmanYaw, ochre, idle, Dialogue("Boatman"));
 
             // Moradores (sem diálogo), para a cidade não parecer vazia
-            Npc(group, "Aprendiz de Escriba", studentSpot, 180f, linen, sitting, null);
+            Npc(group, "Aprendiz de Escriba", studentSpot, 180f, linen, sitting, Dialogue("Scribe Apprentice"));
             for (int k = 0; k < 8; k++)
             {
                 Vector2 p = new Vector2(Range(HarborArea.xMin + 4f, HarborArea.xMax - 4f), Range(HarborArea.yMin + 3f, HarborArea.yMax - 3f));
@@ -1248,6 +1248,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Poi(group, MesopotamiaContent.Eanna, new Vector2(EannaX, EannaSouthZ - 12f), new Vector3(26f, 8f, 10f));
             Poi(group, MesopotamiaContent.WhiteTemple, AnuStairFoot + new Vector2(3.5f, 0f), new Vector3(10f, 8f, 12f));
             Poi(group, MesopotamiaContent.UrukZiggurat, new Vector2(-50f, 190f), new Vector3(8f, 8f, 16f));
+            Poi(group, MesopotamiaContent.Brickworks, BrickYardPos, new Vector3(10f, 8f, 10f));
             Poi(group, MesopotamiaContent.Writing, ScribeCorner, new Vector3(10f, 8f, 9f));
             Poi(group, MesopotamiaContent.Irrigation, shadufSpot, new Vector3(14f, 8f, 12f));
             Poi(group, MesopotamiaContent.ReedHouse, VillagePos, new Vector3(22f, 8f, 22f));

@@ -23,28 +23,36 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Como se escreve na argila?
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Voc\xEA parece preocupado."
       nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Recibos, quase sempre. Cevada entregue ao templo, ovelhas contadas, trabalhadores
       pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
     choices:
@@ -54,21 +62,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Quem aprende a escrever?
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: Eu pressiono um junco cortado na argila mole. Cada toque deixa uma marca
       em forma de cunha. Muito tempo depois, essa escrita ganhou o nome de cuneiforme,
       da palavra latina para cunha.
@@ -79,21 +93,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Quem aprende a escrever?
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Pouqu\xEDssimas pessoas. Os alunos passam anos copiando sinais e longas
       listas de palavras. S\xE3o centenas de sinais para aprender!"
     choices:
@@ -103,21 +123,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Voc\xEA parece preocupado."
       nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Obrigado, escriba.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Estou. O rei mandou gravar nesta t\xE1bua que ele nunca vai morrer. Mas
       o meu of\xEDcio \xE9 registrar o que aconteceu, n\xE3o o que algu\xE9m queria
       que tivesse acontecido. O que eu escrevo?"
@@ -129,8 +155,12 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags:
+      - recibo_refeito
       reachesNodes:
+      - line_a.decision
       - line_a.complete
+      opensPuzzle: 
     - text: Escreva o que o rei mandou.
       nextNode: 6
       setsFlags:
@@ -138,11 +168,24 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags:
+      - recibo_refeito
       reachesNodes:
+      - line_a.decision
       - line_a.complete
-  - text: "Ent\xE3o fica registrado o que aconteceu, e a t\xE1bua vai durar mais
-      que n\xF3s dois. Leve estas fichas de argila: era com elas que se contava antes
-      de existirem sinais."
+      opensPuzzle: 
+    - text: Primeiro deixe-me acabar o recibo.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Ent\xE3o fica registrado o que aconteceu. A t\xE1bua vai durar mais que
+      n\xF3s dois, e quem vier depois vai ler o que houve, n\xE3o o que o rei queria
+      que houvesse."
     choices:
     - text: Obrigado, escriba.
       nextNode: -1
@@ -150,10 +193,11 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
-  - text: "Que seja. Olhe os sinais: sa\xEDram tortos, e a argila rachou no meio
-      enquanto eu escrevia. Leve a t\xE1bua, se quiser. Eu n\xE3o consigo mais olhar
-      para ela."
+      opensPuzzle: 
+  - text: "Que seja. Mas olhe os sinais: sa\xEDram tortos, e a argila rachou no meio
+      enquanto eu escrevia. Uma t\xE1bua que mente racha antes da hora."
     choices:
     - text: "At\xE9 logo."
       nextNode: -1
@@ -161,4 +205,6 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 

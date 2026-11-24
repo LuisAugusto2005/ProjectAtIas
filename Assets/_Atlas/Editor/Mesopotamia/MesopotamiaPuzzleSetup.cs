@@ -18,11 +18,6 @@ namespace Atlas.EditorTools.Mesopotamia
     /// </summary>
     internal static class MesopotamiaPuzzleSetup
     {
-        private const string DialogueFolder = "Assets/_Atlas/Environment/Mesopotamia/Dialogue";
-        private const string MeshFolder = "Assets/_Atlas/Environment/Mesopotamia/Meshes";
-        private const string MaterialFolder = "Assets/_Atlas/Environment/Mesopotamia/Materials";
-        private const string PuzzleRoot = "Puzzles (Setup)";
-        private const string SessionObject = "Level Session";
 
         /// <summary>Braseiro do pátio do Eanna: o fogo vivo mais próximo do Templo Branco.</summary>
         private static readonly Vector2 EmberSource = new Vector2(2f, 101f);
@@ -49,10 +44,10 @@ namespace Atlas.EditorTools.Mesopotamia
         /// <summary>Relógio da brasa e o filtro de opções de diálogo, no objeto da sessão.</summary>
         private static bool SetupSession()
         {
-            var session = GameObject.Find(SessionObject);
+            var session = GameObject.Find(MesopotamiaProps.SessionObject);
             if (session == null)
             {
-                Debug.LogWarning($"[Puzzle] '{SessionObject}' não existe. Rode Atlas > Pause Menu > Add To Current Scene.");
+                Debug.LogWarning($"[Puzzle] '{MesopotamiaProps.SessionObject}' não existe. Rode Atlas > Pause Menu > Add To Current Scene.");
                 return false;
             }
 
@@ -60,21 +55,9 @@ namespace Atlas.EditorTools.Mesopotamia
 
             if (!session.TryGetComponent(out CarriedItemClock clock))
                 clock = session.AddComponent<CarriedItemClock>();
-            if (clock.burns == null || clock.burns.Length == 0)
-            {
-                // 75 s andando dá para ir e voltar com folga; correndo, não dá nem metade do caminho.
-                clock.burns = new[]
-                {
-                    new CarriedItemClock.Burn
-                    {
-                        itemId = "item.eanna_ember",
-                        seconds = 75f,
-                        runMultiplier = 3f,
-                        expiredFlag = "brasa_apagou"
-                    }
-                };
-                EditorUtility.SetDirty(clock);
-            }
+            // 75 s andando dá para ir e voltar com folga; correndo, não dá nem metade do caminho.
+            // Upsert, não atribuição: escrever o array inteiro apagaria o jarro da linha A.
+            MesopotamiaProps.Burn(clock, "item.eanna_ember", 75f, 3f, "brasa_apagou");
             return true;
         }
 
@@ -90,7 +73,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 Debug.LogWarning("[Puzzle] nenhum 'Braseiro' na cena.");
                 return false;
             }
-            Attach(brazier.gameObject, "Eanna Brazier", "Aperte E / X para pegar fogo",
+            MesopotamiaProps.Attach(brazier.gameObject, "Eanna Brazier", "Aperte E / X para pegar fogo",
                 new Vector3(0f, 0.9f, 0f), new Vector3(1.4f, 1.6f, 1.4f));
             return true;
         }
@@ -106,47 +89,16 @@ namespace Atlas.EditorTools.Mesopotamia
                 return false;
             }
 
-            var root = GameObject.Find(PuzzleRoot) ?? new GameObject(PuzzleRoot);
-            var existing = root.transform.Find("Altar de Anu");
-            var altar = existing != null ? existing.gameObject : new GameObject("Altar de Anu");
-            altar.transform.SetParent(root.transform, false);
+            var altar = MesopotamiaProps.Child("Altar de Anu");
             // 3 m à frente do sacerdote, no mesmo piso: perto para ser óbvio, longe para não colidir.
             altar.transform.position = priest.position + priest.forward * 3f;
 
-            if (!altar.TryGetComponent(out MeshFilter filter)) filter = altar.AddComponent<MeshFilter>();
-            if (!altar.TryGetComponent(out MeshRenderer renderer)) renderer = altar.AddComponent<MeshRenderer>();
-            filter.sharedMesh = AssetDatabase.LoadAssetAtPath<Mesh>($"{MeshFolder}/Brazier.asset");
-            renderer.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Props.mat");
+            MesopotamiaProps.Dress(altar, "Brazier", "Props");
 
-            Attach(altar, "Anu Altar", "Aperte E / X para usar o altar",
+            MesopotamiaProps.Attach(altar, "Anu Altar", "Aperte E / X para usar o altar",
                 new Vector3(0f, 0.9f, 0f), new Vector3(1.4f, 1.6f, 1.4f));
             return true;
         }
 
-        /// <summary>Collider + PropInteractable + a ponte de quest, sem duplicar nada.</summary>
-        private static void Attach(GameObject go, string dialogueFile, string prompt,
-            Vector3 colliderCenter, Vector3 colliderSize)
-        {
-            // O interactor varre colliders não-trigger; o braseiro já tem um MeshCollider, mas uma
-            // caixa generosa facilita acertar o alvo de pé ao lado dele.
-            if (!go.TryGetComponent(out BoxCollider box)) box = go.AddComponent<BoxCollider>();
-            box.isTrigger = false;
-            box.center = colliderCenter;
-            box.size = colliderSize;
-
-            if (!go.TryGetComponent(out PropInteractable prop)) prop = go.AddComponent<PropInteractable>();
-            prop.dialogue = AssetDatabase.LoadAssetAtPath<DialogueAsset>($"{DialogueFolder}/{dialogueFile}.asset");
-            prop.promptOverride = prompt;
-            prop.talkPointOffset = new Vector3(0f, 1f, 0f);
-            prop.speechPointOffset = new Vector3(0f, 1.6f, 0f);
-            if (prop.dialogue == null)
-                Debug.LogWarning($"[Puzzle] '{dialogueFile}.asset' não existe. Rode Atlas > Mesopotamia > Update NPC Dialogues primeiro.");
-
-            // Sem reachesNodes: tudo que acontece vem da escolha do jogador, via ApplyChoice.
-            if (!go.TryGetComponent(out QuestNpcTrigger trigger)) trigger = go.AddComponent<QuestNpcTrigger>();
-            trigger.reachesNodes = new string[0];
-
-            EditorUtility.SetDirty(go);
-        }
     }
 }

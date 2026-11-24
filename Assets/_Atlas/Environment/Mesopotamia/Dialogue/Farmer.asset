@@ -23,21 +23,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo.
       Fazemos p\xE3o e cerveja com ela, e muitos trabalhadores recebem o pagamento
       em cevada."
@@ -48,21 +54,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Que vara de madeira \xE9 aquela?"
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Quase n\xE3o chove aqui. Sem os canais, estes campos seriam s\xF3 poeira.
       O rio enche na primavera, \xE0s vezes com for\xE7a demais, ent\xE3o vigiamos
       as margens."
@@ -73,21 +85,27 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Que vara de madeira \xE9 aquela?"
       nextNode: 3
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
   - text: "Aquilo \xE9 um shaduf. Um balde fica pendurado numa ponta e um peso na
       outra, assim uma pessoa sozinha consegue erguer a \xE1gua do canal at\xE9 o
       campo."
@@ -98,24 +116,79 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: "Posso ajudar com a \xE1gua?"
       nextNode: 4
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
+      opensPuzzle: 
     - text: Boa colheita!
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes: []
-  - text: "Pode, e logo. A comporta emperrou e s\xF3 abre para um lado. Os campos
-      da cidade est\xE3o pedindo \xE1gua, mas a aldeia de junco, rio abaixo, est\xE1
-      seca faz dias. Para onde eu mando?"
+      opensPuzzle: 
+  - text: "Pode, e logo. O balde do shaduf ficou l\xE1 na comporta da cabeceira,
+      e sem ele n\xE3o se tira \xE1gua nenhuma. Traga o balde e abra o canal: a cabeceira
+      primeiro, sen\xE3o o shaduf sobe vazio."
+    choices:
+    - text: "Para onde vai a \xE1gua agora?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - agua_correndo
+      reachesNodes: []
+      opensPuzzle: 
+    - text: Vou buscar o balde.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Assim ser\xE1: a cidade come primeiro. \xC9 o que quase todo mundo responde,
+      e eu n\xE3o vou julgar voc\xEA por isso. Rio abaixo eles v\xE3o esperar a pr\xF3xima
+      cheia."
+    choices:
+    - text: Boa colheita!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "A \xE1gua desce para os dois lados, ent\xE3o. S\xE3o do p\xE2ntano, falam
+      diferente, mas bebem do mesmo rio. Eles v\xE3o lembrar disso \u2014 essas coisas
+      se lembram por gera\xE7\xF5es."
+    choices:
+    - text: Boa colheita!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      reachesNodes: []
+      opensPuzzle: 
+  - text: "Agora que ela corre, \xE9 preciso dizer para onde. Os campos da cidade
+      est\xE3o pedindo, mas a aldeia de junco, rio abaixo, est\xE1 seca faz dias.
+      Para onde eu mando?"
     choices:
     - text: Primeiro os campos da cidade.
       nextNode: 5
@@ -124,8 +197,11 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes:
+      - line_b.decision
       - line_b.complete
+      opensPuzzle: 
     - text: "Divida a \xE1gua com a aldeia."
       nextNode: 6
       setsFlags:
@@ -133,26 +209,8 @@ MonoBehaviour:
       grantsItems: []
       removesItems: []
       requiresItems: []
+      requiresFlags: []
       reachesNodes:
+      - line_b.decision
       - line_b.complete
-  - text: "Assim ser\xE1: a cidade come primeiro. \xC9 o que quase todo mundo responde.
-      Leve esta l\xE2mina, viajante, voc\xEA vai precisar dela mais que eu."
-    choices:
-    - text: Boa colheita!
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
-  - text: "A \xE1gua desce para os dois lados, ent\xE3o. Eles v\xE3o lembrar disso.
-      Leve esta l\xE2mina, e leve tamb\xE9m uma esteira que eles tran\xE7aram l\xE1
-      na aldeia."
-    choices:
-    - text: Boa colheita!
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      reachesNodes: []
+      opensPuzzle: 
