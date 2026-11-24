@@ -73,8 +73,10 @@ namespace Atlas.EditorTools.Mesopotamia
             var gilgamesh = SetupGilgamesh(root);
             Count(gilgamesh != null);
             Count(Relocate("Barqueiro", "battle", Marker(root, "Alvo: Barqueiro no zigurate", Ziggurat + BoatmanSpot, 180f, TopTerraceRay()), false));
-            Count(SetupStation(root, "Estação: Recibo", MinigameKind.Receipt, "line_a.puzzle", "Receipt Station",
-                Ground(ScribeCorner + new Vector2(2.2f, -1.2f)), 270f, "Aperte E / X para escrever o recibo", true));
+            // O recibo é o Escriba quem abre: ele pede ajuda na conversa e a tábua aparece. Antes
+            // havia uma estação separada ao lado da mesa, e o jogador tinha de descobrir sozinho
+            // que depois de falar com ele precisava apertar E num segundo objeto.
+            Count(ScribeStation());
             Count(SetupStation(root, "Estação: Mosaico", MinigameKind.Mosaic, "final_puzzle", "Cone Mosaic",
                 Eanna + new Vector3(-5f, 0f, 3.9f) + Vector3.up * GroundY(new Vector2(EannaX - 5f, EannaSouthZ + 3.9f)),
                 0f, "Aperte E / X para completar o mosaico", false));
@@ -259,6 +261,43 @@ namespace Atlas.EditorTools.Mesopotamia
         }
 
         // ------------------------------------------------------------ minigames
+
+        /// <summary>
+        /// The receipt minigame on the Escriba, opened by his own "posso ajudar" choice
+        /// (<c>opensPuzzle: "line_a"</c>) instead of by a station beside the desk.
+        /// <para>
+        /// <c>ownsTarget</c> is false here and that is the whole point: a station normally switches
+        /// its target off until the node can be reached, which on a person would leave the Escriba
+        /// mute before the line starts and again after the receipt is done.
+        /// </para>
+        /// <para>
+        /// The old "Estação: Recibo" object is removed if a previous run left one, so the player is
+        /// not offered the same puzzle twice in two places.
+        /// </para>
+        /// </summary>
+        private static bool ScribeStation()
+        {
+            var scribe = GameObject.Find("Escriba");
+            if (scribe == null)
+            {
+                Debug.LogWarning("[Systems] 'Escriba' não está na cena.");
+                return false;
+            }
+
+            var stale = GameObject.Find("Estação: Recibo");
+            if (stale != null) Object.DestroyImmediate(stale);
+
+            if (!scribe.TryGetComponent(out MinigameStation station))
+                station = scribe.AddComponent<MinigameStation>();
+            station.kind = MinigameKind.Receipt;
+            station.solvesNode = "line_a.puzzle";
+            station.ownsTarget = false;
+            station.opensOnChoice = "line_a";
+            station.lineLabels = ReceiptLabels;
+            station.lineCounts = ReceiptCounts;
+            EditorUtility.SetDirty(scribe);
+            return true;
+        }
 
         private static bool SetupStation(Transform root, string name, MinigameKind kind, string node, string dialogueFile,
             Vector3 position, float yaw, string prompt, bool withTablet)

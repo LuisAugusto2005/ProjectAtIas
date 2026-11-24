@@ -307,7 +307,11 @@ namespace Atlas.EditorTools.Mesopotamia
             C("O que você precisa de novo?", "needAgain", nodes: A("line_a.contact", "!line_a.clay")),
             Info("O que você escreve?", "writes", "lore.writing_use"),
             Info("Como se escreve na argila?", "how"),
-            C("Já posso refazer o recibo?", "ready", nodes: A("line_a.clay", "!line_a.puzzle")),
+            // O recibo abre aqui, na mão do Escriba: opensPuzzle vai para a MinigameStation que
+            // mora nele. Antes isto só dizia "use a tábua ali" e o jogador tinha de adivinhar que
+            // precisava apertar E num segundo objeto ao lado da mesa.
+            C("Já posso refazer o recibo?", "ready", nodes: A("line_a.clay", "!line_a.puzzle"),
+                opens: "line_a"),
             C("O recibo está pronto.", "decide", nodes: A("line_a.puzzle", "!line_a.complete")),
             Bye()
         };
@@ -318,8 +322,8 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("menu", "Pois não?", ScribeMenu());
             t.Node("hi", "Olhe isto: as tábuas estão ficando lisas. Os sinais somem da argila, como se a cidade estivesse esquecendo.", ScribeMenu());
             t.Node("waiting", "Ainda sem a argila fresca? A margem do canal fica a nordeste daqui. Sem ela eu não refaço o recibo.", ScribeMenu());
-            t.Node("clay", "Argila fresca! Perfeita: mole e escura, ainda aceita qualquer marca. Ponha na minha mesa, ali, e depois refaça o recibo na tábua.", ScribeMenu());
-            t.Node("clayDone", "A argila já está na mesa. Falta só refazer o recibo de rações, na tábua ao lado.", ScribeMenu());
+            t.Node("clay", "Argila fresca! Perfeita: mole e escura, ainda aceita qualquer marca. Ponha na minha mesa, ali, e depois me diga: eu dito o recibo e você aperta os sinais.", ScribeMenu());
+            t.Node("clayDone", "A argila já está na mesa. Falta só refazer o recibo de rações: diga quando quiser começar, que eu dito.", ScribeMenu());
             t.Node("puzzleDone", "O recibo ficou certo, conta por conta. Agora falta o que escrever na tábua do rei.", ScribeMenu());
             t.Node("truth", "A tábua guarda a verdade, e a minha mão está mais leve. Obrigado por me ajudar a escolher. Como estão as suas?", ScribeMenu());
             t.Node("order", "A tábua guarda o que o rei mandou. Os sinais saíram tortos, mas escrevi como pediram. Não me pergunte mais.", ScribeMenu());
@@ -331,7 +335,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("needAgain", "Argila fresca, da margem do canal da cidade, a nordeste daqui. Ponha na minha mesa, ali ao lado.", Bye("Vou buscar."));
             t.Node("writes", "Recibos, quase sempre: rações entregues, ovelhas contadas, trabalhadores pagos. A escrita aqui começou como um jeito de fazer contas.", Info("Como se escreve na argila?", "how"), Bye());
             t.Node("how", "Eu aperto a ponta de um junco cortado na argila mole. Para os números, uso uma ponta redonda: um entalhe pequeno, um círculo, um entalhe grande.", Info("O que você escreve?", "writes", "lore.writing_use"), Bye());
-            t.Node("ready", "Já. Use a tábua de argila fresca, ali na mesa: o recibo precisa ser refeito do jeito antigo, com os sinais de contar.", Bye("Vou fazer."));
+            t.Node("ready", "Já. Tome a tábua de argila fresca, e o junco de ponta redonda: o recibo precisa ser refeito do jeito antigo, com os sinais de contar. Eu dito, você aperta.", Bye("Vamos lá."));
 
             // 4: a decisão. Só aparece depois do recibo, e "Ainda não sei" é a saída sem condição.
             t.Node("decide", "Ficou certo, conta por conta. Agora o problema: o rei mandou gravar nesta tábua que ele nunca vai morrer. Mas o meu ofício é registrar o que aconteceu. O que eu escrevo?",

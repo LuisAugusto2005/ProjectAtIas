@@ -67,9 +67,10 @@ namespace Atlas.EditorTools.Mesopotamia
             if (Placeholder(root, "Pote de Betume", "Bitumen Pot", Near("POI - Porto de Uruk", new Vector3(26f, 0f, -6f)),
                     new Vector3(0.6f, 0.6f, 0.6f), "Aperte E / X para pegar o betume")) props++;
             // Linha A: argila na margem do canal da cidade, ~57 m a nordeste da mesa; a mesa gerada recebe a argila.
-            // O POI do canal fica sobre a ponte: procura chão livre na margem leste, um pouco ao longo do canal
-            // (z) para não ficar na saída da ponte.
-            if (Placeholder(root, "Margem de Argila", "Clay Bank", FreeGround(Near("POI - Canais da Cidade", new Vector3(6f, 0f, 3.5f)), 10f),
+            // O POI do canal fica SOBRE a ponte, e 3,5 m ao longo dela deixavam a argila na boca da
+            // ponte, no caminho de quem atravessa. Agora ela fica ao LADO: bem menos para dentro da
+            // água (x) e bem mais ao longo do canal (z), na margem leste, longe da cabeceira da ponte.
+            if (Placeholder(root, "Margem de Argila", "Clay Bank", FreeGround(Near("POI - Canais da Cidade", new Vector3(3.2f, 0f, 13f)), 10f),
                     new Vector3(1.2f, 0.4f, 1.2f), "Aperte E / X para pegar argila")) props++;
             if (AttachToExisting("Mesa do Escriba", "Scribe Desk", "Aperte E / X para usar a mesa")) props++;
             // Linha B: o balde vem da aldeia de junco (o mudhif ocupa 9 m em volta do POI, as cabanas ficam

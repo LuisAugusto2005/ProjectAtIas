@@ -8,16 +8,23 @@ namespace Atlas.UI
 {
     /// <summary>
     /// A bolsa, no canto inferior direito: uma fileira de vagas, a mais nova nomeada. A fileira some
-    /// quando está vazia, em vez de mostrar quadrados cinza, e o pulso ao pegar ou largar é o retorno
-    /// de que a missão virou. O item que queima (a brasa) fica tingido enquanto esfria.
+    /// quando está vazia, em vez de mostrar quadrados cinza. O item que queima (a brasa) fica
+    /// tingido enquanto esfria, e a barra fina embaixo dele é o único aviso legível antes de apagar.
+    /// <para>
+    /// Sem moldura, como o tracker: <see cref="HoloStyle.Holo"/>, uma lavagem de vidro e um traço
+    /// de 2 px na beirada. E nada escala — pegar ou largar escurece a fileira e a traz de volta ao
+    /// cheio uma vez, com um glitch no mesmo instante. A fileira crescendo e voltando lia como
+    /// interface quebrada, e o relógio da brasa é a única coisa aqui que tem licença para pulsar,
+    /// porque um tempo acabando informa em vez de enfeitar.
+    /// </para>
     /// </summary>
     [DefaultExecutionOrder(-90)]
     public sealed class CarriedItemHud : MonoBehaviour
     {
         public Color holoColor = HoloStyle.Accent;
         [Min(32f)] public float tileSize = 72f;
-        [Tooltip("Quanto tempo a fileira pulsa ao pegar ou largar.")]
-        [Min(0f)] public float flashSeconds = 1.2f;
+        [Tooltip("Quanto tempo a fileira leva para voltar ao cheio depois de pegar ou largar.")]
+        [Min(0f)] public float flashSeconds = 0.35f;
         [Tooltip("Quanto tempo um aviso (item guardado) fica na tela.")]
         [Min(0f)] public float refusalSeconds = 2.5f;
 
@@ -26,17 +33,23 @@ namespace Atlas.UI
         private LevelSession session;
         private Canvas canvas;
         private RectTransform row;
-        private TextMeshProUGUI nameLabel;
+        private TextMeshProUGUI nameLabel, nameGhost;
+        private CanvasGroup rowGroup;
+        private HoloGlitch glitch;
         private TextMeshProUGUI refusalLabel;
         private readonly Dictionary<string, Image> icons = new Dictionary<string, Image>();
         private readonly Dictionary<string, RectTransform> tiles = new Dictionary<string, RectTransform>();
         private RectTransform burnFill;
         private Image burnFillImage;
         private string burnFor;
+        private RawImage rowScanlines;
         private float flashUntil = -1f, refusalUntil = -1f;
 
         private void Start()
         {
+            // Campo novo num componente já gravado na cena carrega 0, não o inicializador de C#.
+            if (flashSeconds <= 0f) flashSeconds = 0.35f;
+
             session = LevelSession.Current;
             if (session == null || session.Definition == null)
             {
@@ -75,8 +88,16 @@ namespace Atlas.UI
             ShowNotice($"<color={HoloStyle.AccentHex}>Guardado:</color> {item.displayName}");
         }
 
-        private void OnCarried(string _) { flashUntil = Time.unscaledTime + flashSeconds; Refresh(); }
-        private void OnDropped(string _) { flashUntil = Time.unscaledTime + flashSeconds; Refresh(); }
+        private void OnCarried(string _) => Flash();
+        private void OnDropped(string _) => Flash();
+
+        /// <summary>A mudança se anuncia escurecendo e voltando, mais o glitch. Nunca escalando.</summary>
+        private void Flash()
+        {
+            flashUntil = Time.unscaledTime + flashSeconds;
+            glitch.Fire();
+            Refresh();
+        }
 
         private void ShowNotice(string text)
         {
@@ -89,8 +110,9 @@ namespace Atlas.UI
         {
             if (row == null) return;
             float left = flashUntil - Time.unscaledTime;
-            float s = left > 0f ? 1f + 0.12f * Mathf.Abs(Mathf.Sin(left * 11f)) : 1f;
-            row.localScale = new Vector3(s, s, 1f);
+            if (rowGroup != null)
+                rowGroup.alpha = left > 0f ? Mathf.Lerp(1f, 0.45f, left / flashSeconds) : 1f;
+            glitch.Tick(row, rowScanlines, holoColor);
 
             if (refusalLabel != null && refusalLabel.gameObject.activeSelf && Time.unscaledTime > refusalUntil)
                 refusalLabel.gameObject.SetActive(false);
@@ -143,6 +165,8 @@ namespace Atlas.UI
             var carried = ProgressSummary.CarriedItems(session.Definition, session.State);
             row.gameObject.SetActive(carried.Count > 0);
             nameLabel.gameObject.SetActive(carried.Count > 0);
+            if (nameGhost != null) nameGhost.gameObject.SetActive(carried.Count > 0);
+            rowScanlines = null;
             if (carried.Count == 0) return;
 
             // Oldest on the left, newest next to the corner.
@@ -152,8 +176,9 @@ namespace Atlas.UI
                 float x = -(carried.Count - 1 - i) * (tileSize + Gap);
                 var tile = HoloStyle.Box(row, "Tile " + item.id, new Vector2(1f, 0f), new Vector2(1f, 0f),
                     new Vector2(x - tileSize, 0f), new Vector2(x, tileSize), Color.clear);
-                HoloStyle.Panel(tile, holoColor, 1.5f, out var scanlines);
+                HoloStyle.Holo(tile, holoColor, HoloEdge.Right, out var scanlines);
                 scanlines.uvRect = new Rect(0f, 0f, 1f, tileSize / 4f);
+                if (i == carried.Count - 1) rowScanlines = scanlines; // a vaga do canto leva o glitch
                 var icon = HoloStyle.Box(tile, "Icon", Vector2.zero, Vector2.one,
                     new Vector2(8f, 8f), new Vector2(-8f, -8f), Color.white).GetComponent<Image>();
                 icon.preserveAspect = true;
@@ -162,7 +187,10 @@ namespace Atlas.UI
                 icons[item.id] = icon;
                 tiles[item.id] = tile;
             }
-            nameLabel.text = $"<color={HoloStyle.AccentHex}>{carried[carried.Count - 1].displayName}</color>";
+            string newest = carried[carried.Count - 1].displayName;
+            nameLabel.text = $"<color={HoloStyle.AccentHex}>{newest}</color>";
+            // O fantasma leva o mesmo texto sem tags de cor, senão apareceria opaco por cima.
+            if (nameGhost != null) nameGhost.text = newest;
         }
 
         private void BuildUi()
@@ -177,8 +205,11 @@ namespace Atlas.UI
             scaler.referenceResolution = new Vector2(1280f, 720f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-            row = new GameObject("Bag", typeof(RectTransform)).GetComponent<RectTransform>();
+            row = new GameObject("Bag", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
             row.SetParent(go.transform, false);
+            rowGroup = row.GetComponent<CanvasGroup>();
+            rowGroup.interactable = false;
+            rowGroup.blocksRaycasts = false;
             row.anchorMin = row.anchorMax = row.pivot = new Vector2(1f, 0f);
             row.anchoredPosition = new Vector2(-16f, 16f);
             row.sizeDelta = new Vector2(tileSize, tileSize);
@@ -186,6 +217,8 @@ namespace Atlas.UI
             // The newest item's name sits above the row, right-aligned to the corner.
             var caption = HoloStyle.Box(go.transform, "Caption", new Vector2(1f, 0f), new Vector2(1f, 0f),
                 new Vector2(-316f, tileSize + 20f), new Vector2(-16f, tileSize + 44f), Color.clear);
+            nameGhost = HoloStyle.Ghost(caption, 15f, TextAlignmentOptions.BottomRight,
+                Vector2.zero, Vector2.zero, holoColor);
             nameLabel = HoloStyle.Label(caption, string.Empty, 15f, TextAlignmentOptions.BottomRight,
                 Vector2.zero, Vector2.zero);
 

@@ -280,3 +280,22 @@ EditMode **220/220**. Check Content clean: 24 dialogues, 119 matrix rows, 0 erro
       the map does not draw.
 - [ ] `Atlas.Puzzles` now holds only the canal; `PuzzleDefinition` was trimmed to the gates. The
       receipt fields it used to carry are orphaned in `Sluice Puzzle.asset` until Unity rewrites it.
+
+### Visuals and the Escriba's receipt, after the merge (2026-11-24)
+- The merge took their `HoloStyle`, which had no `Holo` surface: both gameplay HUDs were drawing
+  `Panel`, with a frame, and the bag **scaled** on every pickup. Restored `HoloEdge`, `WashGlass`,
+  `Ghost`, `Holo`, `GradientTexture` and `HoloGlitch`, and repointed `QuestTrackerUI` and
+  `CarriedItemHud` at the frameless surface: a glass wash, one 2 px tick, slow scanlines, a
+  chromatic ghost behind the text, and a change that darkens and returns to full with a glitch
+  instead of growing. The burn clock keeps its pulse — a timer running out informs.
+- **The Escriba opens the receipt himself.** `MinigameStation` gained `ownsTarget` and
+  `opensOnChoice`: with `ownsTarget = false` it stops switching its target off (on a person that
+  muted the NPC before and after the line), and it opens only when a choice carrying that
+  `opensPuzzle` was picked. "Já posso refazer o recibo?" now carries `opens: "line_a"` and the
+  station lives on the Escriba; `Estação: Recibo` is destroyed by `Setup Systems` if an older run
+  left one. The player no longer has to work out that talking to him was not enough.
+- The clay moved off the mouth of the bridge to the side of it: the canal POI sits **on** the
+  bridge, and 3.5 m along it put the pickup in the path of anyone crossing. Now (3.2, 0, 13) from
+  the POI — less into the water, much further along the canal — which lands it at
+  (86.2, -0.9, 152.8) against the bridge POI at (81.5, 139.8).
+- Not run: no tests this pass, at the user's request. Nothing here has been seen on screen.

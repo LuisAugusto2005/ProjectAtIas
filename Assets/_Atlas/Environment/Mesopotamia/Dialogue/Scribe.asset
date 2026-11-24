@@ -78,7 +78,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -168,7 +168,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -258,7 +258,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -284,7 +284,8 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "Argila fresca! Perfeita: mole e escura, ainda aceita qualquer marca. Ponha
-      na minha mesa, ali, e depois refa\xE7a o recibo na t\xE1bua."
+      na minha mesa, ali, e depois me diga: eu dito o recibo e voc\xEA aperta os
+      sinais."
     againText: 
     choices:
     - text: Como posso ajudar?
@@ -348,7 +349,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -373,8 +374,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "A argila j\xE1 est\xE1 na mesa. Falta s\xF3 refazer o recibo de ra\xE7\xF5es,
-      na t\xE1bua ao lado."
+  - text: "A argila j\xE1 est\xE1 na mesa. Falta s\xF3 refazer o recibo de ra\xE7\xF5es:
+      diga quando quiser come\xE7ar, que eu dito."
     againText: 
     choices:
     - text: Como posso ajudar?
@@ -438,7 +439,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -528,7 +529,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -618,7 +619,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -708,7 +709,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -798,7 +799,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -888,7 +889,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -978,7 +979,7 @@ MonoBehaviour:
       - '!line_a.puzzle'
       reachesNodes: []
       dimWhenRead: 0
-      opensPuzzle: 
+      opensPuzzle: line_a
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -1087,11 +1088,12 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "J\xE1. Use a t\xE1bua de argila fresca, ali na mesa: o recibo precisa
-      ser refeito do jeito antigo, com os sinais de contar."
+  - text: "J\xE1. Tome a t\xE1bua de argila fresca, e o junco de ponta redonda: o
+      recibo precisa ser refeito do jeito antigo, com os sinais de contar. Eu dito,
+      voc\xEA aperta."
     againText: 
     choices:
-    - text: Vou fazer.
+    - text: "Vamos l\xE1."
       nextNode: -1
       setsFlags: []
       grantsItems: []

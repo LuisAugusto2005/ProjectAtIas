@@ -38,6 +38,13 @@ namespace Atlas.UI
         public int[] lineCounts = new int[0];
         [Tooltip("Mosaico: cones por linha e número de linhas.")]
         public Vector2Int mosaicSize = new Vector2Int(12, 6);
+        [Tooltip("Dono do objeto: o minijogo liga e desliga o InteractableTarget conforme pode ser " +
+                 "resolvido. Desmarque quando a estação mora numa PESSOA — desligar o alvo dela " +
+                 "calaria o NPC inteiro.")]
+        public bool ownsTarget = true;
+        [Tooltip("Id que a escolha de diálogo carrega em opensPuzzle para pedir este minijogo. " +
+                 "Vazio: qualquer conversa que termine o abre, que é o certo para um objeto.")]
+        public string opensOnChoice = "";
         public Color holoColor = HoloStyle.Accent;
         [Tooltip("Quanto tempo o painel mostra o resultado antes de fechar.")]
         [Min(0f)] public float solvedHoldSeconds = 1.4f;
@@ -56,6 +63,8 @@ namespace Atlas.UI
         private float solvedAt = -1f;
         private int openedFrame;
         private bool scriptedBefore;
+        /// <summary>The player asked for it in dialogue. Only meaningful with <see cref="opensOnChoice"/>.</summary>
+        private bool asked;
 
         /// <summary>True when solving now would reach the node: its requirements are met and it is not reached yet.</summary>
         public bool Available
@@ -71,12 +80,18 @@ namespace Atlas.UI
 
         private void OnEnable()
         {
-            if (target != null) target.ConversationEnded += OnConversationEnded;
+            if (target == null) return;
+            target.ConversationEnded += OnConversationEnded;
+            target.ChoiceMade += OnChoiceMade;
         }
 
         private void OnDisable()
         {
-            if (target != null) target.ConversationEnded -= OnConversationEnded;
+            if (target != null)
+            {
+                target.ConversationEnded -= OnConversationEnded;
+                target.ChoiceMade -= OnChoiceMade;
+            }
             Close();
         }
 
@@ -97,12 +112,29 @@ namespace Atlas.UI
 
         private void RefreshTarget()
         {
-            if (target != null) target.enabled = Available;
+            // Numa pessoa isto calaria o NPC: o Escriba precisa continuar conversável depois de o
+            // recibo estar feito, e antes de a linha começar.
+            if (ownsTarget && target != null) target.enabled = Available;
+        }
+
+        /// <summary>
+        /// The player asking for it, when the station lives on a person. Reported BEFORE the
+        /// conversation ends (PlayerDialogueInteractor.Choose), so it only sets the flag; opening
+        /// here would draw the panel over a live dialogue and the freeze would be stomped.
+        /// </summary>
+        private void OnChoiceMade(DialogueChoice choice)
+        {
+            if (string.IsNullOrEmpty(opensOnChoice)) return;
+            if (choice != null && choice.opensPuzzle == opensOnChoice) asked = true;
         }
 
         private void OnConversationEnded()
         {
-            if (Available && isActiveAndEnabled) StartCoroutine(OpenNextFrame());
+            // Com opensOnChoice, só abre se o jogador pediu: senão qualquer "até logo" com o
+            // Escriba abriria a tábua na cara dele.
+            bool wanted = string.IsNullOrEmpty(opensOnChoice) || asked;
+            asked = false;
+            if (wanted && Available && isActiveAndEnabled) StartCoroutine(OpenNextFrame());
         }
 
         // The interactor finishes closing the dialogue (player, camera) after ConversationEnded; open after it.
