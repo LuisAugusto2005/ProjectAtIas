@@ -23,3 +23,4 @@ MonoBehaviour:
   fallbackText: "Olha o zigurate do Eanna! Uma torre de degraus de tijolos de barro,
     com um templo l\xE1 no topo."
   onlyOnce: 1
+  requiresNode: 

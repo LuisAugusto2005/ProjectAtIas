@@ -21,3 +21,4 @@ MonoBehaviour:
     de Ur-Nammu eram revestidos com eles."
   fallbackText: Uma olaria! Aqui o barro vira tijolo, deixado secando ao sol.
   onlyOnce: 1
+  requiresNode: 

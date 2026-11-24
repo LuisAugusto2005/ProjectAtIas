@@ -16,6 +16,7 @@ MonoBehaviour:
   nodes:
   - text: Uma forma de tijolo ao lado de um monte de barro molhado. Em volta, fileiras
       de tijolos secam ao sol.
+    againText: 
     choices:
     - text: Moldar um tijolo.
       nextNode: 2
@@ -28,6 +29,7 @@ MonoBehaviour:
       - '!side.brickworks'
       reachesNodes:
       - side.brickworks
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -37,8 +39,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Os tijolos seguem secando ao sol, fileira ap\xF3s fileira. O seu j\xE1
       est\xE1 com voc\xEA."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -49,8 +53,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O barro enche a forma, a forma sai, e o tijolo fica no ch\xE3o secando
       com os outros. Um j\xE1 seco, do fim da fileira, \xE9 seu."
+    againText: 
     choices:
     - text: Levar o tijolo.
       nextNode: -1
@@ -61,3 +67,16 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.brickworks
+    reachesNodes: []
+    dimWhenRead: 0

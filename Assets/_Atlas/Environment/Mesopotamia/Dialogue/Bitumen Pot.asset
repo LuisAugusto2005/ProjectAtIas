@@ -15,6 +15,7 @@ MonoBehaviour:
   speakerName: Pote de betume
   nodes:
   - text: Um pote de betume grosso e escuro, esquecido na ponta do cais.
+    againText: 
     choices:
     - text: Levar o pote ao Barqueiro.
       nextNode: 5
@@ -29,6 +30,7 @@ MonoBehaviour:
       - access_quest
       - '!access_quest.sealed'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Devolver o pote ao cais.
       nextNode: 6
       setsFlags: []
@@ -40,6 +42,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -49,8 +52,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Um pote de betume grosso e escuro, esquecido na ponta do cais. Sem motivo,
       \xE9 s\xF3 um pote."
+    againText: 
     choices:
     - text: Levar o pote ao Barqueiro.
       nextNode: 5
@@ -65,6 +70,7 @@ MonoBehaviour:
       - access_quest
       - '!access_quest.sealed'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Devolver o pote ao cais.
       nextNode: 6
       setsFlags: []
@@ -76,6 +82,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -85,8 +92,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: Um pote de betume grosso e escuro, na ponta do cais. O Barqueiro precisa
       dele para vedar o casco de junco.
+    againText: 
     choices:
     - text: Levar o pote ao Barqueiro.
       nextNode: 5
@@ -101,6 +110,7 @@ MonoBehaviour:
       - access_quest
       - '!access_quest.sealed'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Devolver o pote ao cais.
       nextNode: 6
       setsFlags: []
@@ -112,6 +122,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -121,7 +132,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Voc\xEA j\xE1 leva o pote de betume. O Barqueiro espera no cais."
+    againText: 
     choices:
     - text: Levar o pote ao Barqueiro.
       nextNode: 5
@@ -136,6 +149,7 @@ MonoBehaviour:
       - access_quest
       - '!access_quest.sealed'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Devolver o pote ao cais.
       nextNode: 6
       setsFlags: []
@@ -147,6 +161,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -156,7 +171,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O pote est\xE1 vazio e seco: o betume j\xE1 foi usado no barco do Barqueiro."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -167,7 +184,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Voc\xEA pega o pote. \xC9 pesado e pegajoso: o Barqueiro vai gostar."
+    againText: 
     choices:
     - text: Levar ao Barqueiro.
       nextNode: -1
@@ -178,7 +197,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Voc\xEA deixa o pote de volta na ponta do cais."
+    againText: 
     choices:
     - text: "At\xE9 logo."
       nextNode: -1
@@ -189,3 +210,48 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest.sealed
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

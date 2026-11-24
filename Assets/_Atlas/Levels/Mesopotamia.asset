@@ -42,6 +42,9 @@ MonoBehaviour:
     hintVague: "O Navin est\xE1 ao seu lado na plataforma."
     hintDirect: Fique perto do Navin e escute o que aconteceu com a cidade.
     objectiveText: "Ou\xE7a o Navin na plataforma de chegada."
+    journalText: "Uruk, por volta de 2700 a.C., recriada. A IA da cidade tomou a
+      forma de Gilgamesh, perdeu Enkidu, teme a morte e congelou tudo. Preciso dos
+      tr\xEAs peda\xE7os da t\xE1bua de l\xE1pis-laz\xFAli."
     navigatorLine: "Ei, acordou! Estamos em Uruk, no sul da Mesopot\xE2mia, por volta
       de 2700 a.C., numa cidade recriada.\n\nA IA que cuida dela tomou a forma do
       rei Gilgamesh. Como na epopeia, ele perdeu o amigo Enkidu e passou a ter medo
@@ -64,6 +67,9 @@ MonoBehaviour:
     hintVague: O porto fica ao sul da plataforma de chegada.
     hintDirect: "Des\xE7a para o sul at\xE9 os cais do rio."
     objectiveText: 
+    journalText: "No porto, barcos de junco vedados com betume levavam gr\xE3os,
+      tecidos, cer\xE2mica, tijolos e gente. Hoje as ru\xEDnas de Uruk ficam no deserto,
+      porque o Eufrates mudou de curso."
     navigatorLine: 
   - id: explore.walls
     title: Muralhas
@@ -80,6 +86,8 @@ MonoBehaviour:
     hintVague: A muralha da cidade fica logo ao norte da plataforma.
     hintDirect: "Chegue perto da muralha, ao lado do port\xE3o da cidade."
     objectiveText: 
+    journalText: A muralha de Uruk tinha cerca de 9 km e era de tijolos de barro
+      secos ao sol. A epopeia a atribui ao rei Gilgamesh.
     navigatorLine: 
   - id: explore.brickworks
     title: Olaria
@@ -97,6 +105,8 @@ MonoBehaviour:
       ch\xE3o."
     hintDirect: "V\xE1 para oeste da plataforma de chegada at\xE9 a olaria."
     objectiveText: 
+    journalText: "Na olaria, tijolos de barro secam ao sol. Havia pouca pedra e pouca
+      madeira, ent\xE3o se constru\xEDa com barro."
     navigatorLine: 
   - id: explore.date_palms
     title: Tamareiras
@@ -113,6 +123,8 @@ MonoBehaviour:
     hintVague: "H\xE1 palmeiras fora das muralhas, a leste da plataforma de chegada."
     hintDirect: "V\xE1 para leste da plataforma de chegada at\xE9 as tamareiras."
     objectiveText: 
+    journalText: "As tamareiras davam t\xE2maras, doces e f\xE1ceis de guardar, e
+      folhas para cestos, esteiras e cordas."
     navigatorLine: 
   - id: access_quest
     title: O barco do Barqueiro
@@ -129,6 +141,8 @@ MonoBehaviour:
     hintVague: O Barqueiro fica no porto, ao sul da plataforma de chegada.
     hintDirect: "Des\xE7a at\xE9 o porto, ao sul, e fale com o Barqueiro no cais."
     objectiveText: 
+    journalText: "Errei a pergunta do guarda. O Barqueiro, no porto, sabe a resposta,
+      mas o barco dele est\xE1 vazando."
     navigatorLine: 
   - id: access_quest.sealed
     title: Barco vedado
@@ -148,6 +162,9 @@ MonoBehaviour:
     hintDirect: Pegue o pote de betume na ponta do cais e entregue ao Barqueiro,
       que fica no mesmo porto.
     objectiveText: Leve o pote de betume do cais ao Barqueiro.
+    journalText: "Levei o betume ao Barqueiro e ele vedou o barco. Contou que a muralha
+      \xE9 de tijolos de barro secos ao sol e que, pela tradi\xE7\xE3o, foi Gilgamesh
+      quem a ergueu."
     navigatorLine: 
   - id: city_gate
     title: "Port\xE3o da cidade"
@@ -168,6 +185,8 @@ MonoBehaviour:
       o Barqueiro do porto ajuda."
     objectiveText: "Responda \xE0 pergunta do Guarda do Port\xE3o para entrar na
       cidade."
+    journalText: "O Guarda do Port\xE3o me deixou entrar: a muralha \xE9 de barro
+      seco ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh quem a ergueu."
     navigatorLine: "Boa! O guarda abriu o port\xE3o. Agora s\xF3 falta achar os peda\xE7os
       da t\xE1bua, e a cidade inteira est\xE1 \xE0 nossa frente."
   - id: hub
@@ -188,6 +207,8 @@ MonoBehaviour:
     hintDirect: "Passe pelo port\xE3o da cidade e siga em frente at\xE9 o po\xE7o
       do mercado."
     objectiveText: "Atravesse o port\xE3o e chegue ao mercado, no centro da cidade."
+    journalText: "O mercado, no centro de Uruk. H\xE1 tr\xEAs caminhos para os fragmentos,
+      em qualquer ordem: a escrita a leste, a cevada a nordeste e o c\xE9u a oeste."
     navigatorLine: "Este \xE9 o mercado, o cora\xE7\xE3o de Uruk. H\xE1 tr\xEAs caminhos
       para os peda\xE7os: a escrita a leste, a cevada a nordeste e o c\xE9u a oeste,
       em qualquer ordem.\n\nO que a gente est\xE1 fazendo agora aparece no canto
@@ -208,6 +229,9 @@ MonoBehaviour:
     hintDirect: Siga para leste a partir do mercado, perto dos canais da cidade,
       e procure a mesa do escriba.
     objectiveText: "Fale com o Escriba na Casa das T\xE1buas, a leste do mercado."
+    journalText: "O Escriba conta que as t\xE1buas est\xE3o ficando lisas, como se
+      a cidade esquecesse. Para refazer um recibo ele precisa de argila fresca da
+      margem do canal."
     navigatorLine: 
   - id: line_a.clay
     title: Argila fresca
@@ -226,6 +250,8 @@ MonoBehaviour:
     hintDirect: "Pegue argila na margem do canal da cidade, a nordeste da Casa das
       T\xE1buas, e entregue na mesa do Escriba."
     objectiveText: Traga argila fresca da margem do canal para a mesa do Escriba.
+    journalText: "Pus argila fresca na mesa do Escriba. Falta refazer o recibo de
+      ra\xE7\xF5es."
     navigatorLine: 
   - id: line_a.puzzle
     title: "O recibo de ra\xE7\xF5es"
@@ -247,6 +273,9 @@ MonoBehaviour:
     hintDirect: "Some as marcas at\xE9 chegar ao n\xFAmero pedido: o entalhe pequeno
       vale 1, o c\xEDrculo vale 10 e o entalhe grande vale 60."
     objectiveText: "Refa\xE7a o recibo de ra\xE7\xF5es na t\xE1bua da mesa do Escriba."
+    journalText: "Refiz o recibo com os sinais mais antigos de Uruk, feitos para
+      contar: o entalhe pequeno vale 1, o c\xEDrculo 10 e o entalhe grande 60. A
+      base 60 sobrevive nos minutos e nos graus."
     navigatorLine: "Viu o entalhe grande? Valia 60. A gente ainda conta assim: 60
       minutos numa hora, 360 graus num c\xEDrculo.\n\nEssa base 60 vem de muito longe,
       de contas como esta."
@@ -268,6 +297,8 @@ MonoBehaviour:
     hintDirect: 'Fale com o Escriba e escolha o que ele grava: a verdade ou a ordem
       do rei.'
     objectiveText: "Ajude o Escriba a decidir o que gravar na t\xE1bua."
+    journalText: "O Escriba me deu o Fragmento da escrita, o peda\xE7o esquerdo da
+      t\xE1bua."
     navigatorLine: O fragmento da escrita! O Escriba voltou a gravar, e eu sinto
       a cidade lembrando um pouco de si mesma.
   - id: line_b.contact
@@ -287,6 +318,8 @@ MonoBehaviour:
     hintDirect: "Saia do mercado para nordeste e siga o canal de irriga\xE7\xE3o
       at\xE9 os campos; o Agricultor fica perto das comportas."
     objectiveText: Fale com o Agricultor nos campos de cevada, a nordeste.
+    journalText: "O Agricultor conta que a \xE1gua parou e a cevada seca. As comportas
+      est\xE3o cheias de lama, e a aldeia de junco empresta baldes."
     navigatorLine: 
   - id: line_b.water
     title: "A \xE1gua volta"
@@ -307,6 +340,8 @@ MonoBehaviour:
       as comportas nos campos de cevada e tire a lama."
     objectiveText: Traga um balde da aldeia de junco e desentupa as comportas do
       canal.
+    journalText: "Tirei a lama das comportas com o balde da aldeia, e a \xE1gua voltou
+      aos campos."
     navigatorLine: "Ouviu? A \xE1gua correndo de novo! Lembra que os canais tinham
       parado? Um j\xE1 voltou."
   - id: line_b.complete
@@ -331,6 +366,8 @@ MonoBehaviour:
     hintDirect: 'Fale com o Agricultor e escolha: primeiro os campos da cidade ou
       dividir com a aldeia de junco.'
     objectiveText: "Ajude o Agricultor a decidir para onde vai a \xE1gua."
+    journalText: "O Agricultor me deu o Fragmento da cevada e uma l\xE2mina que n\xE3o
+      \xE9 deste tempo: uma cimitarra, s\xE9culos adiante do rei."
     navigatorLine: "Espera... essa l\xE2mina n\xE3o \xE9 daqui. Uma cimitarra s\xF3
       apareceu muitos s\xE9culos depois.\n\nA cidade recriada est\xE1 com defeito,
       e o defeito veio parar na sua m\xE3o."
@@ -352,6 +389,9 @@ MonoBehaviour:
       do Distrito de Anu."
     objectiveText: "Fale com o Sacerdote de Anu no terra\xE7o do Templo Branco, a
       oeste."
+    journalText: "O Sacerdote de Anu conta que o fogo do Templo Branco apagou. O
+      \xFAnico fogo vivo queima no braseiro diante do port\xE3o do Eanna, e as brasas
+      t\xEAm de chegar ao altar sem correr."
     navigatorLine: 
   - id: line_c.lit
     title: O fogo de Anu
@@ -372,6 +412,8 @@ MonoBehaviour:
       ao terra\xE7o e despeje as brasas no altar de Anu."
     objectiveText: "Leve brasas do braseiro diante do port\xE3o do Eanna at\xE9 o
       altar do Templo Branco, sem correr."
+    journalText: Reacendi o altar de Anu com brasas do Eanna, e o Templo Branco brilha
+      de novo.
     navigatorLine: "O Templo Branco brilha de novo! Eu disse que ele tinha ficado
       mudo. Agora d\xE1 para ver o gesso de longe, como diz a hist\xF3ria."
   - id: line_c.complete
@@ -394,6 +436,8 @@ MonoBehaviour:
       port\xE3o do Eanna antes de responder ao Sacerdote."
     objectiveText: "Responda ao Sacerdote de Anu sobre a vers\xE3o dele do Touro
       do C\xE9u."
+    journalText: "O Sacerdote me deu o Fragmento do c\xE9u, o peda\xE7o direito da
+      t\xE1bua. Um mito pode ter mais de uma vers\xE3o."
     navigatorLine: "O fragmento do c\xE9u! Cada templo conta a hist\xF3ria do seu
       lado, e a t\xE1bua guarda as duas pontas."
   - id: side.apprentice
@@ -413,6 +457,8 @@ MonoBehaviour:
     hintDirect: "Fale com o Aprendiz de Escriba, sentado na Casa das T\xE1buas, a
       leste do mercado."
     objectiveText: 
+    journalText: "O Aprendiz diz que a escrita nasceu para fazer contas, que os escribas
+      estudam por anos e que as t\xE1buas mais velhas v\xEAm do Eanna."
     navigatorLine: 
   - id: side.brickworks
     title: Um tijolo da olaria
@@ -430,6 +476,8 @@ MonoBehaviour:
     hintDirect: "V\xE1 \xE0 olaria, a oeste da plataforma de chegada, e use a forma
       de tijolo."
     objectiveText: 
+    journalText: Moldei um tijolo na olaria e ele ficou secando ao sol. Quem sabe
+      serve mais adiante.
     navigatorLine: 
   - id: side.residents
     title: "T\xE2maras de uma moradora"
@@ -447,6 +495,8 @@ MonoBehaviour:
     hintDirect: "Fale com a moradora ao lado do mercado; ela tem t\xE2maras para
       dar."
     objectiveText: 
+    journalText: "Uma moradora me deu t\xE2maras: doces, nutritivas e f\xE1ceis de
+      guardar."
     navigatorLine: 
   - id: side.merchant.accept
     title: O recado do Mercador
@@ -464,6 +514,8 @@ MonoBehaviour:
       novas."
     hintDirect: "Fale com o Mercador, no mercado, e ofere\xE7a ajuda."
     objectiveText: 
+    journalText: "O Mercador pediu que eu leve um jarro d'\xE1gua ao Guarda do Port\xE3o,
+      que guarda um selo dele."
     navigatorLine: 
   - id: side.merchant
     title: O selo do Mercador
@@ -484,6 +536,8 @@ MonoBehaviour:
     hintDirect: "Pegue o jarro com o Mercador e leve ao Guarda do Port\xE3o, ao sul
       do mercado."
     objectiveText: "Leve o jarro d'\xE1gua do Mercador ao Guarda do Port\xE3o."
+    journalText: "Entreguei a \xE1gua ao guarda e ele me deu o selo cil\xEDndrico
+      do Mercador, uma pedra pequena e gravada."
     navigatorLine: 
   - id: lore.boats
     title: O rio e os barcos
@@ -500,6 +554,8 @@ MonoBehaviour:
     hintVague: "O Barqueiro sabe muito sobre o rio e sobre o pr\xF3prio barco."
     hintDirect: Fale com o Barqueiro, no porto, e pergunte do rio e do barco dele.
     objectiveText: 
+    journalText: Dois rios cortam esta terra, o Eufrates e o Tigre. Os barcos eram
+      de junco, vedados com betume, e levavam muito mais do que carregar por terra.
     navigatorLine: 
   - id: lore.lapis
     title: A pedra azul
@@ -516,6 +572,9 @@ MonoBehaviour:
     hintVague: A pedra azul do mercado veio de muito longe.
     hintDirect: Pergunte ao Mercador, no mercado, de onde vem a pedra azul.
     objectiveText: 
+    journalText: "O l\xE1pis-laz\xFAli, a pedra azul, vem de montanhas distantes,
+      a leste. Uruk tem solo f\xE9rtil, mas pouca pedra, madeira e metal, e troca
+      gr\xE3os e tecidos por eles."
     navigatorLine: 
   - id: lore.silver
     title: "Prata na balan\xE7a"
@@ -532,6 +591,8 @@ MonoBehaviour:
     hintVague: Nem tudo se paga em cevada.
     hintDirect: "Pergunte ao Mercador como se paga nos neg\xF3cios maiores."
     objectiveText: 
+    journalText: "Nos neg\xF3cios maiores se paga com prata pesada na balan\xE7a.
+      O siclo \xE9 um peso, n\xE3o uma moeda; moedas s\xF3 vieram muito depois."
     navigatorLine: 
   - id: lore.daily_barley
     title: Cevada de cada dia
@@ -548,6 +609,8 @@ MonoBehaviour:
     hintDirect: "Pergunte \xE0 moradora ao lado do mercado o que se come no dia a
       dia."
     objectiveText: 
+    journalText: "P\xE3o e cerveja de cevada todo dia, e muita gente recebe o pagamento
+      em cevada."
     navigatorLine: 
   - id: lore.writing_use
     title: Para que se escrevia
@@ -564,6 +627,8 @@ MonoBehaviour:
     hintVague: O Escriba pode contar o que costuma escrever.
     hintDirect: "Pergunte ao Escriba, na Casa das T\xE1buas, o que ele escreve."
     objectiveText: 
+    journalText: "O Escriba escreve recibos: ra\xE7\xF5es entregues, ovelhas contadas,
+      trabalhadores pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
     navigatorLine: 
   - id: lore.barley_canals
     title: Canais e cevada
@@ -581,6 +646,9 @@ MonoBehaviour:
     hintDirect: Pergunte ao Agricultor, nos campos de cevada, por que precisam dos
       canais.
     objectiveText: 
+    journalText: "Quase n\xE3o chove, ent\xE3o os campos dependem dos canais, que
+      enchem de lama e precisam ser limpos sempre. A cevada aguenta o solo salgado
+      melhor que o trigo."
     navigatorLine: 
   - id: lore.enkidu_bread
     title: "Enkidu e o p\xE3o"
@@ -598,6 +666,8 @@ MonoBehaviour:
     hintDirect: "Volte ao Agricultor depois que a \xE1gua voltar e pe\xE7a para ele
       contar a hist\xF3ria de Enkidu."
     objectiveText: 
+    journalText: "Na epopeia, Enkidu foi criado entre os animais e passou a viver
+      como gente quando os pastores lhe deram p\xE3o e cerveja, feitos de cevada."
     navigatorLine: 
   - id: lore.white_temple
     title: O Templo Branco
@@ -614,6 +684,8 @@ MonoBehaviour:
     hintVague: "O Sacerdote de Anu cuida de um templo que se v\xEA de longe."
     hintDirect: "Pergunte ao Sacerdote de Anu por que o templo \xE9 branco."
     objectiveText: 
+    journalText: "O Templo Branco tem paredes de gesso branco, que brilham ao sol
+      e se veem de longe, com reentr\xE2ncias e sali\xEAncias ao estilo sum\xE9rio."
     navigatorLine: 
   - id: lore.inanna
     title: Inanna e os cones
@@ -630,6 +702,9 @@ MonoBehaviour:
     hintVague: "O Guarda do Eanna conhece a deusa a quem o santu\xE1rio pertence."
     hintDirect: "Pergunte ao Guarda do Eanna quem \xE9 Inanna."
     objectiveText: 
+    journalText: "Inanna \xE9 a deusa do amor e da guerra, honrada no Eanna. Algumas
+      paredes dali s\xE3o mosaicos de cones de argila com pontas vermelhas, pretas
+      e brancas."
     navigatorLine: 
   - id: lore.ziggurat
     title: O zigurate
@@ -645,6 +720,8 @@ MonoBehaviour:
     hintVague: "A Sacerdotisa pode explicar o que \xE9 um zigurate."
     hintDirect: "Pergunte \xE0 Sacerdotisa o que \xE9 um zigurate."
     objectiveText: 
+    journalText: "O zigurate \xE9 uma torre em degraus com um templo no topo. N\xE3o
+      \xE9 tumba: faz parte do templo."
     navigatorLine: 
   - id: line_c.priestess
     title: "A vers\xE3o da Sacerdotisa"
@@ -662,6 +739,9 @@ MonoBehaviour:
     hintDirect: "Conte \xE0 Sacerdotisa, diante do port\xE3o do Eanna, o que o Sacerdote
       de Anu disse."
     objectiveText: 
+    journalText: "A Sacerdotisa de Inanna conta o outro lado do Touro do C\xE9u:
+      Inanna pediu, mas quem tinha o Touro para dar era Anu. A hist\xF3ria \xE9 a
+      mesma; muda o lado de quem conta."
     navigatorLine: 
   - id: echo.resident.a
     title: Eco da moradora (escrita)
@@ -676,6 +756,7 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 
     navigatorLine: 
   - id: echo.resident.b
     title: "Eco da moradora (\xE1gua)"
@@ -690,6 +771,7 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 
     navigatorLine: 
   - id: echo.resident.c
     title: "Eco da moradora (c\xE9u)"
@@ -704,6 +786,7 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 
     navigatorLine: 
   - id: echo.merchant.b
     title: "Eco do Mercador (\xE1gua)"
@@ -718,6 +801,7 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 
     navigatorLine: 
   - id: echo.apprentice.a
     title: Eco do Aprendiz (escrita)
@@ -732,6 +816,7 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 
     navigatorLine: 
   - id: echo.priest.c
     title: "Eco do Sacerdote (c\xE9u)"
@@ -746,6 +831,7 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 
     navigatorLine: 
   - id: echo.priestess.c
     title: "Eco da Sacerdotisa (c\xE9u)"
@@ -760,6 +846,7 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 
     navigatorLine: 
   - id: decision.a.truth
     title: "A t\xE1bua diz a verdade"
@@ -775,6 +862,8 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: "Pedi ao Escriba que gravasse a verdade na t\xE1bua, mesmo sabendo
+      que o rei mandou escrever que nunca morrer\xE1."
     navigatorLine: 
   - id: decision.a.order
     title: "A t\xE1bua diz a ordem do rei"
@@ -790,6 +879,7 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 'Deixei o Escriba gravar o que o rei mandou: que ele nunca vai morrer.'
     navigatorLine: 
   - id: decision.b.share
     title: "A \xE1gua \xE9 dividida"
@@ -805,6 +895,8 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: "A \xE1gua dos canais desceu para os dois lados, para os campos
+      da cidade e para a aldeia de junco."
     navigatorLine: 
   - id: decision.b.city
     title: A cidade bebe primeiro
@@ -820,6 +912,8 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: "Mandei a \xE1gua primeiro para os campos da cidade. A aldeia de
+      junco continua seca."
     navigatorLine: 
   - id: decision.c.both
     title: Dois lados do mito
@@ -835,6 +929,8 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: "Contei ao Sacerdote de Anu que tamb\xE9m ouvi a Sacerdotisa. Um
+      templo sozinho talvez n\xE3o conte tudo."
     navigatorLine: 
   - id: decision.c.priest
     title: "A vers\xE3o de Anu"
@@ -850,6 +946,8 @@ MonoBehaviour:
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: "Aceitei a vers\xE3o do Sacerdote de Anu: a culpa do fogo apagado
+      \xE9 do santu\xE1rio de Inanna."
     navigatorLine: 
   - id: eanna_gate
     title: "Port\xE3o do Eanna"
@@ -870,6 +968,8 @@ MonoBehaviour:
     hintDirect: "Fale com o Guarda do Eanna, diante do port\xE3o do santu\xE1rio,
       com os tr\xEAs fragmentos."
     objectiveText: "Leve os tr\xEAs fragmentos ao Guarda do Eanna, ao norte do mercado."
+    journalText: "Os tr\xEAs peda\xE7os encaixaram e o Guarda do Eanna abriu o port\xE3o.
+      Mas a escrita da t\xE1bua continua apagada."
     navigatorLine: "O port\xE3o do Eanna abriu! Mas olha: os sinais da t\xE1bua continuam
       apagados, mesmo com os peda\xE7os juntos.\n\nE mais um defeito: o zigurate
       do Eanna \xE9 bem mais novo que o rei, de cerca de 2100 a.C. Nesta cidade recriada,
@@ -890,6 +990,9 @@ MonoBehaviour:
     hintVague: "A Sacerdotisa entrou no p\xE1tio do Eanna."
     hintDirect: "Atravesse o port\xE3o do Eanna e fale com a Sacerdotisa no p\xE1tio."
     objectiveText: "Fale com a Sacerdotisa no p\xE1tio do Eanna."
+    journalText: "A Sacerdotisa contou que, depois de perder Enkidu, Gilgamesh procurou
+      Utnapishtim, o sobrevivente do dil\xFAvio, para escapar da morte, e voltou
+      sem o que foi buscar."
     navigatorLine: 
   - id: final_puzzle
     title: Mosaico de cones
@@ -909,6 +1012,8 @@ MonoBehaviour:
     hintDirect: Olhe as fileiras completas do mosaico e preencha cada buraco com
       a cor que continua o zigue-zague.
     objectiveText: "Complete o mosaico de cones no p\xE1tio do Eanna."
+    journalText: "Completei o mosaico de cones do p\xE1tio e a escrita da t\xE1bua
+      acendeu. Gilgamesh me espera na arena."
     navigatorLine: "A t\xE1bua acendeu! O rei fechou a arena aqui mesmo, no p\xE1tio
       do Eanna, e \xE9 l\xE1 que ele espera. V\xE1 com o que aprendeu, e eu vou com
       voc\xEA."
@@ -928,6 +1033,8 @@ MonoBehaviour:
     hintDirect: "Use Lembrar com os fragmentos e responda \xE0s perguntas do rei
       com o que a cidade te contou."
     objectiveText: "Ven\xE7a o duelo de mem\xF3ria contra Gilgamesh na arena."
+    journalText: "Venci o duelo de mem\xF3ria: o que Uruk lembra pesou mais que o
+      medo do rei."
     navigatorLine: 
   - id: ending
     title: O convite do rei
@@ -949,6 +1056,9 @@ MonoBehaviour:
     hintDirect: "Suba as escadarias do zigurate do Eanna at\xE9 o topo, ao lado do
       portal, e fale com Gilgamesh."
     objectiveText: Suba ao topo do zigurate e fale com Gilgamesh.
+    journalText: "No topo do zigurate, Gilgamesh convidou o Barqueiro a subir a muralha
+      e olhar os tijolos, os jardins e a cidade. O que fica dele \xE9 a cidade, a
+      escrita e o povo."
     navigatorLine: "A epopeia de Gilgamesh chegou at\xE9 n\xF3s em t\xE1buas de argila.
       A c\xF3pia mais completa veio da biblioteca de Assurbanipal, em N\xEDnive,
       escrita muitos s\xE9culos depois do rei.\n\nO portal no topo do zigurate est\xE1
@@ -961,18 +1071,24 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 60e2875a4087c3948b2c2e35bc6e834c, type: 3}
     missionItem: 0
     keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: fragment_b
     displayName: Fragmento da Cevada
     description: "O peda\xE7o do meio da t\xE1bua de l\xE1pis-laz\xFAli."
     icon: {fileID: 21300000, guid: 96ae2b037ad8f3d4eb82483f688f0ca7, type: 3}
     missionItem: 0
     keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: fragment_c
     displayName: "Fragmento do C\xE9u"
     description: "O peda\xE7o direito da t\xE1bua de l\xE1pis-laz\xFAli."
     icon: {fileID: 21300000, guid: da245931215b2a144baa98af2e46bf64, type: 3}
     missionItem: 0
     keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: item.bitumen
     displayName: Pote de betume
     description: "Betume grosso e escuro, do cais do porto. \xC9 com ele que se vedam
@@ -980,6 +1096,8 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: eae766f6c39941b4c8c131ab9727440f, type: 3}
     missionItem: 1
     keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: item.clay
     displayName: Argila fresca
     description: Um bolo de argila mole da margem do canal. Molhada, ainda aceita
@@ -987,6 +1105,8 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 6a83a36af3cae234bac4e08efbb764ee, type: 3}
     missionItem: 1
     keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: item.bucket
     displayName: Balde de junco
     description: "Junco tran\xE7ado e vedado com betume para n\xE3o vazar. Emprestado
@@ -994,6 +1114,8 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 0eb2a1bd5825bdd4cb2c63b7456b0b3f, type: 3}
     missionItem: 1
     keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: item.eanna_ember
     displayName: Brasas do Eanna
     description: "Pote de boca larga com brasas do braseiro diante do Eanna. Ande:
@@ -1002,6 +1124,10 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 16b6e89cb60b5884cb1a7a0164713a93, type: 3}
     missionItem: 1
     keptItem: 0
+    expiredLine: 'As brasas apagaram! O vento levou o fogo. O braseiro do Eanna ainda
+      tem brasas: encha o pote de novo e ande devagar, sem correr.'
+    expiredLineAgain: "De novo? Brasas s\xF3 vivem enquanto voc\xEA anda. O braseiro
+      tem mais; respire, e v\xE1 em passo de prociss\xE3o."
   - id: item.water_jar
     displayName: "Jarro d'\xE1gua"
     description: "O jarro do Mercador, cheio at\xE9 a boca, para o Guarda do Port\xE3o.
@@ -1009,6 +1135,8 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: fd796e8c3750faa4d91d10c06c04985a, type: 3}
     missionItem: 1
     keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: item.scimitar
     displayName: Cimitarra
     description: "Uma l\xE2mina curva, longa demais para a colheita. N\xE3o pertence
@@ -1016,6 +1144,8 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 3b90deaceb1d4c04584db9a1f26fb83d, type: 3}
     missionItem: 0
     keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
   - id: item.dates
     displayName: "T\xE2maras"
     description: "Doces, nutritivas e f\xE1ceis de guardar. Uma moradora de Uruk
@@ -1023,6 +1153,8 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 1d72e6b3ab8640947a64efcd6e493196, type: 3}
     missionItem: 0
     keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
   - id: item.brick
     displayName: Tijolo de barro
     description: "Um tijolo seco ao sol, moldado por voc\xEA na olaria. Pesado e
@@ -1030,6 +1162,8 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: e77f17de82a26074cafdf4089e90c5d4, type: 3}
     missionItem: 0
     keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
   - id: item.cylinder_seal
     displayName: "Selo cil\xEDndrico"
     description: Um pequeno cilindro de pedra gravado, que era do Mercador. Rolado
@@ -1037,9 +1171,12 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 9fe22e301ede48b46924abdd0fd57edd, type: 3}
     missionItem: 0
     keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
   quests:
   - id: entrance
     title: A cidade de Uruk
+    sideQuest: 0
     subQuests:
     - id: gate
       title: "O port\xE3o da cidade"
@@ -1051,6 +1188,7 @@ MonoBehaviour:
       - hub
   - id: fragments
     title: "Os tr\xEAs fragmentos"
+    sideQuest: 0
     subQuests:
     - id: line_a
       title: Caminho da escrita
@@ -1073,6 +1211,7 @@ MonoBehaviour:
       - line_c.complete
   - id: tablet
     title: "A t\xE1bua de l\xE1pis-laz\xFAli"
+    sideQuest: 0
     subQuests:
     - id: eanna
       title: "O port\xE3o do Eanna"
@@ -1093,6 +1232,7 @@ MonoBehaviour:
       - ending
   - id: boatman
     title: O barco do Barqueiro
+    sideQuest: 1
     subQuests:
     - id: sealed
       title: Vedar o barco
@@ -1101,6 +1241,7 @@ MonoBehaviour:
       - access_quest.sealed
   - id: merchant
     title: O recado do Mercador
+    sideQuest: 1
     subQuests:
     - id: delivery
       title: "Levar o jarro d'\xE1gua"
@@ -1109,6 +1250,7 @@ MonoBehaviour:
       - side.merchant
   - id: apprentice
     title: "A li\xE7\xE3o do Aprendiz"
+    sideQuest: 1
     subQuests:
     - id: lesson
       title: Conversar com o Aprendiz
@@ -1116,6 +1258,7 @@ MonoBehaviour:
       - side.apprentice
   - id: brickworks
     title: Um tijolo da olaria
+    sideQuest: 1
     subQuests:
     - id: brick
       title: Moldar um tijolo
@@ -1123,11 +1266,33 @@ MonoBehaviour:
       - side.brickworks
   - id: residents
     title: "T\xE2maras de uma moradora"
+    sideQuest: 1
     subQuests:
     - id: dates
       title: "Aceitar as t\xE2maras"
       nodeIds:
       - side.residents
+  recapTitle: "O que Uruk guarda de voc\xEA"
+  recapLines:
+  - requiresFlags:
+    - memoria_fiel
+    text: "Na Casa das T\xE1buas, a t\xE1bua ficou com a verdade."
+  - requiresFlags:
+    - memoria_fiel=false
+    text: "Na Casa das T\xE1buas, a t\xE1bua ficou com a ordem do rei."
+  - requiresFlags:
+    - partilha
+    text: "A \xE1gua correu para a cidade e para a aldeia de junco."
+  - requiresFlags:
+    - partilha=false
+    text: "A \xE1gua foi primeiro para os campos da cidade, e a aldeia de junco ficou
+      seca."
+  - requiresFlags:
+    - ouviu_os_dois
+    text: "Voc\xEA ouviu o Sacerdote de Anu e a Sacerdotisa de Inanna."
+  - requiresFlags:
+    - ouviu_os_dois=false
+    text: "Voc\xEA ficou com a vers\xE3o do Sacerdote de Anu."
   levelSelectScene: SampleScene
   quickQuestions:
   - "O que fa\xE7o agora?"

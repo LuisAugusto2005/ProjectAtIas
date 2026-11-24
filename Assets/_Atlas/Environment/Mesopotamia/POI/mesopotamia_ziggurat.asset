@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Olha s\xF3 o zigurate! Uma torre de degraus feita de tijolos de
     barro, com um templo l\xE1 no topo para o deus da cidade."
   onlyOnce: 1
+  requiresNode: 

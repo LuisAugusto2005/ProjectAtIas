@@ -47,6 +47,10 @@ MonoBehaviour:
   defeatLine: "Viu? Tudo para. Tudo fica como est\xE1."
   navigatorDefeatLine: "Respira. Voc\xEA n\xE3o perdeu: o rei s\xF3 lembrou voc\xEA
     de que ainda falta algo. Pense no que a cidade te contou e tente de novo."
+  firstAttackNavigatorLine: "Viu? For\xE7a quase n\xE3o abala o Medo dele. Mem\xF3ria
+    vence for\xE7a: use Lembrar com os fragmentos."
+  retryNavigatorLine: "De novo! Agora voc\xEA j\xE1 conhece o rei, ent\xE3o vou pular
+    a explica\xE7\xE3o. Lembre do que a cidade te contou."
   phases:
   - name: A muralha
     startsAt: 1
@@ -178,6 +182,7 @@ MonoBehaviour:
     explanation: "Na Epopeia de Gilgamesh, um dos textos liter\xE1rios mais antigos
       que se conhece, as muralhas de Uruk s\xE3o atribu\xEDdas ao rei Gilgamesh."
     poiId: uruk_walls
+    teachingNode: 
   - question: Qual era, aproximadamente, o comprimento da muralha de Uruk?
     answers:
     - "Cerca de 9 quil\xF4metros"
@@ -187,6 +192,7 @@ MonoBehaviour:
     correctIndex: 0
     explanation: "A muralha da cidade tinha cerca de 9 quil\xF4metros de comprimento."
     poiId: uruk_walls
+    teachingNode: 
   - question: De que era feita a maioria das casas?
     answers:
     - Tijolos de barro secos ao sol
@@ -197,6 +203,7 @@ MonoBehaviour:
     explanation: "A maioria das casas era feita de tijolos de barro secos ao sol,
       um material barato e f\xE1cil de produzir."
     poiId: mesopotamia_houses
+    teachingNode: 
   - question: O que os escribas pressionavam na argila mole para escrever?
     answers:
     - Um junco cortado
@@ -207,6 +214,7 @@ MonoBehaviour:
     explanation: Os escribas pressionavam um junco cortado em placas de argila mole,
       formando marcas em forma de cunha.
     poiId: mesopotamia_writing
+    teachingNode: 
   - question: "No come\xE7o, para que servia principalmente a escrita cuneiforme?"
     answers:
     - Registrar contas, como entregas de cevada
@@ -217,6 +225,7 @@ MonoBehaviour:
     explanation: "No come\xE7o, a escrita servia principalmente para registrar contas,
       como entregas de cevada e animais."
     poiId: mesopotamia_writing
+    teachingNode: 
   - question: O nome cuneiforme vem do latim cuneus. O que essa palavra significa?
     answers:
     - Cunha
@@ -227,6 +236,7 @@ MonoBehaviour:
     explanation: 'O nome cuneiforme vem do latim cuneus, que significa cunha: o formato
       das marcas na argila.'
     poiId: mesopotamia_writing
+    teachingNode: 
   - question: "Os n\xFAmeros antigos da Mesopot\xE2mia usavam qual base?"
     answers:
     - Base 60
@@ -237,6 +247,7 @@ MonoBehaviour:
     explanation: "Os n\xFAmeros antigos usavam base 60 (sexagesimal), n\xE3o base
       10."
     poiId: 
+    teachingNode: line_a.puzzle
   - question: "Onde a base 60 da Mesopot\xE2mia ainda aparece hoje?"
     answers:
     - Nos 60 minutos de uma hora
@@ -247,6 +258,7 @@ MonoBehaviour:
     explanation: "A base 60 ainda aparece nos 60 minutos de uma hora e nos 360 graus
       de um c\xEDrculo."
     poiId: 
+    teachingNode: line_a.puzzle
   - question: "Por que a cevada era o principal cereal no sul da Mesopot\xE2mia?"
     answers:
     - Tolera o solo salgado melhor que o trigo
@@ -257,6 +269,7 @@ MonoBehaviour:
     explanation: "A cevada tolera o solo salgado melhor do que o trigo. Com ela se
       fazia p\xE3o e cerveja."
     poiId: mesopotamia_irrigation
+    teachingNode: 
   - question: "Por que os canais de irriga\xE7\xE3o precisavam ser limpos com frequ\xEAncia?"
     answers:
     - Porque acumulavam lama
@@ -267,6 +280,7 @@ MonoBehaviour:
     explanation: "Os canais precisavam ser limpos com frequ\xEAncia, porque acumulavam
       lama."
     poiId: mesopotamia_irrigation
+    teachingNode: 
   - question: "O nome Mesopot\xE2mia vem do grego. O que ele significa?"
     answers:
     - Terra entre rios
@@ -277,6 +291,7 @@ MonoBehaviour:
     explanation: "Mesopot\xE2mia significa terra entre rios: ela ficava entre o Tigre
       e o Eufrates."
     poiId: mesopotamia_euphrates
+    teachingNode: 
   - question: "Entre quais dois rios ficava a Mesopot\xE2mia?"
     answers:
     - Tigre e Eufrates
@@ -286,6 +301,7 @@ MonoBehaviour:
     correctIndex: 0
     explanation: "A Mesopot\xE2mia ficava entre dois grandes rios: o Tigre e o Eufrates."
     poiId: mesopotamia_euphrates
+    teachingNode: 
   - question: "Por que as ru\xEDnas de Uruk hoje ficam no deserto, longe do rio?"
     answers:
     - "O curso do Eufrates mudou com os s\xE9culos"
@@ -296,6 +312,7 @@ MonoBehaviour:
     explanation: "O curso do Eufrates mudou ao longo dos s\xE9culos. O lugar \xE9
       conhecido hoje como Warka, no sul do Iraque."
     poiId: uruk_harbor
+    teachingNode: 
   - question: "De onde vinha o l\xE1pis-laz\xFAli, a pedra azul t\xE3o valorizada?"
     answers:
     - "Das montanhas do atual Afeganist\xE3o"
@@ -306,6 +323,7 @@ MonoBehaviour:
     explanation: "O l\xE1pis-laz\xFAli vinha das montanhas do atual Afeganist\xE3o,
       trocado por cereais e tecidos."
     poiId: mesopotamia_market
+    teachingNode: 
   - question: "Nos neg\xF3cios maiores, como se pagava?"
     answers:
     - "Com prata pesada numa balan\xE7a"
@@ -316,6 +334,7 @@ MonoBehaviour:
     explanation: "A prata era pesada numa balan\xE7a; o siclo era uma medida de peso,
       n\xE3o uma moeda. Moedas s\xF3 surgiram muitos s\xE9culos depois."
     poiId: mesopotamia_market
+    teachingNode: 
   - question: Por que o Templo Branco brilhava ao sol e podia ser visto de longe?
     answers:
     - As paredes eram cobertas de gesso branco
@@ -326,6 +345,7 @@ MonoBehaviour:
     explanation: Suas paredes eram cobertas de gesso branco, por isso ele brilhava
       ao sol.
     poiId: uruk_white_temple
+    teachingNode: 
   - question: A qual deus era dedicado o Templo Branco?
     answers:
     - "Anu, o deus do c\xE9u"
@@ -335,6 +355,7 @@ MonoBehaviour:
     correctIndex: 0
     explanation: "O Templo Branco ficava no alto do zigurate de Anu, o deus do c\xE9u."
     poiId: uruk_white_temple
+    teachingNode: 
   - question: O que significa o nome Eanna?
     answers:
     - "Casa do c\xE9u"
@@ -345,6 +366,7 @@ MonoBehaviour:
     explanation: "Eanna significa casa do c\xE9u. Era o grande santu\xE1rio da deusa
       Inanna."
     poiId: uruk_eanna
+    teachingNode: 
   - question: Como eram decoradas algumas paredes do Eanna?
     answers:
     - Com mosaicos de cones de argila
@@ -355,6 +377,7 @@ MonoBehaviour:
     explanation: Algumas paredes tinham mosaicos de cones de argila, com as pontas
       pintadas de vermelho, preto e branco.
     poiId: uruk_eanna
+    teachingNode: 
   - question: "Por que Uruk j\xE1 foi comparada a uma Veneza no deserto?"
     answers:
     - Era cortada por canais
@@ -365,6 +388,7 @@ MonoBehaviour:
     explanation: "Uruk era cortada por canais que traziam a \xE1gua do Eufrates para
       dentro da cidade."
     poiId: uruk_canals
+    teachingNode: 
   - question: "Com que material eram feitas as casas dos p\xE2ntanos, como o mudhif?"
     answers:
     - Feixes de junco
@@ -375,6 +399,7 @@ MonoBehaviour:
     explanation: Feixes de junco eram amarrados e curvados em arcos, formando um
       teto arredondado.
     poiId: mesopotamia_reed_house
+    teachingNode: 
   - question: Os zigurates eram tumbas de reis?
     answers:
     - "N\xE3o, faziam parte do complexo do templo"
@@ -385,6 +410,7 @@ MonoBehaviour:
     explanation: "N\xE3o: zigurates n\xE3o eram tumbas, faziam parte do complexo
       do templo. No topo ficava um templo."
     poiId: uruk_ziggurat
+    teachingNode: 
   - question: "Por que as t\xE2maras eram t\xE3o importantes?"
     answers:
     - "Eram doces, nutritivas e f\xE1ceis de guardar"
@@ -394,6 +420,7 @@ MonoBehaviour:
     correctIndex: 0
     explanation: "As t\xE2maras eram um alimento doce e nutritivo, f\xE1cil de guardar."
     poiId: mesopotamia_date_palms
+    teachingNode: 
   - question: "Na Epopeia, quem envia o Touro do C\xE9u contra Gilgamesh?"
     answers:
     - Anu, a pedido de Inanna
@@ -404,6 +431,7 @@ MonoBehaviour:
     explanation: "Na Epopeia de Gilgamesh, Anu envia o Touro do C\xE9u contra Gilgamesh
       a pedido de Inanna."
     poiId: 
+    teachingNode: line_c.contact
   - question: Na epopeia, o que fez Enkidu passar a viver como gente?
     answers:
     - "P\xE3o e cerveja dados pelos pastores"
@@ -414,6 +442,7 @@ MonoBehaviour:
     explanation: "Os pastores deram a Enkidu p\xE3o e cerveja, os dois feitos de
       cevada."
     poiId: 
+    teachingNode: lore.enkidu_bread
   - question: "Nos neg\xF3cios maiores, o que era o siclo?"
     answers:
     - Um peso de prata
@@ -423,6 +452,7 @@ MonoBehaviour:
     correctIndex: 0
     explanation: "O siclo era uma medida de peso de prata, n\xE3o uma moeda."
     poiId: 
+    teachingNode: lore.silver
   - question: "A quem Gilgamesh foi pedir para aprender a n\xE3o morrer?"
     answers:
     - "A Utnapishtim, o sobrevivente do dil\xFAvio"
@@ -433,6 +463,7 @@ MonoBehaviour:
     explanation: "Depois de perder Enkidu, Gilgamesh procurou Utnapishtim, o sobrevivente
       do dil\xFAvio, e voltou sem o que foi buscar."
     poiId: 
+    teachingNode: courtyard
   - question: "Segundo a Sacerdotisa, quem tinha o Touro do C\xE9u para dar?"
     answers:
     - Anu
@@ -443,6 +474,7 @@ MonoBehaviour:
     explanation: "Inanna pediu, mas era Anu quem tinha o Touro do C\xE9u para dar:
       o mito muda conforme o lado de quem conta."
     poiId: 
+    teachingNode: line_c.priestess
   - question: "Como os barcos de junco eram vedados para a \xE1gua n\xE3o entrar?"
     answers:
     - Com betume
@@ -452,3 +484,4 @@ MonoBehaviour:
     correctIndex: 0
     explanation: Os barcos eram de junco, vedados com betume.
     poiId: 
+    teachingNode: lore.boats

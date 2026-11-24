@@ -15,6 +15,7 @@ MonoBehaviour:
   speakerName: Escriba
   nodes:
   - text: "Pois n\xE3o?"
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -27,6 +28,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -38,6 +40,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -48,6 +51,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -57,6 +61,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -68,6 +73,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -79,6 +85,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -88,8 +95,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Olhe isto: as t\xE1buas est\xE3o ficando lisas. Os sinais somem da argila,
       como se a cidade estivesse esquecendo."
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -102,6 +111,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -113,6 +123,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -123,6 +134,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -132,6 +144,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -143,6 +156,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -154,6 +168,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -163,8 +178,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Ainda sem a argila fresca? A margem do canal fica a nordeste daqui. Sem
       ela eu n\xE3o refa\xE7o o recibo."
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -177,6 +194,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -188,6 +206,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -198,6 +217,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -207,6 +227,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -218,6 +239,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -229,6 +251,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -238,8 +261,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Argila fresca! Perfeita: mole e escura, ainda aceita qualquer marca. Ponha
       na minha mesa, ali, e depois refa\xE7a o recibo na t\xE1bua."
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -252,6 +277,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -263,6 +289,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -273,6 +300,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -282,6 +310,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -293,6 +322,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -304,6 +334,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -313,8 +344,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A argila j\xE1 est\xE1 na mesa. Falta s\xF3 refazer o recibo de ra\xE7\xF5es,
       na t\xE1bua ao lado."
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -327,6 +360,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -338,6 +372,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -348,6 +383,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -357,6 +393,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -368,6 +405,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -379,6 +417,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -388,8 +427,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O recibo ficou certo, conta por conta. Agora falta o que escrever na t\xE1bua
       do rei."
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -402,6 +443,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -413,6 +455,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -423,6 +466,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -432,6 +476,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -443,6 +488,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -454,6 +500,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -463,8 +510,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A t\xE1bua guarda a verdade, e a minha m\xE3o est\xE1 mais leve. Obrigado
       por me ajudar a escolher. Como est\xE3o as suas?"
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -477,6 +526,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -488,6 +538,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -498,6 +549,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -507,6 +559,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -518,6 +571,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -529,6 +583,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -538,8 +593,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A t\xE1bua guarda o que o rei mandou. Os sinais sa\xEDram tortos, mas
       escrevi como pediram. N\xE3o me pergunte mais."
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -552,6 +609,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -563,6 +621,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -573,6 +632,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -582,6 +642,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -593,6 +654,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -604,6 +666,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -613,8 +676,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O Eanna abriu o port\xE3o! Se a t\xE1bua inteira voltar a falar, vou querer
       ler cada sinal dela."
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -627,6 +692,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -638,6 +704,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -648,6 +715,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -657,6 +725,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -668,6 +737,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -679,6 +749,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -688,8 +759,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: O rei sorriu, dizem. Hoje copiei os recibos sem uma mancha. A cidade lembra
       de si mesma.
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -702,6 +775,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -713,6 +787,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -723,6 +798,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -732,6 +808,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -743,6 +820,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -754,6 +832,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -763,8 +842,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Isso que voc\xEA leva n\xE3o \xE9 argila, e n\xE3o \xE9 meu. A minha mesa
       \xE9 s\xF3 de argila e junco. Mas fale."
+    againText: 
     choices:
     - text: Como posso ajudar?
       nextNode: 11
@@ -777,6 +858,7 @@ MonoBehaviour:
       - '!line_a.contact'
       reachesNodes:
       - line_a.contact
+      dimWhenRead: 0
     - text: "O que voc\xEA precisa de novo?"
       nextNode: 12
       setsFlags: []
@@ -788,6 +870,7 @@ MonoBehaviour:
       - line_a.contact
       - '!line_a.clay'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -798,6 +881,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: Como se escreve na argila?
       nextNode: 14
       setsFlags: []
@@ -807,6 +891,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "J\xE1 posso refazer o recibo?"
       nextNode: 15
       setsFlags: []
@@ -818,6 +903,7 @@ MonoBehaviour:
       - line_a.clay
       - '!line_a.puzzle'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O recibo est\xE1 pronto."
       nextNode: 16
       setsFlags: []
@@ -829,6 +915,7 @@ MonoBehaviour:
       - line_a.puzzle
       - '!line_a.complete'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -838,9 +925,11 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Preciso refazer o recibo de ra\xE7\xF5es antes que ele suma de vez, mas
       a minha argila secou. Argila fresca tem na margem do canal da cidade, a nordeste
       daqui. Traga e ponha na minha mesa."
+    againText: 
     choices:
     - text: Vou buscar.
       nextNode: -1
@@ -851,8 +940,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: Argila fresca, da margem do canal da cidade, a nordeste daqui. Ponha na
       minha mesa, ali ao lado.
+    againText: 
     choices:
     - text: Vou buscar.
       nextNode: -1
@@ -863,8 +954,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Recibos, quase sempre: ra\xE7\xF5es entregues, ovelhas contadas, trabalhadores
       pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
+    againText: 
     choices:
     - text: Como se escreve na argila?
       nextNode: 14
@@ -875,6 +968,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -884,8 +978,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Eu aperto a ponta de um junco cortado na argila mole. Para os n\xFAmeros,
       uso uma ponta redonda: um entalhe pequeno, um c\xEDrculo, um entalhe grande."
+    againText: 
     choices:
     - text: "O que voc\xEA escreve?"
       nextNode: 13
@@ -897,6 +993,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.writing_use
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -906,8 +1003,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "J\xE1. Use a t\xE1bua de argila fresca, ali na mesa: o recibo precisa
       ser refeito do jeito antigo, com os sinais de contar."
+    againText: 
     choices:
     - text: Vou fazer.
       nextNode: -1
@@ -918,9 +1017,11 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Ficou certo, conta por conta. Agora o problema: o rei mandou gravar nesta
       t\xE1bua que ele nunca vai morrer. Mas o meu of\xEDcio \xE9 registrar o que
       aconteceu. O que eu escrevo?"
+    againText: 
     choices:
     - text: Escreva a verdade.
       nextNode: 17
@@ -936,6 +1037,7 @@ MonoBehaviour:
       reachesNodes:
       - decision.a.truth
       - line_a.complete
+      dimWhenRead: 0
     - text: Escreva o que o rei mandou.
       nextNode: 18
       setsFlags:
@@ -950,6 +1052,7 @@ MonoBehaviour:
       reachesNodes:
       - decision.a.order
       - line_a.complete
+      dimWhenRead: 0
     - text: "Ainda n\xE3o sei."
       nextNode: -1
       setsFlags: []
@@ -959,9 +1062,11 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Ent\xE3o fica registrado o que aconteceu, e a t\xE1bua vai durar mais
       que n\xF3s dois. Leve isto: estava debaixo da argila velha. \xC9 azul como
       o c\xE9u da noite."
+    againText: 
     choices:
     - text: Obrigado, escriba.
       nextNode: -1
@@ -972,8 +1077,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Que seja. Olhe os sinais: sa\xEDram tortos, como se a argila n\xE3o quisesse.
       Leve isto, estava debaixo da argila velha."
+    againText: 
     choices:
     - text: "At\xE9 logo."
       nextNode: -1
@@ -984,3 +1091,158 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - eanna_gate
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - memoria_fiel
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.clay'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.puzzle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.clay
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

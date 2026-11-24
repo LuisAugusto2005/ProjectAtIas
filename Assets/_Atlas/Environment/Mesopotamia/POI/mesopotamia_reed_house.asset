@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "Uma casa feita s\xF3 de junco! Os feixes s\xE3o curvados em arcos.
     Esse jeito de construir existe h\xE1 milhares de anos."
   onlyOnce: 1
+  requiresNode: 

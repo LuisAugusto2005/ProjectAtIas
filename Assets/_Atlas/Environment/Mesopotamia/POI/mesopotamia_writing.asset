@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: Aqui os escribas aprendiam a escrever! Eles marcavam a argila com
     um junco, criando a escrita cuneiforme.
   onlyOnce: 1
+  requiresNode: 

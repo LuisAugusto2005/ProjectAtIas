@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 o rio Eufrates! Mesopot\xE2mia quer dizer terra entre
     rios, e era essa \xE1gua que mantinha as cidades vivas."
   onlyOnce: 1
+  requiresNode: 

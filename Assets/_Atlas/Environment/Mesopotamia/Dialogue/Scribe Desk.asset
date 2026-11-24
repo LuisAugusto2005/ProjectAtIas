@@ -15,6 +15,7 @@ MonoBehaviour:
   speakerName: Mesa do Escriba
   nodes:
   - text: "A mesa do Escriba: t\xE1buas lisas e um junco de ponta redonda."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -25,8 +26,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A mesa do Escriba: t\xE1buas lisas e um junco de ponta redonda. Falta
       quem conte o que precisa."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -37,8 +40,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Um lugar vazio na mesa, esperando argila nova. O Escriba j\xE1 disse onde
       achar."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -49,8 +54,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A argila assenta, \xFAmida e lisa. Agora d\xE1 para refazer o recibo na
       t\xE1bua ao lado."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -61,8 +68,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A argila fresca est\xE1 assentada na mesa. O recibo espera na t\xE1bua
       ao lado."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -73,8 +82,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A t\xE1bua do recibo est\xE1 refeita, com os sinais de contar. S\xF3 falta
       o Escriba decidir o que gravar."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -85,7 +96,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A t\xE1bua do rei est\xE1 gravada. Os sinais secam, firmes."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -96,3 +109,73 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.puzzle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.clay
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.clay'
+    reachesNodes:
+    - line_a.clay
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

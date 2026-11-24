@@ -15,6 +15,7 @@ MonoBehaviour:
   speakerName: "Guarda do Port\xE3o"
   nodes:
   - text: "Pois n\xE3o, viajante?"
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -27,6 +28,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -38,6 +40,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -51,6 +54,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -61,6 +65,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -70,8 +75,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Alto l\xE1, viajante! Esta \xE9 Uruk, a cidade das muralhas fortes. Quem
       vem de fora tem de provar que conhece a cidade."
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -84,6 +91,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -95,6 +103,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -108,6 +117,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -118,6 +128,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -127,8 +138,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Ainda por aqui? O Barqueiro, l\xE1 no porto, ao sul, conhece esta muralha
       melhor do que eu. Fale com ele antes de me responder de novo."
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -141,6 +154,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -152,6 +166,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -165,6 +180,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -175,6 +191,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -184,8 +201,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Voltou do porto! Ent\xE3o o Barqueiro te contou alguma coisa. Quer tentar
       de novo?"
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -198,6 +217,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -209,6 +229,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -222,6 +243,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -232,6 +254,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -241,8 +264,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Pode passar, voc\xEA j\xE1 provou que conhece Uruk. O mercado \xE9 logo
       \xE0 frente."
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -255,6 +280,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -266,6 +292,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -279,6 +306,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -289,6 +317,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -298,8 +327,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Aquela \xE1gua do Mercador foi um al\xEDvio, e o selo j\xE1 \xE9 seu.
       Pode passar quando quiser."
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -312,6 +343,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -323,6 +355,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -336,6 +369,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -346,6 +380,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -355,7 +390,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Isso que voc\xEA carrega n\xE3o me serve de nada. Diga, o que quer saber?"
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -368,6 +405,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -379,6 +417,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -392,6 +431,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -402,6 +442,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -411,8 +452,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Esse pote de betume \xE9 do Barqueiro, l\xE1 no porto, ao sul. Leve a
       ele, que o casco dele est\xE1 vazando."
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -425,6 +468,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -436,6 +480,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -449,6 +494,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -459,6 +505,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -468,8 +515,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O Eanna abriu o port\xE3o! Em todos estes anos, nunca vi isso. A t\xE1bua
       da cidade est\xE1 quase inteira."
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -482,6 +531,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -493,6 +543,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -506,6 +557,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -516,6 +568,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -525,8 +578,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Dizem que o rei est\xE1 calmo l\xE1 em cima, e a cidade voltou a andar.
       O port\xE3o fica aberto hoje."
+    againText: 
     choices:
     - text: Quero entrar na cidade.
       nextNode: 10
@@ -539,6 +594,7 @@ MonoBehaviour:
       - '!city_gate'
       - '!access_quest'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
@@ -550,6 +606,7 @@ MonoBehaviour:
       - '!city_gate'
       - access_quest.sealed
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O Mercador mandou este jarro d'\xE1gua."
       nextNode: 15
       setsFlags: []
@@ -563,6 +620,7 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes:
       - side.merchant
+      dimWhenRead: 0
     - text: Me fale da muralha.
       nextNode: 14
       setsFlags: []
@@ -573,6 +631,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -582,8 +641,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "S\xF3 entra quem conhece a cidade. De que \xE9 feita esta muralha, e quem
       a ergueu, segundo a tradi\xE7\xE3o?"
+    againText: 
     choices:
     - text: "Tijolos de barro secos ao sol. A tradi\xE7\xE3o diz que foi o rei Gilgamesh."
       nextNode: 11
@@ -596,6 +657,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - city_gate
+      dimWhenRead: 0
     - text: "O Barqueiro me contou: tijolos de barro secos ao sol, e a tradi\xE7\xE3o
         diz que foi Gilgamesh."
       nextNode: 12
@@ -608,6 +670,7 @@ MonoBehaviour:
       - access_quest.sealed
       reachesNodes:
       - city_gate
+      dimWhenRead: 0
     - text: Pedras das montanhas, empilhadas pelo deus Anu.
       nextNode: 13
       setsFlags: []
@@ -619,6 +682,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: Troncos de cedro, trazidos pelos pastores.
       nextNode: 13
       setsFlags: []
@@ -630,6 +694,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: "N\xE3o sei."
       nextNode: 13
       setsFlags: []
@@ -641,6 +706,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: Volto depois.
       nextNode: -1
       setsFlags: []
@@ -650,8 +716,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Pode passar:
       o mercado fica logo \xE0 frente."
+    againText: 
     choices:
     - text: Obrigado, guarda.
       nextNode: -1
@@ -662,8 +730,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O Barqueiro, \xE9? Ele sabe mesmo. Tijolo por tijolo, a cidade saiu do
       barro. Pode passar: o mercado fica logo \xE0 frente."
+    againText: 
     choices:
     - text: Obrigado, guarda.
       nextNode: -1
@@ -674,8 +744,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "N\xE3o \xE9 bem assim. Quem conhece esta muralha de todos os lados \xE9
       o Barqueiro, l\xE1 no porto, ao sul. Fale com ele e volte."
+    againText: 
     choices:
     - text: Vou procurar o Barqueiro.
       nextNode: -1
@@ -686,8 +758,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "S\xE3o uns nove quil\xF4metros de muralha em volta da cidade. A hist\xF3ria
       do rei convida quem chega a subir nela e olhar os tijolos."
+    againText: 
     choices:
     - text: Obrigado.
       nextNode: -1
@@ -698,8 +772,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "\xC1gua, enfim! Estou no sol desde cedo. O Mercador deixou um selo comigo
       e disse que seria seu quando a \xE1gua chegasse. Tome."
+    againText: 
     choices:
     - text: Obrigado, guarda.
       nextNode: -1
@@ -710,3 +786,144 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 15
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - side.merchant.accept
+    - '!side.merchant'
+    reachesNodes:
+    - side.merchant
+    dimWhenRead: 0
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - eanna_gate
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - city_gate
+    - side.merchant
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - city_gate
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest.sealed
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

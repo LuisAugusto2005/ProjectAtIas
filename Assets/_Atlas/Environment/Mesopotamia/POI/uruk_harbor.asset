@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 o porto de Uruk. Hoje as ru\xEDnas ficam no deserto, porque
     o rio Eufrates mudou de lugar com o tempo!"
   onlyOnce: 1
+  requiresNode: 

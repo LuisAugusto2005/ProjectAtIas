@@ -16,6 +16,7 @@ MonoBehaviour:
   nodes:
   - text: "Uma t\xE1bua de argila fresca, ainda lisa, e um junco de ponta redonda.
       O recibo de ra\xE7\xF5es espera para ser refeito."
+    againText: 
     choices:
     - text: "Come\xE7ar."
       nextNode: -1
@@ -26,8 +27,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O recibo de ra\xE7\xF5es est\xE1 refeito, com os sinais de contar bem
       firmes na argila."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -38,3 +41,16 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.puzzle
+    reachesNodes: []
+    dimWhenRead: 0

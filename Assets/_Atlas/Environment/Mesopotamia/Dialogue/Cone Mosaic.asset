@@ -16,6 +16,7 @@ MonoBehaviour:
   nodes:
   - text: Uma parede de cones de argila com as pontas em vermelho, preto e branco.
       No meio do desenho, faltam cones.
+    againText: 
     choices:
     - text: "Come\xE7ar."
       nextNode: -1
@@ -26,8 +27,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O mosaico est\xE1 completo: vermelho, preto e branco, em zigue-zague,
       sem nenhum buraco."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -38,3 +41,16 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - final_puzzle
+    reachesNodes: []
+    dimWhenRead: 0

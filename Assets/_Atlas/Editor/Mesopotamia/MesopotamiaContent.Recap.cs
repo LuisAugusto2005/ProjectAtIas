@@ -29,10 +29,7 @@ namespace Atlas.EditorTools.Mesopotamia
             var field = level.GetType().GetField("recapLines");
             var lineType = field?.FieldType.GetElementType();
             if (lineType == null)
-            {
-                UnityEngine.Debug.LogWarning("[Content] LevelDefinition.recapLines does not exist yet; skipped.");
-                return;
-            }
+                throw new MissingFieldException(nameof(LevelDefinition), "recapLines");
             var lines = Array.CreateInstance(lineType, RecapRows.Length);
             for (int i = 0; i < RecapRows.Length; i++)
             {

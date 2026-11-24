@@ -206,21 +206,12 @@ namespace Atlas.EditorTools.Mesopotamia
             return go;
         }
 
-        /// <summary>Configures QuestNodeActivator (Atlas.Navigator) through reflection: it lives on the systems branch.</summary>
         private static void Activate(Transform root, string label, GameObject target, string[] showNodes, string[] hideNodes)
         {
-            var type = System.AppDomain.CurrentDomain.GetAssemblies()
-                .Select(a => a.GetType("Atlas.Navigator.QuestNodeActivator")).FirstOrDefault(t => t != null);
-            var configure = type?.GetMethod("Configure", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-            if (configure == null)
-            {
-                Debug.LogWarning($"[Conteúdo] QuestNodeActivator ainda não existe; '{label}' fica sempre visível.");
-                return;
-            }
             var existing = root.Find(label + " (Ativador)");
             var host = existing != null ? existing.gameObject : new GameObject(label + " (Ativador)");
             host.transform.SetParent(root, false);
-            configure.Invoke(null, new object[] { host, new[] { target }, showNodes, null, hideNodes, null });
+            QuestNodeActivator.Configure(host, new[] { target }, showNodes, null, hideNodes, null);
         }
 
         // ------------------------------------------------------------ NPCs

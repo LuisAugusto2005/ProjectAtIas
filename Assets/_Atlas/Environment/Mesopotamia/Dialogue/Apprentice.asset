@@ -15,6 +15,7 @@ MonoBehaviour:
   speakerName: Aprendiz de Escriba
   nodes:
   - text: Psiu. O que foi?
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -26,6 +27,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
       setsFlags: []
@@ -35,6 +37,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -44,8 +47,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Psiu, o mestre est\xE1 olhando. Eu copio sinais na argila o dia inteiro,
       at\xE9 a m\xE3o decorar."
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -57,6 +62,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
       setsFlags: []
@@ -66,6 +72,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -75,8 +82,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O mestre est\xE1 pegando argila nova, eu vi. As t\xE1buas ainda est\xE3o
       lisas. Se voc\xEA ajudar, talvez voltem a falar."
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -88,6 +97,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
       setsFlags: []
@@ -97,6 +107,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -106,8 +117,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O mestre gravou a verdade na t\xE1bua! Disse que um escriba que escreve
       o que o rei manda e n\xE3o o que aconteceu n\xE3o \xE9 escriba, \xE9 eco."
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -119,6 +132,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
       setsFlags: []
@@ -128,6 +142,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -137,8 +152,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O mestre gravou o que o rei mandou. Os sinais sa\xEDram tortos, e ele
       passou o dia calado. Acho que ele sabe que n\xE3o devia."
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -150,6 +167,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
       setsFlags: []
@@ -159,6 +177,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -168,8 +187,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A escrita voltou \xE0s t\xE1buas! Hoje copiei tr\xEAs linhas sem errar
       nenhuma. O mestre at\xE9 sorriu."
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -181,6 +202,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
       setsFlags: []
@@ -190,6 +212,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -199,8 +222,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Argila fresca! Essa \xE9 para a mesa do mestre, ali ao lado. Ele est\xE1
       esperando por ela."
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -212,6 +237,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
       setsFlags: []
@@ -221,6 +247,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -230,8 +257,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Cuidado com isso perto das t\xE1buas, hein? Eu s\xF3 copio. Mas diga,
       o que quer?"
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -243,6 +272,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
       setsFlags: []
@@ -252,6 +282,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -261,9 +292,11 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Para contar! Cevada entregue, ovelhas, trabalhadores. A escrita come\xE7ou
       assim, fazendo contas. O mestre diz que as t\xE1buas mais velhas que ele conhece
       v\xEAm do Eanna."
+    againText: 
     choices:
     - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 9
@@ -274,6 +307,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -283,8 +317,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Anos. Os escribas estudam por anos. E agora as t\xE1buas est\xE3o ficando
       lisas, como se a cidade estivesse esquecendo tudo."
+    againText: 
     choices:
     - text: Para que servem os sinais?
       nextNode: 8
@@ -296,6 +332,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.apprentice
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -305,3 +342,121 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - memoria_fiel
+    requiresNodes:
+    - line_a.complete
+    - '!echo.apprentice.a'
+    reachesNodes:
+    - echo.apprentice.a
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - memoria_fiel=false
+    requiresNodes:
+    - line_a.complete
+    - '!echo.apprentice.a'
+    reachesNodes:
+    - echo.apprentice.a
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.puzzle'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

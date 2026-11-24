@@ -15,6 +15,7 @@ MonoBehaviour:
   speakerName: Barqueiro
   nodes:
   - text: "Pois n\xE3o? O cais est\xE1 molhado, cuidado onde pisa."
+    againText: 
     choices:
     - text: "Seu barco est\xE1 vazando. Posso ajudar?"
       nextNode: 7
@@ -27,6 +28,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: "Aqui est\xE1 o betume."
       nextNode: 8
       setsFlags: []
@@ -40,6 +42,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest.sealed
+      dimWhenRead: 0
     - text: Me lembre a resposta do guarda.
       nextNode: 9
       setsFlags: []
@@ -51,6 +54,7 @@ MonoBehaviour:
       - access_quest.sealed
       - '!city_gate'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA faz aqui em cima?"
       nextNode: 12
       setsFlags: []
@@ -62,6 +66,7 @@ MonoBehaviour:
       - battle
       - '!ending'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Me fale do rio.
       nextNode: 10
       setsFlags: []
@@ -73,6 +78,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "De que \xE9 feito o seu barco?"
       nextNode: 11
       setsFlags: []
@@ -84,6 +90,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -93,8 +100,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Cuidado onde pisa, o cais est\xE1 molhado. Este \xE9 o Eufrates, a estrada
       da cidade inteira."
+    againText: 
     choices:
     - text: "Seu barco est\xE1 vazando. Posso ajudar?"
       nextNode: 7
@@ -107,6 +116,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: "Aqui est\xE1 o betume."
       nextNode: 8
       setsFlags: []
@@ -120,6 +130,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest.sealed
+      dimWhenRead: 0
     - text: Me lembre a resposta do guarda.
       nextNode: 9
       setsFlags: []
@@ -131,6 +142,7 @@ MonoBehaviour:
       - access_quest.sealed
       - '!city_gate'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA faz aqui em cima?"
       nextNode: 12
       setsFlags: []
@@ -142,6 +154,7 @@ MonoBehaviour:
       - battle
       - '!ending'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Me fale do rio.
       nextNode: 10
       setsFlags: []
@@ -153,6 +166,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "De que \xE9 feito o seu barco?"
       nextNode: 11
       setsFlags: []
@@ -164,6 +178,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -173,8 +188,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O pote de betume ficou l\xE1 na ponta do cais. Sem ele o casco continua
       bebendo o rio."
+    againText: 
     choices:
     - text: "Seu barco est\xE1 vazando. Posso ajudar?"
       nextNode: 7
@@ -187,6 +204,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: "Aqui est\xE1 o betume."
       nextNode: 8
       setsFlags: []
@@ -200,6 +218,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest.sealed
+      dimWhenRead: 0
     - text: Me lembre a resposta do guarda.
       nextNode: 9
       setsFlags: []
@@ -211,6 +230,7 @@ MonoBehaviour:
       - access_quest.sealed
       - '!city_gate'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA faz aqui em cima?"
       nextNode: 12
       setsFlags: []
@@ -222,6 +242,7 @@ MonoBehaviour:
       - battle
       - '!ending'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Me fale do rio.
       nextNode: 10
       setsFlags: []
@@ -233,6 +254,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "De que \xE9 feito o seu barco?"
       nextNode: 11
       setsFlags: []
@@ -244,6 +266,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -253,7 +276,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O barco est\xE1 firme, gra\xE7as a voc\xEA. J\xE1 respondeu ao guarda?"
+    againText: 
     choices:
     - text: "Seu barco est\xE1 vazando. Posso ajudar?"
       nextNode: 7
@@ -266,6 +291,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: "Aqui est\xE1 o betume."
       nextNode: 8
       setsFlags: []
@@ -279,6 +305,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest.sealed
+      dimWhenRead: 0
     - text: Me lembre a resposta do guarda.
       nextNode: 9
       setsFlags: []
@@ -290,6 +317,7 @@ MonoBehaviour:
       - access_quest.sealed
       - '!city_gate'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA faz aqui em cima?"
       nextNode: 12
       setsFlags: []
@@ -301,6 +329,7 @@ MonoBehaviour:
       - battle
       - '!ending'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Me fale do rio.
       nextNode: 10
       setsFlags: []
@@ -312,6 +341,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "De que \xE9 feito o seu barco?"
       nextNode: 11
       setsFlags: []
@@ -323,6 +353,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -332,9 +363,11 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "J\xE1 entrou, \xE9? Passou pelo guarda sem mim. Mesmo assim, me ajuda
       com o barco? O meu barco ainda faz \xE1gua: se me trouxer o betume da ponta
       do cais, eu agrade\xE7o."
+    againText: 
     choices:
     - text: "Seu barco est\xE1 vazando. Posso ajudar?"
       nextNode: 7
@@ -347,6 +380,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: "Aqui est\xE1 o betume."
       nextNode: 8
       setsFlags: []
@@ -360,6 +394,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest.sealed
+      dimWhenRead: 0
     - text: Me lembre a resposta do guarda.
       nextNode: 9
       setsFlags: []
@@ -371,6 +406,7 @@ MonoBehaviour:
       - access_quest.sealed
       - '!city_gate'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA faz aqui em cima?"
       nextNode: 12
       setsFlags: []
@@ -382,6 +418,7 @@ MonoBehaviour:
       - battle
       - '!ending'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Me fale do rio.
       nextNode: 10
       setsFlags: []
@@ -393,6 +430,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "De que \xE9 feito o seu barco?"
       nextNode: 11
       setsFlags: []
@@ -404,6 +442,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -413,8 +452,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Esse peso que voc\xEA leva n\xE3o \xE9 para o meu barco. Mas diga, em
       que posso ajudar?"
+    againText: 
     choices:
     - text: "Seu barco est\xE1 vazando. Posso ajudar?"
       nextNode: 7
@@ -427,6 +468,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: "Aqui est\xE1 o betume."
       nextNode: 8
       setsFlags: []
@@ -440,6 +482,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest.sealed
+      dimWhenRead: 0
     - text: Me lembre a resposta do guarda.
       nextNode: 9
       setsFlags: []
@@ -451,6 +494,7 @@ MonoBehaviour:
       - access_quest.sealed
       - '!city_gate'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA faz aqui em cima?"
       nextNode: 12
       setsFlags: []
@@ -462,6 +506,7 @@ MonoBehaviour:
       - battle
       - '!ending'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Me fale do rio.
       nextNode: 10
       setsFlags: []
@@ -473,6 +518,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "De que \xE9 feito o seu barco?"
       nextNode: 11
       setsFlags: []
@@ -484,6 +530,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -493,8 +540,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O rei me chamou aqui para cima. Eu, que s\xF3 conhe\xE7o o rio! Daqui
       ele parece uma estrada de prata."
+    againText: 
     choices:
     - text: "Seu barco est\xE1 vazando. Posso ajudar?"
       nextNode: 7
@@ -507,6 +556,7 @@ MonoBehaviour:
       - '!access_quest'
       reachesNodes:
       - access_quest
+      dimWhenRead: 0
     - text: "Aqui est\xE1 o betume."
       nextNode: 8
       setsFlags: []
@@ -520,6 +570,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes:
       - access_quest.sealed
+      dimWhenRead: 0
     - text: Me lembre a resposta do guarda.
       nextNode: 9
       setsFlags: []
@@ -531,6 +582,7 @@ MonoBehaviour:
       - access_quest.sealed
       - '!city_gate'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEA faz aqui em cima?"
       nextNode: 12
       setsFlags: []
@@ -542,6 +594,7 @@ MonoBehaviour:
       - battle
       - '!ending'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Me fale do rio.
       nextNode: 10
       setsFlags: []
@@ -553,6 +606,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "De que \xE9 feito o seu barco?"
       nextNode: 11
       setsFlags: []
@@ -564,6 +618,7 @@ MonoBehaviour:
       - '!battle'
       reachesNodes:
       - lore.boats
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -573,9 +628,11 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O casco de junco est\xE1 fazendo \xE1gua, e o pote de betume ficou l\xE1
       na ponta do cais. Se voc\xEA o trouxer, eu vedo o barco e te conto o que o
       guarda quer saber."
+    againText: 
     choices:
     - text: Vou buscar o betume.
       nextNode: -1
@@ -586,8 +643,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Betume bom, grosso. Uma camada por dentro e o junco para de beber o rio.
       Sabe, uma vez levei um rei triste at\xE9 o fim do mundo, e de volta."
+    againText: 
     choices:
     - text: E a resposta do guarda?
       nextNode: 9
@@ -599,6 +658,7 @@ MonoBehaviour:
       requiresNodes:
       - '!city_gate'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "Eu j\xE1 entrei, mas conte a resposta mesmo assim."
       nextNode: 9
       setsFlags: []
@@ -609,6 +669,7 @@ MonoBehaviour:
       requiresNodes:
       - city_gate
       reachesNodes: []
+      dimWhenRead: 0
     - text: Obrigado, barqueiro.
       nextNode: -1
       setsFlags: []
@@ -618,8 +679,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A muralha \xE9 de tijolos de barro secos ao sol, iguais aos da olaria
       l\xE1 fora. E a tradi\xE7\xE3o diz que quem a ergueu foi o rei Gilgamesh."
+    againText: 
     choices:
     - text: Obrigado, barqueiro.
       nextNode: -1
@@ -630,8 +693,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo
       depois, os gregos a chamaram de Mesopot\xE2mia, a terra entre rios."
+    againText: 
     choices:
     - text: "De que \xE9 feito o seu barco?"
       nextNode: 11
@@ -642,6 +707,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -651,8 +717,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "De junco, vedado com betume para a \xE1gua n\xE3o entrar. O rio leva gr\xE3os,
       tijolos, cer\xE2mica e gente: \xE9 muito mais f\xE1cil que carregar por terra."
+    againText: 
     choices:
     - text: Me fale do rio.
       nextNode: 10
@@ -663,6 +731,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -672,8 +741,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O rei me chamou aqui para cima. Eu, que s\xF3 conhe\xE7o o rio! Daqui
       ele parece uma estrada de prata, e a muralha, um abra\xE7o em volta da cidade."
+    againText: 
     choices:
     - text: "At\xE9 logo."
       nextNode: -1
@@ -684,8 +755,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Subir a muralha e olhar tijolo por tijolo. Vou, rei. E digo mais: os campos
       t\xEAm \xE1gua, e a aldeia tamb\xE9m bebe. Isso eu vi do cais."
+    againText: 
     choices:
     - text: "At\xE9 logo."
       nextNode: -1
@@ -696,8 +769,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Subir a muralha e olhar tijolo por tijolo. Vou, rei. Se a cidade \xE9
       o que fica, eu quero ver a cidade inteira, at\xE9 onde ainda falta \xE1gua."
+    againText: 
     choices:
     - text: "At\xE9 logo."
       nextNode: -1
@@ -708,3 +783,151 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.sealed'
+    reachesNodes:
+    - access_quest.sealed
+    dimWhenRead: 0
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha
+    requiresNodes:
+    - ending
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - ending
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.sealed'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.sealed'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.sealed'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.sealed'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.sealed'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest.sealed
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - city_gate
+    - '!access_quest.sealed'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

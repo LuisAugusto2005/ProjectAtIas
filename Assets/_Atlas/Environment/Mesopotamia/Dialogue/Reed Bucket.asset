@@ -16,6 +16,7 @@ MonoBehaviour:
   nodes:
   - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado numa casa
       de junco."
+    againText: 
     choices:
     - text: Levar o balde.
       nextNode: 7
@@ -30,6 +31,7 @@ MonoBehaviour:
       - line_b.contact
       - '!line_b.water'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Devolver o balde.
       nextNode: 8
       setsFlags: []
@@ -41,6 +43,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -50,8 +53,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado numa casa
       de junco. Uma moradora olha de longe, sem dizer nada."
+    againText: 
     choices:
     - text: Levar o balde.
       nextNode: 7
@@ -66,6 +71,7 @@ MonoBehaviour:
       - line_b.contact
       - '!line_b.water'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Devolver o balde.
       nextNode: 8
       setsFlags: []
@@ -77,6 +83,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -86,8 +93,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Um balde de junco tran\xE7ado, vedado com betume. Uma moradora da aldeia
       acena: pode levar, se for para a \xE1gua voltar."
+    againText: 
     choices:
     - text: Levar o balde.
       nextNode: 7
@@ -102,6 +111,7 @@ MonoBehaviour:
       - line_b.contact
       - '!line_b.water'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Devolver o balde.
       nextNode: 8
       setsFlags: []
@@ -113,6 +123,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -122,8 +133,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Voc\xEA j\xE1 leva o balde de junco. A moradora acena de longe: as comportas
       esperam."
+    againText: 
     choices:
     - text: Levar o balde.
       nextNode: 7
@@ -138,6 +151,7 @@ MonoBehaviour:
       - line_b.contact
       - '!line_b.water'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Devolver o balde.
       nextNode: 8
       setsFlags: []
@@ -149,6 +163,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -158,8 +173,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A moradora acena e sorri: a \xE1gua chegou at\xE9 a aldeia, e o balde
       cumpriu o seu papel."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -170,8 +187,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A moradora olha o rio seco e n\xE3o acena. O balde j\xE1 cumpriu o seu
       papel, mas a aldeia continua sem \xE1gua."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -182,7 +201,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O balde j\xE1 cumpriu o seu papel: a \xE1gua voltou aos campos."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -193,7 +214,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Voc\xEA pega o balde de junco. \xC9 leve, e a moradora assente."
+    againText: 
     choices:
     - text: "Levar \xE0s comportas."
       nextNode: -1
@@ -204,7 +227,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Voc\xEA devolve o balde, encostado de novo na casa de junco."
+    againText: 
     choices:
     - text: "At\xE9 logo."
       nextNode: -1
@@ -215,3 +240,71 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.water
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

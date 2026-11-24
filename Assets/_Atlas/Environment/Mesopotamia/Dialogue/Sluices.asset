@@ -16,6 +16,7 @@ MonoBehaviour:
   nodes:
   - text: "As comportas do canal est\xE3o entupidas de lama. A \xE1gua para logo
       antes delas."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -26,8 +27,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "As comportas do canal est\xE3o entupidas de lama. A \xE1gua para logo
       antes delas, e ningu\xE9m ainda disse como limpar."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -38,8 +41,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "As comportas est\xE3o entupidas de lama. Com um balde, d\xE1 para tirar
       balde ap\xF3s balde."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -50,8 +55,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Balde ap\xF3s balde, a lama sai. A comporta range, e a \xE1gua volta a
       correr para os campos."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -62,8 +69,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "As comportas est\xE3o limpas, e a \xE1gua corre pelos canais. A lama que
       sobrou secou na margem."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -74,8 +83,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A \xE1gua corre para os dois lados da comporta, para os campos e para
       a aldeia."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -86,8 +97,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A \xE1gua corre s\xF3 para o lado dos campos da cidade. O outro canal,
       o da aldeia de junco, continua seco."
+    againText: 
     choices:
     - text: Voltar.
       nextNode: -1
@@ -98,3 +111,74 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.water
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.water'
+    reachesNodes:
+    - line_b.water
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

@@ -15,6 +15,7 @@ MonoBehaviour:
   speakerName: Mercador
   nodes:
   - text: "Pois n\xE3o? Tecidos, cer\xE2mica, t\xE2maras e tesouros de muito longe."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -25,6 +26,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -35,6 +37,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -45,6 +48,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -58,6 +62,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -67,8 +72,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Bem-vindo, bem-vindo! Tecidos, cer\xE2mica, t\xE2maras... e tesouros de
       muito longe."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -79,6 +86,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -89,6 +97,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -99,6 +108,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -112,6 +122,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -121,8 +132,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "E o jarro? O guarda est\xE1 no sol esperando. V\xE1, v\xE1, a \xE1gua
       n\xE3o se entrega sozinha."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -133,6 +146,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -143,6 +157,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -153,6 +168,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -166,6 +182,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -175,8 +192,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Sem o jarro na m\xE3o? N\xE3o se preocupe, tenho outro cheio. Mas leve
       com cuidado."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -187,6 +206,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -197,6 +217,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -207,6 +228,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -220,6 +242,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -229,8 +252,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "O guarda te deu o selo? \xD3timo. Quem entrega \xE1gua no sol faz amigos
       e bons neg\xF3cios."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -241,6 +266,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -251,6 +277,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -261,6 +288,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -274,6 +302,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -283,8 +312,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Isso que voc\xEA carrega n\xE3o \xE9 meu, hein? Mas se quiser trocar uma
       ideia, estou aqui."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -295,6 +326,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -305,6 +337,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -315,6 +348,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -328,6 +362,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -337,8 +372,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Todo mundo comenta a \xE1gua dos canais, que chegou at\xE9 a aldeia de
       junco. Bom para o com\xE9rcio: junco e cevada passam por aqui."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -349,6 +386,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -359,6 +397,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -369,6 +408,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -382,6 +422,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -391,8 +432,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Os campos da cidade voltaram a dar cevada, e j\xE1 chega ao mercado. Mas
       dizem que a aldeia de junco est\xE1 seca. M\xE1 sorte para quem vende junco."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -403,6 +446,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -413,6 +457,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -423,6 +468,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -436,6 +482,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -445,8 +492,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "A cidade respira de novo, e o mercado est\xE1 cheio. Fico com a pedra
       azul e com a boa mem\xF3ria deste dia."
+    againText: 
     choices:
     - text: De muito longe?
       nextNode: 9
@@ -457,6 +506,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 1
     - text: Como as pessoas pagam?
       nextNode: 11
       setsFlags: []
@@ -467,6 +517,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.silver
+      dimWhenRead: 1
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -477,6 +528,7 @@ MonoBehaviour:
       requiresNodes:
       - '!side.merchant.accept'
       reachesNodes: []
+      dimWhenRead: 0
     - text: Pode me dar outro jarro? Perdi o seu.
       nextNode: 13
       setsFlags: []
@@ -490,6 +542,7 @@ MonoBehaviour:
       - side.merchant.accept
       - '!side.merchant'
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -499,9 +552,11 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Nossa terra tem solo f\xE9rtil, mas pouca pedra, madeira e metal. Por
       isso trocamos gr\xE3os e tecidos por cobre, madeira e pedras preciosas de outras
       terras."
+    againText: 
     choices:
     - text: "Que pedra azul \xE9 essa?"
       nextNode: 10
@@ -513,6 +568,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - lore.lapis
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -522,8 +578,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "L\xE1pis-laz\xFAli! Vem de montanhas distantes, muito a leste. Templos
       e reis adoram essa pedra."
+    againText: 
     choices:
     - text: Como as pessoas pagam?
       nextNode: 11
@@ -534,6 +592,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -543,8 +602,10 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Com cevada, nas compras pequenas. Nos neg\xF3cios maiores, com prata pesada
       na balan\xE7a. O siclo \xE9 um peso de prata, n\xE3o uma moeda."
+    againText: 
     choices:
     - text: Tenho outra pergunta.
       nextNode: 0
@@ -555,6 +616,7 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
     - text: Obrigado, mercador.
       nextNode: -1
       setsFlags: []
@@ -564,9 +626,11 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Preciso, e as suas pernas s\xE3o mais novas que as minhas. O Guarda do
       Port\xE3o est\xE1 no sol desde cedo, e eu deixei um selo com ele. Leve este
       jarro d'\xE1gua: ele te entrega o selo, e o selo fica com voc\xEA."
+    againText: 
     choices:
     - text: Eu levo.
       nextNode: -1
@@ -579,6 +643,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes:
       - side.merchant.accept
+      dimWhenRead: 0
     - text: "Agora n\xE3o."
       nextNode: -1
       setsFlags: []
@@ -588,7 +653,9 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
   - text: "Aqui, outro jarro, cheio at\xE9 a boca. N\xE3o derrame no caminho!"
+    againText: 
     choices:
     - text: Obrigado.
       nextNode: -1
@@ -599,3 +666,139 @@ MonoBehaviour:
       requiresFlags: []
       requiresNodes: []
       reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha
+    requiresNodes:
+    - line_b.complete
+    - '!echo.merchant.b'
+    reachesNodes:
+    - echo.merchant.b
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha=false
+    requiresNodes:
+    - line_b.complete
+    - '!echo.merchant.b'
+    reachesNodes:
+    - echo.merchant.b
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - side.merchant.accept
+    - '!side.merchant'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - '!item.water_jar'
+    requiresFlags: []
+    requiresNodes:
+    - side.merchant.accept
+    - '!side.merchant'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - '!side.merchant.accept'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - '!side.merchant.accept'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - '!side.merchant.accept'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - '!side.merchant.accept'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.merchant
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

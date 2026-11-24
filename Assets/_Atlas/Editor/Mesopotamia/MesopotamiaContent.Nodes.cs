@@ -581,22 +581,16 @@ namespace Atlas.EditorTools.Mesopotamia
         };
 
         /// <summary>
-        /// Writes a field that only exists once the systems branch is merged (journalText, sideQuest, ...).
-        /// Missing field = skipped with a warning, so this branch still compiles and runs on its own.
+        /// Writes a field by name (kept from the parallel-branch phase). A missing field is an error, so a
+        /// rename in runtime code can never silently drop content.
         /// </summary>
         internal static void SetField(object target, string name, object value)
         {
             var field = target.GetType().GetField(name, BindingFlags.Public | BindingFlags.Instance);
             if (field == null)
-            {
-                if (WarnedFields.Add(target.GetType().Name + "." + name))
-                    UnityEngine.Debug.LogWarning($"[Content] {target.GetType().Name}.{name} does not exist yet; skipped.");
-                return;
-            }
+                throw new System.MissingFieldException(target.GetType().Name, name);
             field.SetValue(target, value);
         }
-
-        private static readonly HashSet<string> WarnedFields = new HashSet<string>();
 
         private static SubQuestDefinition Sub(string id, string title, params string[] nodeIds) =>
             new SubQuestDefinition { id = id, title = title, nodeIds = nodeIds };
