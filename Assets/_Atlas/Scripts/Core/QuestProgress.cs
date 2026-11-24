@@ -4,9 +4,31 @@ using System.Linq;
 
 namespace Atlas.Core
 {
-    /// <summary>Calcula o status de quests/subquests a partir do QuestState.</summary>
+    public enum ToastKind { NewQuest, ObjectiveUpdated, Completed }
+
+    /// <summary>A short on-screen notice about quest progress; the text is already PT-BR.</summary>
+    public readonly struct QuestToast
+    {
+        public readonly ToastKind Kind;
+        public readonly string Text;
+        public QuestToast(ToastKind kind, string text) { Kind = kind; Text = text; }
+    }
+
+    /// <summary>What the tracker shows: a header (quest + done/total), a child, its step, or a list of paths to choose from.</summary>
+    public sealed class TrackerView
+    {
+        public QuestDefinition Quest;
+        public SubQuestDefinition Child;
+        public QuestNodeDefinition Step;
+        /// <summary>Set (and Child null) when the main quest has several paths open and none started.</summary>
+        public List<SubQuestDefinition> Choices;
+        public int Done, Total;
+    }
+
+    /// <summary>Quest and child status, computed from the QuestState (never stored).</summary>
     public static class QuestProgress
     {
+        /// <summary>Complete: every node reached. Active: some reached. Available: first node reachable. Else Locked.</summary>
         public static QuestStageStatus SubQuestStatus(LevelDefinition level, QuestState state, SubQuestDefinition subQuest)
         {
             if (subQuest.nodeIds.Length == 0) return QuestStageStatus.Complete;
@@ -21,26 +43,28 @@ namespace Atlas.Core
                 else allReached = false;
             }
             if (allReached) return QuestStageStatus.Complete;
-            if (anyReached || state.CanReach(firstNode)) return QuestStageStatus.Active;
-            return QuestStageStatus.Locked;
+            if (anyReached) return QuestStageStatus.Active;
+            return state.CanReach(firstNode) ? QuestStageStatus.Available : QuestStageStatus.Locked;
         }
 
+        /// <summary>Complete when every child is; Active once any child started or finished; Available when only unstarted children are open.</summary>
         public static QuestStageStatus Status(LevelDefinition level, QuestState state, QuestDefinition quest)
         {
             if (quest.subQuests.Length == 0) return QuestStageStatus.Complete;
-            bool allComplete = true;
-            bool anyStarted = false;
+            bool allComplete = true, anyStarted = false, anyAvailable = false;
             foreach (var subQuest in quest.subQuests)
             {
                 var status = SubQuestStatus(level, state, subQuest);
                 if (status != QuestStageStatus.Complete) allComplete = false;
-                if (status != QuestStageStatus.Locked) anyStarted = true;
+                if (status == QuestStageStatus.Active || status == QuestStageStatus.Complete) anyStarted = true;
+                if (status == QuestStageStatus.Available) anyAvailable = true;
             }
             if (allComplete) return QuestStageStatus.Complete;
-            return anyStarted ? QuestStageStatus.Active : QuestStageStatus.Locked;
+            if (anyStarted) return QuestStageStatus.Active;
+            return anyAvailable ? QuestStageStatus.Available : QuestStageStatus.Locked;
         }
 
-        /// <summary>Subquest atual, ou a última se tudo já estiver completo.</summary>
+        /// <summary>First child that is not complete, or the last one if all are.</summary>
         public static SubQuestDefinition CurrentSubQuest(LevelDefinition level, QuestState state, QuestDefinition quest)
         {
             if (quest.subQuests.Length == 0) return null;
@@ -49,34 +73,93 @@ namespace Atlas.Core
             return quest.subQuests[quest.subQuests.Length - 1];
         }
 
-        /// <summary>Próximo nó não alcançado da subquest, ou null se já estiver completa.</summary>
+        /// <summary>Next unreached node of the child, or null if it is complete.</summary>
         public static QuestNodeDefinition CurrentNode(LevelDefinition level, QuestState state, SubQuestDefinition subQuest)
         {
             foreach (var nodeId in subQuest.nodeIds)
-            {
                 if (!state.HasReached(nodeId)) return level.FindNode(nodeId);
-            }
             return null;
         }
 
         public static List<QuestDefinition> ActiveQuests(LevelDefinition level, QuestState state) =>
             level.quests.Where(q => Status(level, state, q) == QuestStageStatus.Active).ToList();
 
-        /// <summary>
-        /// Quest the tracker should show: the tracked one while it is still active, otherwise the
-        /// first active quest, otherwise null. Single source of truth for the HUD and the pause tab.
-        /// </summary>
-        public static QuestDefinition Tracked(LevelDefinition level, QuestState state)
+        public static int CompleteChildren(LevelDefinition level, QuestState state, QuestDefinition quest) =>
+            quest.subQuests.Count(c => SubQuestStatus(level, state, c) == QuestStageStatus.Complete);
+
+        /// <summary>Quest that owns this node, through one of its children.</summary>
+        public static QuestDefinition QuestContaining(LevelDefinition level, string nodeId) =>
+            FindChild(level, nodeId, out var quest, out _) ? quest : null;
+
+        /// <summary>The quest and child that own a node (a node with an objective belongs to exactly one child).</summary>
+        public static bool FindChild(LevelDefinition level, string nodeId, out QuestDefinition quest, out SubQuestDefinition child)
         {
-            var tracked = level.FindQuest(state.TrackedQuestId);
-            if (tracked != null && Status(level, state, tracked) == QuestStageStatus.Active) return tracked;
-            return level.quests.FirstOrDefault(q => Status(level, state, q) == QuestStageStatus.Active);
+            quest = null;
+            child = null;
+            if (level == null || string.IsNullOrEmpty(nodeId)) return false;
+            foreach (var q in level.quests)
+                foreach (var c in q.subQuests)
+                    if (Array.IndexOf(c.nodeIds, nodeId) >= 0) { quest = q; child = c; return true; }
+            return false;
         }
 
-        /// <summary>Quest that owns this node, through one of its subquests.</summary>
-        public static QuestDefinition QuestContaining(LevelDefinition level, string nodeId) =>
-            string.IsNullOrEmpty(nodeId)
-                ? null
-                : level.quests.FirstOrDefault(q => q.subQuests.Any(s => Array.IndexOf(s.nodeIds, nodeId) >= 0));
+        /// <summary>The quest and child with this CHILD id (child ids are unique within a level).</summary>
+        public static bool FindChildById(LevelDefinition level, string childId, out QuestDefinition quest, out SubQuestDefinition child)
+        {
+            quest = null;
+            child = null;
+            if (level == null || string.IsNullOrEmpty(childId)) return false;
+            foreach (var q in level.quests)
+                foreach (var c in q.subQuests)
+                    if (c.id == childId) { quest = q; child = c; return true; }
+            return false;
+        }
+
+        /// <summary>The child's next node when it has an objective to show, else null.</summary>
+        public static QuestNodeDefinition StepOf(LevelDefinition level, QuestState state, SubQuestDefinition child)
+        {
+            var step = CurrentNode(level, state, child);
+            return step != null && !string.IsNullOrWhiteSpace(step.objectiveText) ? step : null;
+        }
+
+        /// <summary>
+        /// What the tracker shows. The tracked child while it is open; else the first main quest in progress:
+        /// its first active child, its only open path, or "choose a path" when several are open; else any active
+        /// child (a side quest). Null when there is nothing to show.
+        /// </summary>
+        public static TrackerView Tracker(LevelDefinition level, QuestState state)
+        {
+            if (FindChildById(level, state.TrackedChildId, out var tq, out var tc))
+            {
+                var status = SubQuestStatus(level, state, tc);
+                if (status == QuestStageStatus.Active || status == QuestStageStatus.Available) return ViewOf(level, state, tq, tc);
+            }
+
+            foreach (var quest in level.quests.Where(q => !q.sideQuest))
+            {
+                var qs = Status(level, state, quest);
+                if (qs != QuestStageStatus.Active && qs != QuestStageStatus.Available) continue;
+                var active = quest.subQuests.FirstOrDefault(c => SubQuestStatus(level, state, c) == QuestStageStatus.Active);
+                if (active != null) return ViewOf(level, state, quest, active);
+                var open = quest.subQuests.Where(c => SubQuestStatus(level, state, c) == QuestStageStatus.Available).ToList();
+                if (open.Count == 1) return ViewOf(level, state, quest, open[0]);
+                if (open.Count > 1)
+                    return new TrackerView { Quest = quest, Choices = open, Done = CompleteChildren(level, state, quest), Total = quest.subQuests.Length };
+            }
+
+            foreach (var quest in level.quests)
+            {
+                var child = quest.subQuests.FirstOrDefault(c => SubQuestStatus(level, state, c) == QuestStageStatus.Active);
+                if (child != null) return ViewOf(level, state, quest, child);
+            }
+            return null;
+        }
+
+        private static TrackerView ViewOf(LevelDefinition level, QuestState state, QuestDefinition quest, SubQuestDefinition child) =>
+            new TrackerView
+            {
+                Quest = quest, Child = child, Step = StepOf(level, state, child),
+                Done = CompleteChildren(level, state, quest), Total = quest.subQuests.Length,
+            };
     }
 }

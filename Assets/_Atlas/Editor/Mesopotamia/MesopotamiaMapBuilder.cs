@@ -607,7 +607,7 @@ namespace Atlas.EditorTools.Mesopotamia
                     w[Sand] = 1f; w[Earth] = 0f; w[Grass] = 0f; w[Mud] = 0f;
 
                     float variety = Mathf.PerlinNoise(p.x * 0.05f, p.y * 0.05f);
-                    Blend(w, Earth, Smooth(0.55f, 0.85f, variety) * 0.35f);
+                    Blend(w, Earth, Mathf.SmoothStep(0.55f, 0.85f, variety) * 0.35f);
 
                     if (cityBox.Contains(p) && InsidePolygon(cityPolygon, p)) Blend(w, Earth, 0.55f);
                     if (HarborArea.Contains(p) || EannaRect.Contains(p) || AnuRect.Contains(p)) Blend(w, Earth, 0.8f);
@@ -654,15 +654,6 @@ namespace Atlas.EditorTools.Mesopotamia
             }
             data.SetAlphamaps(0, 0, maps);
         }
-
-        /// <summary>
-        /// O smoothstep do GLSL: 0 antes de <paramref name="edge0"/>, 1 depois de
-        /// <paramref name="edge1"/>. O <c>Mathf.SmoothStep</c> do Unity é outra função
-        /// — <c>(from, to, t)</c>, que interpola ENTRE from e to e nunca sai desse
-        /// intervalo, o que achata a máscara em vez de criar uma borda.
-        /// </summary>
-        private static float Smooth(float edge0, float edge1, float x) =>
-            Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edge0, edge1, x));
 
         private static void Blend(float[] w, int layer, float amount)
         {

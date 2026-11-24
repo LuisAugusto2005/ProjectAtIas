@@ -24,9 +24,22 @@ public class NavigatorBrain : MonoBehaviour
     public const string SystemPrompt = Atlas.Core.NavigatorPersona.Prompt + "\n" + NarrationRules;
 
     private readonly Queue<PointOfInterestData> queue = new Queue<PointOfInterestData>();
+    // Fixed lines (QuestNodeDefinition.navigatorLine) go first and are never dropped by a newer POI.
+    private readonly Queue<string> lines = new Queue<string>();
+    private Atlas.Core.LevelSession session;
     private readonly HashSet<string> visited = new HashSet<string>();
     private readonly Dictionary<string, string> cache = new Dictionary<string, string>();
     private bool busy;
+    private PlayerController player;
+
+    private bool PlayerBusy
+    {
+        get
+        {
+            if (player == null) player = FindFirstObjectByType<PlayerController>();
+            return player != null && (player.IsDialogueActive || player.ScriptedControl);
+        }
+    }
 
     private void Awake()
     {
@@ -34,16 +47,42 @@ public class NavigatorBrain : MonoBehaviour
         GeminiService.EnsureInstance();
     }
 
+    /// <summary>
+    /// Says the fixed line of every node already reached (the intro on <c>start</c>), then of each node as it
+    /// is reached. Start, not Awake: LevelSession reaches <c>start</c> in its own Awake.
+    /// </summary>
+    private void Start()
+    {
+        session = Atlas.Core.LevelSession.Current;
+        if (session == null || session.Definition == null) return;
+        foreach (var node in session.Definition.nodes)
+            if (session.State.HasReached(node.id)) SayFixed(node.NavigatorBubbles());
+        session.State.NodeReached += OnNodeReached;
+    }
+
+    private void OnNodeReached(string id) => SayFixed(session.Definition.FindNode(id)?.NavigatorBubbles());
+
+    /// <summary>Queues fixed text (no Gemini) for the bubble, one bubble per entry, ahead of any POI narration.</summary>
+    public void SayFixed(string[] bubbles)
+    {
+        if (bubbles == null || bubbles.Length == 0 || bubble == null || !isActiveAndEnabled) return;
+        foreach (var text in bubbles)
+            if (!string.IsNullOrWhiteSpace(text)) lines.Enqueue(text);
+        if (!busy) StartCoroutine(Process());
+    }
+
     private void OnDisable()
     {
         StopAllCoroutines();
         queue.Clear();
+        lines.Clear();
         busy = false;
         if (bubble != null && bubble.isActiveAndEnabled) bubble.Hide();
     }
 
     private void OnDestroy()
     {
+        if (session?.State != null) session.State.NodeReached -= OnNodeReached;
         if (Instance == this) Instance = null;
     }
 
@@ -61,8 +100,15 @@ public class NavigatorBrain : MonoBehaviour
     private IEnumerator Process()
     {
         busy = true;
-        while (queue.Count > 0)
+        while (queue.Count > 0 || lines.Count > 0)
         {
+            if (lines.Count > 0)
+            {
+                // Fixed lines wait while a dialogue or minigame owns the player (ScriptedControl covers both).
+                yield return new WaitUntil(() => !PlayerBusy);
+                yield return bubble.Say(lines.Dequeue());
+                continue;
+            }
             PointOfInterestData poi = queue.Dequeue();
             string text = null;
 

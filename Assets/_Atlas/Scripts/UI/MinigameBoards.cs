@@ -1,0 +1,265 @@
+using System.Collections.Generic;
+using System.Text;
+using Atlas.Core;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace Atlas.UI
+{
+    /// <summary>
+    /// Line A's receipt: the lines to write on the left, the clay on the right, three stylus signs below.
+    /// Keys 1 / 2 / 3 press a sign, Backspace smooths the last one away; buttons do the same for mouse and gamepad.
+    /// </summary>
+    internal sealed class ReceiptBoard : IMinigameBoard
+    {
+        private static readonly Color Clay = new Color(0.58f, 0.45f, 0.31f, 0.95f);
+        private static readonly Color Impression = new Color(0.27f, 0.18f, 0.11f, 1f);
+        private const int MaxDrawnSigns = 40;
+
+        private readonly ReceiptPuzzle puzzle;
+        private readonly string[] labels;
+        private readonly Color accent;
+        private TextMeshProUGUI linesText, totalText, feedback;
+        private RectTransform signs;
+
+        public ReceiptBoard(ReceiptPuzzle puzzle, string[] labels, Color accent)
+        {
+            this.puzzle = puzzle;
+            this.labels = labels ?? new string[0];
+            this.accent = accent;
+        }
+
+        public bool IsSolved => puzzle.IsSolved;
+
+        public Selectable Build(RectTransform frame)
+        {
+            HoloStyle.Label(frame,
+                $"<b>Recibo de rações</b>\n<size=15><color={HoloStyle.DimHex}>Pressione o estilete redondo na argila " +
+                "até o número de cada linha bater. Entalhe pequeno vale 1, círculo vale 10, entalhe grande vale 60.</color></size>",
+                22f, TextAlignmentOptions.TopLeft, new Vector2(20f, -96f), new Vector2(-20f, -16f));
+
+            var left = HoloStyle.Box(frame, "Lines", Vector2.zero, new Vector2(0.38f, 1f),
+                new Vector2(20f, 120f), new Vector2(-10f, -110f), Color.clear);
+            linesText = HoloStyle.Label(left, string.Empty, 17f, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+
+            var clay = HoloStyle.Box(frame, "Clay", new Vector2(0.38f, 0f), Vector2.one,
+                new Vector2(10f, 150f), new Vector2(-20f, -110f), Clay);
+            HoloStyle.Border(clay, 1f, HoloStyle.Tint(accent, 0.5f));
+            signs = new GameObject("Signs", typeof(RectTransform)).GetComponent<RectTransform>();
+            HoloStyle.Stretch(signs, clay, new Vector2(12f, 12f), new Vector2(-12f, -12f));
+
+            var under = HoloStyle.Box(frame, "Total", new Vector2(0.38f, 0f), new Vector2(1f, 0f),
+                new Vector2(10f, 118f), new Vector2(-20f, 146f), Color.clear);
+            totalText = HoloStyle.Label(under, string.Empty, 16f, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+
+            var fb = HoloStyle.Box(frame, "Feedback", Vector2.zero, new Vector2(1f, 0f),
+                new Vector2(20f, 82f), new Vector2(-20f, 112f), Color.clear);
+            feedback = HoloStyle.Label(fb, string.Empty, 16f, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+
+            // Five buttons across the bottom: three signs, erase, check.
+            string[] names = { "Entalhe pequeno (1)", "Círculo (10)", "Entalhe grande (60)", "Apagar", "Conferir" };
+            UnityEngine.Events.UnityAction[] actions =
+            {
+                () => Press(CountSign.SmallNotch), () => Press(CountSign.Circle), () => Press(CountSign.LargeNotch),
+                Erase, Check
+            };
+            Selectable first = null;
+            for (int i = 0; i < names.Length; i++)
+            {
+                float a = i / 5f, b = (i + 1) / 5f;
+                var button = HoloStyle.Button(frame, names[i], 14f, new Vector2(a, 0f), new Vector2(b, 0f),
+                    new Vector2(i == 0 ? 20f : 4f, 36f), new Vector2(i == 4 ? -20f : -4f, 74f), accent, actions[i]);
+                if (first == null) first = button;
+            }
+
+            Redraw(null);
+            return first;
+        }
+
+        public void Tick()
+        {
+            var kb = Keyboard.current;
+            if (kb == null) return;
+            if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) Press(CountSign.SmallNotch);
+            if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) Press(CountSign.Circle);
+            if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) Press(CountSign.LargeNotch);
+            if (kb.backspaceKey.wasPressedThisFrame) Erase();
+        }
+
+        // Any new impression makes the last check's answer stale, so it is cleared.
+        private void Press(CountSign sign)
+        {
+            puzzle.Press(sign);
+            Redraw(string.Empty);
+        }
+
+        private void Erase()
+        {
+            puzzle.Erase();
+            Redraw(string.Empty);
+        }
+
+        private void Check()
+        {
+            if (puzzle.IsSolved) return;
+            int total = puzzle.Total, target = puzzle.Target;
+            string answer;
+            switch (puzzle.Check())
+            {
+                case ReceiptCheck.TooFew:
+                    answer = $"Ainda falta: a argila diz {total}, a linha pede {target}.";
+                    break;
+                case ReceiptCheck.TooMany:
+                    answer = $"Passou: a argila diz {total}, a linha pede {target}. Apague um sinal.";
+                    break;
+                default:
+                    answer = puzzle.IsSolved
+                        ? $"<color={HoloStyle.AccentHex}>Recibo completo.</color>"
+                        : $"<color={HoloStyle.AccentHex}>Certo.</color> Argila nova para a próxima linha.";
+                    break;
+            }
+            Redraw(answer);
+        }
+
+        private void Redraw(string answer)
+        {
+            var sb = new StringBuilder();
+            for (int i = 0; i < puzzle.LineCount; i++)
+            {
+                string label = i < labels.Length && !string.IsNullOrWhiteSpace(labels[i]) ? labels[i] : $"Linha {i + 1}";
+                string count = i < puzzle.Line ? $"{label}  <color={HoloStyle.AccentHex}>feito</color>"
+                    : i == puzzle.Line ? $"<b>► {label}</b>" : label;
+                string color = i == puzzle.Line ? "#FFFFFF" : HoloStyle.DimHex;
+                sb.Append($"<color={color}>{count}</color>\n");
+            }
+            linesText.text = sb.ToString();
+            if (!puzzle.IsSolved)
+                sb.Clear().Append($"Na argila: <b>{puzzle.Total}</b>   ·   Pede: <b>{puzzle.Target}</b>");
+            else
+                sb.Clear();
+            totalText.text = sb.ToString();
+            if (answer != null) feedback.text = answer;
+            DrawSigns();
+        }
+
+        // Grouped largest first, the way a scribe would read them, in rows that wrap.
+        private void DrawSigns()
+        {
+            for (int i = signs.childCount - 1; i >= 0; i--) Object.Destroy(signs.GetChild(i).gameObject);
+            var pressed = new List<CountSign>(puzzle.Pressed);
+            pressed.Sort((a, b) => ((int)b).CompareTo((int)a));
+
+            float width = signs.rect.width > 1f ? signs.rect.width : 440f;
+            float x = 0f, y = 0f, rowHeight = 0f;
+            for (int i = 0; i < pressed.Count && i < MaxDrawnSigns; i++)
+            {
+                var sign = pressed[i];
+                float size = sign == CountSign.LargeNotch ? 46f : sign == CountSign.Circle ? 32f : 20f;
+                if (x + size > width) { x = 0f; y -= rowHeight + 8f; rowHeight = 0f; }
+                var rt = HoloStyle.Box(signs, sign.ToString(), new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(x, y - size), new Vector2(x + size, y), Impression);
+                var image = rt.GetComponent<Image>();
+                image.sprite = sign == CountSign.Circle ? HoloStyle.Ring() : HoloStyle.Disc();
+                x += size + 8f;
+                rowHeight = Mathf.Max(rowHeight, size);
+            }
+        }
+    }
+
+    /// <summary>
+    /// The cone wall: the pattern is there, a few cones are missing. Pressing a gap (click, or select with arrows /
+    /// d-pad and submit) cycles its cone; the wall is done when every gap follows the zigzag.
+    /// </summary>
+    internal sealed class MosaicBoard : IMinigameBoard
+    {
+        private static readonly Color[] ConeColors =
+        {
+            new Color(0.66f, 0.2f, 0.14f), // red
+            new Color(0.1f, 0.09f, 0.08f), // black
+            new Color(0.92f, 0.89f, 0.82f) // white
+        };
+        private static readonly Color Plaster = new Color(0.5f, 0.42f, 0.32f, 0.95f);
+        private const float Cell = 34f;
+
+        private readonly ConeMosaicPuzzle puzzle;
+        private readonly Color accent;
+        private readonly Dictionary<int, Image> cones = new Dictionary<int, Image>();
+        private TextMeshProUGUI feedback;
+
+        public MosaicBoard(ConeMosaicPuzzle puzzle, Color accent)
+        {
+            this.puzzle = puzzle;
+            this.accent = accent;
+        }
+
+        public bool IsSolved => puzzle.IsSolved;
+
+        public Selectable Build(RectTransform frame)
+        {
+            HoloStyle.Label(frame,
+                $"<b>Mosaico de cones</b>\n<size=15><color={HoloStyle.DimHex}>Os cones de argila vermelhos, pretos e " +
+                "brancos formam um padrão. Aperte cada vazio até a cor certa aparecer.</color></size>",
+                22f, TextAlignmentOptions.TopLeft, new Vector2(20f, -96f), new Vector2(-20f, -16f));
+
+            float w = puzzle.Width * Cell, h = puzzle.Height * Cell;
+            var wall = HoloStyle.Box(frame, "Wall", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(-w * 0.5f - 8f, -h * 0.5f - 22f), new Vector2(w * 0.5f + 8f, h * 0.5f - 6f), Plaster);
+            HoloStyle.Border(wall, 1f, HoloStyle.Tint(accent, 0.5f));
+
+            Selectable first = null;
+            for (int i = 0; i < puzzle.CellCount; i++)
+            {
+                int x = i % puzzle.Width, y = i / puzzle.Width;
+                // A frame behind each cone; on a gap it is the button's target, so the selection shows as a
+                // bright frame whatever the cone's colour (a tint on the cone itself vanishes on black).
+                var cell = HoloStyle.Box(wall, "Cell", new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(8f + x * Cell + 1f, -8f - (y + 1) * Cell + 1f),
+                    new Vector2(8f + (x + 1) * Cell - 1f, -8f - y * Cell - 1f), Color.clear);
+                var image = HoloStyle.Box(cell, "Cone", Vector2.zero, Vector2.one,
+                    new Vector2(3f, 3f), new Vector2(-3f, -3f), Color.white).GetComponent<Image>();
+                cones[i] = image;
+                if (!puzzle.IsGap(i)) continue;
+
+                int index = i;
+                var back = cell.GetComponent<Image>();
+                back.color = Color.white;
+                back.raycastTarget = true;
+                var button = cell.gameObject.AddComponent<Button>();
+                button.targetGraphic = back;
+                var colors = button.colors;
+                colors.normalColor = HoloStyle.Tint(accent, 0.15f);
+                colors.highlightedColor = HoloStyle.Tint(accent, 0.6f);
+                colors.selectedColor = HoloStyle.Tint(accent, 1f);
+                colors.pressedColor = HoloStyle.Tint(accent, 0.8f);
+                colors.fadeDuration = 0.05f;
+                button.colors = colors;
+                button.onClick.AddListener(() => { puzzle.Cycle(index); Redraw(); });
+                if (first == null) first = button;
+            }
+
+            var fb = HoloStyle.Box(frame, "Feedback", Vector2.zero, new Vector2(1f, 0f),
+                new Vector2(20f, 36f), new Vector2(-20f, 66f), Color.clear);
+            feedback = HoloStyle.Label(fb, string.Empty, 16f, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+            Redraw();
+            return first;
+        }
+
+        public void Tick() { }
+
+        private void Redraw()
+        {
+            foreach (var pair in cones)
+            {
+                var cone = puzzle.At(pair.Key);
+                pair.Value.sprite = cone == null ? HoloStyle.Ring() : HoloStyle.Disc();
+                pair.Value.color = cone == null ? HoloStyle.Tint(accent, 0.7f) : ConeColors[(int)cone.Value];
+            }
+            int left = puzzle.GapsLeft;
+            feedback.text = left == 0
+                ? $"<color={HoloStyle.AccentHex}>O mosaico está completo.</color>"
+                : $"<color={HoloStyle.DimHex}>Faltam {left} cone{(left == 1 ? "" : "s")} no lugar certo.</color>";
+        }
+    }
+}

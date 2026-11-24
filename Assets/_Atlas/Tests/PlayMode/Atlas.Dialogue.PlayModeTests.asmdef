@@ -4,11 +4,11 @@
     "Atlas.Exploration",
     "Atlas.UI",
     "Atlas.Core",
+    "Atlas.Navigator",
     "Unity.InputSystem",
     "Unity.ugui",
     "Unity.TextMeshPro",
-    "Atlas.Battle",
-    "Atlas.Puzzles"
+    "Atlas.Battle"
   ],
   "optionalUnityReferences": [
     "TestAssemblies"

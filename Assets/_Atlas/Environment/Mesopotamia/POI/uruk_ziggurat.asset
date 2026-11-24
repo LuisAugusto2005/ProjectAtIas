@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PointOfInterestData
   id: uruk_ziggurat
   displayName: Zigurate do Eanna
-  facts: "Zigurates eram grandes torres em degraus feitas de tijolos de barro.\nO
-    n\xFAcleo era de tijolos secos ao sol, e a parte de fora era revestida de tijolos
-    cozidos, mais resistentes \xE0 chuva.\nNo topo ficava um templo.\nZigurates n\xE3o
-    eram tumbas: faziam parte do complexo do templo.\nO zigurate do Eanna, em Uruk,
-    foi constru\xEDdo pelo rei Ur-Nammu por volta de 2100 a.C."
+  facts: "Zigurates eram grandes torres em degraus feitas de tijolos de barro.\nOs
+    zigurates de Ur-Nammu, como o de Ur e o do Eanna, tinham n\xFAcleo de tijolos
+    secos ao sol e revestimento de tijolos cozidos assentados com betume, mais resistentes
+    \xE0 chuva.\nNo topo ficava um templo.\nZigurates n\xE3o eram tumbas: faziam
+    parte do complexo do templo.\nO zigurate do Eanna, em Uruk, foi constru\xEDdo
+    pelo rei Ur-Nammu por volta de 2100 a.C."
   fallbackText: "Olha o zigurate do Eanna! Uma torre de degraus de tijolos de barro,
     com um templo l\xE1 no topo."
   onlyOnce: 1
+  requiresNode: 

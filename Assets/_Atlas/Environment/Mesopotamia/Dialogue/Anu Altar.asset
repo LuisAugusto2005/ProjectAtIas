@@ -16,20 +16,22 @@ MonoBehaviour:
   nodes:
   - text: "O altar de Anu est\xE1 frio. Resta cinza velha, e o vento do terra\xE7o
       passa por ela sem acender nada."
+    againText: 
     choices:
     - text: Despejar as brasas no altar.
-      nextNode: 1
-      setsFlags:
-      - fogo_aceso
+      nextNode: 5
+      setsFlags: []
       grantsItems: []
-      removesItems:
-      - item.eanna_ember
+      removesItems: []
       requiresItems:
       - item.eanna_ember
       requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
       reachesNodes:
       - line_c.lit
-      opensPuzzle: 
+      dimWhenRead: 0
     - text: Voltar.
       nextNode: -1
       setsFlags: []
@@ -37,10 +39,109 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+  - text: "O altar de Anu est\xE1 frio. Resta cinza velha, e o vento do terra\xE7o
+      passa por ela sem acender nada."
+    againText: 
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+      dimWhenRead: 0
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: 'Frio, sem sinal de fogo. O Sacerdote de Anu sabe o que fazer: falar com
+      ele ajuda.'
+    againText: 
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+      dimWhenRead: 0
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: O altar espera as brasas. Se estiverem vivas, despeje-as sobre a cinza.
+    againText: 
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+      dimWhenRead: 0
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "O altar queima alto. O gesso branco devolve a luz, e l\xE1 da plan\xEDcie
+      o templo se v\xEA de novo."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
   - text: "A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das
       paredes devolve a luz: l\xE1 da plan\xEDcie, d\xE1 para ver o templo de novo."
+    againText: 
     choices:
     - text: Falar com o Sacerdote.
       nextNode: -1
@@ -49,5 +150,52 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.lit
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    - '!line_c.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - '!line_c.contact'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "L\xE1 no alto est\xE1 o Templo Branco, dedicado a Anu, o deus do
     c\xE9u. O gesso branco fazia ele brilhar de longe!"
   onlyOnce: 1
+  requiresNode: 

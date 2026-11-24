@@ -14,15 +14,10 @@ namespace Atlas.EditorTools.Mesopotamia
     {
         private const int Size = 512;
 
-        /// <summary>
-        /// Carrega o PNG do caminho, gerando-o se faltar. Com <paramref name="force"/> redesenha e
-        /// sobrescreve um PNG que já existe — sobrescrever no mesmo caminho preserva o .meta, e com
-        /// ele o guid que materiais e terrain layers apontam.
-        /// </summary>
-        public static Texture2D GetOrCreate(string path, Func<Texture2D> generate, bool normalMap = false, bool particle = false, bool force = false)
+        public static Texture2D GetOrCreate(string path, Func<Texture2D> generate, bool normalMap = false, bool particle = false)
         {
             var existing = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-            if (existing != null && !force) return existing;
+            if (existing != null) return existing;
 
             var texture = generate();
             File.WriteAllBytes(path, texture.EncodeToPNG());
@@ -54,7 +49,7 @@ namespace Atlas.EditorTools.Mesopotamia
             {
                 float patches = Fbm(u, v, 4, 4, 51);
                 float blades = ValueNoise(u * 256f, v * 64f, 64, 52) * 0.5f + ValueNoise(u * 128f, v * 128f, 128, 53) * 0.5f;
-                Color c = Color.Lerp(green, dry, Smooth(0.35f, 0.75f, patches));
+                Color c = Color.Lerp(green, dry, Mathf.SmoothStep(0.35f, 0.75f, patches));
                 return c * (0.82f + 0.3f * blades);
             });
         }
@@ -215,7 +210,7 @@ namespace Atlas.EditorTools.Mesopotamia
         {
             float d = Vector2.Distance(new Vector2(u, v), new Vector2(0.5f, 0.5f)) * 2f;
             float n = Fbm(u, v, 4, 4, 515);
-            return Mathf.Clamp01(1f - Smooth(0.3f, 1f, d + (n - 0.5f) * 0.55f)) * (0.65f + 0.35f * n);
+            return Mathf.Clamp01(Mathf.SmoothStep(1f, 0.3f, d + (n - 0.5f) * 0.55f)) * (0.65f + 0.35f * n);
         });
 
         /// <summary>Silhueta de pássaro em 2 quadros lado a lado (asas para cima / para baixo)</summary>
@@ -261,15 +256,6 @@ namespace Atlas.EditorTools.Mesopotamia
             texture.Apply();
             return texture;
         }
-
-        /// <summary>
-        /// O smoothstep do GLSL: 0 antes de <paramref name="edge0"/>, 1 depois de
-        /// <paramref name="edge1"/>. O <c>Mathf.SmoothStep</c> do Unity é outra função
-        /// — <c>(from, to, t)</c>, que interpola ENTRE from e to e nunca sai desse
-        /// intervalo, o que achata a máscara em vez de criar uma borda.
-        /// </summary>
-        private static float Smooth(float edge0, float edge1, float x) =>
-            Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edge0, edge1, x));
 
         private static float Fbm(float u, float v, int basePeriod, int octaves, int seed)
         {

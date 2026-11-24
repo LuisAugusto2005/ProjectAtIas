@@ -4,8 +4,14 @@
     "Atlas.Core",
     "Atlas.Exploration",
     "Atlas.Navigator",
-    "Atlas.Puzzles"
+    "Atlas.Puzzles",
+    "Atlas.UI",
+    "Atlas.Battle"
   ],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"]
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
 }

@@ -14,12 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
   id: mesopotamia_brickworks
   displayName: Olaria
-  facts: "Esta terra tem solo f\xE9rtil, mas quase nenhuma pedra e pouqu\xEDssima
-    madeira: constr\xF3i-se com o que h\xE1, que \xE9 barro.\nO tijolo comum \xE9
-    de barro misturado com palha, moldado e deixado secar ao sol.\nOnde a \xE1gua
-    chega \u2014 funda\xE7\xF5es, fachadas, calhas \u2014 usa-se tijolo cozido em
-    forno, que resiste muito melhor.\nPedra, madeira e metal vinham de longe, trocados
-    por gr\xE3os e tecidos."
-  fallbackText: "Fileiras de tijolos de barro secando ao sol. \xC9 deste material
-    que a cidade inteira \xE9 feita: sem pedra, constr\xF3i-se com barro."
+  facts: "A Mesopot\xE2mia tinha pouca pedra e pouca madeira, por isso quase tudo
+    se constru\xEDa com barro.\nOs tijolos de barro eram secos ao sol, um material
+    barato e f\xE1cil de produzir.\nAs casas e a muralha de Uruk eram feitas de tijolos
+    de barro secos ao sol.\nTijolos cozidos resistiam melhor \xE0 chuva; os zigurates
+    de Ur-Nammu eram revestidos com eles."
+  fallbackText: Uma olaria! Aqui o barro vira tijolo, deixado secando ao sol.
   onlyOnce: 1
+  requiresNode: 

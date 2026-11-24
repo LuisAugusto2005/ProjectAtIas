@@ -3,37 +3,25 @@ using UnityEngine;
 
 namespace Atlas.Core.Puzzles
 {
-    public enum PuzzleKind
-    {
-        /// <summary>Add the deliveries and write the total in sexagesimal.</summary>
-        Receipt,
-        /// <summary>Open the canal in the order that gives each step water.</summary>
-        Sluices,
-    }
-
     /// <summary>
     /// The content of one puzzle, authored as an asset the way <see cref="BattleDefinition"/> is,
-    /// so the next level writes a different receipt or a different canal without a code edit.
-    /// Player-facing text is PT-BR.
+    /// so the next level writes a different canal without a code edit. Player-facing text is PT-BR.
+    /// <para>
+    /// Only the canal lives here. Line A's receipt and the final cone mosaic are
+    /// <see cref="ReceiptPuzzle"/> and <see cref="ConeMosaicPuzzle"/>, authored on their
+    /// <c>MinigameStation</c> in the scene — two kinds of thing, two homes, and this one is the
+    /// kind that has no surface at all.
+    /// </para>
     /// </summary>
     [CreateAssetMenu(menuName = "Atlas/Puzzle Definition", fileName = "NewPuzzle")]
     public sealed class PuzzleDefinition : ScriptableObject
     {
-        [Tooltip("Id que a escolha de diálogo usa em opensPuzzle, ex. line_a.")]
+        [Tooltip("Id que a escolha de diálogo usa em opensPuzzle, ex. line_b.")]
         public string puzzleId = "";
-        public PuzzleKind kind = PuzzleKind.Receipt;
-        [Tooltip("O que o jogador lê ao abrir (PT-BR).")]
+        [Tooltip("O que o jogador lê ao chegar (PT-BR).")]
         [TextArea(2, 5)] public string prompt = "";
-        [Tooltip("Dito ao resolver, antes de a superfície fechar (PT-BR).")]
+        [Tooltip("Dito ao resolver (PT-BR).")]
         [TextArea(2, 5)] public string solvedLine = "";
-
-        [Header("Recibo (base 60)")]
-        [Tooltip("As entregas que o Escriba dita. O total é a resposta.")]
-        public ReceiptLine[] lines = Array.Empty<ReceiptLine>();
-        [Tooltip("Quantas colunas sexagesimais a argila tem. 2 chega até 3599.")]
-        [Min(1)] public int maxColumns = 2;
-        [Tooltip("Nome de cada coluna, da mais significativa para a menor.")]
-        public string[] columnNames = { "sessenta", "unidades" };
 
         [Header("Comportas")]
         public SluiceDefinition[] gates = Array.Empty<SluiceDefinition>();
@@ -43,13 +31,10 @@ namespace Atlas.Core.Puzzles
         /// <summary>A fresh network from the authored gates. One per attempt, state and all.</summary>
         public SluiceNetwork NewNetwork() => new SluiceNetwork(gates, shadufOrder);
 
-        /// <summary>The quantity the authored receipt asks for.</summary>
-        public int ReceiptTotal() => SexagesimalReceipt.Total(lines);
-
         /// <summary>
         /// True when the asset can actually be played. Checked by the editor setup menus, so a
-        /// receipt whose total does not fit the clay is caught at authoring time instead of
-        /// stranding the player in front of an unsolvable panel.
+        /// canal with no ordered step is caught at authoring time instead of stranding the player
+        /// in front of a gate that leads nowhere.
         /// </summary>
         public bool IsValid(out string error)
         {
@@ -58,37 +43,16 @@ namespace Atlas.Core.Puzzles
                 error = "O puzzle precisa de um puzzleId.";
                 return false;
             }
-            if (kind == PuzzleKind.Receipt)
+
+            int ordered = 0;
+            foreach (var gate in gates ?? Array.Empty<SluiceDefinition>())
+                if (gate != null && gate.order > 0) ordered++;
+            if (ordered == 0 && shadufOrder <= 0)
             {
-                if (lines == null || lines.Length == 0)
-                {
-                    error = "O recibo precisa de pelo menos uma entrega.";
-                    return false;
-                }
-                int total = ReceiptTotal();
-                if (total <= 0)
-                {
-                    error = "O total do recibo precisa ser positivo.";
-                    return false;
-                }
-                if (Sexagesimal.ColumnCount(total) > maxColumns)
-                {
-                    error = $"O total {total} precisa de {Sexagesimal.ColumnCount(total)} colunas, " +
-                            $"e a argila tem {maxColumns}.";
-                    return false;
-                }
+                error = "O canal precisa de pelo menos um passo com order > 0.";
+                return false;
             }
-            else
-            {
-                int ordered = 0;
-                foreach (var gate in gates ?? Array.Empty<SluiceDefinition>())
-                    if (gate != null && gate.order > 0) ordered++;
-                if (ordered == 0 && shadufOrder <= 0)
-                {
-                    error = "O canal precisa de pelo menos um passo com order > 0.";
-                    return false;
-                }
-            }
+
             error = null;
             return true;
         }

@@ -16,10 +16,12 @@ MonoBehaviour:
   displayName: Muralhas de Uruk
   facts: "Uruk foi uma das maiores cidades do mundo antigo, com cerca de 6 km\xB2
     e dezenas de milhares de habitantes.\nA muralha da cidade tinha cerca de 9 quil\xF4metros
-    de comprimento.\nNa Epopeia de Gilgamesh, um dos textos liter\xE1rios mais antigos
-    que se conhece, as muralhas de Uruk s\xE3o atribu\xEDdas ao rei Gilgamesh.\nGilgamesh
-    provavelmente foi um rei de verdade de Uruk, por volta de 2700 a.C., que depois
-    virou her\xF3i de lendas."
+    de comprimento.\nA muralha era feita de tijolos de barro secos ao sol.\nNa Epopeia
+    de Gilgamesh, um dos textos liter\xE1rios mais antigos que se conhece, as muralhas
+    de Uruk s\xE3o atribu\xEDdas ao rei Gilgamesh.\nGilgamesh provavelmente foi um
+    rei de verdade de Uruk, por volta de 2700 a.C., que depois virou her\xF3i de
+    lendas."
   fallbackText: "Bem-vindo a Uruk! Uma das maiores cidades do mundo antigo, cercada
     por uma muralha de quase 9 quil\xF4metros."
   onlyOnce: 1
+  requiresNode: 

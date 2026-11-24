@@ -23,7 +23,8 @@ namespace Atlas.Dialogue
 
         private void Awake() => player = GetComponent<PlayerController>();
 
-        private bool ControlsReady => player != null && player.isActiveAndEnabled &&
+        // A scripted player (boss fight, minigame) is busy: no prompt, no new conversation.
+        private bool ControlsReady => player != null && player.isActiveAndEnabled && !player.ScriptedControl &&
             explorationCamera != null && explorationCamera.isActiveAndEnabled && explorationCamera.target != null;
 
         private static bool InteractionPressed => Keyboard.current?.eKey.wasPressedThisFrame == true ||
@@ -91,6 +92,7 @@ namespace Atlas.Dialogue
 
             speakingNpc = npc;
             npc.BeginConversation(transform);
+            if (Session.EntryOpener != null) npc.ReportChoice(Session.EntryOpener); // opener effects, once
             lastActionFrame = Time.frameCount;
             player.SetDialogueActive(true);
             explorationCamera.BeginDialogueShot(npc.transform);

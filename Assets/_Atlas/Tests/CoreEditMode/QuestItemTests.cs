@@ -20,11 +20,9 @@ public class QuestItemTests
             new QuestNodeDefinition { id = "start", title = "Início" },
             new QuestNodeDefinition { id = "line_a.contact", title = "Escriba", requiredNodes = new[] { "start" },
                 grantsItems = new[] { "item.stylus" } },
-            // Fechar a linha: fica a memória e o consumível, volta a ferramenta.
-            new QuestNodeDefinition { id = "line_a.complete", title = "Memória da escrita",
+            new QuestNodeDefinition { id = "line_a.complete", title = "Fragmento da escrita",
                 requiredNodes = new[] { "line_a.contact" },
-                grantsItems = new[] { "fragment_a", "item.cylinder_seal" },
-                removesItems = new[] { "item.stylus" } },
+                grantsItems = new[] { "fragment_a" }, removesItems = new[] { "item.stylus" } },
             new QuestNodeDefinition { id = "line_c.contact", title = "Sacerdote", requiredNodes = new[] { "start" },
                 grantsItems = new[] { "item.eanna_ember" } },
             // Hands off, hands on, in one node: the removal must land before the grant.
@@ -35,9 +33,9 @@ public class QuestItemTests
         {
             new KeyItem { id = "fragment_a", displayName = "Fragmento da Escrita" },
             new KeyItem { id = "fragment_b", displayName = "Fragmento da Cevada" },
-            new KeyItem { id = "item.stylus", displayName = "Estilete de junco", kind = ItemKind.Mission },
-            new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", kind = ItemKind.Mission },
-            new KeyItem { id = "item.cylinder_seal", displayName = "Selo cilíndrico", kind = ItemKind.Consumable },
+            new KeyItem { id = "item.stylus", displayName = "Estilete de junco", missionItem = true },
+            new KeyItem { id = "item.eanna_ember", displayName = "Brasa do Eanna", missionItem = true },
+            new KeyItem { id = "item.dates", displayName = "Tâmaras", keptItem = true },
         };
         state = new QuestState { Level = level };
         state.Reach(level.nodes[0]);
@@ -75,51 +73,87 @@ public class QuestItemTests
         Assert.IsFalse(FlagToken.TryParse(token, out _, out _));
     }
 
-    // ---- carrying one mission item ----------------------------------------
+    // ---- the mission bag ---------------------------------------------------
 
     [Test]
-    public void MissionItem_GoesToTheHand_NotToTheKeptItems()
+    public void MissionItem_GoesToTheBag_NotToTheKeptItems()
     {
         state.Reach(Node("line_a.contact"));
 
-        Assert.AreEqual("item.stylus", state.CarriedItem);
-        Assert.IsFalse(state.items.Contains("item.stylus"), "A mission item is held, not kept.");
+        CollectionAssert.AreEqual(new[] { "item.stylus" }, state.Carried);
+        Assert.IsFalse(state.items.Contains("item.stylus"), "A mission item is carried, not kept.");
         Assert.IsTrue(state.Has("item.stylus"));
     }
 
     [Test]
-    public void SecondMissionItem_IsRefused_AndTheFirstStays()
+    public void TwoMissionItems_AreCarriedTogether_NewestLast()
     {
         state.Reach(Node("line_a.contact"));
-        string refused = null;
-        state.CarryRefused += id => refused = id;
 
-        bool granted = state.GrantItem("item.eanna_ember");
+        Assert.IsTrue(state.GrantItem("item.eanna_ember"));
 
-        Assert.IsFalse(granted);
-        Assert.AreEqual("item.eanna_ember", refused, "The refusal names what could not be taken.");
-        Assert.AreEqual("item.stylus", state.CarriedItem, "The hand keeps what it had.");
+        CollectionAssert.AreEqual(new[] { "item.stylus", "item.eanna_ember" }, state.Carried);
+        Assert.AreEqual("item.eanna_ember", state.NewestCarried);
     }
 
     [Test]
-    public void AnObjectiveItem_IsNeverBlockedByFullHands()
+    public void AnObjectiveItem_NeverGoesToTheBag()
     {
         state.Reach(Node("line_a.contact"));
 
         Assert.IsTrue(state.GrantItem("fragment_b"));
         Assert.IsTrue(state.items.Contains("fragment_b"));
-        Assert.AreEqual("item.stylus", state.CarriedItem);
+        CollectionAssert.AreEqual(new[] { "item.stylus" }, state.Carried);
     }
 
     [Test]
-    public void GrantingTheSameMissionItemTwiceIsNotARefusal()
+    public void GrantingTheSameMissionItemTwiceChangesNothing()
     {
         state.Reach(Node("line_a.contact"));
-        bool refused = false;
-        state.CarryRefused += _ => refused = true;
+        int carriedEvents = 0;
+        state.ItemCarried += _ => carriedEvents++;
 
         Assert.IsFalse(state.GrantItem("item.stylus"));
-        Assert.IsFalse(refused);
+        Assert.AreEqual(0, carriedEvents);
+    }
+
+    [Test]
+    public void Discard_PutsAMissionItemDown_AndCanBeGrantedAgain()
+    {
+        state.Reach(Node("line_a.contact"));
+        string discarded = null, removed = null;
+        state.ItemDiscarded += id => discarded = id;
+        state.ItemRemoved += id => removed = id;
+
+        Assert.IsTrue(state.Discard("item.stylus"));
+
+        Assert.AreEqual("item.stylus", discarded);
+        Assert.AreEqual("item.stylus", removed);
+        CollectionAssert.IsEmpty(state.Carried);
+        Assert.IsTrue(state.GrantItem("item.stylus"), "Picking it up again works.");
+    }
+
+    [Test]
+    public void Discard_RefusesObjectiveAndKeptItems()
+    {
+        state.GrantItem("fragment_a");
+        state.GrantItem("item.dates");
+
+        Assert.IsFalse(state.Discard("fragment_a"));
+        Assert.IsFalse(state.Discard("item.dates"));
+        Assert.IsTrue(state.Has("fragment_a"));
+        Assert.IsTrue(state.Has("item.dates"));
+    }
+
+    [Test]
+    public void ARemoval_TakesOnlyItsOwnItem()
+    {
+        state.Reach(Node("line_a.contact"));
+        state.GrantItem("item.eanna_ember");
+
+        state.RemoveItem("item.stylus");
+
+        CollectionAssert.AreEqual(new[] { "item.eanna_ember" }, state.Carried);
     }
 
     // ---- giving it back ----------------------------------------------------
@@ -129,11 +163,11 @@ public class QuestItemTests
     {
         state.Reach(Node("line_a.contact"));
         string dropped = null;
-        state.ItemDropped += id => dropped = id;
+        state.ItemRemoved += id => dropped = id;
 
         state.Reach(Node("line_a.complete"));
 
-        Assert.IsNull(state.CarriedItem, "The hand is free for the next mission.");
+        CollectionAssert.IsEmpty(state.Carried, "The bag is empty once the mission ends.");
         Assert.AreEqual("item.stylus", dropped);
         Assert.IsTrue(state.items.Contains("fragment_a"), "The fragment is kept for good.");
     }
@@ -145,68 +179,19 @@ public class QuestItemTests
 
         state.Reach(Node("handoff"));
 
-        Assert.AreEqual("item.eanna_ember", state.CarriedItem,
-            "Removal has to land first, or the grant would be refused.");
+        CollectionAssert.AreEqual(new[] { "item.eanna_ember" }, state.Carried);
     }
 
     [Test]
     public void TheBurnFractionResetsOnEveryHandover()
     {
-        state.Reach(Node("line_a.contact"));
+        state.Reach(Node("line_c.contact")); // the ember
+        state.BurningItem = "item.eanna_ember";
         state.CarriedRemaining01 = 0.2f; // como se o relógio tivesse queimado quase tudo
 
-        state.Reach(Node("line_a.complete")); // devolve a ferramenta
-        Assert.AreEqual(1f, state.CarriedRemaining01, "Mão vazia não queima.");
-
-        state.CarriedRemaining01 = 0.2f;
-        state.GrantItem("item.eanna_ember");
-        Assert.AreEqual(1f, state.CarriedRemaining01, "Item novo começa inteiro.");
-    }
-
-    // ---- o que sobrevive para o duelo ------------------------------------
-
-    [Test]
-    public void FinishingALine_KeepsTheConsumableAndTakesTheToolBack()
-    {
-        state.Reach(Node("line_a.contact"));
-
-        state.Reach(Node("line_a.complete"));
-
-        Assert.IsNull(state.CarriedItem, "A ferramenta volta.");
-        Assert.IsTrue(state.items.Contains("item.cylinder_seal"),
-            "O consumível fica guardado: é o que o duelo vai gastar.");
-        Assert.IsTrue(state.items.Contains("fragment_a"), "A memória fica.");
-    }
-
-    [Test]
-    public void AConsumableIsNeverCarried_SoItDoesNotBlockTheHands()
-    {
-        state.GrantItem("item.cylinder_seal");
-
-        Assert.IsNull(state.CarriedItem);
-        Assert.IsTrue(state.GrantItem("item.stylus"), "Mãos livres apesar do consumível.");
-        Assert.AreEqual("item.stylus", state.CarriedItem);
-    }
-
-    [Test]
-    public void Consumables_ListsOnlyTheOnesOwned()
-    {
-        CollectionAssert.IsEmpty(ProgressSummary.Consumables(level, state));
-
-        state.GrantItem("item.cylinder_seal");
-
-        var list = ProgressSummary.Consumables(level, state);
-        Assert.AreEqual(1, list.Count);
-        Assert.AreEqual("item.cylinder_seal", list[0].id);
-    }
-
-    [Test]
-    public void AConsumableIsNotAnObjective()
-    {
-        // Senão o Navin passa a responder "faltam 3 de 6" e manda caçar tâmaras.
-        var missing = ProgressSummary.MissingItems(level, state);
-        CollectionAssert.DoesNotContain(missing.ConvertAll(i => i.id), "item.cylinder_seal");
-        StringAssert.Contains("de 2", ProgressSummary.WhatsMissing(level, state));
+        state.RemoveItem("item.eanna_ember");
+        Assert.AreEqual(1f, state.CarriedRemaining01, "Sem o item que queima, nada queima.");
+        Assert.IsNull(state.BurningItem);
     }
 
     [Test]
@@ -222,7 +207,7 @@ public class QuestItemTests
         var loose = new QuestState(); // no Level: nothing is known to be mission material
         loose.GrantItem("item.stylus");
 
-        Assert.IsNull(loose.CarriedItem);
+        CollectionAssert.IsEmpty(loose.Carried);
         Assert.IsTrue(loose.items.Contains("item.stylus"));
     }
 
@@ -248,7 +233,7 @@ public class QuestItemTests
     }
 
     [Test]
-    public void Block_NamesWhatIsInHand_NeverARawId()
+    public void Block_NamesWhatIsInTheBag_NeverARawId()
     {
         state.Reach(Node("line_a.contact"));
 
@@ -259,9 +244,9 @@ public class QuestItemTests
     }
 
     [Test]
-    public void Block_SaysTheHandIsEmptyWhenItIs()
+    public void Block_SaysTheBagIsEmptyWhenItIs()
     {
-        StringAssert.Contains("Na mão: nada", ProgressSummary.Block(level, state));
+        StringAssert.Contains("Na bolsa: nenhum", ProgressSummary.Block(level, state));
     }
 
     [Test]
@@ -270,6 +255,58 @@ public class QuestItemTests
         state.AddItem("item.nao_registrado");
 
         StringAssert.DoesNotContain("item.nao_registrado", ProgressSummary.Block(level, state));
+    }
+
+    // ---- kept items (weapon, battle consumables) ---------------------------
+
+    [Test]
+    public void AnEntrySavedBeforeTheKindsExisted_IsStillAnObjective()
+    {
+        Assert.IsTrue(new KeyItem { id = "fragment_c" }.IsObjective);
+    }
+
+    [Test]
+    public void KeptItem_IsKeptForGood_WhereTheBattleReadsIt()
+    {
+        Assert.IsTrue(state.GrantItem("item.dates"));
+
+        CollectionAssert.Contains(state.items, "item.dates");
+        CollectionAssert.IsEmpty(state.Carried);
+    }
+
+    [Test]
+    public void KeptItem_IsNeverAnObjective()
+    {
+        state.GrantItem("item.dates");
+
+        CollectionAssert.DoesNotContain(ProgressSummary.ObjectiveItems(level).ConvertAll(i => i.id), "item.dates");
+        CollectionAssert.DoesNotContain(ProgressSummary.MissingItems(level, state).ConvertAll(i => i.id), "item.dates");
+        CollectionAssert.DoesNotContain(ProgressSummary.OwnedItems(level, state).ConvertAll(i => i.id), "item.dates");
+        StringAssert.Contains("2 de 2", ProgressSummary.WhatsMissing(level, state));
+    }
+
+    [Test]
+    public void MissionWinsWhenBothKindsAreMarked()
+    {
+        var both = new KeyItem { id = "item.both", missionItem = true, keptItem = true };
+        level.keyItems = new[] { both };
+
+        Assert.IsFalse(both.IsObjective);
+        Assert.IsTrue(state.GrantItem("item.both"));
+        CollectionAssert.AreEqual(new[] { "item.both" }, state.Carried);
+        CollectionAssert.IsEmpty(ProgressSummary.KeptItems(level, state));
+    }
+
+    [Test]
+    public void Block_NamesKeptItemsByDisplayName()
+    {
+        StringAssert.Contains("Guardados: nenhum", ProgressSummary.Block(level, state));
+
+        state.GrantItem("item.dates");
+        string block = ProgressSummary.Block(level, state);
+
+        StringAssert.Contains("Guardados: Tâmaras", block);
+        StringAssert.DoesNotContain("item.dates", block);
     }
 
     // ---- Apply -------------------------------------------------------------
@@ -308,7 +345,7 @@ public class QuestItemTests
         state.Apply(level, new QuestEffects(null, new[] { "item.eanna_ember" }, null,
             new[] { "item.stylus" }));
 
-        Assert.AreEqual("item.eanna_ember", state.CarriedItem);
+        CollectionAssert.Contains(state.Carried, "item.eanna_ember");
     }
 
     [Test]
@@ -325,5 +362,37 @@ public class QuestItemTests
     {
         Assert.DoesNotThrow(() => state.Apply(level, new QuestEffects(null, null, null)));
         CollectionAssert.IsEmpty(state.Apply(level, new QuestEffects(null, null, new[] { "nao_existe" })));
+    }
+
+    // ---- what Navin lists as decisions -------------------------------------
+
+    [Test]
+    public void Decisions_ListOnlyPlayerDecisions_NotMemoryNorWorldState()
+    {
+        state.SetFlag("partilha", true);
+        state.SetFlag("dlg.Escriba.0", true);
+        state.SetFlag("world.agua_corre", true);
+        state.SetFlag("brasa_apagou", true);
+        state.worldFlags.Add("brasa_apagou"); // registered by the clock that sets it
+
+        string block = ProgressSummary.Block(level, state);
+
+        StringAssert.Contains("partilha = sim", block);
+        StringAssert.DoesNotContain("dlg.", block);
+        StringAssert.DoesNotContain("world.", block);
+        StringAssert.DoesNotContain("brasa_apagou", block);
+    }
+
+    [Test]
+    public void ReachedNodesWithoutObjective_AreNotListedAsSteps()
+    {
+        level.nodes[1].objectiveText = "Fale com o escriba.";
+        state.Reach(Node("line_a.contact"));
+        state.Reach(Node("line_c.contact")); // a marker: no objective
+
+        string block = ProgressSummary.Block(level, state);
+
+        StringAssert.Contains("Escriba", block);
+        StringAssert.DoesNotContain("Sacerdote", block);
     }
 }

@@ -14,27 +14,78 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Agricultor
   nodes:
-  - text: "Que a paz esteja com voc\xEA! O rio alimenta estes campos, mas s\xF3 porque
-      cavamos e limpamos os canais todo ano."
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
     - text: "O que voc\xEAs plantam?"
-      nextNode: 1
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 1
     - text: Por que precisam dos canais?
-      nextNode: 2
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -42,30 +93,717 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+  - text: "Olhe estes campos: a \xE1gua parou, e a cevada est\xE1 secando no p\xE9."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: Por que precisam dos canais?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "J\xE1 tem o balde? As comportas est\xE3o cada vez mais entupidas. A aldeia
+      de junco fica a oeste."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: Por que precisam dos canais?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Esse balde de junco \xE9 da aldeia, n\xE3o \xE9? Serve. As comportas ficam
+      logo ali, no canal. Pode tirar a lama."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: Por que precisam dos canais?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Ou\xE7a s\xF3 a \xE1gua correndo! Os campos j\xE1 est\xE3o bebendo. Falta
+      eu decidir para onde mandar o resto."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: Por que precisam dos canais?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "A \xE1gua desce para os dois lados, e a aldeia de junco j\xE1 vem buscar
+      o balde de volta. Foi bem decidido."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: Por que precisam dos canais?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "A cidade comeu primeiro, como pedi. Mas a aldeia continua seca, e a vergonha
+      \xE9 minha. A cevada nasce, e eu n\xE3o durmo bem."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: Por que precisam dos canais?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Os campos nunca estiveram t\xE3o verdes. A cevada vai dar p\xE3o e cerveja
+      para o inverno inteiro."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: Por que precisam dos canais?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Esse peso a\xED n\xE3o \xE9 balde de junco, \xE9? Eu s\xF3 preciso do
+      balde. Mas diga, o que quer?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+    - text: O que falta, mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O que voc\xEAs plantam?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: Por que precisam dos canais?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "Conte a hist\xF3ria de Enkidu."
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.complete
+      reachesNodes:
+      - lore.enkidu_bread
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "A \xE1gua parou, e a cevada seca no p\xE9. As comportas entupiram de lama.
+      Eu tiraria a lama com um balde, mas o meu rachou. Na aldeia de junco, a oeste,
+      eles t\xEAm baldes de junco vedados com betume."
+    againText: 
+    choices:
+    - text: Vou buscar um balde.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Um balde de junco, da aldeia de junco, a oeste. Leve at\xE9 as comportas,
+      no canal, e tire a lama."
+    againText: 
+    choices:
+    - text: Vou buscar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
   - text: "Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo.
       Fazemos p\xE3o e cerveja com ela, e muitos trabalhadores recebem o pagamento
       em cevada."
+    againText: 
     choices:
     - text: Por que precisam dos canais?
-      nextNode: 2
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-    - text: "Que vara de madeira \xE9 aquela?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
+      requiresNodes: []
+      reachesNodes:
+      - lore.barley_canals
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -73,30 +811,23 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
   - text: "Quase n\xE3o chove aqui. Sem os canais, estes campos seriam s\xF3 poeira.
-      O rio enche na primavera, \xE0s vezes com for\xE7a demais, ent\xE3o vigiamos
-      as margens."
+      E os canais enchem de lama: precisam ser limpos sempre."
+    againText: 
     choices:
     - text: "O que voc\xEAs plantam?"
-      nextNode: 1
+      nextNode: 11
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-    - text: "Que vara de madeira \xE9 aquela?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -104,113 +835,229 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "Aquilo \xE9 um shaduf. Um balde fica pendurado numa ponta e um peso na
-      outra, assim uma pessoa sozinha consegue erguer a \xE1gua do canal at\xE9 o
-      campo."
+      dimWhenRead: 0
+  - text: "Contam que Enkidu, o amigo do rei, foi criado entre os animais. S\xF3
+      passou a viver como gente quando os pastores lhe deram p\xE3o e cerveja. Os
+      dois feitos de cevada, como esta."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-    - text: "Posso ajudar com a \xE1gua?"
-      nextNode: 4
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-    - text: Boa colheita!
+    - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "Pode, e logo. O balde do shaduf ficou l\xE1 na comporta da cabeceira,
-      e sem ele n\xE3o se tira \xE1gua nenhuma. Traga o balde e abra o canal: a cabeceira
-      primeiro, sen\xE3o o shaduf sobe vazio."
-    choices:
-    - text: "Para onde vai a \xE1gua agora?"
-      nextNode: 7
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags:
-      - agua_correndo
-      reachesNodes: []
-      opensPuzzle: 
-    - text: Vou buscar o balde.
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-  - text: "Assim ser\xE1: a cidade come primeiro. \xC9 o que quase todo mundo responde,
-      e eu n\xE3o vou julgar voc\xEA por isso. Rio abaixo eles v\xE3o esperar a pr\xF3xima
-      cheia."
-    choices:
-    - text: Boa colheita!
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-  - text: "A \xE1gua desce para os dois lados, ent\xE3o. S\xE3o do p\xE2ntano, falam
-      diferente, mas bebem do mesmo rio. Eles v\xE3o lembrar disso \u2014 essas coisas
-      se lembram por gera\xE7\xF5es."
-    choices:
-    - text: Boa colheita!
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-  - text: "Agora que ela corre, \xE9 preciso dizer para onde. Os campos da cidade
-      est\xE3o pedindo, mas a aldeia de junco, rio abaixo, est\xE1 seca faz dias.
-      Para onde eu mando?"
+      dimWhenRead: 0
+  - text: "Agora a \xE1gua ainda \xE9 pouca, e a comporta s\xF3 abre para um lado.
+      Os campos da cidade est\xE3o pedindo, e a aldeia de junco, que te emprestou
+      o balde, est\xE1 seca faz dias. Para onde eu mando?"
+    againText: 
     choices:
     - text: Primeiro os campos da cidade.
-      nextNode: 5
+      nextNode: 15
       setsFlags:
       - partilha=false
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
       reachesNodes:
-      - line_b.decision
+      - decision.b.city
       - line_b.complete
-      opensPuzzle: 
+      dimWhenRead: 0
     - text: "Divida a \xE1gua com a aldeia."
-      nextNode: 6
+      nextNode: 16
       setsFlags:
       - partilha
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
       reachesNodes:
-      - line_b.decision
+      - decision.b.share
       - line_b.complete
-      opensPuzzle: 
+      dimWhenRead: 0
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Assim ser\xE1: a cidade come primeiro. Tome, achei na lama da comporta
+      um caco azul com pontinhos dourados. E leve esta l\xE2mina estranha: \xE9 longa
+      demais para a colheita, e ningu\xE9m aqui sabe de onde veio."
+    againText: 
+    choices:
+    - text: Boa colheita!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "A \xE1gua desce para os dois lados, ent\xE3o. A aldeia vai lembrar disso.
+      Tome, esse peda\xE7o azul apareceu na lama da comporta. E leve esta l\xE2mina
+      estranha: longa demais para a colheita, ningu\xE9m sabe de onde veio."
+    againText: 
+    choices:
+    - text: Boa colheita!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.water
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.water'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

@@ -1119,7 +1119,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 Npc(group, "Barqueiro", boatmanSpot, boatmanYaw, ochre, idle, Dialogue("Boatman"));
 
             // Moradores (sem diálogo), para a cidade não parecer vazia
-            Npc(group, "Aprendiz de Escriba", studentSpot, 180f, linen, sitting, Dialogue("Scribe Apprentice"));
+            Npc(group, "Aprendiz de Escriba", studentSpot, 180f, linen, sitting, null);
             for (int k = 0; k < 8; k++)
             {
                 Vector2 p = new Vector2(Range(HarborArea.xMin + 4f, HarborArea.xMax - 4f), Range(HarborArea.yMin + 3f, HarborArea.yMax - 3f));
@@ -1157,10 +1157,10 @@ namespace Atlas.EditorTools.Mesopotamia
             Occupy(Square(position, 0.5f));
         }
 
-        private static GameObject Npc(Transform group, string name, Vector3 position, float yaw, Material robe, RuntimeAnimatorController controller, DialogueAsset dialogue)
+        private static void Npc(Transform group, string name, Vector3 position, float yaw, Material robe, RuntimeAnimatorController controller, DialogueAsset dialogue)
         {
             var model = LoadModel(CharacterModel);
-            if (model == null) return null;
+            if (model == null) return;
 
             // Raiz com colisão e diálogo; o modelo animado fica num filho (o Idle tem rotação na raiz)
             var root = new GameObject(name);
@@ -1191,35 +1191,11 @@ namespace Atlas.EditorTools.Mesopotamia
                 for (int i = 0; i < mats.Length; i++) mats[i] = robe;
                 renderer.sharedMaterials = mats;
             }
-
-            return root;
-        }
-
-        /// <summary>
-        /// Monta UM NPC na cena que esta aberta, para os menus de setup usarem.
-        /// <para>
-        /// Existe porque o <b>Build Map</b> nao serve para trazer um NPC novo a uma cena
-        /// antiga: ele constroi tudo dentro de <c>Mesopotamia (Gerado)</c> e, de proposito,
-        /// nao mexe no que ja estava na cena. Numa cena cuja raiz tem outro nome, rodar o
-        /// Build Map nao reconstroi nada — monta um mapa inteiro em paralelo ao que ja
-        /// existe, com NPCs, POIs e props duplicados. Este caminho acrescenta so o NPC.
-        /// </para>
-        /// </summary>
-        internal static GameObject BuildStandaloneNpc(Transform group, string name,
-            Vector3 position, float yaw, string robeName, Color robe, string dialogueFile)
-        {
-            var idle = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(IdleControllerPath);
-            if (idle == null) idle = Controller("Idle", IdleClip);
-            // O nome do manto vem de fora, e nao do nome do NPC, para cair no mesmo material que
-            // o BuildNpcs ja compartilha entre os habitantes em vez de criar um asset por pessoa.
-            return Npc(group, name, position, yaw, LitColor(robeName, robe), idle,
-                Dialogue(dialogueFile));
         }
 
         /// <summary>Cria ou atualiza o asset do diálogo com o texto de MesopotamiaContent (o arquivo mantém o nome, as referências continuam valendo)</summary>
         private static DialogueAsset Dialogue(string file)
         {
-            var (_, speaker, nodes) = MesopotamiaContent.Dialogues.First(d => d.file == file);
             string path = $"{Folder}/Dialogue/{file}.asset";
             var asset = AssetDatabase.LoadAssetAtPath<DialogueAsset>(path);
             if (asset == null)
@@ -1227,8 +1203,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 asset = ScriptableObject.CreateInstance<DialogueAsset>();
                 AssetDatabase.CreateAsset(asset, path);
             }
-            asset.speakerName = speaker;
-            asset.nodes = nodes();
+            MesopotamiaContent.Apply(asset, file); // speaker, nodes and openers
             EditorUtility.SetDirty(asset);
             return asset;
         }
@@ -1271,7 +1246,6 @@ namespace Atlas.EditorTools.Mesopotamia
             Poi(group, MesopotamiaContent.Eanna, new Vector2(EannaX, EannaSouthZ - 12f), new Vector3(26f, 8f, 10f));
             Poi(group, MesopotamiaContent.WhiteTemple, AnuStairFoot + new Vector2(3.5f, 0f), new Vector3(10f, 8f, 12f));
             Poi(group, MesopotamiaContent.UrukZiggurat, new Vector2(-50f, 190f), new Vector3(8f, 8f, 16f));
-            Poi(group, MesopotamiaContent.Brickworks, BrickYardPos, new Vector3(10f, 8f, 10f));
             Poi(group, MesopotamiaContent.Writing, ScribeCorner, new Vector3(10f, 8f, 9f));
             Poi(group, MesopotamiaContent.Irrigation, shadufSpot, new Vector3(14f, 8f, 12f));
             Poi(group, MesopotamiaContent.ReedHouse, VillagePos, new Vector3(22f, 8f, 22f));

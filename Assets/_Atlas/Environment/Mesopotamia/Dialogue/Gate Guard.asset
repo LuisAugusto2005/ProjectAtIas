@@ -14,36 +14,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: "Guarda do Port\xE3o"
   nodes:
-  - text: "Alto l\xE1, viajante! Bem-vindo a Uruk, a cidade das muralhas fortes.
-      Poucas cidades no mundo s\xE3o t\xE3o grandes quanto a nossa."
+  - text: "Pois n\xE3o, viajante?"
+    againText: 
     choices:
-    - text: Quem construiu essas muralhas?
-      nextNode: 1
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
       reachesNodes: []
-      opensPuzzle: 
-    - text: "Qual \xE9 o tamanho de Uruk?"
-      nextNode: 2
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
       reachesNodes: []
-      opensPuzzle: 
-    - text: Posso entrar na cidade?
-      nextNode: 4
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - city_gate
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -51,30 +73,62 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "As hist\xF3rias dizem que foi o rei Gilgamesh. A epopeia dele convida
-      os visitantes a subir na muralha e admirar seus tijolos. Um rei de verdade
-      chamado Gilgamesh provavelmente governou aqui h\xE1 muito tempo."
+      dimWhenRead: 0
+  - text: "Alto l\xE1, viajante! Esta \xE9 Uruk, a cidade das muralhas fortes. Quem
+      vem de fora tem de provar que conhece a cidade."
+    againText: 
     choices:
-    - text: Me fale de Gilgamesh.
-      nextNode: 3
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
       reachesNodes: []
-      opensPuzzle: 
-    - text: "Qual \xE9 o tamanho de Uruk?"
-      nextNode: 2
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -82,29 +136,62 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "A muralha tem uns nove quil\xF4metros em volta da cidade. L\xE1 dentro
-      vivem dezenas de milhares de pessoas, entre casas, templos, jardins e canais."
+      dimWhenRead: 0
+  - text: "Ainda por aqui? O Barqueiro, l\xE1 no porto, ao sul, conhece esta muralha
+      melhor do que eu. Fale com ele antes de me responder de novo."
+    againText: 
     choices:
-    - text: Quem construiu essas muralhas?
-      nextNode: 1
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
       reachesNodes: []
-      opensPuzzle: 
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -112,72 +199,527 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "A Epopeia de Gilgamesh \xE9 uma das hist\xF3rias mais antigas j\xE1 escritas.
-      Ela conta a amizade dele com Enkidu e a busca por um jeito de viver para sempre."
+      dimWhenRead: 0
+  - text: "Voltou do porto! Ent\xE3o o Barqueiro te contou alguma coisa. Quer tentar
+      de novo?"
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
       reachesNodes: []
-      opensPuzzle: 
-    - text: Posso entrar na cidade?
-      nextNode: 4
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
       reachesNodes: []
-      opensPuzzle: 
-    - text: Obrigado, guarda.
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "Pode, se me disser uma coisa. Qualquer um que tenha olhado esta cidade
-      sabe: de que \xE9 feita a nossa muralha, e quem a ergueu?"
+      dimWhenRead: 0
+  - text: "Pode passar, voc\xEA j\xE1 provou que conhece Uruk. O mercado \xE9 logo
+      \xE0 frente."
+    againText: 
     choices:
-    - text: De tijolo de barro, e dizem que foi Gilgamesh.
-      nextNode: 5
+    - text: Quero entrar na cidade.
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Aquela \xE1gua do Mercador foi um al\xEDvio, e o selo j\xE1 \xE9 seu.
+      Pode passar quando quiser."
+    againText: 
+    choices:
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Isso que voc\xEA carrega n\xE3o me serve de nada. Diga, o que quer saber?"
+    againText: 
+    choices:
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Esse pote de betume \xE9 do Barqueiro, l\xE1 no porto, ao sul. Leve a
+      ele, que o casco dele est\xE1 vazando."
+    againText: 
+    choices:
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "O Eanna abriu o port\xE3o! Em todos estes anos, nunca vi isso. A t\xE1bua
+      da cidade est\xE1 quase inteira."
+    againText: 
+    choices:
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Dizem que o rei est\xE1 calmo l\xE1 em cima, e a cidade voltou a andar.
+      O port\xE3o fica aberto hoje."
+    againText: 
+    choices:
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - '!access_quest'
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: Quero entrar na cidade.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!city_gate'
+      - access_quest.sealed
+      reachesNodes: []
+      dimWhenRead: 0
+    - text: "O Mercador mandou este jarro d'\xE1gua."
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.water_jar
+      requiresFlags: []
+      requiresNodes:
+      - side.merchant.accept
+      - '!side.merchant'
+      reachesNodes:
+      - side.merchant
+      dimWhenRead: 0
+    - text: Me fale da muralha.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - city_gate
+      reachesNodes: []
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "S\xF3 entra quem conhece a cidade. De que \xE9 feita esta muralha, e quem
+      a ergueu, segundo a tradi\xE7\xE3o?"
+    againText: 
+    choices:
+    - text: "Tijolos de barro secos ao sol. A tradi\xE7\xE3o diz que foi o rei Gilgamesh."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.sealed'
       reachesNodes:
       - city_gate
-      opensPuzzle: 
-    - text: De pedra das montanhas, erguida pelos deuses.
-      nextNode: 6
+      dimWhenRead: 0
+    - text: "O Barqueiro me contou: tijolos de barro secos ao sol, e a tradi\xE7\xE3o
+        diz que foi Gilgamesh."
+      nextNode: 12
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
+      requiresNodes:
+      - access_quest.sealed
+      reachesNodes:
+      - city_gate
+      dimWhenRead: 0
+    - text: Pedras das montanhas, empilhadas pelo deus Anu.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+    - text: Troncos de cedro, trazidos pelos pastores.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
     - text: "N\xE3o sei."
-      nextNode: 6
+      nextNode: 13
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!access_quest.sealed'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+    - text: Volto depois.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "Isso mesmo. Barro, palha e sol \u2014 n\xE3o temos pedra nenhuma aqui,
-      e mesmo assim levantamos nove quil\xF4metros de muralha. Passe, viajante, e
-      olhe bem."
+      dimWhenRead: 0
+  - text: "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Pode passar:
+      o mercado fica logo \xE0 frente."
+    againText: 
     choices:
     - text: Obrigado, guarda.
       nextNode: -1
@@ -186,18 +728,202 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "Ent\xE3o ainda n\xE3o olhou a cidade. Des\xE7a at\xE9 o porto e fale com
-      o barqueiro: ele carrega tijolo o dia inteiro e vai te contar do que ele \xE9
-      feito. Volte quando souber."
+      dimWhenRead: 0
+  - text: "O Barqueiro, \xE9? Ele sabe mesmo. Tijolo por tijolo, a cidade saiu do
+      barro. Pode passar: o mercado fica logo \xE0 frente."
+    againText: 
     choices:
-    - text: Vou falar com ele.
+    - text: Obrigado, guarda.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+  - text: "N\xE3o \xE9 bem assim. Quem conhece esta muralha de todos os lados \xE9
+      o Barqueiro, l\xE1 no porto, ao sul. Fale com ele e volte."
+    againText: 
+    choices:
+    - text: Vou procurar o Barqueiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "S\xE3o uns nove quil\xF4metros de muralha em volta da cidade. A hist\xF3ria
+      do rei convida quem chega a subir nela e olhar os tijolos."
+    againText: 
+    choices:
+    - text: Obrigado.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "\xC1gua, enfim! Estou no sol desde cedo. O Mercador deixou um selo comigo
+      e disse que seria seu quando a \xE1gua chegasse. Tome."
+    againText: 
+    choices:
+    - text: Obrigado, guarda.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 15
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - side.merchant.accept
+    - '!side.merchant'
+    reachesNodes:
+    - side.merchant
+    dimWhenRead: 0
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - eanna_gate
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - '!city_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - city_gate
+    - side.merchant
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - city_gate
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest.sealed
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

@@ -20,6 +20,11 @@ namespace Atlas.UI
 
         public bool Busy { get; private set; }
 
+        /// <summary>"Navin sem conexão: respondendo pelo diário" when Gemini is set up but unreachable; else null.</summary>
+        public string Notice { get; private set; }
+
+        public const string OfflineNotice = "Navin sem conexão: respondendo pelo diário.";
+
         public NavigatorChat(int maxTurns = 8) => this.maxTurns = maxTurns;
 
         public void Clear() => history.Clear();
@@ -36,10 +41,10 @@ namespace Atlas.UI
             if (service.IsConfigured)
                 yield return service.Chat(NavigatorContextBuilder.Build(session.Definition, session.State), question,
                     history.ToArray(), r => reply = r);
+            Notice = service.IsConfigured && string.IsNullOrEmpty(reply) && service.LastStatus == GeminiStatus.Offline ? OfflineNotice : null;
             if (string.IsNullOrEmpty(reply))
                 reply = ProgressSummary.AnswerOffline(session.Definition, session.State, question) ?? OfflineReply;
-            else
-                Remember(question, reply);
+            Remember(question, reply); // offline turns stay in the history too, so a later Gemini answer sees them
             Busy = false;
             onReply?.Invoke(reply);
         }
@@ -55,6 +60,7 @@ namespace Atlas.UI
                 yield return service.Chat(NavigatorContextBuilder.Build(session.Definition, session.State),
                     $"O jogador perguntou: {label}\nReescreva esta resposta com a sua voz, sem acrescentar fatos nem objetivos novos:\n{deterministicAnswer}",
                     null, r => reply = r);
+            Notice = service.IsConfigured && string.IsNullOrEmpty(reply) && service.LastStatus == GeminiStatus.Offline ? OfflineNotice : null;
             if (string.IsNullOrEmpty(reply)) reply = deterministicAnswer;
             Remember(label, reply);
             Busy = false;

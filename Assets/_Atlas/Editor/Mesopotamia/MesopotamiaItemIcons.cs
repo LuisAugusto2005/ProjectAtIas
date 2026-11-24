@@ -43,81 +43,22 @@ namespace Atlas.EditorTools.Mesopotamia
         /// </summary>
         public static readonly (string id, Func<Shape> draw)[] Icons =
         {
-            // Memórias: o que cada linha deixa, e o que o duelo gasta.
-            ("fragment_a", MemoryWriting),
-            ("fragment_b", MemoryBarley),
-            ("fragment_c", MemorySky),
-            // Material de missão.
-            ("item.water_jar", WaterJar),
-            ("item.stylus", Stylus),
-            ("item.shaduf_bucket", ShadufBucket),
+            // Objetivo: os três pedaços da mesma tábua de lápis-lazúli
+            ("fragment_a", FragmentLeft),
+            ("fragment_b", FragmentMiddle),
+            ("fragment_c", FragmentRight),
+            // Missão
+            ("item.bitumen", BitumenPot),
+            ("item.clay", ClayLump),
+            ("item.bucket", ReedBucket),
             ("item.eanna_ember", EannaEmber),
-            // Guardados para o duelo.
+            ("item.water_jar", WaterJar),
+            // Guardados: a arma e os itens do duelo
+            ("item.scimitar", Scimitar),
             ("item.dates", Dates),
-            ("item.brick", MudBrick),
+            ("item.brick", Brick),
             ("item.cylinder_seal", CylinderSeal)
         };
-
-        // ------------------------------------------------------------ Memórias
-
-        /// <summary>Memória da escrita: três cunhas na argila, que é o que cuneiforme quer dizer.</summary>
-        private static Shape MemoryWriting() => new Shape()
-            .Add(Box(Vector2.zero, new Vector2(0.62f, 0.62f), 0.14f), PaleClay)
-            .Add(Triangle(new Vector2(-0.34f, 0.30f), new Vector2(-0.34f, 0.04f), new Vector2(0.10f, 0.17f)), Ink, false)
-            .Add(Triangle(new Vector2(-0.34f, -0.10f), new Vector2(-0.34f, -0.36f), new Vector2(0.10f, -0.23f)), Ink, false)
-            .Add(Triangle(new Vector2(0.18f, 0.16f), new Vector2(0.40f, 0.16f), new Vector2(0.29f, -0.24f)), Ink, false);
-
-        /// <summary>Memória da cevada: uma espiga.</summary>
-        private static Shape MemoryBarley()
-        {
-            var shape = new Shape()
-                .Add(Segment(new Vector2(0f, -0.72f), new Vector2(0f, 0.18f), 0.045f), ReedDark);
-            // Grãos em pares, subindo.
-            for (int i = 0; i < 4; i++)
-            {
-                float y = -0.1f + i * 0.21f;
-                float w = 0.26f - i * 0.04f;
-                shape.Add(Disc(new Vector2(-w, y), 0.115f), Reed)
-                     .Add(Disc(new Vector2(w, y), 0.115f), Reed);
-            }
-            return shape.Add(Segment(new Vector2(0f, 0.6f), new Vector2(0f, 0.82f), 0.03f), ReedDark, false);
-        }
-
-        /// <summary>Memória do céu: a estrela de oito pontas, o sinal que marca o nome de um deus.</summary>
-        private static Shape MemorySky()
-        {
-            var star = Union(
-                Box(Vector2.zero, new Vector2(0.52f, 0.085f), 0.03f),
-                Box(Vector2.zero, new Vector2(0.085f, 0.52f), 0.03f),
-                Box(Vector2.zero, new Vector2(0.46f, 0.07f), 0.03f, 45f),
-                Box(Vector2.zero, new Vector2(0.07f, 0.46f), 0.03f, 45f));
-            return new Shape().Add(star, Gypsum);
-        }
-
-        // ------------------------------------------------------------ Guardados para o duelo
-
-        /// <summary>Tâmaras: um punhado delas, ainda no cacho.</summary>
-        private static Shape Dates() => new Shape()
-            .Add(Segment(new Vector2(-0.1f, 0.72f), new Vector2(0.06f, 0.28f), 0.04f), ReedDark)
-            .Add(Disc(new Vector2(-0.30f, 0.06f), 0.23f), new Color(0.46f, 0.26f, 0.14f))
-            .Add(Disc(new Vector2(0.22f, 0.14f), 0.21f), new Color(0.54f, 0.31f, 0.16f))
-            .Add(Disc(new Vector2(-0.04f, -0.34f), 0.25f), new Color(0.46f, 0.26f, 0.14f))
-            .Add(Disc(new Vector2(0.38f, -0.40f), 0.19f), new Color(0.54f, 0.31f, 0.16f));
-
-        /// <summary>Tijolo de barro seco ao sol, visto de canto.</summary>
-        private static Shape MudBrick() => new Shape()
-            .Add(Box(new Vector2(0f, -0.12f), new Vector2(0.64f, 0.30f), 0.05f), new Color(0.74f, 0.62f, 0.45f))
-            .Add(Box(new Vector2(0.06f, 0.22f), new Vector2(0.58f, 0.14f), 0.04f, 6f), new Color(0.82f, 0.71f, 0.53f))
-            .Add(Segment(new Vector2(-0.4f, -0.2f), new Vector2(0.1f, -0.2f), 0.022f), ReedDark, false);
-
-        /// <summary>Selo cilíndrico: o cilindro gravado e a marca que ele deixa.</summary>
-        private static Shape CylinderSeal() => new Shape()
-            .Add(Box(new Vector2(-0.18f, 0f), new Vector2(0.24f, 0.56f), 0.1f), new Color(0.45f, 0.42f, 0.5f))
-            .Add(Segment(new Vector2(-0.3f, 0.3f), new Vector2(-0.3f, -0.3f), 0.025f), Ink, false)
-            .Add(Segment(new Vector2(-0.06f, 0.26f), new Vector2(-0.06f, -0.26f), 0.025f), Ink, false)
-            // A impressão na argila, ao lado.
-            .Add(Box(new Vector2(0.44f, 0f), new Vector2(0.16f, 0.5f), 0.06f), PaleClay)
-            .Add(Segment(new Vector2(0.44f, 0.24f), new Vector2(0.44f, -0.24f), 0.03f), Ink, false);
 
         [MenuItem("Atlas/Mesopotamia/Generate Item Icons")]
         public static void GenerateMenu()
@@ -126,19 +67,8 @@ namespace Atlas.EditorTools.Mesopotamia
             Debug.Log($"[Itens] {sprites.Count} ícones em {Folder} ({made} gerados agora).");
         }
 
-        /// <summary>
-        /// Redesenha todos, por cima dos que existem. Escrever no mesmo caminho preserva o .meta, e
-        /// com ele o guid que o <c>Mesopotamia.asset</c> usa para apontar para cada ícone.
-        /// </summary>
-        [MenuItem("Atlas/Mesopotamia/Redraw Item Icons")]
-        public static void RedrawMenu()
-        {
-            int made = GenerateAll(out var sprites, true);
-            Debug.Log($"[Itens] {sprites.Count} ícones em {Folder} ({made} redesenhados).");
-        }
-
         /// <summary>Gera o que falta e devolve os sprites por id. Idempotente.</summary>
-        public static int GenerateAll(out Dictionary<string, Sprite> sprites, bool force = false)
+        public static int GenerateAll(out Dictionary<string, Sprite> sprites)
         {
             Directory.CreateDirectory(Folder);
             sprites = new Dictionary<string, Sprite>();
@@ -146,7 +76,7 @@ namespace Atlas.EditorTools.Mesopotamia
             foreach (var (id, draw) in Icons)
             {
                 string path = $"{Folder}/{id.Replace("item.", string.Empty)}.png";
-                if (force || AssetDatabase.LoadAssetAtPath<Sprite>(path) == null)
+                if (AssetDatabase.LoadAssetAtPath<Sprite>(path) == null)
                 {
                     Write(path, draw());
                     made++;
@@ -222,13 +152,14 @@ namespace Atlas.EditorTools.Mesopotamia
             }
 
             /// <summary>
-            /// O smoothstep do GLSL: 0 antes de <paramref name="edge0"/>, 1 depois de
-            /// <paramref name="edge1"/>. O <c>Mathf.SmoothStep</c> do Unity é outra função
-            /// — <c>(from, to, t)</c>, que interpola ENTRE from e to. Trocar um pelo outro aqui
-            /// fazia cada pixel de fora receber alfa ~0.93 e saiu um quadrado chapado por ícone.
+            /// GLSL smoothstep: 0 below e0, 1 above e1. Not Mathf.SmoothStep, which interpolates
+            /// between its first two arguments and painted every icon as a solid square.
             /// </summary>
-            private static float Smooth(float edge0, float edge1, float x) =>
-                Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edge0, edge1, x));
+            private static float Smooth(float e0, float e1, float x)
+            {
+                float t = Mathf.Clamp01((x - e0) / (e1 - e0));
+                return t * t * (3f - 2f * t);
+            }
 
             private static Color Over(Color top, Color under)
             {
@@ -274,7 +205,9 @@ namespace Atlas.EditorTools.Mesopotamia
             p =>
             {
                 float d = Mathf.Min(Mathf.Min(Edge(p, a, b), Edge(p, b, c)), Edge(p, c, a));
-                bool inside = Side(p, a, b) && Side(p, b, c) && Side(p, c, a);
+                // Either winding: inside when the point is on the same side of all three edges.
+                bool s1 = Side(p, a, b), s2 = Side(p, b, c), s3 = Side(p, c, a);
+                bool inside = s1 == s2 && s2 == s3;
                 return inside ? -d : d;
             };
 
@@ -297,6 +230,22 @@ namespace Atlas.EditorTools.Mesopotamia
                 return q.y < 0f ? Mathf.Max(ring, -q.y) : ring; // só a metade de cima
             };
 
+        /// <summary>Half-plane: inside on the side opposite to <paramref name="outward"/> of the line a-b.</summary>
+        private static Func<Vector2, float> HalfPlane(Vector2 a, Vector2 b, Vector2 outward)
+        {
+            Vector2 n = new Vector2(b.y - a.y, a.x - b.x).normalized;
+            if (Vector2.Dot(n, outward) < 0f) n = -n;
+            return p => Vector2.Dot(p - a, n);
+        }
+
+        private static Func<Vector2, float> Intersect(params Func<Vector2, float>[] parts) =>
+            p =>
+            {
+                float d = float.MinValue;
+                foreach (var part in parts) d = Mathf.Max(d, part(p));
+                return d;
+            };
+
         private static Func<Vector2, float> Union(params Func<Vector2, float>[] parts) =>
             p =>
             {
@@ -317,15 +266,24 @@ namespace Atlas.EditorTools.Mesopotamia
             // A água na boca.
             .Add(Box(new Vector2(0f, 0.64f), new Vector2(0.17f, 0.04f), 0.02f), new Color(0.35f, 0.62f, 0.72f), false);
 
+        /// <summary>Pote de betume: pote baixo de barro, cheio de piche preto que escorre pela borda.</summary>
+        private static Shape BitumenPot() => new Shape()
+            .Add(Box(new Vector2(0f, -0.22f), new Vector2(0.52f, 0.40f), 0.20f), Clay)
+            .Add(Box(new Vector2(0f, 0.22f), new Vector2(0.60f, 0.10f), 0.07f), PaleClay)
+            // Piche preto transbordando: a massa escura é o que diferencia este pote do das brasas.
+            .Add(Union(Box(new Vector2(0f, 0.34f), new Vector2(0.50f, 0.16f), 0.15f),
+                Segment(new Vector2(0.28f, 0.30f), new Vector2(0.30f, -0.18f), 0.09f),
+                Segment(new Vector2(-0.30f, 0.30f), new Vector2(-0.32f, 0.02f), 0.07f)), Bitumen);
+
         // ------------------------------------------------------------ Linha A · escrita
 
-        /// <summary>Estilete de junco: vara fina na diagonal, com a ponta cortada em bico.</summary>
-        private static Shape Stylus() => new Shape()
-            .Add(Segment(new Vector2(-0.52f, -0.58f), new Vector2(0.40f, 0.46f), 0.085f), Reed)
-            .Add(Triangle(new Vector2(0.34f, 0.40f), new Vector2(0.66f, 0.70f), new Vector2(0.28f, 0.62f)), ReedDark)
-            // Gomos do junco.
-            .Add(Segment(new Vector2(-0.28f, -0.30f), new Vector2(-0.18f, -0.19f), 0.02f), ReedDark, false)
-            .Add(Segment(new Vector2(-0.02f, 0.00f), new Vector2(0.08f, 0.11f), 0.02f), ReedDark, false);
+        /// <summary>Argila fresca: um bolo de barro molhado, com a marca de um dedo.</summary>
+        private static Shape ClayLump() => new Shape()
+            .Add(Union(Disc(new Vector2(-0.18f, -0.12f), 0.46f), Disc(new Vector2(0.24f, -0.20f), 0.38f),
+                Disc(new Vector2(0.02f, 0.22f), 0.34f)), Clay)
+            .Add(Disc(new Vector2(0.06f, 0.02f), 0.12f), DarkClay, false)
+            // Brilho da água.
+            .Add(Segment(new Vector2(-0.38f, 0.10f), new Vector2(-0.22f, 0.26f), 0.035f), PaleClay, false);
 
         /// <summary>Fichas de argila: cone, esfera, disco e cilindro, as formas de contagem de Uruk.</summary>
         private static Shape ClayTokens() => new Shape()
@@ -348,8 +306,8 @@ namespace Atlas.EditorTools.Mesopotamia
 
         // ------------------------------------------------------------ Linha B · cevada
 
-        /// <summary>Balde do shaduf: cesto de junco vedado com betume, alça de corda.</summary>
-        private static Shape ShadufBucket() => new Shape()
+        /// <summary>Balde de junco: cesto de junco vedado com betume, alça de corda.</summary>
+        private static Shape ReedBucket() => new Shape()
             .Add(Arc(new Vector2(0f, 0.08f), 0.42f, 0.045f), ReedDark)
             .Add(Triangle(new Vector2(-0.50f, 0.14f), new Vector2(0.50f, 0.14f), new Vector2(0.30f, -0.72f)), Reed)
             .Add(Triangle(new Vector2(-0.50f, 0.14f), new Vector2(0.30f, -0.72f), new Vector2(-0.30f, -0.72f)), Reed)
@@ -372,6 +330,89 @@ namespace Atlas.EditorTools.Mesopotamia
             .Add(Box(new Vector2(0.06f, 0f), new Vector2(0.05f, 0.31f), 0.02f), ReedDark, false)
             .Add(Box(new Vector2(0.46f, 0f), new Vector2(0.05f, 0.31f), 0.02f), ReedDark, false);
 
+        // ------------------------------------------------------------ Fragmentos
+
+        private static readonly Color Lapis = new Color(0.14f, 0.24f, 0.62f);
+        private static readonly Color LapisDark = new Color(0.06f, 0.11f, 0.32f);
+        private static readonly Color Pyrite = new Color(0.98f, 0.80f, 0.32f);
+
+        private static readonly Func<Vector2, float> Tablet = Box(Vector2.zero, new Vector2(0.62f, 0.80f), 0.14f);
+
+        /// <summary>Pedaço esquerdo: a borda direita é a quebra.</summary>
+        private static Shape FragmentLeft() => Fragment(Intersect(Tablet,
+            HalfPlane(new Vector2(0.34f, 0.9f), new Vector2(0.12f, -0.9f), Vector2.right)));
+
+        /// <summary>Pedaço do meio: quebrado dos dois lados.</summary>
+        private static Shape FragmentMiddle() => Fragment(Intersect(Tablet,
+            HalfPlane(new Vector2(-0.44f, 0.9f), new Vector2(-0.24f, -0.9f), Vector2.left),
+            HalfPlane(new Vector2(0.30f, 0.9f), new Vector2(0.48f, -0.9f), Vector2.right)));
+
+        /// <summary>Pedaço direito: a borda esquerda é a quebra.</summary>
+        private static Shape FragmentRight() => Fragment(Intersect(Tablet,
+            HalfPlane(new Vector2(-0.16f, 0.9f), new Vector2(-0.38f, -0.9f), Vector2.left)));
+
+        /// <summary>
+        /// Lápis-lazúli azul profundo com pontos dourados e linhas de marcas em cunha, tudo recortado pelo pedaço.
+        /// </summary>
+        private static Shape Fragment(Func<Vector2, float> piece)
+        {
+            var shape = new Shape().Add(piece, Lapis);
+            for (int row = 0; row < 4; row++)
+            {
+                float y = 0.48f - row * 0.32f;
+                for (int col = 0; col < 4; col++)
+                {
+                    float x = -0.50f + col * 0.30f + (row % 2) * 0.12f;
+                    var wedge = Union(
+                        Segment(new Vector2(x, y), new Vector2(x + 0.16f, y), 0.025f),
+                        Triangle(new Vector2(x - 0.05f, y + 0.06f), new Vector2(x - 0.05f, y - 0.06f), new Vector2(x + 0.04f, y)));
+                    shape.Add(Intersect(wedge, piece), LapisDark, false);
+                }
+            }
+            Vector2[] flecks =
+            {
+                new Vector2(-0.32f, 0.62f), new Vector2(0.18f, 0.34f), new Vector2(-0.10f, 0.02f),
+                new Vector2(0.40f, -0.30f), new Vector2(-0.42f, -0.36f), new Vector2(0.06f, -0.62f)
+            };
+            foreach (var f in flecks) shape.Add(Intersect(Disc(f, 0.045f), piece), Pyrite, false);
+            return shape;
+        }
+
+        // ------------------------------------------------------------ Itens do duelo
+
+        /// <summary>Tâmaras: um cacho de frutos ovais marrons num talo.</summary>
+        private static Shape Dates()
+        {
+            var shape = new Shape().Add(Segment(new Vector2(0f, 0.72f), new Vector2(0f, 0.20f), 0.04f), Reed);
+            var date = new Color(0.48f, 0.24f, 0.12f);
+            Vector2[] at =
+            {
+                new Vector2(-0.34f, 0.04f), new Vector2(0f, 0.10f), new Vector2(0.34f, 0.04f),
+                new Vector2(-0.18f, -0.32f), new Vector2(0.18f, -0.32f), new Vector2(0f, -0.64f)
+            };
+            foreach (var p in at) shape.Add(Box(p, new Vector2(0.15f, 0.22f), 0.15f), date);
+            return shape;
+        }
+
+        /// <summary>Tijolo de barro seco ao sol, em perspectiva simples: frente e topo.</summary>
+        private static Shape Brick() => new Shape()
+            .Add(Box(new Vector2(0f, -0.14f), new Vector2(0.68f, 0.30f), 0.05f), Clay)
+            .Add(Box(new Vector2(0.10f, 0.30f), new Vector2(0.62f, 0.14f), 0.05f), PaleClay)
+            // Rachaduras de secagem.
+            .Add(Segment(new Vector2(-0.30f, -0.04f), new Vector2(-0.18f, -0.26f), 0.02f), DarkClay, false)
+            .Add(Segment(new Vector2(0.22f, -0.02f), new Vector2(0.34f, -0.22f), 0.02f), DarkClay, false);
+
+        /// <summary>Selo cilíndrico: cilindro de pedra gravado, deitado, com o desenho em faixas.</summary>
+        private static Shape CylinderSeal()
+        {
+            var stone = new Color(0.55f, 0.55f, 0.58f);
+            return new Shape()
+                .Add(Box(Vector2.zero, new Vector2(0.62f, 0.32f), 0.10f, 20f), stone)
+                .Add(Box(new Vector2(0.58f, 0.21f), new Vector2(0.10f, 0.30f), 0.10f, 20f), Gypsum)
+                .Add(Segment(new Vector2(-0.46f, -0.04f), new Vector2(0.30f, 0.24f), 0.025f), Ink, false)
+                .Add(Segment(new Vector2(-0.40f, -0.20f), new Vector2(0.36f, 0.08f), 0.025f), Ink, false);
+        }
+
         // ------------------------------------------------------------ Linha C · céu
 
         /// <summary>Brasa do Eanna: pote de boca larga com alça e brasas acesas.</summary>
@@ -379,9 +420,11 @@ namespace Atlas.EditorTools.Mesopotamia
             .Add(Arc(new Vector2(0.52f, 0.06f), 0.24f, 0.05f), Clay)
             .Add(Box(new Vector2(0f, -0.20f), new Vector2(0.46f, 0.42f), 0.18f), Clay)
             .Add(Box(new Vector2(0f, 0.20f), new Vector2(0.54f, 0.10f), 0.07f), PaleClay)
-            .Add(Disc(new Vector2(-0.14f, 0.24f), 0.11f), Ember, false)
-            .Add(Disc(new Vector2(0.12f, 0.26f), 0.08f), Ember, false)
-            .Add(Disc(new Vector2(0f, 0.40f), 0.05f), new Color(1f, 0.78f, 0.35f), false);
+            // Chamas grandes saindo da boca: lidas como fogo mesmo a 48 px.
+            .Add(Union(Triangle(new Vector2(-0.40f, 0.24f), new Vector2(0.04f, 0.24f), new Vector2(-0.16f, 0.86f)),
+                Triangle(new Vector2(-0.08f, 0.24f), new Vector2(0.38f, 0.24f), new Vector2(0.18f, 0.72f))), Ember)
+            .Add(Triangle(new Vector2(-0.24f, 0.26f), new Vector2(0.12f, 0.26f), new Vector2(-0.06f, 0.58f)),
+                new Color(1f, 0.86f, 0.35f), false);
 
         /// <summary>
         /// Sinal da estrela: placa de argila com a estrela de oito pontas em relevo, pintada de

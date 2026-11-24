@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Atlas.Dialogue;
+
+namespace Atlas.EditorTools.Mesopotamia
+{
+    /// <summary>
+    /// Authoring helpers for state-aware dialogue. A <see cref="Talk"/> is one DialogueAsset: node 0 is the
+    /// neutral menu the game falls back to, the openers pick a greeting node from the player's state (first
+    /// match wins), and every greeting reuses the same menu, so a state changes the line, not the options.
+    /// Node targets are string keys, resolved to indexes when the asset is built.
+    /// </summary>
+    internal static partial class MesopotamiaContent
+    {
+        /// <summary>Every item the player carries for a mission (KeyItem.missionItem).</summary>
+        private static readonly string[] MissionItems =
+            { "item.bitumen", "item.clay", "item.bucket", "item.eanna_ember", "item.water_jar" };
+
+        internal sealed class Ch
+        {
+            public DialogueChoice Choice;
+            public string Key;
+        }
+
+        internal sealed class Talk
+        {
+            private readonly List<string> keys = new List<string>();
+            private readonly List<string> texts = new List<string>();
+            private readonly List<string> agains = new List<string>();
+            private readonly List<Ch[]> choices = new List<Ch[]>();
+            private readonly List<Ch> openers = new List<Ch>();
+
+            /// <summary>Adds a node. The first one added is node 0, the menu.</summary>
+            public Talk Node(string key, string text, params Ch[] options)
+            {
+                keys.Add(key);
+                texts.Add(text);
+                agains.Add(null);
+                choices.Add(options);
+                return this;
+            }
+
+            /// <summary>Text shown instead when the player enters the last added node a second time.</summary>
+            public Talk Again(string text)
+            {
+                agains[agains.Count - 1] = text;
+                return this;
+            }
+
+            /// <summary>An opener: when the state matches, the conversation starts at <paramref name="key"/>.</summary>
+            public Talk Open(string key, string[] nodes = null, string[] flags = null, string[] items = null,
+                string[] sets = null, string[] reaches = null, string[] removes = null, string[] grants = null)
+            {
+                var ch = C("", key, nodes: nodes, flags: flags, items: items, sets: sets, reaches: reaches,
+                    removes: removes, grants: grants);
+                openers.Add(ch);
+                return this;
+            }
+
+            /// <summary>
+            /// An opener that plays once: it reaches the marker node and is hidden afterwards. Put echoes above the
+            /// progress openers so a later state never shadows them for good.
+            /// </summary>
+            public Talk Echo(string key, string marker, string[] nodes, string[] flags)
+            {
+                var gate = (nodes ?? new string[0]).Concat(new[] { "!" + marker }).ToArray();
+                return Open(key, nodes: gate, flags: flags, reaches: new[] { marker });
+            }
+
+            /// <summary>One opener per mission item the NPC did not ask for: "what is that in your hands?".</summary>
+            public Talk OpenCarrying(string key, string[] nodes, params string[] wanted)
+            {
+                foreach (var item in MissionItems.Where(i => !wanted.Contains(i)))
+                    Open(key, nodes: nodes, items: new[] { item });
+                return this;
+            }
+
+            private int Index(string key)
+            {
+                if (key == null) return -1;
+                int i = keys.IndexOf(key);
+                if (i < 0) throw new InvalidOperationException($"Dialogue key '{key}' does not exist.");
+                return i;
+            }
+
+            public DialogueNode[] Nodes()
+            {
+                var result = new DialogueNode[keys.Count];
+                for (int i = 0; i < result.Length; i++)
+                {
+                    foreach (var ch in choices[i]) ch.Choice.nextNode = Index(ch.Key);
+                    result[i] = new DialogueNode { text = texts[i], choices = choices[i].Select(c => c.Choice).ToArray() };
+                    if (agains[i] != null) SetField(result[i], "againText", agains[i]);
+                }
+                return result;
+            }
+
+            public DialogueChoice[] Openers()
+            {
+                foreach (var ch in openers) ch.Choice.nextNode = Index(ch.Key);
+                return openers.Select(c => c.Choice).ToArray();
+            }
+        }
+
+        /// <summary>
+        /// One option (or opener). <paramref name="target"/> is a node key, null ends the talk.
+        /// nodes/flags/items are the visibility conditions ("!x" = not), sets/grants/removes/reaches the effects.
+        /// </summary>
+        private static Ch C(string text, string target, string[] nodes = null, string[] flags = null,
+            string[] items = null, string[] sets = null, string[] reaches = null, string[] removes = null,
+            string[] grants = null, bool dim = false)
+        {
+            var choice = new DialogueChoice
+            {
+                text = text,
+                nextNode = -1,
+                setsFlags = sets ?? new string[0],
+                grantsItems = grants ?? new string[0],
+                removesItems = removes ?? new string[0],
+                requiresItems = items ?? new string[0],
+                reachesNodes = reaches ?? new string[0],
+                requiresNodes = nodes ?? new string[0],
+                requiresFlags = flags ?? new string[0]
+            };
+            if (dim) SetField(choice, "dimWhenRead", true);
+            return new Ch { Choice = choice, Key = target };
+        }
+
+        /// <summary>A pure-information option: dimmed once read, optionally reaches a lore node.</summary>
+        private static Ch Info(string text, string target, string lore = null, string[] nodes = null) =>
+            C(text, target, nodes: nodes, reaches: lore == null ? null : new[] { lore }, dim: true);
+
+        private static Ch Bye(string text = "Até logo.") => C(text, null);
+
+        private static string[] A(params string[] values) => values;
+
+        internal static DialogueChoice[] TalkOpeners(string file) => TalkFor(file).Openers();
+
+        /// <summary>Copies a Talk onto its asset: speaker, nodes and openers.</summary>
+        internal static void Apply(DialogueAsset asset, string file)
+        {
+            var entry = Dialogues.First(d => d.file == file);
+            asset.speakerName = entry.speaker;
+            asset.nodes = entry.nodes();
+            SetField(asset, "openers", TalkOpeners(file));
+        }
+    }
+}

@@ -12,40 +12,71 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
   m_Name: Brick Mould
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
-  speakerName: Forma de Tijolo
+  speakerName: Forma de tijolo
   nodes:
-  - text: "Uma forma de madeira largada no ch\xE3o da olaria, com barro e palha amassados
-      do lado. Fileiras de tijolos secam ao sol at\xE9 onde a vista alcan\xE7a."
+  - text: Uma forma de tijolo ao lado de um monte de barro molhado. Em volta, fileiras
+      de tijolos secam ao sol.
+    againText: 
     choices:
     - text: Moldar um tijolo.
-      nextNode: 1
+      nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes:
+      - '!side.brickworks'
       reachesNodes:
       - side.brickworks
-      opensPuzzle: 
-    - text: "Deixar como est\xE1."
+      dimWhenRead: 0
+    - text: Deixar.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "Voc\xEA enche a forma, aperta com a m\xE3o, desencaixa e p\xF5e o tijolo
-      na fileira. O sol faz o resto. \xC9 assim que se constr\xF3i uma muralha de
-      nove quil\xF4metros: um destes, muitas vezes."
+      dimWhenRead: 0
+  - text: "Os tijolos seguem secando ao sol, fileira ap\xF3s fileira. O seu j\xE1
+      est\xE1 com voc\xEA."
+    againText: 
     choices:
-    - text: Levar um comigo.
+    - text: Voltar.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+  - text: "O barro enche a forma, a forma sai, e o tijolo fica no ch\xE3o secando
+      com os outros. Um j\xE1 seco, do fim da fileira, \xE9 seu."
+    againText: 
+    choices:
+    - text: Levar o tijolo.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.brickworks
+    reachesNodes: []
+    dimWhenRead: 0

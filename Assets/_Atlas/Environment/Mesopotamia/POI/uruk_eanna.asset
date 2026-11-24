@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 o Eanna, o santu\xE1rio da deusa Inanna. Repare nos mosaicos
     feitos de milhares de cones de argila coloridos!"
   onlyOnce: 1
+  requiresNode: 

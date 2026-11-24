@@ -1,0 +1,626 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Resident
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Moradora
+  nodes:
+  - text: "Pois n\xE3o?"
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Bom dia! Est\xE1 com fome? Hoje tem t\xE2maras: doces, e f\xE1ceis de
+      guardar."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Gostou das t\xE2maras? Se acabarem, a gente colhe mais: as tamareiras
+      est\xE3o cheias."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Contaram que a \xE1gua chegou at\xE9 a aldeia de junco! Minha prima mora
+      l\xE1. Fez bem em dividir."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "A \xE1gua voltou aos campos, mas a aldeia de junco continua seca. Minha
+      prima mora l\xE1, sabe? Esperamos que o rio ajude."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "O escriba gravou a verdade na t\xE1bua, dizem. Meu av\xF4 dizia que o
+      que se escreve fica mais que a gente."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: O escriba gravou o que o rei mandou, dizem. Que ele nunca vai morrer. Pois
+      eu aqui sei que todo mundo morre, e a gente segue.
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "O Sacerdote de Anu e a Sacerdotisa de Inanna conversaram, dizem! Faz tempo
+      que os dois templos n\xE3o se falavam. Fico contente."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "O Sacerdote de Anu anda contando a hist\xF3ria dele por a\xED, e s\xF3
+      a dele. Cada templo puxa para o seu lado, como sempre."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "A cidade voltou a andar! Ontem a \xE1gua corria, hoje o rei sorri. Que
+      dia."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Nossa, o que voc\xEA est\xE1 carregando? Eu s\xF3 cuido das minhas t\xE2maras.
+      Mas fique \xE0 vontade."
+    againText: 
+    choices:
+    - text: "Aceito as t\xE2maras, obrigado!"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.residents'
+      reachesNodes:
+      - side.residents
+      dimWhenRead: 0
+    - text: "O que voc\xEAs comem no dia a dia?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daily_barley
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Leve. Quem anda pela cidade inteira precisa de for\xE7a."
+    againText: 
+    choices:
+    - text: Obrigado!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "P\xE3o e cerveja de cevada, todo dia. Muita gente recebe o pagamento em
+      cevada, sabia?"
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha
+    requiresNodes:
+    - line_b.complete
+    - '!echo.resident.b'
+    reachesNodes:
+    - echo.resident.b
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha=false
+    requiresNodes:
+    - line_b.complete
+    - '!echo.resident.b'
+    reachesNodes:
+    - echo.resident.b
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - memoria_fiel
+    requiresNodes:
+    - line_a.complete
+    - '!echo.resident.a'
+    reachesNodes:
+    - echo.resident.a
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - memoria_fiel=false
+    requiresNodes:
+    - line_a.complete
+    - '!echo.resident.a'
+    reachesNodes:
+    - echo.resident.a
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois
+    requiresNodes:
+    - line_c.complete
+    - '!echo.resident.c'
+    reachesNodes:
+    - echo.resident.c
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois=false
+    requiresNodes:
+    - line_c.complete
+    - '!echo.resident.c'
+    reachesNodes:
+    - echo.resident.c
+    dimWhenRead: 0
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - '!side.residents'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - '!side.residents'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - '!side.residents'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - '!side.residents'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - '!side.residents'
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.residents
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0

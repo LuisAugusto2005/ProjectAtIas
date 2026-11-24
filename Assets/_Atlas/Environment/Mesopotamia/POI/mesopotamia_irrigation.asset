@@ -19,8 +19,8 @@ MonoBehaviour:
     rios at\xE9 os campos.\nOs canais precisavam ser limpos com frequ\xEAncia, porque
     acumulavam lama.\nA cevada era o principal cereal, porque tolera o solo salgado
     melhor do que o trigo.\nCom a cevada se fazia p\xE3o e cerveja, e ela tamb\xE9m
-    era usada para pagar trabalhadores.\nO shaduf, uma vara com um balde numa ponta
-    e um contrapeso na outra, ajudava a erguer a \xE1gua."
+    era usada para pagar trabalhadores."
   fallbackText: "Esses canais levam a \xE1gua do rio at\xE9 os campos de cevada.
     Sem irriga\xE7\xE3o, quase nada cresceria aqui!"
   onlyOnce: 1
+  requiresNode: 

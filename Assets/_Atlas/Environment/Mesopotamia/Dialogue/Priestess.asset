@@ -14,27 +14,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Sacerdotisa
   nodes:
-  - text: "Voc\xEA est\xE1 diante do Eanna, a grande casa da deusa Inanna. Fale baixo
-      aqui."
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
     - text: "O que \xE9 um zigurate?"
-      nextNode: 1
+      nextNode: 13
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-    - text: "Como ele foi constru\xEDdo?"
-      nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -42,29 +62,561 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+  - text: "Fale baixo: aqui \xE9 a casa de Inanna."
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "J\xE1 ouviu a minha parte. Se o Sacerdote ainda insiste, leve a ele o
+      que eu disse: o Touro veio do c\xE9u."
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Voc\xEA contou ao Sacerdote que me ouviu? Ent\xE3o o c\xE9u e a terra
+      falaram na mesma casa. Isso j\xE1 \xE9 mais do que muitos fazem."
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Voc\xEA me ouviu e ainda assim ficou com a vers\xE3o de Anu. Que seja,
+      cada templo conta do seu lado. S\xF3 lembre que h\xE1 outro."
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Voc\xEA aceitou a vers\xE3o de Anu sem passar por aqui. Que seja, cada
+      templo conta do seu lado. S\xF3 lembre que h\xE1 outro."
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Entre, o p\xE1tio \xE9 seu. Aqui dentro, a luz bate nos cones de outra
+      forma. Quer saber o resto da hist\xF3ria do rei?"
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "O mosaico espera, com os cones que faltam. A t\xE1bua s\xF3 fala inteira
+      depois dele."
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "A t\xE1bua falou, e o rei espera na arena. V\xE1 com o que Uruk te ensinou,
+      e sem medo de lembrar."
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: 'O rei desceu a voz, e a cidade ouviu. Venha, sente-se: aqui se guarda
+      o que se lembra.'
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "O que voc\xEA carrega pesa nas m\xE3os. Mas aqui \xE9 a casa de Inanna:
+      fale baixo."
+    againText: 
+    choices:
+    - text: O Sacerdote de Anu culpa Inanna pelo fogo apagado.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.priestess'
+      - '!line_c.complete'
+      reachesNodes:
+      - line_c.priestess
+      dimWhenRead: 0
+    - text: "Conte o resto da hist\xF3ria do rei."
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - eanna_gate
+      - '!courtyard'
+      reachesNodes:
+      - courtyard
+      dimWhenRead: 0
+    - text: "O que \xE9 um zigurate?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ziggurat
+      dimWhenRead: 1
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "Ele contou do Touro do C\xE9u? Ent\xE3o contou certo: Inanna pediu, e
+      Anu deu o Touro. Mas repare: quem tinha o Touro para dar era Anu. L\xE1 em
+      cima, dizem que a culpa \xE9 da deusa; aqui embaixo, que o c\xE9u soltou o
+      que quis."
+    againText: 
+    choices:
+    - text: "A hist\xF3ria \xE9 a mesma, ent\xE3o."
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+  - text: "A mesma, s\xF3 muda o lado de quem conta. Se quiser, leve isso ao Sacerdote."
+    againText: 
+    choices:
+    - text: Vou contar isso ao Sacerdote.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
   - text: "Uma grande torre em degraus, com um templo no topo. N\xE3o \xE9 uma tumba:
       faz parte do templo, erguido bem acima da cidade."
+    againText: 
     choices:
-    - text: "Como ele foi constru\xEDdo?"
-      nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-    - text: Qualquer um pode subir?
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -72,57 +624,200 @@ MonoBehaviour:
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "Com incont\xE1veis tijolos. O n\xFAcleo \xE9 de tijolo de barro seco ao
-      sol. Por fora, tijolo cozido assentado com betume, que resiste muito melhor
-      \xE0 chuva."
+      dimWhenRead: 0
+  - text: "Depois que Enkidu morreu, o rei passou a ter medo da morte. Foi procurar
+      Utnapishtim, o homem que sobreviveu ao dil\xFAvio, para aprender a n\xE3o morrer.
+      Foi at\xE9 o fim do mundo, e voltou sem o que foi buscar."
+    againText: 
     choices:
-    - text: Qualquer um pode subir?
-      nextNode: 3
+    - text: Por isso ele congelou a cidade?
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-    - text: "At\xE9 logo."
+      dimWhenRead: 0
+  - text: "O que n\xE3o muda n\xE3o morre, ele pensa. Olhe o mosaico do p\xE1tio:
+      faltam cones. Complete o desenho, e a t\xE1bua inteira vai poder falar com
+      ele."
+    againText: 
+    choices:
+    - text: Vou completar o mosaico.
       nextNode: -1
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
+      requiresNodes: []
       reachesNodes: []
-      opensPuzzle: 
-  - text: "O santu\xE1rio l\xE1 no alto pertence \xE0 deusa e aos sacerdotes que
-      a servem. O povo se re\xFAne nos p\xE1tios l\xE1 embaixo para oferendas e festas."
-    choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
-    - text: Obrigado, sacerdotisa.
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      reachesNodes: []
-      opensPuzzle: 
+      dimWhenRead: 0
+  openers:
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois
+    requiresNodes:
+    - line_c.complete
+    - '!echo.priestess.c'
+    reachesNodes:
+    - echo.priestess.c
+    dimWhenRead: 0
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois=false
+    requiresNodes:
+    - line_c.complete
+    - line_c.priestess
+    - '!echo.priestess.c'
+    reachesNodes:
+    - echo.priestess.c
+    dimWhenRead: 0
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois=false
+    requiresNodes:
+    - line_c.complete
+    - '!echo.priestess.c'
+    reachesNodes:
+    - echo.priestess.c
+    dimWhenRead: 0
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - final_puzzle
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - courtyard
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - eanna_gate
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.priestess
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
