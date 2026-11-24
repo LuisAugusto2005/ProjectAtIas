@@ -11,6 +11,19 @@ namespace Atlas.EditorTools.Greece
     /// </summary>
     public static partial class GreeceSceneBuilder
     {
+        /// <summary>
+        /// Redesenha o calcário no lugar. O gerador usava <c>Mathf.SmoothStep</c> como se fosse o
+        /// smoothstep do GLSL, então o contraste ficava preso entre 0.25 e 0.75 e a mancha quente
+        /// cobria a pedra inteira em vez de aparecer em pontos. O PNG salvo não se regenera sozinho.
+        /// </summary>
+        [MenuItem("Atlas/Greece/Redraw Limestone Texture")]
+        public static void RedrawLimestone()
+        {
+            Mesopotamia.MesopotamiaTextures.GetOrCreate($"{TextureFolder}/Limestone.png", LimestoneTexture, force: true);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[Greece] Limestone.png redesenhada em {TextureFolder}.");
+        }
+
         private static void BuildVisuals(Transform parent)
         {
             var root = Group("Partículas", parent);
@@ -223,9 +236,9 @@ namespace Atlas.EditorTools.Greece
                 float u = (x + 0.5f) / size, v = (y + 0.5f) / size;
                 float n = Fbm(u, v, 4, 5, 11);
                 float crack = Mathf.Abs(Fbm(u, v, 6, 3, 23) - 0.5f);
-                float stains = Mathf.SmoothStep(0.55f, 0.75f, Fbm(u, v, 3, 3, 37));
+                float stains = Smooth(0.55f, 0.75f, Fbm(u, v, 3, 3, 37));
                 float grain = PeriodicNoise(u * 128f, v * 128f, 128, 51);
-                Color c = Color.Lerp(dark, light, Mathf.SmoothStep(0.25f, 0.75f, n));
+                Color c = Color.Lerp(dark, light, Smooth(0.25f, 0.75f, n));
                 c = Color.Lerp(c, stain, stains * 0.35f);
                 if (crack < 0.012f) c *= 0.8f;
                 else if (crack < 0.022f) c *= 0.92f;
@@ -235,6 +248,15 @@ namespace Atlas.EditorTools.Greece
             texture.Apply();
             return texture;
         }
+
+        /// <summary>
+        /// O smoothstep do GLSL: 0 antes de <paramref name="edge0"/>, 1 depois de
+        /// <paramref name="edge1"/>. O <c>Mathf.SmoothStep</c> do Unity é outra função
+        /// — <c>(from, to, t)</c>, que interpola ENTRE from e to e nunca sai desse
+        /// intervalo, o que achata a máscara em vez de criar uma borda.
+        /// </summary>
+        private static float Smooth(float edge0, float edge1, float x) =>
+            Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edge0, edge1, x));
 
         private static float Fbm(float u, float v, int basePeriod, int octaves, int seed)
         {

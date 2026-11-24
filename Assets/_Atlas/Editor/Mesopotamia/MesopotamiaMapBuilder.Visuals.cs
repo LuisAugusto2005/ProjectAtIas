@@ -22,6 +22,22 @@ namespace Atlas.EditorTools.Mesopotamia
         private static readonly Color HorizonColor = new Color(1f, 0.82f, 0.6f);
         private static readonly Vector3 Wind = new Vector3(0.9f, 0f, 0.35f); // mesma direção das nuvens e da areia
 
+        /// <summary>
+        /// Redesenha no lugar as duas texturas cujo gerador usava <c>Mathf.SmoothStep</c> como se
+        /// fosse o smoothstep do GLSL: a grama do terreno (as manchas ficavam achatadas, nunca
+        /// verde nem seca de verdade) e a fumaça (o alfa nunca chegava a zero, então a partícula
+        /// era um quadrado). <see cref="MesopotamiaTextures.GetOrCreate"/> não regenera o que já
+        /// existe, então o conserto no código não alcança os PNGs salvos sem passar por aqui.
+        /// </summary>
+        [MenuItem("Atlas/Mesopotamia/Redraw Ground Textures")]
+        public static void RedrawGroundTextures()
+        {
+            MesopotamiaTextures.GetOrCreate($"{Folder}/Textures/Terrain Grass.png", MesopotamiaTextures.Grass, force: true);
+            MesopotamiaTextures.GetOrCreate($"{Folder}/Textures/Particle Smoke.png", MesopotamiaTextures.SmokePuff, particle: true, force: true);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[Mesopotamia] Terrain Grass.png e Particle Smoke.png redesenhadas em {Folder}/Textures.");
+        }
+
         [MenuItem("Atlas/Mesopotamia/Apply Visual Style")]
         public static void ApplyVisualStyle()
         {
