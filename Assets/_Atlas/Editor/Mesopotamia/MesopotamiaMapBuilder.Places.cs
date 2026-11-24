@@ -1157,10 +1157,10 @@ namespace Atlas.EditorTools.Mesopotamia
             Occupy(Square(position, 0.5f));
         }
 
-        private static void Npc(Transform group, string name, Vector3 position, float yaw, Material robe, RuntimeAnimatorController controller, DialogueAsset dialogue)
+        private static GameObject Npc(Transform group, string name, Vector3 position, float yaw, Material robe, RuntimeAnimatorController controller, DialogueAsset dialogue)
         {
             var model = LoadModel(CharacterModel);
-            if (model == null) return;
+            if (model == null) return null;
 
             // Raiz com colisão e diálogo; o modelo animado fica num filho (o Idle tem rotação na raiz)
             var root = new GameObject(name);
@@ -1191,6 +1191,29 @@ namespace Atlas.EditorTools.Mesopotamia
                 for (int i = 0; i < mats.Length; i++) mats[i] = robe;
                 renderer.sharedMaterials = mats;
             }
+
+            return root;
+        }
+
+        /// <summary>
+        /// Monta UM NPC na cena que esta aberta, para os menus de setup usarem.
+        /// <para>
+        /// Existe porque o <b>Build Map</b> nao serve para trazer um NPC novo a uma cena
+        /// antiga: ele constroi tudo dentro de <c>Mesopotamia (Gerado)</c> e, de proposito,
+        /// nao mexe no que ja estava na cena. Numa cena cuja raiz tem outro nome, rodar o
+        /// Build Map nao reconstroi nada — monta um mapa inteiro em paralelo ao que ja
+        /// existe, com NPCs, POIs e props duplicados. Este caminho acrescenta so o NPC.
+        /// </para>
+        /// </summary>
+        internal static GameObject BuildStandaloneNpc(Transform group, string name,
+            Vector3 position, float yaw, string robeName, Color robe, string dialogueFile)
+        {
+            var idle = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(IdleControllerPath);
+            if (idle == null) idle = Controller("Idle", IdleClip);
+            // O nome do manto vem de fora, e nao do nome do NPC, para cair no mesmo material que
+            // o BuildNpcs ja compartilha entre os habitantes em vez de criar um asset por pessoa.
+            return Npc(group, name, position, yaw, LitColor(robeName, robe), idle,
+                Dialogue(dialogueFile));
         }
 
         /// <summary>Cria ou atualiza o asset do diálogo com o texto de MesopotamiaContent (o arquivo mantém o nome, as referências continuam valendo)</summary>

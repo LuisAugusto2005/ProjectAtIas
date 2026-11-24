@@ -356,18 +356,32 @@ intenção do design doc.
   Agora o builder passa `Dialogue("Scribe Apprentice")`, e o menu novo liga na cena atual sem
   rebuild.
 
-#### O Mercador precisa de um Build Map
+#### O Mercador, e por que o Build Map não serve para trazê-lo
 
 Aqui o design doc estava desatualizado ao contrário: ele diz que "o Mercador tem diálogo pronto,
 mas não existe NPC dele no mercado". **O `Npc(group, "Mercador", …)` está no `Build Map` desde
-antes deste trabalho** (`MesopotamiaMapBuilder.Places.cs:1112`) — o que acontece é que a cena foi
-construída antes dessa linha entrar. Então `side.merchant` está autorado e ligado nos dados, mas
-**só fica alcançável depois de um rebuild do mapa**, e um rebuild derruba o braseiro da linha C e
-os componentes das linhas A e B.
+antes deste trabalho** (`MesopotamiaMapBuilder.Places.cs`) — o que acontece é que a cena foi
+construída antes dessa linha entrar.
 
-A ordem, quando houver rebuild: **Build Map** → *Rewire Quest NPCs* → *Setup Line C Puzzle* →
-*Setup Line Puzzles* → *Setup Side Quests* → *Setup Mesopotamia Quest POIs* → *Setup Items*. O
-POI da olaria e o Mercador saem do próprio Build Map.
+A conclusão óbvia seria "então rode um Build Map", e **isso está errado**. Foi rodado, e o
+resultado foi descoberto na prática: o builder monta tudo dentro de uma raiz chamada
+**`Mesopotamia (Gerado)`** e, de propósito, **não mexe no que já estava na cena**
+(`MesopotamiaMapBuilder.cs:20`); a linha 167 só destrói o `Mesopotamia (Gerado)` anterior. A raiz
+desta cena se chama **`Mesopotamia`**, de antes dessa convenção. Então um Build Map não
+reconstrói nada: ele **monta um segundo mapa inteiro ao lado do primeiro** — terreno, NPCs, POIs
+e props duplicados, dois `Mesa do Escriba`, dois `Shaduf`, dois `POI - Comportas do Canal`, e os
+menus de setup em seguida penduram componentes nas duas cópias. Reverti pelo commit.
+
+Não é bug do builder: é o builder fazendo o que está documentado, contra uma cena cuja raiz tem
+outro nome. Mas significa que **`Build Map` não é um passo utilizável nesta cena**, e qualquer
+plano que dependa dele para trazer um objeto novo está quebrado.
+
+O Mercador passa a nascer do **Setup Side Quests**, ao lado dos NPCs que já existem: o `Npc` do
+builder virou `internal static BuildStandaloneNpc`, e o menu o chama com posição fixa
+(`MerchantSpot = (-13, 28)`, olhando o centro do mercado — o mapa gerado sorteava um vão entre as
+barracas com o rng do build, que um menu de setup não tem). O menu também acrescenta o
+`QuestNpcTrigger` que o `Npc` não põe, sem o qual as escolhas dos nós 4 e 5 do `Merchant.asset`
+alcançariam `side.merchant` no vazio e o selo nunca sairia.
 
 #### Menus novos
 
@@ -414,17 +428,34 @@ desde novembro. O que mudou é que ele não abre mais a cidade.
 - [ ] Ending after the win (`ending` node: the king on the wall, ziggurat portal) is not built; the arena just opens.
 - [ ] `feat-quest2` has not been compiled or tested yet: the EditMode run failed before compiling, with `ETIMEDOUT` against `packages.unity.com` while reverting the packages to the `main` versions (the `Library/` in the working copy was built by 6000.6.3f1). Needs network, or delete `Library/` and let 6000.3.2f1 rebuild.
 - [ ] Run the two editor menus listed under "Scene changes" and check the three POI gizmos in the Scene view.
-- [ ] Rebuild the Uruk terrain (**Atlas > Mesopotamia > Build Map**) so the splatmap fix of checkpoint 15 takes effect, then run **Setup Line C Puzzle** again — the rebuild drops the brazier's components.
+- [ ] The splatmap fix of checkpoint 15 is in the generator but not in this scene's terrain, because **Build Map cannot be run here** — it would duplicate the whole map (see checkpoint 17). Getting it in needs either a terrain-only menu, or renaming this scene's root to `Mesopotamia (Gerado)` so the builder owns it, which has to be done deliberately and verified object by object.
 - [x] `line_*.complete` no longer fires by walking into a POI, nor by saying hello (checkpoint 7). It now comes from the decision in dialogue. The real completion is still handoff section 7 item 4 (`PuzzleBase` with a `Solved` event calling `LevelSession.ReachNode`): the decision is the stand-in until the puzzles exist, and the puzzle will slot in ahead of it.
 - [ ] Checkpoint 7 was never seen in play mode. Check in the editor: the **Itens** tab (five tiles per row, captions, the detail text under the grid), that the three decisions appear in each NPC's dialogue, and that line A's lie branch gives the false tablet **instead of** the tokens. The rail now has five buttons — confirm the last one is not clipped.
 - [ ] `Mesopotamia.asset` was rewritten by Unity on first save (quotes dropped, layout canonical), so its diff in `feat-items` is much larger than the item change itself. Review it with whitespace/quote noise in mind, or split the reformat into its own commit.
 - [ ] Check the pause menu in play mode in the editor (camera framing and arm pose were checked only in batch-mode renders).
 - [ ] Ask the team: remove the old `Guide NPC` in the market (overlaps with Navin)?
 - [ ] Checkpoint group 2 (handoff section 7): dialogue flags/events, Gate Guard question, Eanna gate, tracker UI.
-- [ ] **Um `Build Map` da Mesopotâmia**, que é o que falta para o `Mercador` existir na cena (ele já está no builder) e para o POI da olaria vir do próprio builder. Ordem depois do rebuild: *Rewire Quest NPCs* → *Setup Line C Puzzle* → *Setup Line Puzzles* → *Setup Side Quests* → *Setup Mesopotamia Quest POIs* → *Setup Items*.
+- [x] O `Mercador` existe na cena, criado pelo *Setup Side Quests* em `Mesopotamia/NPCs`. **Não rode `Build Map` nesta cena**: ele constrói em `Mesopotamia (Gerado)` e não toca no que já existe, então duplica o mapa inteiro em vez de reconstruir (ver checkpoint 17). Qualquer objeto novo que a fase precise tem de vir de um menu de setup, como este.
 - [ ] **Decidir se o `Guide NPC` sai da cena.** Ele está desarmado (não alcança mais nó nenhum), mas continua se sobrepondo ao Navin.
 - [ ] **`PuzzleFlowTests` (PlayMode)** não existe: abrir no `ConversationEnded` e não no `ChoiceMade`, `ScriptedControl` sobrevivendo ao `EndDialogue` e sendo restaurado ao valor anterior, o prop desabilitado para o E não reabrir, `PuzzleStatus` impedindo o Esc de abrir o pause, errar reabrindo com as mesmas marcas, e timings zerados re-defaultados no `Start`.
-- [ ] **Jogar as linhas A e B no editor.** Nada dos puzzles foi visto em movimento: o painel do recibo, a leitura das três colunas, a prancha girando, o prompt da comporta recusando fora de ordem, e correr com o jarro.
+
+
+- [ ] **Refazer a verificação da fase em testes, e não à mão.** O que existe hoje cobre regras
+  (EditMode) e a cena montada, mas nada do comportamento em jogo. Nesta ordem de valor:
+  1. **`PuzzleFlowTests` (PlayMode)**, o item acima — é o que fecha o maior buraco.
+  2. **Um teste de grafo para as side quests**, no molde de `PuzzleQuestGraphTests`: que
+     `side.merchant`, `side.brickworks` e `side.residents` sejam alcançáveis a partir de
+     `hub` e que cada um conceda o seu consumível. Hoje isso só foi conferido lendo o asset.
+  3. **Um teste de cena em EditMode** que abra `Mesopotamia.unity` e afirme o wiring que os
+     menus de setup produzem: o `Mercador` com `NpcDialogue` **e** `QuestNpcTrigger` (a falta
+     do trigger foi exatamente o bug do checkpoint 17), as três comportas com `SluiceGate`, a
+     `Mesa do Escriba` com `ScribeReceiptPuzzle`, o `Shaduf` com `ShadufWaterPuzzle`, o
+     `Guide NPC` com `reachesNodes` vazio, e **nenhuma raiz `(Gerado)`** na cena. Cada um
+     desses foi verificado uma vez, à mão, por `eval` — e nada impede de regredir calado.
+  4. **Um helper para rodar os testes pela CLI.** O `Temp/pipeline_test_status.json` é
+     pretty-printed (`"status": "completed"`, com espaço), e três esperas desta sessão giraram
+     à toa procurando `"status":"completed"` sem espaço, ou `"Summary"` com maiúscula. Um
+     script que normalize o JSON antes de olhar, em vez de cada `grep` adivinhar o formato.- [ ] **Jogar as linhas A e B no editor.** Nada dos puzzles foi visto em movimento: o painel do recibo, a leitura das três colunas, a prancha girando, o prompt da comporta recusando fora de ordem, e correr com o jarro.
 - [ ] `TODO(facts)`: Enkidu bread-and-beer episode and the lapis lazuli tablet in the prologue are not yet confirmed (handoff section 10); left out of the level data.
 - [ ] Save/load of `QuestState` (state resets when leaving the level).
 

@@ -22,6 +22,12 @@ Short version of the plan, in order:
 - The Navigator is Navin in every level. His persona lives only in `Atlas.Core.NavigatorPersona`; do not add persona text to scenes, prefabs or level assets.
 - Never commit a Gemini key. It comes from `GEMINI_API_KEY` or `UserSettings/GeminiSettings.json` (git-ignored).
 - Prefer prefabs and editor setup menus over hand edits to `.unity` files; describe any scene change in the PR.
+- **Do not run `Atlas > Mesopotamia > Build Map` on `Mesopotamia.unity`.** The builder owns a root
+  named `Mesopotamia (Gerado)` and deliberately leaves pre-existing objects alone; this scene's
+  root is named `Mesopotamia`, so a run adds a second complete map beside the first instead of
+  rebuilding — duplicated terrain, NPCs, POIs and props, and the setup menus then wire both
+  copies. Anything the level needs in the scene comes from a setup menu (see
+  `MesopotamiaMapBuilder.BuildStandaloneNpc` and *Setup Side Quests* for the pattern).
 - Anything that must run while paused uses `Time.unscaledDeltaTime` / `WaitForSecondsRealtime`.
 - Changing a serialized field's default in code does not update scenes that already have the component; edit the scene object too.
 - To freeze the player from a script use `PlayerController.ScriptedControl`, not `enabled = false` (the intro's `EndIntro` event re-enables the component).

@@ -37,6 +37,16 @@ namespace Atlas.EditorTools.Mesopotamia
         /// <summary>A olaria, a oeste do mercado: onde a forma de tijolo fica.</summary>
         private static readonly Vector2 BrickYard = new Vector2(-44f, 6f);
 
+        /// <summary>
+        /// O Mercador, no mercado e longe o bastante do poco para os dois nao disputarem o E.
+        /// O mapa gerado o punha num vao entre as barracas sorteado pelo rng do build; aqui a
+        /// posicao e fixa, porque um menu de setup nao tem esse sorteio.
+        /// </summary>
+        private static readonly Vector2 MerchantSpot = new Vector2(-13f, 28f);
+
+        /// <summary>O centro do mercado, para o Mercador ficar olhando para dentro dele.</summary>
+        private static readonly Vector2 MarketCenter = new Vector2(-10f, 32f);
+
         [MenuItem("Atlas/Mesopotamia/Setup Line Puzzles")]
         public static void SetupBoth()
         {
@@ -238,9 +248,44 @@ namespace Atlas.EditorTools.Mesopotamia
                 new Vector3(0f, 0.5f, 0f), new Vector3(1.4f, 1.2f, 1.4f));
             done++;
 
-            Save($"side quests: {done} peças criadas ou atualizadas. " +
-                 "A troca do Mercador precisa de um Build Map: ele é gerado, e esta cena foi " +
-                 "construída antes de ele entrar no builder.");
+            // O Mercador: a cena foi construída antes de ele entrar no builder, então ele
+            // simplesmente não existe aqui. E um Build Map NÃO resolve: o builder monta tudo
+            // dentro de "Mesopotamia (Gerado)" e deixa intacto o que já estava na cena, cuja
+            // raiz se chama "Mesopotamia" — o resultado é um mapa inteiro duplicado ao lado do
+            // antigo, não um rebuild. Então ele nasce aqui, ao lado dos NPCs que já existem.
+            var merchant = Find("Mercador");
+            if (merchant == null)
+            {
+                var group = NpcGroup();
+                if (group == null)
+                {
+                    Debug.LogWarning("[Puzzle] não achei o grupo de NPCs na cena; " +
+                                     "o Mercador não foi criado.");
+                }
+                else
+                {
+                    float y = MesopotamiaProps.GroundAt(MerchantSpot, -1.0147f);
+                    var look = MarketCenter - MerchantSpot;
+                    var built = MesopotamiaMapBuilder.BuildStandaloneNpc(group, "Mercador",
+                        new Vector3(MerchantSpot.x, y, MerchantSpot.y),
+                        Mathf.Atan2(look.x, look.y) * Mathf.Rad2Deg,
+                        "Robe Madder", new Color(0.6f, 0.25f, 0.18f), "Merchant");
+                    merchant = built == null ? null : built.transform;
+                }
+            }
+
+            if (merchant != null)
+            {
+                // O Npc() do builder só põe NpcDialogue. Sem o trigger, as escolhas dos nós 4
+                // e 5 do Merchant.asset alcançam side.merchant no vazio e o selo nunca sai.
+                if (!merchant.TryGetComponent(out QuestNpcTrigger trade))
+                    trade = merchant.gameObject.AddComponent<QuestNpcTrigger>();
+                trade.reachesNodes = new string[0];
+                EditorUtility.SetDirty(merchant.gameObject);
+                done++;
+            }
+
+            Save($"side quests: {done} peças criadas ou atualizadas.");
         }
 
         // ---------------------------------------------------------------- Assets de conteúdo
@@ -322,6 +367,21 @@ namespace Atlas.EditorTools.Mesopotamia
         private static Transform Find(string name) =>
             GameObject.FindObjectsByType<Transform>(FindObjectsSortMode.None)
                 .FirstOrDefault(t => t.name == name);
+
+        /// <summary>
+        /// O grupo onde os NPCs desta cena moram. Procura pelo pai de um NPC que ja existe
+        /// em vez de pelo nome "NPCs", porque o nome da raiz do mapa varia entre cenas
+        /// construidas em epocas diferentes e so os proprios NPCs dizem onde e.
+        /// </summary>
+        private static Transform NpcGroup()
+        {
+            foreach (var name in new[] { "Escriba", "Agricultor", "Guarda do Portão", "Barqueiro" })
+            {
+                var npc = Find(name);
+                if (npc != null && npc.parent != null) return npc.parent;
+            }
+            return Find("NPCs");
+        }
 
         private static bool Session(out CarriedItemClock clock)
         {
