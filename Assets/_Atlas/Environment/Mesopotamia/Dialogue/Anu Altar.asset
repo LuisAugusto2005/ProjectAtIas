@@ -32,6 +32,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.lit
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Voltar.
       nextNode: -1
       setsFlags: []
@@ -42,6 +43,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O altar de Anu est\xE1 frio. Resta cinza velha, e o vento do terra\xE7o
       passa por ela sem acender nada."
     againText: 
@@ -60,6 +62,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.lit
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Voltar.
       nextNode: -1
       setsFlags: []
@@ -70,6 +73,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: 'Frio, sem sinal de fogo. O Sacerdote de Anu sabe o que fazer: falar com
       ele ajuda.'
     againText: 
@@ -88,6 +92,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.lit
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Voltar.
       nextNode: -1
       setsFlags: []
@@ -98,6 +103,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: O altar espera as brasas. Se estiverem vivas, despeje-as sobre a cinza.
     againText: 
     choices:
@@ -115,6 +121,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.lit
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Voltar.
       nextNode: -1
       setsFlags: []
@@ -125,6 +132,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O altar queima alto. O gesso branco devolve a luz, e l\xE1 da plan\xEDcie
       o templo se v\xEA de novo."
     againText: 
@@ -139,6 +147,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das
       paredes devolve a luz: l\xE1 da plan\xEDcie, d\xE1 para ver o templo de novo."
     againText: 
@@ -153,6 +162,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 4
@@ -165,6 +175,7 @@ MonoBehaviour:
     - line_c.lit
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 3
     setsFlags: []
@@ -178,6 +189,7 @@ MonoBehaviour:
     - '!line_c.lit'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -189,6 +201,7 @@ MonoBehaviour:
     - '!line_c.contact'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -199,3 +212,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

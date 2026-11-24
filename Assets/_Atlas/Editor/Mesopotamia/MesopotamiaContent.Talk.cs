@@ -50,10 +50,11 @@ namespace Atlas.EditorTools.Mesopotamia
 
             /// <summary>An opener: when the state matches, the conversation starts at <paramref name="key"/>.</summary>
             public Talk Open(string key, string[] nodes = null, string[] flags = null, string[] items = null,
-                string[] sets = null, string[] reaches = null, string[] removes = null, string[] grants = null)
+                string[] sets = null, string[] reaches = null, string[] removes = null, string[] grants = null,
+                string opens = null)
             {
                 var ch = C("", key, nodes: nodes, flags: flags, items: items, sets: sets, reaches: reaches,
-                    removes: removes, grants: grants);
+                    removes: removes, grants: grants, opens: opens);
                 openers.Add(ch);
                 return this;
             }
@@ -106,10 +107,12 @@ namespace Atlas.EditorTools.Mesopotamia
         /// <summary>
         /// One option (or opener). <paramref name="target"/> is a node key, null ends the talk.
         /// nodes/flags/items are the visibility conditions ("!x" = not), sets/grants/removes/reaches the effects.
+        /// <paramref name="opens"/> addresses the option to a puzzle (<c>line_b</c>, the canal): the node it
+        /// reaches is not written here, because the puzzle reaches it itself once solved.
         /// </summary>
         private static Ch C(string text, string target, string[] nodes = null, string[] flags = null,
             string[] items = null, string[] sets = null, string[] reaches = null, string[] removes = null,
-            string[] grants = null, bool dim = false)
+            string[] grants = null, bool dim = false, string opens = null)
         {
             var choice = new DialogueChoice
             {
@@ -124,6 +127,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 requiresFlags = flags ?? new string[0]
             };
             if (dim) SetField(choice, "dimWhenRead", true);
+            if (opens != null) choice.opensPuzzle = opens;
             return new Ch { Choice = choice, Key = target };
         }
 

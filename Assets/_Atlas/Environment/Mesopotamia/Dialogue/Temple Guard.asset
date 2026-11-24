@@ -32,6 +32,7 @@ MonoBehaviour:
       reachesNodes:
       - eanna_gate
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
       nextNode: 8
       setsFlags: []
@@ -43,6 +44,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 9
       setsFlags: []
@@ -54,6 +56,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -64,6 +67,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
       Inanna. Ningu\xE9m entra enquanto a t\xE1bua da cidade estiver partida."
     againText: 
@@ -83,6 +87,7 @@ MonoBehaviour:
       reachesNodes:
       - eanna_gate
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
       nextNode: 8
       setsFlags: []
@@ -94,6 +99,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 9
       setsFlags: []
@@ -105,6 +111,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -115,6 +122,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "J\xE1 vejo um peda\xE7o azul com voc\xEA. A t\xE1bua \xE9 de tr\xEAs,
       e o port\xE3o s\xF3 abre para a t\xE1bua inteira."
     againText: 
@@ -134,6 +142,7 @@ MonoBehaviour:
       reachesNodes:
       - eanna_gate
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
       nextNode: 8
       setsFlags: []
@@ -145,6 +154,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 9
       setsFlags: []
@@ -156,6 +166,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -166,6 +177,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O port\xE3o est\xE1 aberto, mas os sinais da t\xE1bua continuam apagados.
       Fale com a Sacerdotisa no p\xE1tio: ela sabe o que falta."
     againText: 
@@ -185,6 +197,7 @@ MonoBehaviour:
       reachesNodes:
       - eanna_gate
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
       nextNode: 8
       setsFlags: []
@@ -196,6 +209,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 9
       setsFlags: []
@@ -207,6 +221,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -217,6 +232,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Os sinais da t\xE1bua acenderam quando o mosaico ficou inteiro. O rei
       espera na arena. V\xE1."
     againText: 
@@ -236,6 +252,7 @@ MonoBehaviour:
       reachesNodes:
       - eanna_gate
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
       nextNode: 8
       setsFlags: []
@@ -247,6 +264,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 9
       setsFlags: []
@@ -258,6 +276,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -268,6 +287,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: O duelo acabou, e o rei desceu a voz. Dizem que ele convidou o Barqueiro
       a subir a muralha. Quem diria.
     againText: 
@@ -287,6 +307,7 @@ MonoBehaviour:
       reachesNodes:
       - eanna_gate
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
       nextNode: 8
       setsFlags: []
@@ -298,6 +319,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 9
       setsFlags: []
@@ -309,6 +331,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -319,6 +342,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Esse peso a\xED n\xE3o \xE9 uma t\xE1bua. Aqui s\xF3 entram os tr\xEAs
       peda\xE7os. Mas fale."
     againText: 
@@ -338,6 +362,7 @@ MonoBehaviour:
       reachesNodes:
       - eanna_gate
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
       nextNode: 8
       setsFlags: []
@@ -349,6 +374,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
       nextNode: 9
       setsFlags: []
@@ -360,6 +386,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -370,6 +397,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Os tr\xEAs peda\xE7os... encaixam. Azul como o c\xE9u da noite. S\xF3
       que os sinais seguem apagados: a t\xE1bua inteira ainda n\xE3o fala. O port\xE3o
       \xE9 seu. A Sacerdotisa espera no p\xE1tio."
@@ -385,6 +413,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Inanna \xE9 a deusa do amor e da guerra. Uruk a honra aqui h\xE1 muitos
       s\xE9culos, reconstruindo seus templos de novo e de novo."
     againText: 
@@ -400,6 +429,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -410,6 +440,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "S\xE3o milhares de cones de argila com as pontas pintadas de vermelho,
       preto e branco, encaixados na parede formando desenhos."
     againText: 
@@ -425,6 +456,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.inanna
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -435,6 +467,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 7
@@ -451,6 +484,7 @@ MonoBehaviour:
     reachesNodes:
     - eanna_gate
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 5
     setsFlags: []
@@ -462,6 +496,7 @@ MonoBehaviour:
     - battle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 4
     setsFlags: []
@@ -473,6 +508,7 @@ MonoBehaviour:
     - final_puzzle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 3
     setsFlags: []
@@ -484,6 +520,7 @@ MonoBehaviour:
     - eanna_gate
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -496,6 +533,7 @@ MonoBehaviour:
     - line_a.complete
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -508,6 +546,7 @@ MonoBehaviour:
     - line_b.complete
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -520,6 +559,7 @@ MonoBehaviour:
     - line_c.complete
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 6
     setsFlags: []
@@ -532,6 +572,7 @@ MonoBehaviour:
     - '!eanna_gate'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 6
     setsFlags: []
@@ -544,6 +585,7 @@ MonoBehaviour:
     - '!eanna_gate'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 6
     setsFlags: []
@@ -556,6 +598,7 @@ MonoBehaviour:
     - '!eanna_gate'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 6
     setsFlags: []
@@ -568,6 +611,7 @@ MonoBehaviour:
     - '!eanna_gate'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 6
     setsFlags: []
@@ -580,6 +624,7 @@ MonoBehaviour:
     - '!eanna_gate'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -590,3 +635,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

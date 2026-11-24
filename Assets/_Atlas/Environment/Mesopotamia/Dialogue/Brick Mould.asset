@@ -30,6 +30,7 @@ MonoBehaviour:
       reachesNodes:
       - side.brickworks
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -40,6 +41,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Os tijolos seguem secando ao sol, fileira ap\xF3s fileira. O seu j\xE1
       est\xE1 com voc\xEA."
     againText: 
@@ -54,6 +56,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O barro enche a forma, a forma sai, e o tijolo fica no ch\xE3o secando
       com os outros. Um j\xE1 seco, do fim da fileira, \xE9 seu."
     againText: 
@@ -68,6 +71,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 1
@@ -80,3 +84,4 @@ MonoBehaviour:
     - side.brickworks
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

@@ -27,6 +27,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA me venceu com o que esta cidade lembra. Olhe l\xE1 embaixo: os
       canais correm de novo."
     againText: 
@@ -44,6 +45,7 @@ MonoBehaviour:
       reachesNodes:
       - ending
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -54,6 +56,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Barqueiro, voc\xEA que me trouxe de volta: est\xE1 vendo aquela muralha?
       V\xE1 at\xE9 ela, suba e ande por cima. Olhe os tijolos, um por um. Olhe os
       jardins, as tamareiras, os campos, os templos. Isto \xE9 o que fica quando
@@ -71,6 +74,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "E a t\xE1bua?"
       nextNode: 4
       setsFlags: []
@@ -82,6 +86,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -92,6 +97,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA me fez gravar a verdade na t\xE1bua. D\xF3i ler, e \xE9 bom: o
       que n\xE3o muda, n\xE3o vive. Quem quiser saber de mim, que abra a caixa e
       leia."
@@ -108,6 +114,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: E os campos?
       nextNode: 6
       setsFlags: []
@@ -119,6 +126,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -129,6 +137,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: 'Gravaram o que mandei: que nunca vou morrer. Agora leio aqueles sinais
       tortos e sei por que ficaram tortos. Mesmo assim, que ela fique na caixa.'
     againText: 
@@ -144,6 +153,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: E os campos?
       nextNode: 6
       setsFlags: []
@@ -155,6 +165,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -165,6 +176,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A \xE1gua desceu para a cidade e para a aldeia de junco. Eu vi o rio dos
       dois lados, e achei que estava certo."
     againText: 
@@ -180,6 +192,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: E os deuses?
       nextNode: 8
       setsFlags: []
@@ -191,6 +204,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -201,6 +215,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A \xE1gua foi primeiro para os campos da cidade. A aldeia de junco ficou
       seca. Isso eu vou resolver, rei que sou."
     againText: 
@@ -216,6 +231,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: E os deuses?
       nextNode: 8
       setsFlags: []
@@ -227,6 +243,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -237,6 +254,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA ouviu os dois lados do Touro do C\xE9u. \xC9 raro. Um mito com
       v\xE1rias vozes dura mais que uma voz s\xF3."
     againText: 
@@ -251,6 +269,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA ficou com a hist\xF3ria de um s\xF3 templo. \xC9 uma voz, n\xE3o
       toda a hist\xF3ria. V\xE1, e escute outras vozes."
     againText: 
@@ -265,6 +284,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: O portal espera, viajante. A cidade, a escrita e o povo ficam. Quem passa
       por aqui carrega um pouco disso.
     againText: 
@@ -279,6 +299,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Nada muda. Nada morre. Volte quando a t\xE1bua inteira falar, e vamos
       ver quem lembra mais."
     againText: 
@@ -293,6 +314,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 9
@@ -305,6 +327,7 @@ MonoBehaviour:
     - ending
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -316,6 +339,7 @@ MonoBehaviour:
     - battle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 10
     setsFlags: []
@@ -326,3 +350,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

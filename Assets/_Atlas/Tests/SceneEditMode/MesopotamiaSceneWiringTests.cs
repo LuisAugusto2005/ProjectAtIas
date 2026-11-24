@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Atlas.Core;
 using Atlas.Dialogue;
+using Atlas.Puzzles;
 using Atlas.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -79,8 +80,8 @@ public class MesopotamiaSceneWiringTests
     /// <summary>
     /// Everything that can make a node happen, by every route there is. Dialogue is only the
     /// loudest one: a node can also arrive by walking into a point of interest, by solving a
-    /// minigame, by winning the duel or by stepping through the portal. A test that knew only
-    /// about dialogue would call all of those broken.
+    /// minigame or the canal, by winning the duel or by stepping through the portal. A test that
+    /// knew only about dialogue would call all of those broken.
     /// </summary>
     private List<string> AllReachedNodes()
     {
@@ -89,6 +90,7 @@ public class MesopotamiaSceneWiringTests
             .SelectMany(t => NodesReachedBy(t.dialogue))
             .Concat(InScene<QuestNpcTrigger>().SelectMany(t => t.reachesNodes ?? Array.Empty<string>()))
             .Concat(InScene<MinigameStation>().Select(m => m.solvesNode))
+            .Concat(InScene<PuzzleBase>().Select(p => p.solvesNode))
             .Concat(InScene<Atlas.Battle.BattleController>().Select(b => b.battleNode))
             .Concat(InScene<LevelExitPortal>().Select(p => p.enabledOnNode));
 
@@ -208,6 +210,61 @@ public class MesopotamiaSceneWiringTests
                     $"'{station.name}' é um mosaico de tamanho zero.");
             }
         }
+    }
+
+    // ---------------------------------------------------------------- o canal da Linha B
+
+    [Test]
+    public void TheCanal_IsOnItsProps_AndEveryGateReportsToTheShaduf()
+    {
+        var shaduf = Find("Shaduf")?.GetComponent<ShadufWaterPuzzle>();
+        Assert.IsNotNull(shaduf,
+            "O Shaduf perdeu o ShadufWaterPuzzle, então a Linha B não tem regras e nenhuma " +
+            "comporta tem a quem relatar. Rode Atlas > Mesopotamia > Setup Content In Scene.");
+        Assert.IsNotNull(shaduf.definition, "O Shaduf não aponta para o PuzzleDefinition do canal.");
+        Assert.AreEqual("line_b.water", shaduf.solvesNode,
+            "Resolver o canal é o que alcança 'line_b.water'. Sem isso a linha não fecha.");
+
+        var gates = InScene<SluiceGate>().ToArray();
+        Assert.AreEqual(3, gates.Length,
+            "O canal são três comportas: a cabeceira, a dos campos e a da aldeia. " +
+            "Encontrei " + gates.Length + ".");
+
+        var authored = shaduf.definition.gates.Select(g => g.id).ToArray();
+        foreach (var gate in gates)
+        {
+            Assert.AreSame(shaduf, gate.puzzle,
+                $"'{gate.name}' não aponta para o ShadufWaterPuzzle, então mexer nela não " +
+                "chega às regras: a prancha gira e o canal não sabe.");
+            Assert.Contains(gate.gateId, authored,
+                $"'{gate.name}' tem gateId '{gate.gateId}', que não existe no PuzzleDefinition. " +
+                "SluiceNetwork responde Unknown e a comporta nunca entra na ordem.");
+            Assert.AreEqual(shaduf.definition.puzzleId, gate.puzzleId,
+                $"'{gate.name}' escuta o puzzleId '{gate.puzzleId}' e o canal é " +
+                $"'{shaduf.definition.puzzleId}': a escolha é relatada e ela ignora.");
+        }
+
+        Assert.That(gates.Select(g => g.gateId).Distinct().Count(), Is.EqualTo(gates.Length),
+            "Duas comportas com o mesmo gateId: abrir uma abre a outra.");
+    }
+
+    [Test]
+    public void TheCanal_AsksForTheBucket_AndOnlyAfterTheFarmerHasSpoken()
+    {
+        var shaduf = Find("Shaduf")?.GetComponent<ShadufWaterPuzzle>();
+        if (shaduf == null) Assert.Ignore("o canal não está na cena.");
+
+        Assert.AreEqual("item.bucket", shaduf.requiresItem,
+            "O balde é a ferramenta da Linha B. Sem exigi-lo, dá para resolver o canal antes de " +
+            "ir buscá-lo, e a rota inteira — que é o conteúdo da linha — some.");
+        Assert.AreEqual("line_b.contact", shaduf.requiresNode,
+            "O canal só se abre depois de o Agricultor dizer o que precisa: um puzzle que se " +
+            "resolve antes do contato alcança 'line_b.water' com a missão ainda fechada.");
+        Assert.IsNotEmpty(shaduf.missingToolLine,
+            "Faltando o balde, quem fala é o próprio objeto, nunca um popup.");
+        Assert.IsEmpty(shaduf.removesItems,
+            "'line_b.water' já devolve o balde (removesItems do nó). Remover aqui também o " +
+            "tiraria duas vezes.");
     }
 
     // ---------------------------------------------------------------- o mundo que reage

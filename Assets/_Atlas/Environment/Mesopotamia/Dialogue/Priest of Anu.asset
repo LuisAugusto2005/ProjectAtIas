@@ -28,6 +28,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -40,6 +41,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -52,6 +54,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -64,6 +67,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -74,6 +78,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Bem-vindo \xE0 casa de Anu, o deus do c\xE9u. Mas olhe: o fogo do altar
       apagou, e o Templo Branco ficou mudo."
     againText: 
@@ -89,6 +94,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -101,6 +107,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -113,6 +120,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -125,6 +133,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -135,6 +144,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Ainda sem as brasas? O fogo vivo queima diante do port\xE3o do Eanna.
       Traga-as ao altar, e ande: correndo, o vento apaga."
     againText: 
@@ -150,6 +160,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -162,6 +173,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -174,6 +186,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -186,6 +199,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -196,6 +210,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Brasas! Ainda vermelhas. V\xE1 ao altar e despeje, e devagar: cada passo
       apressado \xE9 um sopro contra elas."
     againText: 
@@ -211,6 +226,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -223,6 +239,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -235,6 +252,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -247,6 +265,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -257,6 +276,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O altar queima de novo, e o gesso devolve a luz. Agora falta saber: voc\xEA
       aceita a minha vers\xE3o da hist\xF3ria?"
     againText: 
@@ -272,6 +292,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -284,6 +305,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -296,6 +318,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -308,6 +331,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -318,6 +342,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA ouviu a Sacerdotisa e voltou, e eu agrade\xE7o a franqueza. Um
       templo s\xF3 n\xE3o conta tudo. O c\xE9u agradece o fogo, e eu agrade\xE7o
       o conselho."
@@ -334,6 +359,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -346,6 +372,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -358,6 +385,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -370,6 +398,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -380,6 +409,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Fico feliz que concorde comigo. O fogo acende, a culpa fica onde sempre
       esteve. O templo canta de novo, e eu tamb\xE9m."
     againText: 
@@ -395,6 +425,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -407,6 +438,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -419,6 +451,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -431,6 +464,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -441,6 +475,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Dizem que o port\xE3o do Eanna abriu. Estranho: pedir fogo emprestado
       de quem culpei e ainda assim ver o port\xE3o abrir."
     againText: 
@@ -456,6 +491,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -468,6 +504,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -480,6 +517,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -492,6 +530,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -502,6 +541,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O c\xE9u est\xE1 claro, e o altar nunca se apagou desde aquele dia. Um
       mito tem v\xE1rios lados, e o duelo mostrou isso ao rei."
     againText: 
@@ -517,6 +557,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -529,6 +570,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -541,6 +583,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -553,6 +596,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -563,6 +607,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Isso que voc\xEA carrega n\xE3o \xE9 brasa de Anu. Mas fale, o que quer?"
     againText: 
     choices:
@@ -577,6 +622,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.white_temple
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -589,6 +635,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Como acendo o altar mesmo?
       nextNode: 13
       setsFlags: []
@@ -601,6 +648,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O fogo voltou a queimar.
       nextNode: 14
       setsFlags: []
@@ -613,6 +661,7 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -623,6 +672,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "As paredes s\xE3o cobertas de gesso branco. Brilhando no alto deste terra\xE7o,
       o templo pode ser visto de muito longe. T\xEAm reentr\xE2ncias e sali\xEAncias,
       como os templos sum\xE9rios."
@@ -640,6 +690,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.contact
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -650,6 +701,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Por causa de Inanna, eu digo. Anu mandou o Touro do C\xE9u contra o rei
       Gilgamesh a pedido dela. Agora o fogo de Anu apagou, e para mim a culpa \xE9
       do santu\xE1rio dela, l\xE1 embaixo."
@@ -665,6 +717,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O \xFAnico fogo vivo da cidade queima no braseiro diante do port\xE3o
       do Eanna, do lado de Inanna. Ironia, eu sei: pedir fogo ao port\xE3o que culpo.
       Traga brasas at\xE9 este altar, e ande: correndo, o vento apaga."
@@ -680,6 +733,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O braseiro diante do port\xE3o do Eanna guarda o \xFAnico fogo vivo. Traga
       as brasas ao altar, andando: correndo, o vento apaga."
     againText: 
@@ -694,6 +748,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O altar queima de novo. Agora diga: voc\xEA aceita a minha vers\xE3o?
       A culpa \xE9 do santu\xE1rio de Inanna."
     againText: 
@@ -713,6 +768,7 @@ MonoBehaviour:
       - decision.c.priest
       - line_c.complete
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Ouvi tamb\xE9m a Sacerdotisa."
       nextNode: 16
       setsFlags:
@@ -729,6 +785,7 @@ MonoBehaviour:
       - decision.c.both
       - line_c.complete
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Ainda n\xE3o sei."
       nextNode: -1
       setsFlags: []
@@ -739,6 +796,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Bom. Ent\xE3o leve isto: um peda\xE7o azul, estava debaixo da cinza do
       altar."
     againText: 
@@ -753,6 +811,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Ouviu, \xE9? Ent\xE3o j\xE1 sabe que a hist\xF3ria \xE9 a mesma, e o que
       muda \xE9 de quem \xE9 a culpa. Talvez um templo sozinho n\xE3o conte tudo.
       Leve o que achei sob a cinza."
@@ -768,6 +827,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 5
@@ -783,6 +843,7 @@ MonoBehaviour:
     reachesNodes:
     - echo.priest.c
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 6
     setsFlags: []
@@ -797,6 +858,7 @@ MonoBehaviour:
     reachesNodes:
     - echo.priest.c
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 8
     setsFlags: []
@@ -808,6 +870,7 @@ MonoBehaviour:
     - battle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 7
     setsFlags: []
@@ -819,6 +882,7 @@ MonoBehaviour:
     - eanna_gate
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 4
     setsFlags: []
@@ -831,6 +895,7 @@ MonoBehaviour:
     - '!line_c.complete'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 3
     setsFlags: []
@@ -844,6 +909,7 @@ MonoBehaviour:
     - '!line_c.lit'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 9
     setsFlags: []
@@ -857,6 +923,7 @@ MonoBehaviour:
     - '!line_c.lit'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 9
     setsFlags: []
@@ -870,6 +937,7 @@ MonoBehaviour:
     - '!line_c.lit'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 9
     setsFlags: []
@@ -883,6 +951,7 @@ MonoBehaviour:
     - '!line_c.lit'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 9
     setsFlags: []
@@ -896,6 +965,7 @@ MonoBehaviour:
     - '!line_c.lit'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -907,6 +977,7 @@ MonoBehaviour:
     - line_c.contact
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -917,3 +988,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

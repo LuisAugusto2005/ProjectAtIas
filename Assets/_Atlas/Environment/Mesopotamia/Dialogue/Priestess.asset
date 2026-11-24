@@ -31,6 +31,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -44,6 +45,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -55,6 +57,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -65,6 +68,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Fale baixo: aqui \xE9 a casa de Inanna."
     againText: 
     choices:
@@ -82,6 +86,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -95,6 +100,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -106,6 +112,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -116,6 +123,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "J\xE1 ouviu a minha parte. Se o Sacerdote ainda insiste, leve a ele o
       que eu disse: o Touro veio do c\xE9u."
     againText: 
@@ -134,6 +142,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -147,6 +156,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -158,6 +168,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -168,6 +179,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA contou ao Sacerdote que me ouviu? Ent\xE3o o c\xE9u e a terra
       falaram na mesma casa. Isso j\xE1 \xE9 mais do que muitos fazem."
     againText: 
@@ -186,6 +198,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -199,6 +212,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -210,6 +224,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -220,6 +235,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA me ouviu e ainda assim ficou com a vers\xE3o de Anu. Que seja,
       cada templo conta do seu lado. S\xF3 lembre que h\xE1 outro."
     againText: 
@@ -238,6 +254,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -251,6 +268,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -262,6 +280,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -272,6 +291,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA aceitou a vers\xE3o de Anu sem passar por aqui. Que seja, cada
       templo conta do seu lado. S\xF3 lembre que h\xE1 outro."
     againText: 
@@ -290,6 +310,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -303,6 +324,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -314,6 +336,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -324,6 +347,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Entre, o p\xE1tio \xE9 seu. Aqui dentro, a luz bate nos cones de outra
       forma. Quer saber o resto da hist\xF3ria do rei?"
     againText: 
@@ -342,6 +366,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -355,6 +380,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -366,6 +392,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -376,6 +403,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O mosaico espera, com os cones que faltam. A t\xE1bua s\xF3 fala inteira
       depois dele."
     againText: 
@@ -394,6 +422,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -407,6 +436,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -418,6 +448,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -428,6 +459,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A t\xE1bua falou, e o rei espera na arena. V\xE1 com o que Uruk te ensinou,
       e sem medo de lembrar."
     againText: 
@@ -446,6 +478,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -459,6 +492,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -470,6 +504,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -480,6 +515,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: 'O rei desceu a voz, e a cidade ouviu. Venha, sente-se: aqui se guarda
       o que se lembra.'
     againText: 
@@ -498,6 +534,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -511,6 +548,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -522,6 +560,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -532,6 +571,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O que voc\xEA carrega pesa nas m\xE3os. Mas aqui \xE9 a casa de Inanna:
       fale baixo."
     againText: 
@@ -550,6 +590,7 @@ MonoBehaviour:
       reachesNodes:
       - line_c.priestess
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte o resto da hist\xF3ria do rei."
       nextNode: 14
       setsFlags: []
@@ -563,6 +604,7 @@ MonoBehaviour:
       reachesNodes:
       - courtyard
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 um zigurate?"
       nextNode: 13
       setsFlags: []
@@ -574,6 +616,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.ziggurat
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -584,6 +627,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Ele contou do Touro do C\xE9u? Ent\xE3o contou certo: Inanna pediu, e
       Anu deu o Touro. Mas repare: quem tinha o Touro para dar era Anu. L\xE1 em
       cima, dizem que a culpa \xE9 da deusa; aqui embaixo, que o c\xE9u soltou o
@@ -600,6 +644,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A mesma, s\xF3 muda o lado de quem conta. Se quiser, leve isso ao Sacerdote."
     againText: 
     choices:
@@ -613,6 +658,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Uma grande torre em degraus, com um templo no topo. N\xE3o \xE9 uma tumba:
       faz parte do templo, erguido bem acima da cidade."
     againText: 
@@ -627,6 +673,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Depois que Enkidu morreu, o rei passou a ter medo da morte. Foi procurar
       Utnapishtim, o homem que sobreviveu ao dil\xFAvio, para aprender a n\xE3o morrer.
       Foi at\xE9 o fim do mundo, e voltou sem o que foi buscar."
@@ -642,6 +689,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O que n\xE3o muda n\xE3o morre, ele pensa. Olhe o mosaico do p\xE1tio:
       faltam cones. Complete o desenho, e a t\xE1bua inteira vai poder falar com
       ele."
@@ -657,6 +705,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 3
@@ -672,6 +721,7 @@ MonoBehaviour:
     reachesNodes:
     - echo.priestess.c
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 4
     setsFlags: []
@@ -687,6 +737,7 @@ MonoBehaviour:
     reachesNodes:
     - echo.priestess.c
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 5
     setsFlags: []
@@ -701,6 +752,7 @@ MonoBehaviour:
     reachesNodes:
     - echo.priestess.c
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 9
     setsFlags: []
@@ -712,6 +764,7 @@ MonoBehaviour:
     - battle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 8
     setsFlags: []
@@ -723,6 +776,7 @@ MonoBehaviour:
     - final_puzzle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 7
     setsFlags: []
@@ -734,6 +788,7 @@ MonoBehaviour:
     - courtyard
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 6
     setsFlags: []
@@ -745,6 +800,7 @@ MonoBehaviour:
     - eanna_gate
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -756,6 +812,7 @@ MonoBehaviour:
     - line_c.priestess
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 10
     setsFlags: []
@@ -767,6 +824,7 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 10
     setsFlags: []
@@ -778,6 +836,7 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 10
     setsFlags: []
@@ -789,6 +848,7 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 10
     setsFlags: []
@@ -800,6 +860,7 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 10
     setsFlags: []
@@ -811,6 +872,7 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -821,3 +883,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

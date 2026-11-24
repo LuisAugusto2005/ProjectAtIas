@@ -31,6 +31,7 @@ MonoBehaviour:
       - '!line_a.clay'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver a argila ao canal.
       nextNode: 6
       setsFlags: []
@@ -43,6 +44,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -53,6 +55,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Na margem do canal, o barro est\xE1 mole e escuro. Sem uma t\xE1bua para
       refazer, \xE9 s\xF3 barro."
     againText: 
@@ -71,6 +74,7 @@ MonoBehaviour:
       - '!line_a.clay'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver a argila ao canal.
       nextNode: 6
       setsFlags: []
@@ -83,6 +87,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -93,6 +98,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Na margem do canal, o barro est\xE1 mole e escuro, bom de moldar. O Escriba
       precisa de um bolo dele."
     againText: 
@@ -111,6 +117,7 @@ MonoBehaviour:
       - '!line_a.clay'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver a argila ao canal.
       nextNode: 6
       setsFlags: []
@@ -123,6 +130,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -133,6 +141,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA j\xE1 leva um bolo de argila fresca. Leve ao Escriba antes que
       seque."
     againText: 
@@ -151,6 +160,7 @@ MonoBehaviour:
       - '!line_a.clay'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver a argila ao canal.
       nextNode: 6
       setsFlags: []
@@ -163,6 +173,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -173,6 +184,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A margem continua mole e escura, mas o Escriba j\xE1 tem a argila que
       precisa."
     againText: 
@@ -187,6 +199,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA pega um bolo de argila: fria, \xFAmida, aceita qualquer marca."
     againText: 
     choices:
@@ -200,6 +213,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA devolve a argila ao canal, e ela se desfaz na \xE1gua."
     againText: 
     choices:
@@ -213,6 +227,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 4
@@ -225,6 +240,7 @@ MonoBehaviour:
     - line_a.clay
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 3
     setsFlags: []
@@ -236,6 +252,7 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -247,6 +264,7 @@ MonoBehaviour:
     - line_a.contact
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -257,3 +275,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

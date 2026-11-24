@@ -28,6 +28,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O recibo de ra\xE7\xF5es est\xE1 refeito, com os sinais de contar bem
       firmes na argila."
     againText: 
@@ -42,6 +43,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 1
@@ -54,3 +56,4 @@ MonoBehaviour:
     - line_a.puzzle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

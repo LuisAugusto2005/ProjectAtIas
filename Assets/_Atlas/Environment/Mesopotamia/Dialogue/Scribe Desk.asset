@@ -27,6 +27,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A mesa do Escriba: t\xE1buas lisas e um junco de ponta redonda. Falta
       quem conte o que precisa."
     againText: 
@@ -41,6 +42,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Um lugar vazio na mesa, esperando argila nova. O Escriba j\xE1 disse onde
       achar."
     againText: 
@@ -55,6 +57,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A argila assenta, \xFAmida e lisa. Agora d\xE1 para refazer o recibo na
       t\xE1bua ao lado."
     againText: 
@@ -69,6 +72,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A argila fresca est\xE1 assentada na mesa. O recibo espera na t\xE1bua
       ao lado."
     againText: 
@@ -83,6 +87,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A t\xE1bua do recibo est\xE1 refeita, com os sinais de contar. S\xF3 falta
       o Escriba decidir o que gravar."
     againText: 
@@ -97,6 +102,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A t\xE1bua do rei est\xE1 gravada. Os sinais secam, firmes."
     againText: 
     choices:
@@ -110,6 +116,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 6
@@ -122,6 +129,7 @@ MonoBehaviour:
     - line_a.complete
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 5
     setsFlags: []
@@ -133,6 +141,7 @@ MonoBehaviour:
     - line_a.puzzle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 4
     setsFlags: []
@@ -144,6 +153,7 @@ MonoBehaviour:
     - line_a.clay
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 3
     setsFlags: []
@@ -158,6 +168,7 @@ MonoBehaviour:
     reachesNodes:
     - line_a.clay
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -169,6 +180,7 @@ MonoBehaviour:
     - line_a.contact
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -179,3 +191,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

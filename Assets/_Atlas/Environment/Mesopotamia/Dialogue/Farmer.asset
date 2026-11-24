@@ -29,6 +29,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -41,6 +42,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -51,6 +53,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -62,6 +65,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -74,6 +78,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -86,6 +91,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -96,6 +102,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Olhe estes campos: a \xE1gua parou, e a cevada est\xE1 secando no p\xE9."
     againText: 
     choices:
@@ -111,6 +118,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -123,6 +131,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -133,6 +142,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -144,6 +154,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -156,6 +167,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -168,6 +180,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -178,6 +191,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "J\xE1 tem o balde? As comportas est\xE3o cada vez mais entupidas. A aldeia
       de junco fica a oeste."
     againText: 
@@ -194,6 +208,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -206,6 +221,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -216,6 +232,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -227,6 +244,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -239,6 +257,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -251,6 +270,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -261,6 +281,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Esse balde de junco \xE9 da aldeia, n\xE3o \xE9? Serve. As comportas ficam
       logo ali, no canal. Pode tirar a lama."
     againText: 
@@ -277,6 +298,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -289,6 +311,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -299,6 +322,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -310,6 +334,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -322,6 +347,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -334,6 +360,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -344,6 +371,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Ou\xE7a s\xF3 a \xE1gua correndo! Os campos j\xE1 est\xE3o bebendo. Falta
       eu decidir para onde mandar o resto."
     againText: 
@@ -360,6 +388,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -372,6 +401,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -382,6 +412,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -393,6 +424,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -405,6 +437,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -417,6 +450,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -427,6 +461,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A \xE1gua desce para os dois lados, e a aldeia de junco j\xE1 vem buscar
       o balde de volta. Foi bem decidido."
     againText: 
@@ -443,6 +478,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -455,6 +491,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -465,6 +502,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -476,6 +514,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -488,6 +527,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -500,6 +540,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -510,6 +551,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A cidade comeu primeiro, como pedi. Mas a aldeia continua seca, e a vergonha
       \xE9 minha. A cevada nasce, e eu n\xE3o durmo bem."
     againText: 
@@ -526,6 +568,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -538,6 +581,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -548,6 +592,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -559,6 +604,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -571,6 +617,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -583,6 +630,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -593,6 +641,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Os campos nunca estiveram t\xE3o verdes. A cevada vai dar p\xE3o e cerveja
       para o inverno inteiro."
     againText: 
@@ -609,6 +658,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -621,6 +671,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -631,6 +682,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -642,6 +694,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -654,6 +707,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -666,6 +720,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -676,6 +731,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Esse peso a\xED n\xE3o \xE9 balde de junco, \xE9? Eu s\xF3 preciso do
       balde. Mas diga, o que quer?"
     againText: 
@@ -692,6 +748,7 @@ MonoBehaviour:
       reachesNodes:
       - line_b.contact
       dimWhenRead: 0
+      opensPuzzle: 
     - text: O que falta, mesmo?
       nextNode: 10
       setsFlags: []
@@ -704,6 +761,7 @@ MonoBehaviour:
       - '!line_b.water'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -714,6 +772,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: Por que precisam dos canais?
       nextNode: 12
       setsFlags: []
@@ -725,6 +784,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "A \xE1gua voltou! Para onde ela vai agora?"
       nextNode: 14
       setsFlags: []
@@ -737,6 +797,7 @@ MonoBehaviour:
       - '!line_b.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
       setsFlags: []
@@ -749,6 +810,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.enkidu_bread
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -759,6 +821,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A \xE1gua parou, e a cevada seca no p\xE9. As comportas entupiram de lama.
       Eu tiraria a lama com um balde, mas o meu rachou. Na aldeia de junco, a oeste,
       eles t\xEAm baldes de junco vedados com betume."
@@ -774,6 +837,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Um balde de junco, da aldeia de junco, a oeste. Leve at\xE9 as comportas,
       no canal, e tire a lama."
     againText: 
@@ -788,6 +852,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo.
       Fazemos p\xE3o e cerveja com ela, e muitos trabalhadores recebem o pagamento
       em cevada."
@@ -804,6 +869,7 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -814,6 +880,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Quase n\xE3o chove aqui. Sem os canais, estes campos seriam s\xF3 poeira.
       E os canais enchem de lama: precisam ser limpos sempre."
     againText: 
@@ -828,6 +895,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -838,6 +906,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Contam que Enkidu, o amigo do rei, foi criado entre os animais. S\xF3
       passou a viver como gente quando os pastores lhe deram p\xE3o e cerveja. Os
       dois feitos de cevada, como esta."
@@ -853,6 +922,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Agora a \xE1gua ainda \xE9 pouca, e a comporta s\xF3 abre para um lado.
       Os campos da cidade est\xE3o pedindo, e a aldeia de junco, que te emprestou
       o balde, est\xE1 seca faz dias. Para onde eu mando?"
@@ -873,6 +943,7 @@ MonoBehaviour:
       - decision.b.city
       - line_b.complete
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Divida a \xE1gua com a aldeia."
       nextNode: 16
       setsFlags:
@@ -888,6 +959,7 @@ MonoBehaviour:
       - decision.b.share
       - line_b.complete
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Ainda n\xE3o sei."
       nextNode: -1
       setsFlags: []
@@ -898,6 +970,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Assim ser\xE1: a cidade come primeiro. Tome, achei na lama da comporta
       um caco azul com pontinhos dourados. E leve esta l\xE2mina estranha: \xE9 longa
       demais para a colheita, e ningu\xE9m aqui sabe de onde veio."
@@ -913,6 +986,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "A \xE1gua desce para os dois lados, ent\xE3o. A aldeia vai lembrar disso.
       Tome, esse peda\xE7o azul apareceu na lama da comporta. E leve esta l\xE2mina
       estranha: longa demais para a colheita, ningu\xE9m sabe de onde veio."
@@ -928,6 +1002,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 7
@@ -940,6 +1015,7 @@ MonoBehaviour:
     - battle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 5
     setsFlags: []
@@ -952,6 +1028,7 @@ MonoBehaviour:
     - line_b.complete
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 6
     setsFlags: []
@@ -963,6 +1040,7 @@ MonoBehaviour:
     - line_b.complete
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 4
     setsFlags: []
@@ -975,6 +1053,7 @@ MonoBehaviour:
     - '!line_b.complete'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 3
     setsFlags: []
@@ -988,6 +1067,7 @@ MonoBehaviour:
     - '!line_b.water'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 8
     setsFlags: []
@@ -1001,6 +1081,7 @@ MonoBehaviour:
     - '!line_b.complete'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 8
     setsFlags: []
@@ -1014,6 +1095,7 @@ MonoBehaviour:
     - '!line_b.complete'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 8
     setsFlags: []
@@ -1027,6 +1109,7 @@ MonoBehaviour:
     - '!line_b.complete'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 8
     setsFlags: []
@@ -1040,6 +1123,7 @@ MonoBehaviour:
     - '!line_b.complete'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -1051,6 +1135,7 @@ MonoBehaviour:
     - line_b.contact
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -1061,3 +1146,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

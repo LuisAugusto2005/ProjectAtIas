@@ -31,6 +31,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver as brasas ao braseiro.
       nextNode: 7
       setsFlags: []
@@ -43,6 +44,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Deixar como est\xE1."
       nextNode: -1
       setsFlags: []
@@ -53,6 +55,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O braseiro diante do port\xE3o do Eanna: um fogo que n\xE3o apagou, com
       brasas vermelhas sob a cinza. Sem um motivo, \xE9 s\xF3 calor."
     againText: 
@@ -71,6 +74,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver as brasas ao braseiro.
       nextNode: 7
       setsFlags: []
@@ -83,6 +87,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Deixar como est\xE1."
       nextNode: -1
       setsFlags: []
@@ -93,6 +98,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "As brasas do braseiro diante do port\xE3o do Eanna ainda queimam. Um pote
       de boca larga caberia bem aqui."
     againText: 
@@ -111,6 +117,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver as brasas ao braseiro.
       nextNode: 7
       setsFlags: []
@@ -123,6 +130,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Deixar como est\xE1."
       nextNode: -1
       setsFlags: []
@@ -133,6 +141,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA j\xE1 leva brasas no pote. O braseiro continua aceso, mas o vento
       n\xE3o espera: ande at\xE9 o altar."
     againText: 
@@ -151,6 +160,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver as brasas ao braseiro.
       nextNode: 7
       setsFlags: []
@@ -163,6 +173,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Deixar como est\xE1."
       nextNode: -1
       setsFlags: []
@@ -173,6 +184,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O braseiro queima como sempre. O altar de Anu j\xE1 tem seu fogo agora,
       e o dos dois lados n\xE3o se apaga."
     againText: 
@@ -191,6 +203,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver as brasas ao braseiro.
       nextNode: 7
       setsFlags: []
@@ -203,6 +216,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Deixar como est\xE1."
       nextNode: -1
       setsFlags: []
@@ -213,6 +227,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O pote est\xE1 vazio: as brasas se apagaram. O braseiro ainda tem mais,
       ent\xE3o encha de novo e ande devagar."
     againText: 
@@ -231,6 +246,7 @@ MonoBehaviour:
       - '!line_c.lit'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver as brasas ao braseiro.
       nextNode: 7
       setsFlags: []
@@ -243,6 +259,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: "Deixar como est\xE1."
       nextNode: -1
       setsFlags: []
@@ -253,6 +270,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA enche o pote. As brasas pesam pouco e queimam muito: ande, sem
       correr."
     againText: 
@@ -267,6 +285,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA devolve as brasas ao braseiro, que estala."
     againText: 
     choices:
@@ -280,6 +299,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 4
@@ -292,6 +312,7 @@ MonoBehaviour:
     - line_c.lit
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 3
     setsFlags: []
@@ -303,6 +324,7 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 5
     setsFlags: []
@@ -317,6 +339,7 @@ MonoBehaviour:
     - '!line_c.lit'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -329,6 +352,7 @@ MonoBehaviour:
     - '!line_c.lit'
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -339,3 +363,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

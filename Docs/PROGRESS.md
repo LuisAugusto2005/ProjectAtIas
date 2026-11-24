@@ -210,3 +210,73 @@ Summary written by the content session from the reviewer's approval; details in 
 - [ ] Not verified: the scene reactions (never run in the scene), text length in the speech bubble, any capture of the new lines. The visual review of `WorldReactions` and of the bubble text runs at integration, after the systems branch is merged.
 - [ ] Navin's fragment lines are per node (`line_a/b/c.complete`, each about its own fragment, no counting); a count-aware line would need conditions on `navigatorLine`. `world.brasa_apagou` is set only by `CarriedItemClock` when the ember burns out; systems must keep it out of Navin's Decisões.
 - [ ] `MesopotamiaMapBuilder.Places.cs` got a 3-line hook (`MesopotamiaContent.Apply`) so dialogue assets receive their openers.
+
+## Merging the two parallel rebuilds of Uruk (2026-11-24, branch `feat-merge`)
+
+Two branches rebuilt the same level from the same spec at the same time, which made this a choice
+and not a merge of two halves. `feature/mesopotamia_narrative` carried 55 commits against
+`feat-merge`'s 7, and its scope was a superset: the mission bag, the quest tree with real side
+quests, dialogue that answers from the player's state, Navin's journal and memory, a world that
+reacts to nodes, a duel and an ending that pay off the three decisions, and the final cone mosaic.
+Its W1 also reverses the one-hand item rule on purpose, from a playtest that got stuck holding the
+water jar with no way to take the clay. **So narrative v2 is the trunk**, decided with the user.
+
+Fifty-one paths conflicted, and four of them could never have been resolved by hand: the scene, the
+quest graph, `MesopotamiaContent` and the twelve dialogues are each regenerated wholesale by their
+own generator, so a line-level merge would produce a graph matching neither one. Every file both
+sides touched is now byte-identical to their branch; what crossed over from `feat-merge` is only
+what has no equivalent there.
+
+- **The canal (`Atlas.Puzzles`).** Line B was one dialogue choice that cleared the mud. It is now
+  three gates and a shaduf on the irrigation canal, worked in the order the water allows:
+  `Comporta da Cabeceira` (138, 120) → `Shaduf` (132.6, 162.5) → `Comportas Assoreadas`
+  (132.6, 178), about sixty metres of canal, with `Comporta da Aldeia` (128, 215) off the solution
+  (`order: 0`) so the `partilha` decision has something to be about. Rules in
+  `Atlas.Core.Puzzles.SluiceNetwork`, scene side in `SluiceGate` / `ShadufWaterPuzzle`, content in
+  `Sluice Puzzle.asset`. Working one out of turn refuses in the gate's own prompt, counts a mistake
+  and changes nothing — no reset, no lock, and no panel: the plank turning and the water running are
+  the whole interface. That is what keeps line B a route with a puzzle in it instead of a minigame
+  at the end of one.
+- `DialogueChoice.opensPuzzle`, one more opaque string on the carrier their schema already uses, so
+  `Atlas.Exploration` still does not see `Atlas.Core`. Authored through `C(..., opens: "line_b")`.
+- **Colour means dialogue, and nothing else does.** Forty-six mute residents wore the same six
+  robes as the eleven speakers, so finding someone to talk to meant pressing E on everyone.
+  **Atlas > Mesopotamia > Color Speaking NPCs** gives each speaker a deliberate robe (the two
+  guards share ochre and read as a uniform, Anu's clergy share white, the Guide keeps his own blue)
+  and puts everyone mute in `Robe Plain`: 11 dyed, 46 in linen, 848 material references rewritten.
+  An NPC is the `Animator` of its animated model, never its `CapsuleCollider` — the first version
+  filtered on the collider and painted 560 date palms beige.
+- **The scene wiring tests**, rewritten for the merged world and widened. They assert invariants and
+  never names, which is the only reason they survived at all: every talker whose dialogue reaches a
+  node has a `QuestNpcTrigger`, every node named in the scene exists, every step with an
+  `objectiveText` is reachable, every world reaction watches something real, every gate reports to
+  the shaduf. The reach set knows all six routes a node can arrive by — dialogue choices, dialogue
+  **openers**, `MinigameStation`, `PuzzleBase`, the duel, the portal and `triggerPoiId` — plus the
+  level's first node, which `LevelSession` reaches by itself.
+- `Tools/unity-tests.sh`, and the `CLAUDE.md` section on reading a test result honestly.
+- The `Build Map` prohibition, re-verified against the merged scene: its root is still named
+  `Mesopotamia` and there is still no `(Gerado)` root, so a run would build a second map beside the
+  first. `TheSceneHasNoGeneratedDuplicateOfItself` now fails if it happens.
+
+Dropped as superseded: the `Sexagesimal` receipt and its surface (their `ReceiptPuzzle` is better
+sourced — proto-cuneiform counting signs, CDLI system S — and already wired), the
+`line_*.investigate` / `line_*.decision` graph shape, the Mercador setup menu (their scene already
+has him), `MemoryToast`, the one-hand `CarriedItem` with `CarryRefused`, and the tests of all of it.
+
+EditMode **220/220**. Check Content clean: 24 dialogues, 119 matrix rows, 0 errors.
+
+### Still open after the merge
+- [ ] **Nothing of line B has been played.** The three gates and the shaduf exist and the tests say
+      they are wired, but nobody has walked the canal: whether the placeholder cubes sit where a
+      player can reach them (their height comes from a downward raycast into a dug canal bed),
+      whether the plank's turn reads at all, and whether sixty metres is the right distance.
+- [ ] `PlayerOutfitTests.JapanOutfitInJapan` trips on a stray particle log ("Particle Velocity
+      curves must all be in the same mode"). The merge touches nothing under `Japan`, and the
+      velocity modules in both Mesopotamia scenes are identical, so it is not the merge's doing —
+      but it passed on `feat-merge` and fails here, and why is not established. PlayMode was not
+      run to completion after the canal landed.
+- [ ] The village gate is a placeholder in two senses: a cube, and a branch with no canal mesh
+      behind it. The `shareA` / `shareB` lines describe water going down a reed-village canal that
+      the map does not draw.
+- [ ] `Atlas.Puzzles` now holds only the canal; `PuzzleDefinition` was trimmed to the gates. The
+      receipt fields it used to carry are orphaned in `Sluice Puzzle.asset` until Unity rewrites it.

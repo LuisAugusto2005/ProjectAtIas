@@ -347,20 +347,101 @@ namespace Atlas.EditorTools.Mesopotamia
             Bye("Deixar.")
         };
 
+        // ------------------------------------------------------------ o canal da Linha B
+        //
+        // Three gates and a shaduf, each a prop of its own along the irrigation canal, instead of
+        // one choice that clears the mud. The rules are Atlas.Core.Puzzles.SluiceNetwork and the
+        // scene side is Atlas.Puzzles: the head gate opens, the shaduf lifts what the head gate let
+        // through, then the field gate opens. Working one out of turn refuses in the gate's own
+        // words, counts a mistake and changes nothing — the canal never resets and never locks.
+        //
+        // The order is the route. The head gate sits upstream at the river end, the shaduf 43 m
+        // along, the field gate 38 m past that: doing it in order IS a walk of about eighty metres
+        // down the canal, so the walk comes out of the puzzle instead of being bolted onto it. And
+        // the state is readable in the world — planks turning, water running — which is why this
+        // one has no panel while line A's receipt does.
+        //
+        // None of these choices carries reachesNodes. The puzzle reaches line_b.water itself when
+        // the canal is solved (PuzzleBase.solvesNode), so no single gate can close the line.
+
+        /// <summary>What every gate offers: dig it out, or walk away. "line_b" addresses the canal.</summary>
+        private static Ch[] GateMenu() => new[]
+        {
+            C("Cavar a lama e mexer na prancha.", null, nodes: A("line_b.contact", "!line_b.water"),
+                items: A("item.bucket"), opens: "line_b"),
+            Bye("Voltar.")
+        };
+
+        private static Talk HeadSluice()
+        {
+            var t = new Talk();
+            t.Node("menu", "A comporta da cabeceira, onde o canal sai do rio. A prancha está atolada de lama seca.", GateMenu());
+            t.Node("hi", "A comporta da cabeceira, onde o canal sai do rio. A prancha está atolada, e ninguém ainda disse o que fazer com ela.", GateMenu());
+            t.Node("need", "A comporta da cabeceira está atolada de lama seca. Com um balde, dá para cavar até a prancha ceder.", GateMenu());
+            t.Node("open", "A prancha da cabeceira está erguida, e a água do rio entra no canal.", Bye("Voltar."));
+            t.Node("done", "A cabeceira está aberta, e a água corre por ela sem parar.", Bye("Voltar."));
+            t.Open("done", nodes: A("line_b.water"));
+            t.Open("need", nodes: A("line_b.contact"));
+            t.Open("hi");
+            return t;
+        }
+
+        private static Talk ShadufLever()
+        {
+            var t = new Talk();
+            t.Node("menu", "O shaduf: uma vara comprida sobre um apoio, balde de um lado e contrapeso de barro do outro.", ShadufMenu());
+            t.Node("hi", "O shaduf: uma vara comprida sobre um apoio, balde de um lado e contrapeso de barro do outro. Parado, apontando para o sulco seco.", ShadufMenu());
+            t.Node("need", "O shaduf espera. A vara desce até o canal e sobe até o sulco, e é assim que a água passa de um nível para o outro.", ShadufMenu());
+            t.Node("done", "O shaduf descansa erguido. A água já corre sozinha pelo sulco.", Bye("Voltar."));
+            t.Open("done", nodes: A("line_b.water"));
+            t.Open("need", nodes: A("line_b.contact"));
+            t.Open("hi");
+            return t;
+        }
+
+        private static Ch[] ShadufMenu() => new[]
+        {
+            C("Levantar o shaduf.", null, nodes: A("line_b.contact", "!line_b.water"),
+                items: A("item.bucket"), opens: "line_b"),
+            Bye("Voltar.")
+        };
+
+        /// <summary>
+        /// The field gate, where the mud and the water of the world reactions already sit. Keeps the
+        /// asset name <c>Sluices</c> so the prop that was there since the first pass carries it.
+        /// </summary>
         private static Talk Sluices()
         {
             var t = new Talk();
-            t.Node("menu", "As comportas do canal estão entupidas de lama. A água para logo antes delas.", Bye("Voltar."));
-            t.Node("hi", "As comportas do canal estão entupidas de lama. A água para logo antes delas, e ninguém ainda disse como limpar.", Bye("Voltar."));
-            t.Node("need", "As comportas estão entupidas de lama. Com um balde, dá para tirar balde após balde.", Bye("Voltar."));
-            t.Node("clear", "Balde após balde, a lama sai. A comporta range, e a água volta a correr para os campos.", Bye("Voltar."));
-            t.Node("running", "As comportas estão limpas, e a água corre pelos canais. A lama que sobrou secou na margem.", Bye("Voltar."));
-            t.Node("shareA", "A água corre para os dois lados da comporta, para os campos e para a aldeia.", Bye("Voltar."));
+            t.Node("menu", "A comporta dos campos, a última antes da cevada. Entupida de lama, e a água para logo antes dela.", GateMenu());
+            t.Node("hi", "A comporta dos campos, a última antes da cevada. Entupida de lama, e ninguém ainda disse como limpar.", GateMenu());
+            t.Node("need", "A comporta dos campos está entupida de lama. Com um balde, dá para tirar balde após balde.", GateMenu());
+            t.Node("running", "A comporta dos campos está limpa, e a água corre pelos sulcos da cevada. A lama que sobrou secou na margem.", Bye("Voltar."));
+            t.Node("shareA", "A água corre para os dois lados da comporta, para os campos da cidade e para o canal da aldeia.", Bye("Voltar."));
             t.Node("shareB", "A água corre só para o lado dos campos da cidade. O outro canal, o da aldeia de junco, continua seco.", Bye("Voltar."));
             t.Open("shareA", nodes: A("line_b.complete"), flags: A("partilha"));
             t.Open("shareB", nodes: A("line_b.complete"));
             t.Open("running", nodes: A("line_b.water"));
-            t.Open("clear", nodes: A("line_b.contact", "!line_b.water"), items: A("item.bucket"), reaches: A("line_b.water"));
+            t.Open("need", nodes: A("line_b.contact"));
+            t.Open("hi");
+            return t;
+        }
+
+        /// <summary>
+        /// The village gate is outside the solution on purpose (<c>order: 0</c>): it exists so the
+        /// <c>partilha</c> decision has something to be about. The player may work it before or
+        /// after the canal runs, or never.
+        /// </summary>
+        private static Talk VillageSluice()
+        {
+            var t = new Talk();
+            t.Node("menu", "Uma comporta menor, de lado, para o canal que desce até a aldeia de junco. A prancha está baixada.", GateMenu());
+            t.Node("hi", "Uma comporta menor, de lado, para o canal que desce até a aldeia de junco. A prancha está baixada, e o canal atrás dela, seco.", GateMenu());
+            t.Node("need", "A comporta da aldeia está baixada. Abri-la é escolha de quem mexe nela: a água que desce por aqui não desce para a cevada.", GateMenu());
+            t.Node("shareA", "A prancha da aldeia está erguida, e a água desce pelo canal de junco.", Bye("Voltar."));
+            t.Node("shareB", "A prancha da aldeia continua baixada. O canal de junco atrás dela segue seco.", Bye("Voltar."));
+            t.Open("shareA", nodes: A("line_b.complete"), flags: A("partilha"));
+            t.Open("shareB", nodes: A("line_b.complete"));
             t.Open("need", nodes: A("line_b.contact"));
             t.Open("hi");
             return t;

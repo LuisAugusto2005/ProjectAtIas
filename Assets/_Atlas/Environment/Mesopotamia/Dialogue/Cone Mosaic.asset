@@ -28,6 +28,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O mosaico est\xE1 completo: vermelho, preto e branco, em zigue-zague,
       sem nenhum buraco."
     againText: 
@@ -42,6 +43,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 1
@@ -54,3 +56,4 @@ MonoBehaviour:
     - final_puzzle
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

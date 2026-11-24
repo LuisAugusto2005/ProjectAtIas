@@ -331,15 +331,18 @@ MonoBehaviour:
     removesItems:
     - item.bucket
     triggerPoiId: 
-    unlockedContext: "O jogador tirou a lama das comportas com o balde da aldeia
-      de junco, e a \xE1gua voltou a correr para os campos. Agora o Agricultor precisa
-      decidir para onde mandar a \xE1gua."
-    hintVague: Quem vive na beira do rio sempre tem um balde. A aldeia de junco fica
-      a oeste.
-    hintDirect: "Pegue o balde de junco na aldeia de junco, a oeste, leve at\xE9
-      as comportas nos campos de cevada e tire a lama."
-    objectiveText: Traga um balde da aldeia de junco e desentupa as comportas do
-      canal.
+    unlockedContext: "O jogador abriu a cabeceira, levantou o shaduf e destravou
+      a comporta dos campos, nessa ordem, e a \xE1gua voltou a correr para a cevada.
+      A comporta da aldeia de junco fica de lado, fora da ordem, e \xE9 sobre ela
+      que o Agricultor precisa decidir."
+    hintVague: "Quem vive na beira do rio sempre tem um balde. A aldeia de junco
+      fica a oeste. E uma comporta s\xF3 cede quando j\xE1 h\xE1 \xE1gua do lado
+      dela."
+    hintDirect: "Pegue o balde de junco na aldeia de junco, a oeste. No canal, comece
+      pela comporta da cabeceira, perto do rio; depois levante o shaduf; s\xF3 ent\xE3o
+      a comporta dos campos cede. Fora dessa ordem a prancha n\xE3o se mexe."
+    objectiveText: 'Traga um balde da aldeia de junco e abra o canal na ordem: a
+      cabeceira, o shaduf e a comporta dos campos.'
     journalText: "Tirei a lama das comportas com o balde da aldeia, e a \xE1gua voltou
       aos campos."
     navigatorLine: "Ouviu? A \xE1gua correndo de novo! Lembra que os canais tinham

@@ -28,7 +28,10 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Clay Bank", "Margem do canal", () => ClayBank().Nodes()),
             ("Scribe Desk", "Mesa do Escriba", () => ScribeDesk().Nodes()),
             ("Reed Bucket", "Balde de junco", () => ReedBucket().Nodes()),
-            ("Sluices", "Comportas do canal", () => Sluices().Nodes()),
+            ("Head Sluice", "Comporta da cabeceira", () => HeadSluice().Nodes()),
+            ("Shaduf Lever", "Shaduf", () => ShadufLever().Nodes()),
+            ("Sluices", "Comporta dos campos", () => Sluices().Nodes()),
+            ("Village Sluice", "Comporta da aldeia", () => VillageSluice().Nodes()),
             ("Brick Mould", "Forma de tijolo", () => BrickMould().Nodes()),
             ("Eanna Brazier", "Braseiro do Eanna", () => EannaBrazier().Nodes()),
             ("Anu Altar", "Altar de Anu", () => AnuAltar().Nodes()),
@@ -56,7 +59,10 @@ namespace Atlas.EditorTools.Mesopotamia
                 case "Clay Bank": return ClayBank();
                 case "Scribe Desk": return ScribeDesk();
                 case "Reed Bucket": return ReedBucket();
+                case "Head Sluice": return HeadSluice();
+                case "Shaduf Lever": return ShadufLever();
                 case "Sluices": return Sluices();
+                case "Village Sluice": return VillageSluice();
                 case "Brick Mould": return BrickMould();
                 case "Eanna Brazier": return EannaBrazier();
                 case "Anu Altar": return AnuAltar();

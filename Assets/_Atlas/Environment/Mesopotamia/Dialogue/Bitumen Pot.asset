@@ -31,6 +31,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver o pote ao cais.
       nextNode: 6
       setsFlags: []
@@ -43,6 +44,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -53,6 +55,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Um pote de betume grosso e escuro, esquecido na ponta do cais. Sem motivo,
       \xE9 s\xF3 um pote."
     againText: 
@@ -71,6 +74,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver o pote ao cais.
       nextNode: 6
       setsFlags: []
@@ -83,6 +87,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -93,6 +98,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: Um pote de betume grosso e escuro, na ponta do cais. O Barqueiro precisa
       dele para vedar o casco de junco.
     againText: 
@@ -111,6 +117,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver o pote ao cais.
       nextNode: 6
       setsFlags: []
@@ -123,6 +130,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -133,6 +141,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA j\xE1 leva o pote de betume. O Barqueiro espera no cais."
     againText: 
     choices:
@@ -150,6 +159,7 @@ MonoBehaviour:
       - '!access_quest.sealed'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Devolver o pote ao cais.
       nextNode: 6
       setsFlags: []
@@ -162,6 +172,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
     - text: Deixar.
       nextNode: -1
       setsFlags: []
@@ -172,6 +183,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "O pote est\xE1 vazio e seco: o betume j\xE1 foi usado no barco do Barqueiro."
     againText: 
     choices:
@@ -185,6 +197,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA pega o pote. \xC9 pesado e pegajoso: o Barqueiro vai gostar."
     againText: 
     choices:
@@ -198,6 +211,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   - text: "Voc\xEA deixa o pote de volta na ponta do cais."
     againText: 
     choices:
@@ -211,6 +225,7 @@ MonoBehaviour:
       requiresNodes: []
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
   openers:
   - text: 
     nextNode: 4
@@ -223,6 +238,7 @@ MonoBehaviour:
     - access_quest.sealed
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 3
     setsFlags: []
@@ -234,6 +250,7 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 2
     setsFlags: []
@@ -245,6 +262,7 @@ MonoBehaviour:
     - access_quest
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 
   - text: 
     nextNode: 1
     setsFlags: []
@@ -255,3 +273,4 @@ MonoBehaviour:
     requiresNodes: []
     reachesNodes: []
     dimWhenRead: 0
+    opensPuzzle: 

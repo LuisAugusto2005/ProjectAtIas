@@ -271,13 +271,17 @@ namespace Atlas.EditorTools.Mesopotamia
                 id = "line_b.water", title = "A água volta", lineId = "line_b",
                 requiredNodes = new[] { "line_b.contact" },
                 removesItems = new[] { "item.bucket" },
-                objectiveText = "Traga um balde da aldeia de junco e desentupa as comportas do canal.",
-                hintVague = "Quem vive na beira do rio sempre tem um balde. A aldeia de junco fica a oeste.",
-                hintDirect = "Pegue o balde de junco na aldeia de junco, a oeste, leve até as comportas nos " +
-                             "campos de cevada e tire a lama.",
-                unlockedContext = "O jogador tirou a lama das comportas com o balde da aldeia de junco, e a " +
-                                  "água voltou a correr para os campos. Agora o Agricultor precisa decidir para " +
-                                  "onde mandar a água."
+                objectiveText = "Traga um balde da aldeia de junco e abra o canal na ordem: a cabeceira, " +
+                                "o shaduf e a comporta dos campos.",
+                hintVague = "Quem vive na beira do rio sempre tem um balde. A aldeia de junco fica a oeste. " +
+                            "E uma comporta só cede quando já há água do lado dela.",
+                hintDirect = "Pegue o balde de junco na aldeia de junco, a oeste. No canal, comece pela " +
+                             "comporta da cabeceira, perto do rio; depois levante o shaduf; só então a " +
+                             "comporta dos campos cede. Fora dessa ordem a prancha não se mexe.",
+                unlockedContext = "O jogador abriu a cabeceira, levantou o shaduf e destravou a comporta dos " +
+                                  "campos, nessa ordem, e a água voltou a correr para a cevada. A comporta da " +
+                                  "aldeia de junco fica de lado, fora da ordem, e é sobre ela que o Agricultor " +
+                                  "precisa decidir."
             },
             new QuestNodeDefinition
             {
