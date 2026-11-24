@@ -84,6 +84,8 @@ namespace Atlas.Core
         [TextArea(2, 4)] public string explanation;
         [Tooltip("POI the question is about. Questions about places the player visited are asked first.")]
         public string poiId;
+        [Tooltip("Quest node that teaches the answer (e.g. a lore node). The question is only drawn once it is reached. Empty: always eligible.")]
+        public string teachingNode;
 
         public bool IsValid => !string.IsNullOrWhiteSpace(question) && answers != null && answers.Length >= 2
             && correctIndex >= 0 && correctIndex < answers.Length;
@@ -135,6 +137,10 @@ namespace Atlas.Core
         [TextArea(1, 3)] public string navigatorVictoryLine;
         [TextArea(1, 3)] public string defeatLine;
         [TextArea(1, 3)] public string navigatorDefeatLine;
+        [Tooltip("Navin, the first time the player uses the plain attack in a fight (e.g. memory beats force).")]
+        [TextArea(1, 3)] public string firstAttackNavigatorLine;
+        [Tooltip("Navin, when the player tries the duel again after a defeat; replaces the opening explanation.")]
+        [TextArea(1, 3)] public string retryNavigatorLine;
 
         [Header("Content")]
         public BossPhase[] phases = Array.Empty<BossPhase>();

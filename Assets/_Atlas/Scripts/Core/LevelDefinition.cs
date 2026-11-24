@@ -90,6 +90,15 @@ namespace Atlas.Core
         public bool IsObjective => !missionItem && !keptItem;
     }
 
+    /// <summary>One line of the closing recap card, shown when its flag conditions hold.</summary>
+    [Serializable]
+    public sealed class RecapLine
+    {
+        [Tooltip("Same syntax as dialogue requiresFlags: \"x\", \"x=false\", \"!x\". All must hold; empty = always.")]
+        public string[] requiresFlags = Array.Empty<string>();
+        [TextArea(1, 3)] public string text;
+    }
+
     [CreateAssetMenu(menuName = "Atlas/Level Definition", fileName = "LevelDefinition")]
     public sealed class LevelDefinition : ScriptableObject
     {
@@ -104,8 +113,22 @@ namespace Atlas.Core
         public KeyItem[] keyItems = Array.Empty<KeyItem>();
         [Tooltip("Quests agrupam nós em subquests para o tracker; o status é sempre calculado a partir do QuestState, nunca guardado.")]
         public QuestDefinition[] quests = Array.Empty<QuestDefinition>();
+        [Tooltip("Titulo do cartão de fechamento, mostrado antes de sair da fase pelo portal. Vazio: sem cartão.")]
+        public string recapTitle;
+        [Tooltip("Linhas do cartão; só aparecem as cujas flags valem (recapitula as decisões do jogador).")]
+        public RecapLine[] recapLines = Array.Empty<RecapLine>();
         public string levelSelectScene = "SampleScene";
         public string[] quickQuestions = { "O que faço agora?", "O que está faltando?", "O que já aprendi?" };
+
+        /// <summary>The recap lines whose conditions hold for this state, in order.</summary>
+        public System.Collections.Generic.List<string> RecapFor(QuestState state)
+        {
+            var list = new System.Collections.Generic.List<string>();
+            foreach (var line in recapLines ?? Array.Empty<RecapLine>())
+                if (line != null && !string.IsNullOrWhiteSpace(line.text) && ChoiceRequirements.Met(state, null, line.requiresFlags, null))
+                    list.Add(line.text.Trim());
+            return list;
+        }
 
         public QuestNodeDefinition FindNode(string id) => Array.Find(nodes, n => n.id == id);
         public QuestDefinition FindQuest(string id) => Array.Find(quests, q => q.id == id);

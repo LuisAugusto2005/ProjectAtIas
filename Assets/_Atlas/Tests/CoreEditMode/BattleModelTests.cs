@@ -255,4 +255,27 @@ public class BattleModelTests
         var order = model.AnswerOrder(def.questions[0]);
         CollectionAssert.AreEquivalent(new[] { 0, 1, 2, 3 }, order);
     }
+
+    [Test]
+    public void Questions_AreDrawnFromTaughtOnesFirst()
+    {
+        def.questions = new[]
+        {
+            new BattleQuestion { question = "A?", answers = new[] { "x", "y" }, correctIndex = 0, teachingNode = "lore.a" },
+            new BattleQuestion { question = "B?", answers = new[] { "x", "y" }, correctIndex = 0, teachingNode = "lore.b" },
+        };
+        for (int seed = 0; seed < 20; seed++)
+        {
+            var model = new BattleModel(def, seed, new string[0], null, null, id => id == "lore.b");
+            Assert.AreEqual("B?", model.NextQuestion().question, "Only the question whose lore node was reached is asked first.");
+        }
+    }
+
+    [Test]
+    public void Questions_FallBackWhenNothingWasTaught()
+    {
+        def.questions = new[] { new BattleQuestion { question = "A?", answers = new[] { "x", "y" }, correctIndex = 0, teachingNode = "lore.a" } };
+        var model = new BattleModel(def, 1, new string[0], null, null, _ => false);
+        Assert.AreEqual("A?", model.NextQuestion().question, "A fight must never run out of questions.");
+    }
 }

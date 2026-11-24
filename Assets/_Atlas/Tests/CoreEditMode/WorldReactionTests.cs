@@ -57,4 +57,37 @@ public class WorldReactionTests
             "No second line authored: the first repeats.");
         CollectionAssert.IsEmpty(new KeyItem().ExpiredBubbles(1));
     }
+
+    [Test]
+    public void Recap_ShowsOnlyTheLinesWhoseDecisionsHold()
+    {
+        level.recapLines = new[]
+        {
+            new RecapLine { requiresFlags = new[] { "partilha" }, text = "Você partilhou." },
+            new RecapLine { requiresFlags = new[] { "partilha=false" }, text = "Você guardou." },
+            new RecapLine { text = "Uruk lembra." },
+        };
+        state.SetFlag("partilha", true);
+
+        CollectionAssert.AreEqual(new[] { "Você partilhou.", "Uruk lembra." }, level.RecapFor(state));
+    }
+
+    [Test]
+    public void LevelExit_RunsTheLoadAtOnce_UnlessAnInterceptorTakesIt()
+    {
+        int loads = 0;
+        LevelExit.Leave(() => loads++);
+        Assert.AreEqual(1, loads);
+
+        System.Action held = null;
+        LevelExit.Interceptor = load => { held = load; return true; };
+        try
+        {
+            LevelExit.Leave(() => loads++);
+            Assert.AreEqual(1, loads, "The interceptor holds the load until its card and fade are done.");
+            held();
+            Assert.AreEqual(2, loads);
+        }
+        finally { LevelExit.Interceptor = null; }
+    }
 }

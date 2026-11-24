@@ -78,9 +78,16 @@ namespace Atlas.Core
         public int QuestionsAsked { get; private set; }
         public int CorrectAnswers { get; private set; }
 
+        private readonly Func<string, bool> nodeReached;
+
+        /// <summary>Consumables spent in this fight (the controller takes them from the bag on victory).</summary>
+        public IEnumerable<BattleItem> UsedItems => usedItems;
+
         public BattleModel(BattleDefinition definition, int seed, IEnumerable<string> ownedItems,
-            Func<string, bool?> flags = null, IEnumerable<string> visitedPoiIds = null)
+            Func<string, bool?> flags = null, IEnumerable<string> visitedPoiIds = null,
+            Func<string, bool> nodeReached = null)
         {
+            this.nodeReached = nodeReached ?? (_ => true);
             def = definition ?? throw new ArgumentNullException(nameof(definition));
             rng = new Random(seed);
             owned = new HashSet<string>(ownedItems ?? Array.Empty<string>());
@@ -245,7 +252,10 @@ namespace Atlas.Core
                 asked.Clear();
                 fresh = valid;
             }
-            var known = fresh.FindAll(q => string.IsNullOrEmpty(q.poiId) || visitedPois.Contains(q.poiId));
+            // Taught first: a question whose teaching node was reached, about a place visited; then any taught one; then anything.
+            bool Taught(BattleQuestion q) => string.IsNullOrEmpty(q.teachingNode) || nodeReached(q.teachingNode);
+            var known = fresh.FindAll(q => Taught(q) && (string.IsNullOrEmpty(q.poiId) || visitedPois.Contains(q.poiId)));
+            if (known.Count == 0) known = fresh.FindAll(Taught);
             var pool = known.Count > 0 ? known : fresh;
             var pick = pool[rng.Next(pool.Count)];
             asked.Add(pick);
