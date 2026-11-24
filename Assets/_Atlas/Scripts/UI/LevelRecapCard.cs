@@ -41,7 +41,7 @@ namespace Atlas.UI
         private IEnumerator Sequence(LevelSession session, Action load)
         {
             running = true;
-            // The player cannot walk, press E on the king beside the portal, or open the pause menu while the card shows.
+            // The player cannot walk or press E on the king beside the portal while the card shows (the card also draws above the pause menu).
             var player = FindFirstObjectByType<PlayerController>();
             if (player != null) player.ScriptedControl = true;
             BuildUi();
@@ -101,7 +101,8 @@ namespace Atlas.UI
 
             var card = HoloStyle.Box(go.transform, "Card", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(-380f, -230f), new Vector2(380f, 230f), Color.clear);
-            HoloStyle.Panel(card, HoloStyle.Accent, 1.5f, out _);
+            HoloStyle.Panel(card, HoloStyle.Accent, 1.5f, out var scanlines);
+            scanlines.uvRect = new Rect(0f, 0f, 1f, 460f / 4f); // one lit line every 4 px, like the other HUDs
             HoloStyle.Label(card, string.Empty, 19f, TextAlignmentOptions.Center, new Vector2(30f, 24f), new Vector2(-30f, -24f));
             card.gameObject.SetActive(false);
         }

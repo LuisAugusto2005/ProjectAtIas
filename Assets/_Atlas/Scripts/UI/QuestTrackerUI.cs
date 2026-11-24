@@ -168,7 +168,7 @@ namespace Atlas.UI
 
             // Toasts: top centre, never blocks input; unscaled so they still fade while paused.
             var toast = HoloStyle.Box(go.transform, "Toast", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(-300f, -78f), new Vector2(300f, -34f), Color.clear);
+                new Vector2(-250f, -130f), new Vector2(250f, -78f), Color.clear); // below the fragment slots, clear of the tracker panel
             toastLabel = HoloStyle.Label(toast, string.Empty, 20f, TextAlignmentOptions.Center, Vector2.zero, Vector2.zero);
             toastLabel.gameObject.SetActive(false);
         }

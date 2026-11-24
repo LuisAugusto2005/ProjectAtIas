@@ -309,7 +309,7 @@ namespace Atlas.UI
                 var step = complete ? null : QuestProgress.StepOf(level, state, child);
                 string objective = step != null ? step.objectiveText : "";
                 string color = isTracked ? "#FFFFFF" : "#9FB8C0";
-                string marker = isTracked ? "► " : complete ? "✓ " : "";
+                string marker = isTracked ? "► " : complete ? "(ok) " : "";
                 Label(row, $"<color={color}><b>{marker}{quest.title} › {child.title}</b>\n<size=15>{objective}</size></color>",
                     17, TextAlignmentOptions.TopLeft, new Vector2(10f, 6f), new Vector2(-124f, -6f));
                 if (!complete)
@@ -443,7 +443,7 @@ namespace Atlas.UI
 
             itemDetail = Label(itemsPage.transform,
                 "<color=#9FB8C0>Escolha um item para ler sobre ele.</color>",
-                15, TextAlignmentOptions.BottomLeft, Vector2.zero, new Vector2(0f, -ItemDetailTop));
+                15, TextAlignmentOptions.BottomLeft, Vector2.zero, new Vector2(-190f, -ItemDetailTop));
 
             float y = 0f;
             if (objective.Count > 0) y = ItemSection("Fragmentos da tábua", objective, state, true, y);
