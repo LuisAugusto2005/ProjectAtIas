@@ -476,7 +476,82 @@ EditMode **147/147**, PlayMode **35/35**.
 O mesmo de sempre, e agora com um motivo concreto para incomodar: **o bloqueio acima passou por
 EditMode, PlayMode e pela minha leitura da cena sem ser notado.** Só apareceu quando alguém tentou
 jogar. O `PuzzleFlowTests` e o teste de cena em EditMode que estão nos TODOs são o que teria
-pegado isso.
+pegado isso. **(Escritos no checkpoint 19, e o de cena foi provado reintroduzindo este bug.)**
+
+### 19. Os testes que teriam pegado o bloqueio (2026-11-24, branch `feat-merge`)
+
+O checkpoint 18 terminou com uma frase incômoda: o bloqueio que impedia a fase de começar passou
+por 182 testes verdes e por uma leitura cuidadosa da cena **sem ser notado**, e só apareceu quando
+alguém tentou jogar. A razão é estrutural — todos os testes montavam o estado em memória, e
+nenhum olhava a cena. Agora olham. **EditMode 162/162, PlayMode 46/46.**
+
+#### `MesopotamiaSceneWiringTests` (EditMode, 10) — o que faltava
+
+Afirma o **invariante**, não os dois nomes que quebraram: todo NPC cujo diálogo alcança um nó tem
+`QuestNpcTrigger`, e todo nó citado por um diálogo existe no grafo. Esses dois pegam a classe
+inteira de bugs desta semana, incluindo os que ainda não aconteceram.
+
+Mais: `city_gate` e `hub` alcançáveis por alguém com trigger, os três contatos alcançáveis, o Guia
+armado e apontando para a fala de Uruk, cor = fala, nenhum prop de manto, os puzzles nos seus
+objetos, o Mercador ligado, e **nenhuma raiz `(Gerado)`** — esse último transforma o acidente do
+Build Map num teste.
+
+Abre a cena **de forma aditiva**, nunca `Single`: um `Single` jogaria fora o trabalho não salvo de
+quem está rodando os testes.
+
+**E foi provado por falha deliberada**, não por passar: removi o `QuestNpcTrigger` do Guarda do
+Portão, gravei a cena, e `EveryNpcWhoseDialogueReachesANode_HasAQuestNpcTrigger` falhou com a
+mensagem certa; depois restaurei pelo commit. Notável: `TheWayIntoTheCity` **não** falhou nesse
+teste, e está correto — o Guia continua alcançando `city_gate`, que é justamente o segundo caminho.
+
+#### `PuzzleFlowTests` (PlayMode, 11) e `SideQuestGraphTests` (EditMode, 5)
+
+O de puzzles cobre o que só existe num componente vivo: abrir no `ConversationEnded`, o
+`ScriptedControl` devolvido ao valor ANTERIOR, o prop fora do ar, o `PuzzleStatus` barrando o Esc,
+sair sem responder não contar tentativa, e a linha B andando inteira pelas comportas. As comportas
+carregam os testes de resolução porque a interface delas é pública — dá para levar uma linha ao fim
+sem tocar no teclado.
+
+O de side quests lê o **asset de verdade**, não um grafo de mentira: o que ele pega são erros de
+autoria naquele arquivo.
+
+**Duas falhas na primeira rodada, e as duas eram o teste errado sobre o sistema:**
+
+1. Eu havia trocado os significados: `OutOfOrder` é uma **comporta** fora da vez, `NoWaterYet` é o
+   **shaduf** levantado antes da cabeceira. Agora o teste cobre as duas recusas separadamente, que
+   é melhor do que a versão original.
+2. `OpensOnConversationEnded` falhava porque `EndConversation` sai logo no `if (!IsTalking)`: eu
+   nunca chamava `BeginConversation`, então **o teste media o nada**. É o pior tipo de teste —
+   teria "passado" por acidente se a asserção estivesse invertida.
+
+#### `Tools/unity-tests.sh`
+
+Fecha o item mais chato: três esperas desta sessão giraram à toa porque cada `grep` adivinhava o
+formato do JSON de status, que não é um só (`"Summary"` maiúsculo do `test_status` contra
+`"status": "completed"` minúsculo e com espaço no arquivo). O script normaliza antes de olhar.
+
+E **recusa começar se já houver rodada em andamento**, porque eu descobri do jeito ruim que rodar
+duas em cima da outra mata a primeira: o framework registra *"Playmode tests were aborted because
+the player was stopped"* e o `test_status` fica **preso em `"running"`**, reportando uma execução
+que já morreu. `"running"` não é prova de que algo está rodando.
+
+#### Uma armadilha nova do Unity, descoberta aqui
+
+**Um arquivo de script novo não é compilado até ser importado, e `unity recompile` não o importa.**
+Os dois arquivos de teste novos simplesmente não existiam para o test runner, e a suíte passava com
+a contagem antiga — verde e mentindo. Depois de acrescentar um arquivo, conferir se a **contagem
+subiu** antes de acreditar no verde.
+
+E um erro meu que vale ficar escrito: normalizar line endings com
+`io.open(p,'wb').write(io.open(p,'rb').read())` numa só expressão **zera o arquivo** — o `'wb'`
+trunca antes do `read()` rodar. Perdi os dois arquivos de teste assim e só notei pela contagem.
+
+#### O que estes testes ainda não cobrem
+
+Wiring, não sensação. Que a `Mesa do Escriba` tem o `ScribeReceiptPuzzle` é afirmado; que o painel
+desenha os pregos e as cunhas de forma legível, não. A prancha girando, o jarro derramando ao
+correr, a conversa do portão, o painel no ar — isso continua precisando de alguém jogando, e
+nenhum teste vai substituir.
 
 ## Scene changes
 - `Mesopotamia.unity` (2026-11-24), por **Atlas > Mesopotamia > Rewire Quest NPCs** e **Color Speaking NPCs**: `QuestNpcTrigger` acrescentado no `Guarda do Portão` e no `Barqueiro` (não tinham, e sem eles `city_gate` e `access_quest` eram alcançados no vazio — era o que trancava a fase inteira); o `Guide NPC` rearmado com `reachesNodes: [city_gate, hub]` e seu `NpcDialogue` apontado para `Dialogue/Guide.asset` em vez do tutorial antigo `Assets/_Atlas/Dialogue/GuideDialogue.asset`; e o manto de todos os NPCs trocado pela regra "cor = tem fala" — 10 falantes tingidos (o Guia em `Robe Indigo`), 47 moradores em `Robe Plain`. Os dois menus gravam a cena sozinhos e são idempotentes.
@@ -510,24 +585,13 @@ pegado isso.
 - [ ] **`PuzzleFlowTests` (PlayMode)** não existe: abrir no `ConversationEnded` e não no `ChoiceMade`, `ScriptedControl` sobrevivendo ao `EndDialogue` e sendo restaurado ao valor anterior, o prop desabilitado para o E não reabrir, `PuzzleStatus` impedindo o Esc de abrir o pause, errar reabrindo com as mesmas marcas, e timings zerados re-defaultados no `Start`.
 
 
-- [ ] **Refazer a verificação da fase em testes, e não à mão.** O que existe hoje cobre regras
-  (EditMode) e a cena montada, mas nada do comportamento em jogo. Nesta ordem de valor:
-  1. **`PuzzleFlowTests` (PlayMode)**, o item acima — é o que fecha o maior buraco.
-  2. **Um teste de grafo para as side quests**, no molde de `PuzzleQuestGraphTests`: que
-     `side.merchant`, `side.brickworks` e `side.residents` sejam alcançáveis a partir de
-     `hub` e que cada um conceda o seu consumível. Hoje isso só foi conferido lendo o asset.
-  3. **Um teste de cena em EditMode** que abra `Mesopotamia.unity` e afirme o wiring que os
-     menus de setup produzem: o `Mercador` com `NpcDialogue` **e** `QuestNpcTrigger` (a falta
-     do trigger foi exatamente o bug do checkpoint 17), as três comportas com `SluiceGate`, a
-     `Mesa do Escriba` com `ScribeReceiptPuzzle`, o `Shaduf` com `ShadufWaterPuzzle`, o
-     `Guide NPC` com `reachesNodes` vazio, e **nenhuma raiz `(Gerado)`** na cena. Cada um
-     desses foi verificado uma vez, à mão, por `eval` — e nada impede de regredir calado.
-  4. **Um helper para rodar os testes pela CLI.** O `Temp/pipeline_test_status.json` é
-     pretty-printed (`"status": "completed"`, com espaço), e três esperas desta sessão giraram
-     à toa procurando `"status":"completed"` sem espaço, ou `"Summary"` com maiúscula. Um
-     script que normalize o JSON antes de olhar, em vez de cada `grep` adivinhar o formato.- [ ] **Jogar as linhas A e B no editor.** Nada dos puzzles foi visto em movimento: o painel do recibo, a leitura das três colunas, a prancha girando, o prompt da comporta recusando fora de ordem, e correr com o jarro.
-- [ ] `TODO(facts)`: Enkidu bread-and-beer episode and the lapis lazuli tablet in the prologue are not yet confirmed (handoff section 10); left out of the level data.
-- [ ] Save/load of `QuestState` (state resets when leaving the level).
+- [x] **A verificação da fase passou a ser teste, não inspeção à mão** (checkpoint 19). EditMode **162/162**, PlayMode **46/46**.
+  1. `PuzzleFlowTests` (PlayMode, 11): abrir no `ConversationEnded` e não no `ChoiceMade`, o `ScriptedControl` restaurado ao valor ANTERIOR, o prop fora do ar enquanto aberto, o `PuzzleStatus` barrando o Esc, sair sem responder não contar tentativa, e a linha andando de ponta a ponta pelas comportas (nó alcançado, ferramenta devolvida, fora de ordem recusando sem travar, a comporta da aldeia opcional, resolvido nascendo resolvido do estado da quest).
+  2. `SideQuestGraphTests` (EditMode, 5), contra o **asset de verdade**: cada side quest alcançável do `hub` e concedendo seu consumível, o Aprendiz sem item de propósito, os três como `Consumable` e não item de missão, as linhas dando só a lembrança, e o duelo sem porta.
+  3. `MesopotamiaSceneWiringTests` (EditMode, 10), que é o que faltava: abre a cena **de forma aditiva** (um `Single` jogaria fora o trabalho não salvo de quem roda) e afirma o invariante — todo NPC cujo diálogo alcança um nó tem `QuestNpcTrigger`, todo nó citado por um diálogo existe no grafo, `city_gate` e `hub` alcançáveis, os três contatos alcançáveis, o Guia armado e falando por Uruk, cor = fala, nenhum prop de manto, os puzzles nos seus objetos, o Mercador ligado, e nenhuma raiz `(Gerado)`.
+  4. `Tools/unity-tests.sh`: normaliza o JSON antes de olhar, e **recusa começar se houver rodada em andamento** — rodar duas em cima da outra mata a primeira e deixa o `test_status` preso em `"running"`, reportando uma execução que já morreu.
+
+- [ ] Os testes de cena cobrem o wiring, não a sensação: o painel do recibo desenhado, a prancha girando, correr com o jarro, a conversa do portão. Isso continua precisando de alguém jogando.
 
 ## Gotchas found
 - Dragging a material onto another one in the Project window turns it into a variant of that material (it inherits the shader). That is how the Japan water ended up with the vegetation shader.

@@ -74,6 +74,24 @@ unity command run_tests --mode PlayMode --async_tests true   # then poll: unity 
 unity command menu --path "Atlas/..." --timeout 180          # 30 s default is too short for reimports
 ```
 
+Easier, and the only form that reads the result correctly:
+
+```bash
+Tools/unity-tests.sh editmode | playmode | both
+```
+
+Two traps it exists to close. The status payload is not one shape — `test_status` capitalises
+`"Summary"` while `Temp/pipeline_test_status.json` is pretty-printed with lowercase keys and a space
+after the colon — so a grep that guesses one shape waits forever on the other. And starting a run
+on top of a live one **kills the first**: the framework logs "Playmode tests were aborted because
+the player was stopped" and leaves `test_status` stuck on `"running"`, reporting a run that is
+already dead. The script normalises before looking, and refuses to start while a run is in flight.
+
+A **new script file is not compiled until it is imported**, and `unity recompile` does not import
+it: a brand-new test file silently does not exist, and the suite passes with the old count. After
+adding a file, refresh the AssetDatabase (or let the Editor regain focus) and check the count went
+up before trusting a green run.
+
 With the Editor closed, batch mode still works (the project gets locked otherwise):
 
 ```bash
