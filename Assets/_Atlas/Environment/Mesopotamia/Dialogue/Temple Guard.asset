@@ -17,15 +17,44 @@ MonoBehaviour:
   - text: "Pois n\xE3o?"
     againText: 
     choices:
-    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
-      nextNode: 7
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems:
       - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
       requiresFlags: []
       requiresNodes:
       - '!eanna_gate'
@@ -34,7 +63,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -46,7 +75,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -69,18 +98,48 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
-      Inanna. Ningu\xE9m entra enquanto a t\xE1bua da cidade estiver partida."
+      Inanna. N\xE3o abro para m\xE3os vazias: traga um peda\xE7o da t\xE1bua da
+      cidade, nem que seja um s\xF3, e eu abro."
     againText: 
     choices:
-    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
-      nextNode: 7
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems:
       - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
       requiresFlags: []
       requiresNodes:
       - '!eanna_gate'
@@ -89,7 +148,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -101,7 +160,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -123,19 +182,48 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "J\xE1 vejo um peda\xE7o azul com voc\xEA. A t\xE1bua \xE9 de tr\xEAs,
-      e o port\xE3o s\xF3 abre para a t\xE1bua inteira."
+  - text: "J\xE1 vejo um peda\xE7o azul com voc\xEA. L\xE1pis-laz\xFAli do santu\xE1rio,
+      eu reconhe\xE7o de longe. Mostre, e o port\xE3o \xE9 seu."
     againText: 
     choices:
-    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
-      nextNode: 7
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems:
       - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
       requiresFlags: []
       requiresNodes:
       - '!eanna_gate'
@@ -144,7 +232,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -156,7 +244,91 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tr\xEAs peda\xE7os azuis. A t\xE1bua inteira, depois de tudo isso. Mostre,
+      e eu abro o que nunca abri."
+    againText: 
+    choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
       nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -182,15 +354,44 @@ MonoBehaviour:
       Fale com a Sacerdotisa no p\xE1tio: ela sabe o que falta."
     againText: 
     choices:
-    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
-      nextNode: 7
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems:
       - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
       requiresFlags: []
       requiresNodes:
       - '!eanna_gate'
@@ -199,7 +400,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -211,7 +412,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -237,15 +438,44 @@ MonoBehaviour:
       espera na arena. V\xE1."
     againText: 
     choices:
-    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
-      nextNode: 7
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems:
       - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
       requiresFlags: []
       requiresNodes:
       - '!eanna_gate'
@@ -254,7 +484,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -266,7 +496,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -292,15 +522,44 @@ MonoBehaviour:
       a subir a muralha. Quem diria.
     againText: 
     choices:
-    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
-      nextNode: 7
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems:
       - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
       requiresFlags: []
       requiresNodes:
       - '!eanna_gate'
@@ -309,7 +568,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -321,7 +580,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -343,19 +602,48 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Esse peso a\xED n\xE3o \xE9 uma t\xE1bua. Aqui s\xF3 entram os tr\xEAs
-      peda\xE7os. Mas fale."
+  - text: "Esse peso a\xED n\xE3o \xE9 uma t\xE1bua. Aqui s\xF3 entra quem traz l\xE1pis-laz\xFAli
+      do santu\xE1rio. Mas fale."
     againText: 
     choices:
-    - text: "Trouxe os tr\xEAs peda\xE7os da t\xE1bua."
-      nextNode: 7
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems:
       - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
       - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
       requiresFlags: []
       requiresNodes:
       - '!eanna_gate'
@@ -364,7 +652,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -376,7 +664,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -398,9 +686,9 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Os tr\xEAs peda\xE7os... encaixam. Azul como o c\xE9u da noite. S\xF3
-      que os sinais seguem apagados: a t\xE1bua inteira ainda n\xE3o fala. O port\xE3o
-      \xE9 seu. A Sacerdotisa espera no p\xE1tio."
+  - text: "Azul como o c\xE9u da noite, e do santu\xE1rio, n\xE3o h\xE1 d\xFAvida.
+      Os sinais seguem apagados, e o que falta da t\xE1bua continua l\xE1 fora \u2014
+      mas o port\xE3o \xE9 seu. A Sacerdotisa espera no p\xE1tio."
     againText: 
     choices:
     - text: Obrigado, guarda.
@@ -419,7 +707,7 @@ MonoBehaviour:
     againText: 
     choices:
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 9
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -446,7 +734,7 @@ MonoBehaviour:
     againText: 
     choices:
     - text: "Quem \xE9 Inanna?"
-      nextNode: 8
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -470,23 +758,7 @@ MonoBehaviour:
       opensPuzzle: 
   openers:
   - text: 
-    nextNode: 7
-    setsFlags: []
-    grantsItems: []
-    removesItems: []
-    requiresItems:
-    - fragment_a
-    - fragment_b
-    - fragment_c
-    requiresFlags: []
-    requiresNodes:
-    - '!eanna_gate'
-    reachesNodes:
-    - eanna_gate
-    dimWhenRead: 0
-    opensPuzzle: 
-  - text: 
-    nextNode: 5
+    nextNode: 6
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -498,7 +770,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 4
+    nextNode: 5
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -510,7 +782,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 3
+    nextNode: 4
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -522,15 +794,17 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 2
+    nextNode: 3
     setsFlags: []
     grantsItems: []
     removesItems: []
-    requiresItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - fragment_c
     requiresFlags: []
     requiresNodes:
     - '!eanna_gate'
-    - line_a.complete
     reachesNodes: []
     dimWhenRead: 0
     opensPuzzle: 
@@ -539,11 +813,11 @@ MonoBehaviour:
     setsFlags: []
     grantsItems: []
     removesItems: []
-    requiresItems: []
+    requiresItems:
+    - fragment_a
     requiresFlags: []
     requiresNodes:
     - '!eanna_gate'
-    - line_b.complete
     reachesNodes: []
     dimWhenRead: 0
     opensPuzzle: 
@@ -552,16 +826,29 @@ MonoBehaviour:
     setsFlags: []
     grantsItems: []
     removesItems: []
-    requiresItems: []
+    requiresItems:
+    - fragment_b
     requiresFlags: []
     requiresNodes:
     - '!eanna_gate'
-    - line_c.complete
     reachesNodes: []
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 6
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_c
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -574,7 +861,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 6
+    nextNode: 7
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -587,7 +874,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 6
+    nextNode: 7
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -600,7 +887,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 6
+    nextNode: 7
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -613,7 +900,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 6
+    nextNode: 7
     setsFlags: []
     grantsItems: []
     removesItems: []

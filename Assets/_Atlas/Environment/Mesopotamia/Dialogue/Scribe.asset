@@ -43,6 +43,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -66,31 +92,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -133,6 +145,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -156,31 +194,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -193,7 +217,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Ainda sem a argila fresca? A margem do canal fica a nordeste daqui. Sem
+  - text: "Ainda sem a argila fresca? A margem do canal fica logo ali a leste. Sem
       ela eu n\xE3o refa\xE7o o recibo."
     againText: 
     choices:
@@ -223,6 +247,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -246,31 +296,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -314,6 +350,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -337,31 +399,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -404,6 +452,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -427,31 +501,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -494,6 +554,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -517,31 +603,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -584,6 +656,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -607,31 +705,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -674,6 +758,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -697,31 +807,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -764,6 +860,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -787,31 +909,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -854,6 +962,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -877,31 +1011,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -944,6 +1064,32 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "J\xE1 posso refazer o recibo?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.clay
+      - '!line_a.puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "O recibo est\xE1 pronto."
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.puzzle
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEA escreve?"
       nextNode: 13
       setsFlags: []
@@ -967,31 +1113,17 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "J\xE1 posso refazer o recibo?"
+    - text: "Faz tempo que voc\xEA estuda?"
       nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
       requiresItems: []
       requiresFlags: []
-      requiresNodes:
-      - line_a.clay
-      - '!line_a.puzzle'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_a
-    - text: "O recibo est\xE1 pronto."
-      nextNode: 16
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_a.puzzle
-      - '!line_a.complete'
-      reachesNodes: []
-      dimWhenRead: 0
+      requiresNodes: []
+      reachesNodes:
+      - lore.scribe_years
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -1005,8 +1137,8 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "Preciso refazer o recibo de ra\xE7\xF5es antes que ele suma de vez, mas
-      a minha argila secou. Argila fresca tem na margem do canal da cidade, a nordeste
-      daqui. Traga e ponha na minha mesa."
+      a minha argila secou. Argila fresca tem na margem do canal da cidade, logo
+      ali a leste. Traga e ponha na minha mesa."
     againText: 
     choices:
     - text: Vou buscar.
@@ -1020,7 +1152,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: Argila fresca, da margem do canal da cidade, a nordeste daqui. Ponha na
+  - text: Argila fresca, da margem do canal da cidade, logo ali a leste. Ponha na
       minha mesa, ali ao lado.
     againText: 
     choices:
@@ -1088,6 +1220,33 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+  - text: "Anos. Um escriba estuda por anos, copiando sinais at\xE9 a m\xE3o decorar.
+      As t\xE1buas mais velhas que eu conhe\xE7o vieram do Eanna, e nelas j\xE1 se
+      contava cevada e ovelhas."
+    againText: 
+    choices:
+    - text: Como se escreve na argila?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "J\xE1. Tome a t\xE1bua de argila fresca, e o junco de ponta redonda: o
       recibo precisa ser refeito do jeito antigo, com os sinais de contar. Eu dito,
       voc\xEA aperta."
@@ -1110,7 +1269,7 @@ MonoBehaviour:
     againText: 
     choices:
     - text: Escreva a verdade.
-      nextNode: 17
+      nextNode: 18
       setsFlags:
       - memoria_fiel
       grantsItems: []
@@ -1126,7 +1285,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: Escreva o que o rei mandou.
-      nextNode: 18
+      nextNode: 19
       setsFlags:
       - memoria_fiel=false
       grantsItems: []

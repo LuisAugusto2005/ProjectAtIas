@@ -18,7 +18,6 @@ namespace Atlas.EditorTools.Mesopotamia
         private const string CharacterModel = "Assets/_Atlas/Models/Player/Placeholder/_CharacterCubeGuy.fbx";
         private const string IdleControllerPath = "Assets/_Atlas/Dialogue/GuideIdle.controller";
         private const string IdleClip = "Assets/_Atlas/Models/Player/Placeholder/Idle.anim";
-        private const string SittingClip = "Assets/_Atlas/Models/Player/Placeholder/Sitting Idle.anim";
 
         // ---------------------------------------------------------------- Layout de Uruk (X/Z do mundo, em metros)
 
@@ -109,7 +108,7 @@ namespace Atlas.EditorTools.Mesopotamia
         private static float wallBaseLength;
         private static Vector2 westGate, northGate, eastGate, westOut, northOut, eastOut;
 
-        private static Vector3 merchantSpot, scribeSpot, studentSpot, boatmanSpot, priestSpot, farmerSpot;
+        private static Vector3 merchantSpot, scribeSpot, boatmanSpot, priestSpot, farmerSpot;
         private static float merchantYaw, scribeYaw, boatmanYaw, priestYaw, farmerYaw;
         private static Vector2 shadufSpot;
 
@@ -120,7 +119,7 @@ namespace Atlas.EditorTools.Mesopotamia
             bridges.Clear();
             piers.Clear();
             courtyardPalms.Clear();
-            merchantSpot = scribeSpot = studentSpot = boatmanSpot = priestSpot = farmerSpot = Vector3.zero;
+            merchantSpot = scribeSpot = boatmanSpot = priestSpot = farmerSpot = Vector3.zero;
         }
 
         private static void PlanWalls()
@@ -757,7 +756,6 @@ namespace Atlas.EditorTools.Mesopotamia
             Quaternion deskRotation = Quaternion.Euler(0f, 180f, 0f);
             Vector3 desk = OnGround(ScribeCorner);
             MeshObject("Mesa do Escriba", school, SaveMesh(MesopotamiaMeshes.ScribeDesk(7), "Scribe Desk"), props, desk, deskRotation, true);
-            studentSpot = desk + deskRotation * new Vector3(0f, 0f, -0.75f);
             scribeSpot = OnGround(new Vector2(ScribeCorner.x - 1.3f, ScribeCorner.y - 0.5f));
             scribeYaw = 90f;
             PlaceProp(school, ScribeCorner + new Vector2(-1.8f, 1.2f));
@@ -1096,7 +1094,6 @@ namespace Atlas.EditorTools.Mesopotamia
             var group = Group("NPCs", parent);
             var idle = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(IdleControllerPath);
             if (idle == null) idle = Controller("Idle", IdleClip);
-            var sitting = Controller("Sitting Idle", SittingClip);
 
             var linen = LitColor("Robe Linen", new Color(0.86f, 0.8f, 0.66f));
             var ochre = LitColor("Robe Ochre", new Color(0.75f, 0.55f, 0.27f));
@@ -1119,7 +1116,6 @@ namespace Atlas.EditorTools.Mesopotamia
                 Npc(group, "Barqueiro", boatmanSpot, boatmanYaw, ochre, idle, Dialogue("Boatman"));
 
             // Moradores (sem diálogo), para a cidade não parecer vazia
-            Npc(group, "Aprendiz de Escriba", studentSpot, 180f, linen, sitting, null);
             for (int k = 0; k < 8; k++)
             {
                 Vector2 p = new Vector2(Range(HarborArea.xMin + 4f, HarborArea.xMax - 4f), Range(HarborArea.yMin + 3f, HarborArea.yMax - 3f));

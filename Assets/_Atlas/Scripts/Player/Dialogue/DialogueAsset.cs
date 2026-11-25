@@ -39,7 +39,7 @@ namespace Atlas.Dialogue
         [Tooltip("Opção só de informação: depois de escolhida uma vez, aparece esmaecida (ainda dá para repetir).")]
         public bool dimWhenRead;
         [Tooltip("Id do puzzle a quem esta escolha se dirige, ex. line_b. Outra string opaca: " +
-                 "Atlas.Puzzles é quem lhe dá sentido, como o QuestNpcTrigger faz com reachesNodes.")]
+                 "A MinigameStation é quem lhe dá sentido, como o QuestNpcTrigger faz com reachesNodes.")]
         public string opensPuzzle = "";
     }
 

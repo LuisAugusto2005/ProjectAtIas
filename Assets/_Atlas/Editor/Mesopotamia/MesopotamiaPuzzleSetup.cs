@@ -1,7 +1,5 @@
 using System.Linq;
-using Atlas.Core.Puzzles;
 using Atlas.Dialogue;
-using Atlas.Puzzles;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -28,6 +26,10 @@ namespace Atlas.EditorTools.Mesopotamia
         private const string CreatedMarker = "Criado pelo Setup de Conteúdo";
 
         private static readonly Vector2 MarketCenter = new Vector2(-10f, 32f);
+        /// <summary>Margem oeste do canal da cidade na altura da Casa das Tábuas (ScribeCorner fica em 47, 95).</summary>
+        private static readonly Vector2 ClayBankSeed = new Vector2(68f, 95f);
+        /// <summary>Na estrada do portão leste (110, 140) para os campos, a caminho do shaduf (132.6, 162.5).</summary>
+        private static readonly Vector2 BucketSeed = new Vector2(119f, 150f);
         private static readonly Vector2 BrickYard = new Vector2(-44f, 6f);
 
         /// <summary>NPC (nome na cena) -> diálogo e nós alcançados ao começar a conversa.</summary>
@@ -38,7 +40,6 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Mercador", "Merchant", new string[0]),
             ("Moradora das Tâmaras", "Resident", new string[0]),
             ("Escriba", "Scribe", new string[0]),
-            ("Aprendiz de Escriba", "Apprentice", new string[0]),
             ("Agricultor", "Farmer", new string[0]),
             ("Sacerdote de Anu", "Priest of Anu", new string[0]),
             ("Sacerdotisa", "Priestess", new string[0]),
@@ -66,19 +67,25 @@ namespace Atlas.EditorTools.Mesopotamia
             // Porto: o pote de betume fica no cais do leste (x 46), uns 26 m do Barqueiro: a busca é a rota.
             if (Placeholder(root, "Pote de Betume", "Bitumen Pot", Near("POI - Porto de Uruk", new Vector3(26f, 0f, -6f)),
                     new Vector3(0.6f, 0.6f, 0.6f), "Aperte E / X para pegar o betume")) props++;
-            // Linha A: argila na margem do canal da cidade, ~57 m a nordeste da mesa; a mesa gerada recebe a argila.
-            // O POI do canal fica SOBRE a ponte, e 3,5 m ao longo dela deixavam a argila na boca da
-            // ponte, no caminho de quem atravessa. Agora ela fica ao LADO: bem menos para dentro da
-            // água (x) e bem mais ao longo do canal (z), na margem leste, longe da cabeceira da ponte.
-            if (Placeholder(root, "Margem de Argila", "Clay Bank", FreeGround(Near("POI - Canais da Cidade", new Vector3(3.2f, 0f, 13f)), 10f),
+            // Linha A: argila na margem do canal da cidade. Ela ficava amarrada ao POI do canal, que
+            // mora numa ponte 57 m a NORDESTE da mesa: uma caminhada longa, por um trajeto que não se
+            // vê de onde o Escriba pede. O canal desce para o sul e passa por (72, 95), na altura da
+            // Casa das Tábuas, com 3,6 m entre o eixo e a borda do barranco: a margem oeste fica em
+            // torno de x 68, uns 22 m a LESTE da mesa e à vista de quem sai dela.
+            if (Placeholder(root, "Margem de Argila", "Clay Bank", FreeGround(Ground(ClayBankSeed), 8f),
                     new Vector3(1.2f, 0.4f, 1.2f), "Aperte E / X para pegar argila")) props++;
-            if (AttachToExisting("Mesa do Escriba", "Scribe Desk", "Aperte E / X para usar a mesa")) props++;
-            // Linha B: o balde vem da aldeia de junco (o mudhif ocupa 9 m em volta do POI, as cabanas ficam
-            // a ~12 m), junto da moradora da aldeia; as comportas ficam no canal dos campos.
-            if (Placeholder(root, "Balde de Junco", "Reed Bucket", FreeGround(Near("POI - Casa de Junco", new Vector3(6.5f, 0f, -10f)), 6f),
+            // A caixa acompanha a mesa maior (2,4 x 1,1), senão o E só pega no meio dela.
+            if (AttachToExisting("Mesa do Escriba", "Scribe Desk", "Aperte E / X para usar a mesa",
+                    new Vector3(2.6f, 1.4f, 1.6f))) props++;
+            // Linha B: o balde ficava na aldeia de junco, a 265 m do canal — meio quilômetro de ida e
+            // volta antes de o puzzle começar. Agora está no posto da estrada que sai do portão leste
+            // (110, 140) rumo aos campos, a uns 20 m do shaduf e à vista de quem sai do portão.
+            if (Placeholder(root, "Balde de Junco", "Reed Bucket", FreeGround(Ground(BucketSeed), 8f),
                     new Vector3(0.6f, 0.7f, 0.6f), "Aperte E / X para pegar o balde")) props++;
-            // Linha B, o canal: tres comportas e o shaduf, trabalhados na ordem que a agua permite.
-            props += Canal(root);
+            // Linha B: o shaduf é malha do mapa e é onde a linha acontece. Aqui ele ganha a fala e a
+            // ponte de quest; a estação do minijogo vem depois, no Setup Systems.
+            if (AttachToExisting("Shaduf", "Shaduf Lever", "Aperte E / X para puxar a vara",
+                    new Vector3(2.4f, 2.2f, 1.6f))) props++;
             // Side quest da olaria: fora dos 4,5 m da grade de tijolos (que não tem collider), do lado de quem chega.
             if (Placeholder(root, "Forma de Tijolo", "Brick Mould", Ground(BrickYard + new Vector2(5.8f, 1.5f)),
                     new Vector3(1f, 0.3f, 0.6f), "Aperte E / X para moldar um tijolo")) props++;
@@ -90,6 +97,7 @@ namespace Atlas.EditorTools.Mesopotamia
             if (priest != null && Brazier(root, "Altar de Anu", "Anu Altar",
                     priest.transform.position + priest.transform.forward * 3f, "Aperte E / X para usar o altar")) props++;
             int cleaned = UnhookCourtyardBraziers(gateBrazier);
+            MesopotamiaPlacementSetup.Place(); // o que mexe em objetos gerados: aposentados, malhas, folga
             MesopotamiaQuestPoiSetup.SetupCurrentScene(); // POI - Olaria; removes the stale quest POIs
             WorldReactions(root); // v2: props and light that change with the quest
 
@@ -179,15 +187,24 @@ namespace Atlas.EditorTools.Mesopotamia
                     new Vector3(0.5f, 0.1f, 0.4f), new Color(0.35f, 0.24f, 0.16f), false);
                 Activate(host, "Argila na Mesa", clay, new[] { "line_a.clay" }, null);
             }
-            var sluices = root.Find("Comportas Assoreadas");
-            if (sluices != null)
+            // O sulco ao pé do shaduf: seco antes de a água subir, correndo depois. Ficava amarrado à
+            // comporta dos campos, que não existe mais; o shaduf é onde o jogador está quando muda.
+            var shaduf = FindByName("Shaduf");
+            if (shaduf != null)
             {
-                var mud = Reaction(host, "Lama das Comportas", PrimitiveType.Cube, sluices.position + Vector3.up * 0.9f,
-                    new Vector3(2.7f, 0.5f, 1.0f), new Color(0.3f, 0.22f, 0.14f), false);
-                Activate(host, "Lama das Comportas", mud, null, new[] { "line_b.water" });
-                var water = Reaction(host, "Água nas Comportas", PrimitiveType.Cube, sluices.position + sluices.forward * 1.8f + Vector3.up * 0.15f,
-                    new Vector3(2.5f, 0.15f, 3.2f), new Color(0.25f, 0.5f, 0.75f), false);
-                Activate(host, "Água nas Comportas", water, new[] { "line_b.water" }, null);
+                // O sulco fica do lado dos campos, atrás do shaduf. A viga aponta para o canal (+Z do
+                // mesh, "balde sobre o canal" no builder), então o campo é -forward: do outro lado
+                // desenharia a água por cima do próprio canal.
+                var foot = shaduf.transform.position;
+                var field = foot - shaduf.transform.forward * 4f + Vector3.up * 0.05f;
+                var dry = Reaction(host, "Sulco Seco", PrimitiveType.Cube, field,
+                    new Vector3(1.4f, 0.1f, 6f), new Color(0.42f, 0.33f, 0.21f), false);
+                dry.transform.rotation = shaduf.transform.rotation;
+                Activate(host, "Sulco Seco", dry, null, new[] { "line_b.water" });
+                var water = Reaction(host, "Água no Sulco", PrimitiveType.Cube, field + Vector3.up * 0.06f,
+                    new Vector3(1.2f, 0.12f, 6f), new Color(0.25f, 0.5f, 0.75f), false);
+                water.transform.rotation = shaduf.transform.rotation;
+                Activate(host, "Água no Sulco", water, new[] { "line_b.water" }, null);
             }
             var smoke = FindByName("Fumaça dos Telhados");
             if (smoke != null) Activate(host, "Fumaça dos Telhados", smoke, new[] { "battle" }, null);
@@ -283,86 +300,6 @@ namespace Atlas.EditorTools.Mesopotamia
         // ------------------------------------------------------------ objetos de rota
 
         /// <summary>Cubo provisório com collider, alvo de E e ponte de quest.</summary>
-        // ------------------------------------------------------------ o canal da Linha B
-
-        private const string PuzzleFolder = "Assets/_Atlas/Environment/Mesopotamia/Puzzles";
-
-        /// <summary>
-        /// Where each gate stands on the irrigation canal. The canal's control points run
-        /// (150,6) → (141,40) → (138,120) → (135,200) → (120,262) → west to the barley
-        /// (<c>MesopotamiaMapBuilder.FarmCanalControl</c>), so low z is the river end and upstream:
-        /// the head gate is where the canal leaves the river, the shaduf sits 43 m along it at
-        /// (132.6, 162.5), and the field gate is 16 m past that, where the mud and water of the
-        /// world reactions already are. Working them in order is a walk of about sixty metres down
-        /// the canal, and the village gate is 37 m further on.
-        /// <para>
-        /// The village gate is off the solution (<c>order: 0</c> in the definition) and exists so
-        /// the <c>partilha</c> decision has something to be about.
-        /// </para>
-        /// </summary>
-        private static readonly (string name, string dialogue, string gateId, Vector2 at)[] CanalGates =
-        {
-            ("Comporta da Cabeceira", "Head Sluice",    "sluice.head",    new Vector2(138f, 120f)),
-            ("Comportas Assoreadas",  "Sluices",        "sluice.field",   new Vector2(132.6f, 178f)),
-            ("Comporta da Aldeia",    "Village Sluice", "sluice.village", new Vector2(128f, 215f))
-        };
-
-        /// <summary>
-        /// Three gates and a shaduf in place of the one choice that cleared the mud. The rules live
-        /// in <c>Atlas.Core.Puzzles.SluiceNetwork</c>; the shaduf owns them and each gate points
-        /// back at it. Nothing here draws a panel: the plank turning and the water running are the
-        /// whole interface, which is what lets line B be a route with a puzzle in it rather than a
-        /// minigame at the end of one.
-        /// </summary>
-        private static int Canal(Transform root)
-        {
-            var definition = AssetDatabase.LoadAssetAtPath<PuzzleDefinition>($"{PuzzleFolder}/Sluice Puzzle.asset");
-            if (definition == null)
-            {
-                Debug.LogWarning($"[Canal] '{PuzzleFolder}/Sluice Puzzle.asset' não existe.");
-                return 0;
-            }
-
-            // O shaduf é malha do mapa e manda nas regras. Sem ele não há canal: as comportas não
-            // têm a quem relatar, então nem vale criá-las.
-            var shaduf = FindByName("Shaduf");
-            if (shaduf == null)
-            {
-                Debug.LogWarning("[Canal] 'Shaduf' não está na cena.");
-                return 0;
-            }
-            Attach(shaduf, "Shaduf Lever", "Aperte E / X para levantar o shaduf", new Vector3(2.4f, 2.2f, 1.6f));
-            if (!shaduf.TryGetComponent(out ShadufWaterPuzzle puzzle))
-                puzzle = shaduf.AddComponent<ShadufWaterPuzzle>();
-            puzzle.definition = definition;
-            puzzle.solvesNode = "line_b.water";
-            // line_b.water já devolve o balde (removesItems do nó), então o puzzle não o remove de novo.
-            puzzle.removesItems = new string[0];
-            puzzle.requiresItem = "item.bucket";
-            puzzle.requiresNode = "line_b.contact";
-            puzzle.missingToolLine = "A lama está dura e funda. Sem um balde, não sai com a mão.";
-            EditorUtility.SetDirty(puzzle);
-
-            int made = 1;
-            foreach (var (name, dialogue, gateId, at) in CanalGates)
-            {
-                if (!Placeholder(root, name, dialogue, Ground(at), new Vector3(2.5f, 1.2f, 0.6f),
-                        "Aperte E / X para mexer na comporta"))
-                    continue;
-
-                var go = root.Find(name).gameObject;
-                if (!go.TryGetComponent(out SluiceGate gate)) gate = go.AddComponent<SluiceGate>();
-                gate.puzzle = puzzle;
-                gate.gateId = gateId;
-                gate.puzzleId = definition.puzzleId;
-                gate.plank = null; // o cubo provisório é a própria prancha até existir arte
-                EditorUtility.SetDirty(gate);
-                made++;
-            }
-
-            return made;
-        }
-
         private static bool Placeholder(Transform root, string name, string dialogueFile, Vector3? position,
             Vector3 size, string prompt)
         {
@@ -396,7 +333,7 @@ namespace Atlas.EditorTools.Mesopotamia
             return true;
         }
 
-        private static bool AttachToExisting(string name, string dialogueFile, string prompt)
+        private static bool AttachToExisting(string name, string dialogueFile, string prompt, Vector3? boxSize = null)
         {
             var go = FindByName(name);
             if (go == null)
@@ -404,7 +341,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 Debug.LogWarning($"[Conteúdo] '{name}' não está na cena.");
                 return false;
             }
-            Attach(go, dialogueFile, prompt, new Vector3(1.6f, 1.4f, 1.2f));
+            Attach(go, dialogueFile, prompt, boxSize ?? new Vector3(1.6f, 1.4f, 1.2f));
             return true;
         }
 

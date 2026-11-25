@@ -6,10 +6,12 @@ using UnityEngine.UI;
 namespace Atlas.UI
 {
     /// <summary>
-    /// Os fragmentos da tábua, no topo central: o objetivo declarado do nível, sempre à vista.
+    /// Os fragmentos da tábua, no topo central: o objetivo declarado do nível, à vista a partir do
+    /// momento em que existe.
     /// <para>
-    /// Vaga vazia aparece de propósito, ao contrário do material de missão — Navin anuncia os três
-    /// no primeiro minuto, então mostrar o que falta não entrega nada que o jogo já não tenha dito.
+    /// A faixa fica escondida enquanto o jogador não tem nenhum fragmento — três vagas vazias na
+    /// primeira hora são um placar de zero, não um objetivo. Com o primeiro pedaço ela aparece, e
+    /// aí as vagas vazias passam a dizer o que falta, que é o que Navin já anunciou.
     /// </para>
     /// </summary>
     [DefaultExecutionOrder(-90)]
@@ -39,8 +41,7 @@ namespace Atlas.UI
             BuildUi();
             session.State.ItemAdded += OnItemAdded;
             BattleStatus.Changed += OnBattleChanged;
-            OnBattleChanged(BattleStatus.InBattle);
-            Refresh();
+            Refresh(); // also decides whether the strip is on screen at all
         }
 
         private void OnDestroy()
@@ -50,9 +51,19 @@ namespace Atlas.UI
         }
 
         // The boss fight has its own HUD; the fragments step aside meanwhile, like the quest tracker.
-        private void OnBattleChanged(bool inBattle)
+        private void OnBattleChanged(bool inBattle) => ShowOrHide();
+
+        /// <summary>On screen only outside the duel and only once the player owns a fragment.</summary>
+        private void ShowOrHide()
         {
-            if (canvas != null) canvas.enabled = !inBattle;
+            if (canvas != null) canvas.enabled = !BattleStatus.InBattle && OwnsAny();
+        }
+
+        private bool OwnsAny()
+        {
+            foreach (var (id, _, _, _) in slots)
+                if (session.State.Has(id)) return true;
+            return false;
         }
 
         private void OnItemAdded(string id)
@@ -88,6 +99,7 @@ namespace Atlas.UI
                 if (locked != null) locked.gameObject.SetActive(!has);
                 tile.GetComponent<Image>().color = HoloStyle.Tint(holoColor, has ? 0.14f : 0.04f);
             }
+            ShowOrHide();
         }
 
         private void BuildUi()

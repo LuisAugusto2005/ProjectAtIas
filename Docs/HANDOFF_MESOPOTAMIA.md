@@ -78,7 +78,7 @@ Approximate world X/Z (sum of local positions, rotation and scale ignored; north
 | Brickworks | `Olaria (tijolos secando)/Tijolos` | none | none | -44, 6 |
 | Date palms | `Tamareiras` (560) | none | `mesopotamia_date_palms` | POI 66, 10 |
 | Neighborhoods | `Bairros/Casas de Tijolo` (15 blocks), 47 `Morador` (animated, no dialogue) | none | `mesopotamia_houses` | -8, 62 |
-| East (Line A) | `Casa das Tábuas`: scribe desk, pot, crate; `Canal da Cidade`, `Pontes` (6) | `Escriba` (`Scribe`); `Aprendiz de Escriba` has no dialogue | `mesopotamia_writing`, `uruk_canals` | 47, 95 |
+| East (Line A) | `Casa das Tábuas`: scribe desk, pot, crate; `Canal da Cidade`, `Pontes` (6) | `Escriba` (`Scribe`) — the `Aprendiz de Escriba` was removed on 2026-11-25 | `mesopotamia_writing`, `uruk_canals` | 47, 95 |
 | Northeast (Line B) | `Campos de Cevada` (24 fields), `Shaduf`, `Canal de Irrigação` | `Agricultor` (`Farmer`) | `mesopotamia_irrigation` | 131, 164 |
 | West (Line C) | `Aldeia de Junco` (`Mudhif`, hut, boat); `Distrito de Anu`: terrace, stairs, `Templo Branco`, invisible ramp | `Sacerdote de Anu` (`Priest of Anu`, on the terrace) | `mesopotamia_reed_house`, `uruk_white_temple`, `mesopotamia_euphrates` (river at -160,139) | -95, 26 to 150 |
 | Eanna | courtyard floor, colonnades, 20 pillar colliders, 6 braziers, `Mosaico de Cones`, walls and gate | `Sacerdotisa` (`Priestess`), `Guarda do Eanna` (`Temple Guard`) | `uruk_eanna`, `uruk_ziggurat` | -8, 110 |
@@ -303,7 +303,7 @@ Never include context from unreached nodes. This limits spoilers and hallucinati
 3. Conditional gates: city gate (guard question) and Eanna gate (3 fragments) using `requiredFlags`.
 4. Reusable puzzle base (`PuzzleBase` with `Solved` event that reaches a node).
 5. Battle UI (section 5); set `BossArena.armed = true` only when battle is wired.
-6. Place a `Mercador` NPC in the market using `Merchant.asset`; add dialogue for `Aprendiz de Escriba`.
+6. Place a `Mercador` NPC in the market using `Merchant.asset`. (Done. The `Aprendiz de Escriba` never got dialogue and was removed instead — see `Docs/PROGRESS.md`, 2026-11-25.)
 
 ---
 

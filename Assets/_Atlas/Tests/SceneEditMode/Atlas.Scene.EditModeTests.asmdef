@@ -4,7 +4,6 @@
     "Atlas.Core",
     "Atlas.Exploration",
     "Atlas.Navigator",
-    "Atlas.Puzzles",
     "Atlas.UI",
     "Atlas.Battle"
   ],

@@ -18,10 +18,10 @@ namespace Atlas.EditorTools.Mesopotamia
         private static readonly string[] Matrix =
         {
             // Guarda do Portão
-            "Gate Guard|start|||Alto lá",
+            "Gate Guard|start|||o portão fica aberto",
             "Gate Guard|start,access_quest|||conhece esta muralha melhor",
             "Gate Guard|start,access_quest,access_quest.sealed|||Voltou do porto",
-            "Gate Guard|start,city_gate|||Pode passar",
+            "Gate Guard|start,city_gate|||já provou que conhece Uruk",
             "Gate Guard|start,hub,side.merchant.accept||item.water_jar|Água, enfim",
             "Gate Guard|start,city_gate,hub,side.merchant|||já é seu",
             "Gate Guard|start||item.clay|não me serve",
@@ -55,11 +55,6 @@ namespace Atlas.EditorTools.Mesopotamia
             "Resident|hub,line_a.complete|memoria_fiel||gravou a verdade",
             "Resident|hub,line_a.complete|memoria_fiel=false||o que o rei mandou",
             "Resident|hub,line_b.complete|partilha||prima mora lá. Fez bem",
-            // Aprendiz
-            "Apprentice|hub|||mestre está olhando",
-            "Apprentice|hub,line_a.contact|||pegando argila nova",
-            "Apprentice|hub,line_a.complete|memoria_fiel||gravou a verdade",
-            "Apprentice|hub,line_a.complete|memoria_fiel=false||Os sinais saíram tortos",
             // Escriba
             "Scribe|hub|||tábuas estão ficando lisas",
             "Scribe|hub,line_a.contact|||Ainda sem a argila",
@@ -69,38 +64,23 @@ namespace Atlas.EditorTools.Mesopotamia
             "Scribe|hub,line_a.contact,line_a.clay,line_a.puzzle|||ficou certo",
             "Scribe|hub,line_a.complete|memoria_fiel||guarda a verdade",
             "Scribe|hub,line_a.complete|memoria_fiel=false||o que o rei mandou",
-            // Mesa, margem, balde, comportas
+            // Mesa, margem, balde, shaduf
             "Scribe Desk|line_a.contact|||lugar vazio",
             "Scribe Desk|line_a.contact||item.clay|argila assenta",
             "Scribe Desk|line_a.contact,line_a.clay|||assentada",
             "Clay Bank|line_a.contact|||precisa de um bolo",
             "Clay Bank|line_a.contact||item.clay|já leva um bolo",
-            "Reed Bucket|line_b.contact|||pode levar",
-            "Reed Bucket|line_b.contact||item.bucket|já leva o balde",
-            // O canal: cabeceira, shaduf, comporta dos campos, comporta da aldeia.
-            "Head Sluice|start|||ninguém ainda disse",
-            "Head Sluice|line_b.contact|||dá para cavar",
-            "Head Sluice|line_b.contact||item.bucket|dá para cavar",
-            "Head Sluice|line_b.contact,line_b.water|||corre por ela",
+            "Reed Bucket|line_b.contact|||falta no shaduf",
+            "Reed Bucket|line_b.contact||item.bucket|O shaduf espera",
             "Shaduf Lever|start|||apontando para o sulco seco",
-            "Shaduf Lever|line_b.contact|||de um nível para o outro",
+            "Shaduf Lever|line_b.contact|||fica no fio",
             "Shaduf Lever|line_b.contact,line_b.water|||descansa erguido",
-            "Sluices|start|||ninguém ainda disse",
-            "Sluices|line_b.contact|||balde após balde",
-            "Sluices|line_b.contact||item.bucket|balde após balde",
-            "Sluices|line_b.contact,line_b.water|||corre pelos sulcos",
-            "Sluices|line_b.contact,line_b.water,line_b.complete|partilha||os dois lados",
-            "Sluices|line_b.contact,line_b.water,line_b.complete|partilha=false||continua seco",
-            "Village Sluice|start|||seco",
-            "Village Sluice|line_b.contact|||escolha de quem mexe",
-            "Village Sluice|line_b.contact,line_b.complete|partilha||desce pelo canal de junco",
-            "Village Sluice|line_b.contact,line_b.complete|partilha=false||continua baixada",
             // Agricultor
             "Farmer|hub|||secando no pé",
             "Farmer|hub,line_b.contact|||Já tem o balde",
-            "Farmer|hub,line_b.contact||item.bucket|balde de junco é da aldeia",
+            "Farmer|hub,line_b.contact||item.bucket|Achou o meu balde",
             "Farmer|hub,line_b.contact,line_b.water|||água correndo",
-            "Farmer|hub,line_b.complete|partilha||aldeia de junco já vem",
+            "Farmer|hub,line_b.complete|partilha||já mandou agradecer",
             "Farmer|hub,line_b.complete|partilha=false||vergonha é minha",
             // Sacerdote, altar, braseiro
             "Priest of Anu|hub|||fogo do altar apagou",
@@ -119,9 +99,9 @@ namespace Atlas.EditorTools.Mesopotamia
             "Priestess|line_c.contact,line_c.priestess|||Já ouviu a minha parte",
             "Priestess|eanna_gate|||pátio é seu",
             "Priestess|eanna_gate,courtyard|||mosaico espera",
-            "Temple Guard|hub|||portão do Eanna",
-            "Temple Guard|hub,line_a.complete|||Já vejo um pedaço",
-            "Temple Guard|hub||fragment_a,fragment_b,fragment_c|encaixam",
+            "Temple Guard|hub|||nem que seja um só",
+            "Temple Guard|hub||fragment_a|Já vejo um pedaço",
+            "Temple Guard|hub||fragment_a,fragment_b,fragment_c|A tábua inteira",
             "Temple Guard|hub,eanna_gate|||sinais da tábua continuam apagados",
             "Temple Guard|hub,eanna_gate,final_puzzle|||acenderam",
             // Revisão 1: ecos que tocam uma vez, itens de outro, brasa apagada, rei congelado
@@ -130,7 +110,6 @@ namespace Atlas.EditorTools.Mesopotamia
             "Resident|hub,line_c.complete|ouviu_os_dois||conversaram",
             "Resident|hub,line_c.complete|ouviu_os_dois=false||só a dele",
             "Merchant|hub,side.merchant,line_b.complete,echo.merchant.b|partilha||guarda te deu o selo",
-            "Apprentice|hub||item.clay|mesa do mestre",
             "Gate Guard|start,access_quest||item.bitumen|Esse pote de betume",
             "Scribe|hub||item.bucket|tábuas estão ficando lisas",
             "Farmer|hub||item.clay|secando no pé",
@@ -197,6 +176,7 @@ namespace Atlas.EditorTools.Mesopotamia
                     var node = nodes[i];
                     if (node.text.Length > 300) errors.Add($"{file} node {i}: {node.text.Length} characters");
                     if (!node.choices.Any(c => c.IsUnconditional)) errors.Add($"{file} node {i}: no unconditional exit");
+                    foreach (var e in OutOfOrder(node)) errors.Add($"{file} node {i}: {e}");
                     foreach (var c in node.choices)
                     {
                         if (c.nextNode < -1 || c.nextNode >= nodes.Length) errors.Add($"{file} node {i}: bad target");
@@ -210,6 +190,34 @@ namespace Atlas.EditorTools.Mesopotamia
                 }
             }
         }
+
+        /// <summary>
+        /// The shape every option list has: progress on top, information in the middle, the way out
+        /// at the bottom. <c>MesopotamiaContent.Talk.Node</c> sorts them, so this reads the built
+        /// asset back and fails if anything slipped past the sort — a list hand-written somewhere
+        /// else, or an option that stopped being what it looks like.
+        /// </summary>
+        private static IEnumerable<string> OutOfOrder(DialogueNode node)
+        {
+            bool sawInfo = false, sawExit = false;
+            foreach (var c in node.choices)
+            {
+                bool exit = IsWayOut(c);
+                if (sawExit) { yield return "an option after the way out"; yield break; }
+                if (exit) { sawExit = true; continue; }
+                if (c.dimWhenRead) { sawInfo = true; continue; }
+                if (sawInfo) { yield return "progress below information"; yield break; }
+            }
+        }
+
+        /// <summary>
+        /// A <c>Bye()</c>: it ends the talk and does nothing else. An option that ends the talk but
+        /// takes an item or sets a flag ("Eu levo.") is progress, not a way out.
+        /// </summary>
+        private static bool IsWayOut(DialogueChoice c) =>
+            c.nextNode == -1 && string.IsNullOrEmpty(c.opensPuzzle) &&
+            c.setsFlags.Length == 0 && c.grantsItems.Length == 0 &&
+            c.removesItems.Length == 0 && c.reachesNodes.Length == 0;
 
         private static IEnumerable<string> Ids(DialogueChoice c) =>
             c.reachesNodes.Concat(c.requiresNodes.Select(n => n.TrimStart('!')));

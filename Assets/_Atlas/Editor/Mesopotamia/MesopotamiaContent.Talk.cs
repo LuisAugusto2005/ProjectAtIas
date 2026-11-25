@@ -17,10 +17,25 @@ namespace Atlas.EditorTools.Mesopotamia
         private static readonly string[] MissionItems =
             { "item.bitumen", "item.clay", "item.bucket", "item.eanna_ember", "item.water_jar" };
 
+        /// <summary>
+        /// What an option is for. It decides where the option sits in the list: progress on top,
+        /// information in the middle, the way out at the bottom. The kind is recorded here, at
+        /// authoring time, because at runtime there is no honest way to tell an exit apart: an
+        /// option that ends the talk is not always a goodbye ("Eu levo.", which takes the jar and
+        /// closes the conversation, ends it too).
+        /// </summary>
+        internal enum ChKind
+        {
+            Progress = 0,
+            Info = 1,
+            Exit = 2
+        }
+
         internal sealed class Ch
         {
             public DialogueChoice Choice;
             public string Key;
+            public ChKind Kind;
         }
 
         internal sealed class Talk
@@ -31,15 +46,24 @@ namespace Atlas.EditorTools.Mesopotamia
             private readonly List<Ch[]> choices = new List<Ch[]>();
             private readonly List<Ch> openers = new List<Ch>();
 
-            /// <summary>Adds a node. The first one added is node 0, the menu.</summary>
+            /// <summary>
+            /// Adds a node. The first one added is node 0, the menu. The options are grouped before
+            /// they are stored — progress, then information, then the way out — so every list the
+            /// player reads has the same shape. The sort is stable, which is what keeps a decision
+            /// node in the order it was written ("a verdade" before "o que o rei mandou").
+            /// </summary>
             public Talk Node(string key, string text, params Ch[] options)
             {
                 keys.Add(key);
                 texts.Add(text);
                 agains.Add(null);
-                choices.Add(options);
+                choices.Add(Grouped(options));
                 return this;
             }
+
+            /// <summary>Progress on top, information in the middle, the way out at the bottom.</summary>
+            private static Ch[] Grouped(Ch[] options) =>
+                options == null ? new Ch[0] : options.OrderBy(c => (int)c.Kind).ToArray();
 
             /// <summary>Text shown instead when the player enters the last added node a second time.</summary>
             public Talk Again(string text)
@@ -112,7 +136,7 @@ namespace Atlas.EditorTools.Mesopotamia
         /// </summary>
         private static Ch C(string text, string target, string[] nodes = null, string[] flags = null,
             string[] items = null, string[] sets = null, string[] reaches = null, string[] removes = null,
-            string[] grants = null, bool dim = false, string opens = null)
+            string[] grants = null, bool dim = false, string opens = null, ChKind kind = ChKind.Progress)
         {
             var choice = new DialogueChoice
             {
@@ -128,14 +152,16 @@ namespace Atlas.EditorTools.Mesopotamia
             };
             if (dim) SetField(choice, "dimWhenRead", true);
             if (opens != null) choice.opensPuzzle = opens;
-            return new Ch { Choice = choice, Key = target };
+            return new Ch { Choice = choice, Key = target, Kind = kind };
         }
 
         /// <summary>A pure-information option: dimmed once read, optionally reaches a lore node.</summary>
         private static Ch Info(string text, string target, string lore = null, string[] nodes = null) =>
-            C(text, target, nodes: nodes, reaches: lore == null ? null : new[] { lore }, dim: true);
+            C(text, target, nodes: nodes, reaches: lore == null ? null : new[] { lore }, dim: true,
+                kind: ChKind.Info);
 
-        private static Ch Bye(string text = "Até logo.") => C(text, null);
+        /// <summary>The way out. Always the last option, wherever it was written.</summary>
+        private static Ch Bye(string text = "Até logo.") => C(text, null, kind: ChKind.Exit);
 
         private static string[] A(params string[] values) => values;
 

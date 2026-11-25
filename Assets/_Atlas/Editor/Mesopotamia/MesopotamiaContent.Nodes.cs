@@ -175,22 +175,24 @@ namespace Atlas.EditorTools.Mesopotamia
             {
                 id = "city_gate", title = "Portão da cidade",
                 requiredNodes = new[] { "start" },
-                objectiveText = "Responda à pergunta do Guarda do Portão para entrar na cidade.",
-                hintVague = "O guarda gosta de quem conhece a cidade. Antes de responder, vale olhar a " +
-                            "muralha, a olaria e o porto.",
+                objectiveText = "Responda à pergunta do Guarda do Portão, ao lado do portão da cidade.",
+                hintVague = "O portão está aberto, mas o guarda gosta de quem conhece a cidade. Antes de " +
+                            "responder, vale olhar a muralha, a olaria e o porto.",
                 hintDirect = "A pergunta é sobre a muralha: de que ela é feita e quem a ergueu, segundo a " +
                              "tradição. A muralha e a olaria contam isso; se errar, o Barqueiro do porto ajuda.",
                 unlockedContext = "O jogador respondeu certo ao Guarda do Portão: a muralha é de tijolos de " +
                                   "barro secos ao sol, e a tradição diz que foi Gilgamesh quem a ergueu. O " +
-                                  "portão da cidade se abriu."
+                                  "portão nunca esteve trancado — o que o jogador ganhou foi o respeito do " +
+                                  "guarda, que agora o trata como gente de casa."
             },
             new QuestNodeDefinition
             {
                 id = "hub", title = "Mercado", triggerPoiId = "mesopotamia_market",
-                requiredNodes = new[] { "city_gate" },
+                requiredNodes = new[] { "start" },
                 objectiveText = "Atravesse o portão e chegue ao mercado, no centro da cidade.",
-                hintVague = "O mercado fica logo depois do portão da cidade.",
-                hintDirect = "Passe pelo portão da cidade e siga em frente até o poço do mercado.",
+                hintVague = "O portão está aberto. O mercado fica logo depois dele.",
+                hintDirect = "Entre pelo portão da cidade, ao norte da plataforma, e siga em frente até o " +
+                             "poço do mercado.",
                 unlockedContext = "O jogador chegou ao mercado, o centro da cidade. Há três caminhos para os " +
                                   "fragmentos, em qualquer ordem: a escrita, com o Escriba na Casa das Tábuas " +
                                   "(leste); a cevada, com o Agricultor nos campos (nordeste); e o céu, com o " +
@@ -209,7 +211,7 @@ namespace Atlas.EditorTools.Mesopotamia
                              "mesa do escriba.",
                 unlockedContext = "O Escriba contou que as tábuas da Casa das Tábuas estão ficando lisas: a " +
                                   "escrita está sumindo. Para refazer um recibo ele precisa de argila fresca, " +
-                                  "que se tira na margem do canal da cidade, a nordeste dali."
+                                  "que se tira na margem do canal da cidade, logo a leste da mesa dele."
             },
             new QuestNodeDefinition
             {
@@ -217,10 +219,10 @@ namespace Atlas.EditorTools.Mesopotamia
                 requiredNodes = new[] { "line_a.contact" },
                 removesItems = new[] { "item.clay" },
                 objectiveText = "Traga argila fresca da margem do canal para a mesa do Escriba.",
-                hintVague = "Argila boa se forma onde a água encosta na terra, e há um canal a nordeste da " +
-                            "Casa das Tábuas.",
-                hintDirect = "Pegue argila na margem do canal da cidade, a nordeste da Casa das Tábuas, e " +
-                             "entregue na mesa do Escriba.",
+                hintVague = "Argila boa se forma onde a água encosta na terra, e o canal da cidade passa " +
+                            "logo a leste da Casa das Tábuas.",
+                hintDirect = "Ande uns vinte passos para leste da mesa, até a margem do canal da cidade, " +
+                             "pegue a argila e entregue na mesa do Escriba.",
                 unlockedContext = "O jogador trouxe argila fresca para a mesa do Escriba. Agora falta refazer " +
                                   "o recibo de rações na tábua nova, com os sinais de contar."
             },
@@ -260,28 +262,28 @@ namespace Atlas.EditorTools.Mesopotamia
                 requiredNodes = new[] { "hub" },
                 objectiveText = "Fale com o Agricultor nos campos de cevada, a nordeste.",
                 hintVague = "Os campos de cevada ficam a nordeste, depois dos canais.",
-                hintDirect = "Saia do mercado para nordeste e siga o canal de irrigação até os campos; o " +
-                             "Agricultor fica perto das comportas.",
-                unlockedContext = "O Agricultor contou que a água parou e a cevada está secando. As comportas " +
-                                  "do canal estão entupidas de lama, e é preciso um balde para tirá-la. Na " +
-                                  "aldeia de junco, a oeste, emprestam baldes de junco vedados com betume."
+                hintDirect = "Saia do mercado para nordeste, passe pelo portão leste e siga a estrada até os " +
+                             "campos; o Agricultor fica junto do shaduf, na beira do canal.",
+                unlockedContext = "O Agricultor contou que a água parou e a cevada está secando. O shaduf " +
+                                  "levanta a água do canal para o sulco, mas sozinho ele não consegue segurar " +
+                                  "a viga no fio: precisa de um balde e de alguém na outra ponta. O balde dele " +
+                                  "ficou no posto da estrada, logo depois do portão leste."
             },
             new QuestNodeDefinition
             {
                 id = "line_b.water", title = "A água volta", lineId = "line_b",
                 requiredNodes = new[] { "line_b.contact" },
                 removesItems = new[] { "item.bucket" },
-                objectiveText = "Traga um balde da aldeia de junco e abra o canal na ordem: a cabeceira, " +
-                                "o shaduf e a comporta dos campos.",
-                hintVague = "Quem vive na beira do rio sempre tem um balde. A aldeia de junco fica a oeste. " +
-                            "E uma comporta só cede quando já há água do lado dela.",
-                hintDirect = "Pegue o balde de junco na aldeia de junco, a oeste. No canal, comece pela " +
-                             "comporta da cabeceira, perto do rio; depois levante o shaduf; só então a " +
-                             "comporta dos campos cede. Fora dessa ordem a prancha não se mexe.",
-                unlockedContext = "O jogador abriu a cabeceira, levantou o shaduf e destravou a comporta dos " +
-                                  "campos, nessa ordem, e a água voltou a correr para a cevada. A comporta da " +
-                                  "aldeia de junco fica de lado, fora da ordem, e é sobre ela que o Agricultor " +
-                                  "precisa decidir."
+                objectiveText = "Pegue o balde no posto do portão leste e equilibre a viga do shaduf até o " +
+                                "sulco encher.",
+                hintVague = "O balde ficou no posto da estrada, perto do portão leste. E uma vara sobre um " +
+                            "apoio só carrega água enquanto fica no fio.",
+                hintDirect = "Pegue o balde de junco no posto da estrada, logo depois do portão leste, volte " +
+                             "ao shaduf e puxe a vara. Segure esquerda e direita para manter a viga na faixa " +
+                             "do meio: fora dela o balde entorna e a conta recomeça.",
+                unlockedContext = "O jogador segurou a viga do shaduf no fio o tempo todo da subida, e a água " +
+                                  "voltou a correr do canal para o sulco da cevada. A água ainda é pouca, e é " +
+                                  "sobre para onde mandar o resto que o Agricultor precisa decidir."
             },
             new QuestNodeDefinition
             {
@@ -289,7 +291,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 requiredNodes = new[] { "line_b.water" },
                 grantsItems = new[] { "fragment_b", "item.scimitar" },
                 objectiveText = "Ajude o Agricultor a decidir para onde vai a água.",
-                hintVague = "A água ainda é pouca, e a aldeia de junco que emprestou o balde também está seca.",
+                hintVague = "A água ainda é pouca, e a aldeia de junco, rio abaixo, também está seca.",
                 hintDirect = "Fale com o Agricultor e escolha: primeiro os campos da cidade ou dividir com a " +
                              "aldeia de junco.",
                 unlockedContext = "O Agricultor contou que, na epopeia, Enkidu, criado entre os animais, passa " +
@@ -347,17 +349,6 @@ namespace Atlas.EditorTools.Mesopotamia
             // Side quests: opcionais, sem objectiveText (ver o resumo acima)
             new QuestNodeDefinition
             {
-                id = "side.apprentice", title = "A lição do Aprendiz",
-                requiredNodes = new[] { "hub" },
-                hintVague = "Na Casa das Tábuas há alguém aprendendo a escrever.",
-                hintDirect = "Fale com o Aprendiz de Escriba, sentado na Casa das Tábuas, a leste do mercado.",
-                unlockedContext = "O Aprendiz de Escriba mostrou como se aprende a escrever: os alunos estudam " +
-                                  "por anos, copiando sinais na argila. Contou que algumas das tábuas escritas " +
-                                  "mais antigas do mundo foram achadas no Eanna, e que a escrita começou para " +
-                                  "registrar contas, como entregas de cevada e animais."
-            },
-            new QuestNodeDefinition
-            {
                 id = "side.brickworks", title = "Um tijolo da olaria",
                 requiredNodes = new[] { "start" },
                 grantsItems = new[] { "item.brick" },
@@ -405,6 +396,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Lore("lore.silver", "Prata na balança", "hub"),
             Lore("lore.daily_barley", "Cevada de cada dia", "hub"),
             Lore("lore.writing_use", "Para que se escrevia", "hub"),
+            Lore("lore.scribe_years", "Os anos do escriba", "hub"),
             Lore("lore.barley_canals", "Canais e cevada", "hub"),
             Lore("lore.enkidu_bread", "Enkidu e o pão", "line_b.water"),
             Lore("lore.white_temple", "O Templo Branco", "hub"),
@@ -417,7 +409,6 @@ namespace Atlas.EditorTools.Mesopotamia
             Lore("echo.resident.b", "Eco da moradora (água)", "start"),
             Lore("echo.resident.c", "Eco da moradora (céu)", "start"),
             Lore("echo.merchant.b", "Eco do Mercador (água)", "start"),
-            Lore("echo.apprentice.a", "Eco do Aprendiz (escrita)", "start"),
             Lore("echo.priest.c", "Eco do Sacerdote (céu)", "start"),
             Lore("echo.priestess.c", "Eco da Sacerdotisa (céu)", "start"),
 
@@ -433,12 +424,15 @@ namespace Atlas.EditorTools.Mesopotamia
             new QuestNodeDefinition
             {
                 id = "eanna_gate", title = "Portão do Eanna",
-                requiredNodes = new[] { "line_a.complete", "line_b.complete", "line_c.complete" },
-                objectiveText = "Leve os três fragmentos ao Guarda do Eanna, ao norte do mercado.",
-                hintVague = "O Eanna, ao norte do mercado, só abre para quem traz a tábua inteira.",
-                hintDirect = "Fale com o Guarda do Eanna, diante do portão do santuário, com os três fragmentos.",
-                unlockedContext = "O Guarda do Eanna juntou os três fragmentos: a tábua de lápis-lazúli quase " +
-                                  "completa abriu o portão do santuário de Inanna. A Sacerdotisa entrou no pátio."
+                requiredNodes = new[] { "hub" },
+                objectiveText = "Mostre um pedaço da tábua ao Guarda do Eanna, ao norte do mercado.",
+                hintVague = "O Eanna, ao norte do mercado, abre para quem traz lápis-lazúli do santuário — " +
+                            "um pedaço já basta.",
+                hintDirect = "Termine uma das três linhas, pegue o fragmento e mostre ao Guarda do Eanna, " +
+                             "diante do portão do santuário.",
+                unlockedContext = "O Guarda do Eanna reconheceu o lápis-lazúli do santuário e abriu o portão. " +
+                                  "A tábua ainda não está inteira: o jogador entrou com o que tinha, e os " +
+                                  "pedaços que faltam continuam lá fora. A Sacerdotisa entrou no pátio."
             },
             new QuestNodeDefinition
             {
@@ -521,7 +515,7 @@ namespace Atlas.EditorTools.Mesopotamia
             return quests;
         }
 
-        private static readonly string[] SideQuestIds = { "merchant", "boatman", "apprentice", "brickworks", "residents" };
+        private static readonly string[] SideQuestIds = { "merchant", "boatman", "brickworks", "residents" };
 
         private static QuestDefinition[] QuestList() => new[]
         {
@@ -566,11 +560,6 @@ namespace Atlas.EditorTools.Mesopotamia
             {
                 id = "merchant", title = "O recado do Mercador",
                 subQuests = new[] { Sub("delivery", "Levar o jarro d'água", "side.merchant.accept", "side.merchant") }
-            },
-            new QuestDefinition
-            {
-                id = "apprentice", title = "A lição do Aprendiz",
-                subQuests = new[] { Sub("lesson", "Conversar com o Aprendiz", "side.apprentice") }
             },
             new QuestDefinition
             {

@@ -26,15 +26,14 @@ namespace Atlas.EditorTools.Mesopotamia
             { "line_a.puzzle", "Refiz o recibo com os sinais mais antigos de Uruk, feitos para contar: o entalhe pequeno vale 1, o círculo 10 e o entalhe grande 60. A base 60 sobrevive nos minutos e nos graus." },
             { "line_a.complete", "O Escriba me deu o Fragmento da escrita, o pedaço esquerdo da tábua." },
 
-            { "line_b.contact", "O Agricultor conta que a água parou e a cevada seca. As comportas estão cheias de lama, e a aldeia de junco empresta baldes." },
-            { "line_b.water", "Tirei a lama das comportas com o balde da aldeia, e a água voltou aos campos." },
+            { "line_b.contact", "O Agricultor conta que a água parou e a cevada seca. O shaduf levanta a água do canal, mas ele não segura a viga sozinho: o balde dele ficou no posto do portão leste." },
+            { "line_b.water", "Segurei a viga do shaduf no fio até o sulco encher, e a água voltou aos campos." },
             { "line_b.complete", "O Agricultor me deu o Fragmento da cevada e uma lâmina que não é deste tempo: uma cimitarra, séculos adiante do rei." },
 
             { "line_c.contact", "O Sacerdote de Anu conta que o fogo do Templo Branco apagou. O único fogo vivo queima no braseiro diante do portão do Eanna, e as brasas têm de chegar ao altar sem correr." },
             { "line_c.lit", "Reacendi o altar de Anu com brasas do Eanna, e o Templo Branco brilha de novo." },
             { "line_c.complete", "O Sacerdote me deu o Fragmento do céu, o pedaço direito da tábua. Um mito pode ter mais de uma versão." },
 
-            { "side.apprentice", "O Aprendiz diz que a escrita nasceu para fazer contas, que os escribas estudam por anos e que as tábuas mais velhas vêm do Eanna." },
             { "side.brickworks", "Moldei um tijolo na olaria e ele ficou secando ao sol. Quem sabe serve mais adiante." },
             { "side.residents", "Uma moradora me deu tâmaras: doces, nutritivas e fáceis de guardar." },
             { "side.merchant.accept", "O Mercador pediu que eu leve um jarro d'água ao Guarda do Portão, que guarda um selo dele." },
@@ -45,6 +44,7 @@ namespace Atlas.EditorTools.Mesopotamia
             { "lore.silver", "Nos negócios maiores se paga com prata pesada na balança. O siclo é um peso, não uma moeda; moedas só vieram muito depois." },
             { "lore.daily_barley", "Pão e cerveja de cevada todo dia, e muita gente recebe o pagamento em cevada." },
             { "lore.writing_use", "O Escriba escreve recibos: rações entregues, ovelhas contadas, trabalhadores pagos. A escrita aqui começou como um jeito de fazer contas." },
+            { "lore.scribe_years", "Um escriba estuda por anos, copiando sinais até a mão decorar. As tábuas escritas mais antigas que o Escriba conhece vieram do Eanna." },
             { "lore.barley_canals", "Quase não chove, então os campos dependem dos canais, que enchem de lama e precisam ser limpos sempre. A cevada aguenta o solo salgado melhor que o trigo." },
             { "lore.enkidu_bread", "Na epopeia, Enkidu foi criado entre os animais e passou a viver como gente quando os pastores lhe deram pão e cerveja, feitos de cevada." },
             { "lore.white_temple", "O Templo Branco tem paredes de gesso branco, que brilham ao sol e se veem de longe, com reentrâncias e saliências ao estilo sumério." },
@@ -75,6 +75,7 @@ namespace Atlas.EditorTools.Mesopotamia
             { "lore.silver", ("Nem tudo se paga em cevada.", "Pergunte ao Mercador como se paga nos negócios maiores.") },
             { "lore.daily_barley", ("Quem mora na cidade sabe o que se come todo dia.", "Pergunte à moradora ao lado do mercado o que se come no dia a dia.") },
             { "lore.writing_use", ("O Escriba pode contar o que costuma escrever.", "Pergunte ao Escriba, na Casa das Tábuas, o que ele escreve.") },
+            { "lore.scribe_years", ("O Escriba pode contar como se aprende o ofício.", "Pergunte ao Escriba, na Casa das Tábuas, há quanto tempo ele estuda.") },
             { "lore.barley_canals", ("O Agricultor sabe por que os campos precisam dos canais.", "Pergunte ao Agricultor, nos campos de cevada, por que precisam dos canais.") },
             { "lore.enkidu_bread", ("O Agricultor conhece uma história de Enkidu ligada à cevada.", "Volte ao Agricultor depois que a água voltar e peça para ele contar a história de Enkidu.") },
             { "lore.white_temple", ("O Sacerdote de Anu cuida de um templo que se vê de longe.", "Pergunte ao Sacerdote de Anu por que o templo é branco.") },

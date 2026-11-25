@@ -177,14 +177,15 @@ MonoBehaviour:
     triggerPoiId: 
     unlockedContext: "O jogador respondeu certo ao Guarda do Port\xE3o: a muralha
       \xE9 de tijolos de barro secos ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh
-      quem a ergueu. O port\xE3o da cidade se abriu."
-    hintVague: O guarda gosta de quem conhece a cidade. Antes de responder, vale
-      olhar a muralha, a olaria e o porto.
+      quem a ergueu. O port\xE3o nunca esteve trancado \u2014 o que o jogador ganhou
+      foi o respeito do guarda, que agora o trata como gente de casa."
+    hintVague: "O port\xE3o est\xE1 aberto, mas o guarda gosta de quem conhece a
+      cidade. Antes de responder, vale olhar a muralha, a olaria e o porto."
     hintDirect: "A pergunta \xE9 sobre a muralha: de que ela \xE9 feita e quem a
       ergueu, segundo a tradi\xE7\xE3o. A muralha e a olaria contam isso; se errar,
       o Barqueiro do porto ajuda."
-    objectiveText: "Responda \xE0 pergunta do Guarda do Port\xE3o para entrar na
-      cidade."
+    objectiveText: "Responda \xE0 pergunta do Guarda do Port\xE3o, ao lado do port\xE3o
+      da cidade."
     journalText: "O Guarda do Port\xE3o me deixou entrar: a muralha \xE9 de barro
       seco ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh quem a ergueu."
     navigatorLine: "Boa! O guarda abriu o port\xE3o. Agora s\xF3 falta achar os peda\xE7os
@@ -193,7 +194,7 @@ MonoBehaviour:
     title: Mercado
     lineId: main
     requiredNodes:
-    - city_gate
+    - start
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -203,9 +204,9 @@ MonoBehaviour:
       Casa das T\xE1buas (leste); a cevada, com o Agricultor nos campos (nordeste);
       e o c\xE9u, com o Sacerdote de Anu no Templo Branco (oeste). O Mercador mostra
       pedras e metais trazidos de terras distantes."
-    hintVague: "O mercado fica logo depois do port\xE3o da cidade."
-    hintDirect: "Passe pelo port\xE3o da cidade e siga em frente at\xE9 o po\xE7o
-      do mercado."
+    hintVague: "O port\xE3o est\xE1 aberto. O mercado fica logo depois dele."
+    hintDirect: "Entre pelo port\xE3o da cidade, ao norte da plataforma, e siga em
+      frente at\xE9 o po\xE7o do mercado."
     objectiveText: "Atravesse o port\xE3o e chegue ao mercado, no centro da cidade."
     journalText: "O mercado, no centro de Uruk. H\xE1 tr\xEAs caminhos para os fragmentos,
       em qualquer ordem: a escrita a leste, a cevada a nordeste e o c\xE9u a oeste."
@@ -224,7 +225,8 @@ MonoBehaviour:
     triggerPoiId: 
     unlockedContext: "O Escriba contou que as t\xE1buas da Casa das T\xE1buas est\xE3o
       ficando lisas: a escrita est\xE1 sumindo. Para refazer um recibo ele precisa
-      de argila fresca, que se tira na margem do canal da cidade, a nordeste dali."
+      de argila fresca, que se tira na margem do canal da cidade, logo a leste da
+      mesa dele."
     hintVague: "O Escriba trabalha na Casa das T\xE1buas, a leste do mercado."
     hintDirect: Siga para leste a partir do mercado, perto dos canais da cidade,
       e procure a mesa do escriba.
@@ -245,10 +247,10 @@ MonoBehaviour:
     triggerPoiId: 
     unlockedContext: "O jogador trouxe argila fresca para a mesa do Escriba. Agora
       falta refazer o recibo de ra\xE7\xF5es na t\xE1bua nova, com os sinais de contar."
-    hintVague: "Argila boa se forma onde a \xE1gua encosta na terra, e h\xE1 um canal
-      a nordeste da Casa das T\xE1buas."
-    hintDirect: "Pegue argila na margem do canal da cidade, a nordeste da Casa das
-      T\xE1buas, e entregue na mesa do Escriba."
+    hintVague: "Argila boa se forma onde a \xE1gua encosta na terra, e o canal da
+      cidade passa logo a leste da Casa das T\xE1buas."
+    hintDirect: "Ande uns vinte passos para leste da mesa, at\xE9 a margem do canal
+      da cidade, pegue a argila e entregue na mesa do Escriba."
     objectiveText: Traga argila fresca da margem do canal para a mesa do Escriba.
     journalText: "Pus argila fresca na mesa do Escriba. Falta refazer o recibo de
       ra\xE7\xF5es."
@@ -311,15 +313,18 @@ MonoBehaviour:
     removesItems: []
     triggerPoiId: 
     unlockedContext: "O Agricultor contou que a \xE1gua parou e a cevada est\xE1
-      secando. As comportas do canal est\xE3o entupidas de lama, e \xE9 preciso um
-      balde para tir\xE1-la. Na aldeia de junco, a oeste, emprestam baldes de junco
-      vedados com betume."
+      secando. O shaduf levanta a \xE1gua do canal para o sulco, mas sozinho ele
+      n\xE3o consegue segurar a viga no fio: precisa de um balde e de algu\xE9m na
+      outra ponta. O balde dele ficou no posto da estrada, logo depois do port\xE3o
+      leste."
     hintVague: Os campos de cevada ficam a nordeste, depois dos canais.
-    hintDirect: "Saia do mercado para nordeste e siga o canal de irriga\xE7\xE3o
-      at\xE9 os campos; o Agricultor fica perto das comportas."
+    hintDirect: "Saia do mercado para nordeste, passe pelo port\xE3o leste e siga
+      a estrada at\xE9 os campos; o Agricultor fica junto do shaduf, na beira do
+      canal."
     objectiveText: Fale com o Agricultor nos campos de cevada, a nordeste.
-    journalText: "O Agricultor conta que a \xE1gua parou e a cevada seca. As comportas
-      est\xE3o cheias de lama, e a aldeia de junco empresta baldes."
+    journalText: "O Agricultor conta que a \xE1gua parou e a cevada seca. O shaduf
+      levanta a \xE1gua do canal, mas ele n\xE3o segura a viga sozinho: o balde dele
+      ficou no posto do port\xE3o leste."
     navigatorLine: 
   - id: line_b.water
     title: "A \xE1gua volta"
@@ -331,20 +336,19 @@ MonoBehaviour:
     removesItems:
     - item.bucket
     triggerPoiId: 
-    unlockedContext: "O jogador abriu a cabeceira, levantou o shaduf e destravou
-      a comporta dos campos, nessa ordem, e a \xE1gua voltou a correr para a cevada.
-      A comporta da aldeia de junco fica de lado, fora da ordem, e \xE9 sobre ela
-      que o Agricultor precisa decidir."
-    hintVague: "Quem vive na beira do rio sempre tem um balde. A aldeia de junco
-      fica a oeste. E uma comporta s\xF3 cede quando j\xE1 h\xE1 \xE1gua do lado
-      dela."
-    hintDirect: "Pegue o balde de junco na aldeia de junco, a oeste. No canal, comece
-      pela comporta da cabeceira, perto do rio; depois levante o shaduf; s\xF3 ent\xE3o
-      a comporta dos campos cede. Fora dessa ordem a prancha n\xE3o se mexe."
-    objectiveText: 'Traga um balde da aldeia de junco e abra o canal na ordem: a
-      cabeceira, o shaduf e a comporta dos campos.'
-    journalText: "Tirei a lama das comportas com o balde da aldeia, e a \xE1gua voltou
-      aos campos."
+    unlockedContext: "O jogador segurou a viga do shaduf no fio o tempo todo da subida,
+      e a \xE1gua voltou a correr do canal para o sulco da cevada. A \xE1gua ainda
+      \xE9 pouca, e \xE9 sobre para onde mandar o resto que o Agricultor precisa
+      decidir."
+    hintVague: "O balde ficou no posto da estrada, perto do port\xE3o leste. E uma
+      vara sobre um apoio s\xF3 carrega \xE1gua enquanto fica no fio."
+    hintDirect: "Pegue o balde de junco no posto da estrada, logo depois do port\xE3o
+      leste, volte ao shaduf e puxe a vara. Segure esquerda e direita para manter
+      a viga na faixa do meio: fora dela o balde entorna e a conta recome\xE7a."
+    objectiveText: "Pegue o balde no posto do port\xE3o leste e equilibre a viga
+      do shaduf at\xE9 o sulco encher."
+    journalText: "Segurei a viga do shaduf no fio at\xE9 o sulco encher, e a \xE1gua
+      voltou aos campos."
     navigatorLine: "Ouviu? A \xE1gua correndo de novo! Lembra que os canais tinham
       parado? Um j\xE1 voltou."
   - id: line_b.complete
@@ -364,8 +368,8 @@ MonoBehaviour:
       com a aldeia de junco (veja as decis\xF5es). O Agricultor entregou o Fragmento
       da cevada e uma l\xE2mina estranha, longa demais para a colheita: a cimitarra,
       que veio de muitos s\xE9culos depois, um defeito da cidade recriada."
-    hintVague: "A \xE1gua ainda \xE9 pouca, e a aldeia de junco que emprestou o balde
-      tamb\xE9m est\xE1 seca."
+    hintVague: "A \xE1gua ainda \xE9 pouca, e a aldeia de junco, rio abaixo, tamb\xE9m
+      est\xE1 seca."
     hintDirect: 'Fale com o Agricultor e escolha: primeiro os campos da cidade ou
       dividir com a aldeia de junco.'
     objectiveText: "Ajude o Agricultor a decidir para onde vai a \xE1gua."
@@ -443,26 +447,6 @@ MonoBehaviour:
       t\xE1bua. Um mito pode ter mais de uma vers\xE3o."
     navigatorLine: "O fragmento do c\xE9u! Cada templo conta a hist\xF3ria do seu
       lado, e a t\xE1bua guarda as duas pontas."
-  - id: side.apprentice
-    title: "A li\xE7\xE3o do Aprendiz"
-    lineId: main
-    requiredNodes:
-    - hub
-    setsFlags: []
-    grantsItems: []
-    removesItems: []
-    triggerPoiId: 
-    unlockedContext: "O Aprendiz de Escriba mostrou como se aprende a escrever: os
-      alunos estudam por anos, copiando sinais na argila. Contou que algumas das
-      t\xE1buas escritas mais antigas do mundo foram achadas no Eanna, e que a escrita
-      come\xE7ou para registrar contas, como entregas de cevada e animais."
-    hintVague: "Na Casa das T\xE1buas h\xE1 algu\xE9m aprendendo a escrever."
-    hintDirect: "Fale com o Aprendiz de Escriba, sentado na Casa das T\xE1buas, a
-      leste do mercado."
-    objectiveText: 
-    journalText: "O Aprendiz diz que a escrita nasceu para fazer contas, que os escribas
-      estudam por anos e que as t\xE1buas mais velhas v\xEAm do Eanna."
-    navigatorLine: 
   - id: side.brickworks
     title: Um tijolo da olaria
     lineId: main
@@ -632,6 +616,25 @@ MonoBehaviour:
     objectiveText: 
     journalText: "O Escriba escreve recibos: ra\xE7\xF5es entregues, ovelhas contadas,
       trabalhadores pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
+    navigatorLine: 
+  - id: lore.scribe_years
+    title: Os anos do escriba
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Um escriba estuda por anos, copiando sinais
+      at\xE9 a m\xE3o decorar. As t\xE1buas escritas mais antigas que o Escriba conhece
+      vieram do Eanna."
+    hintVague: "O Escriba pode contar como se aprende o of\xEDcio."
+    hintDirect: "Pergunte ao Escriba, na Casa das T\xE1buas, h\xE1 quanto tempo ele
+      estuda."
+    objectiveText: 
+    journalText: "Um escriba estuda por anos, copiando sinais at\xE9 a m\xE3o decorar.
+      As t\xE1buas escritas mais antigas que o Escriba conhece vieram do Eanna."
     navigatorLine: 
   - id: lore.barley_canals
     title: Canais e cevada
@@ -806,21 +809,6 @@ MonoBehaviour:
     objectiveText: 
     journalText: 
     navigatorLine: 
-  - id: echo.apprentice.a
-    title: Eco do Aprendiz (escrita)
-    lineId: main
-    requiredNodes:
-    - start
-    setsFlags: []
-    grantsItems: []
-    removesItems: []
-    triggerPoiId: 
-    unlockedContext: 
-    hintVague: 
-    hintDirect: 
-    objectiveText: 
-    journalText: 
-    navigatorLine: 
   - id: echo.priest.c
     title: "Eco do Sacerdote (c\xE9u)"
     lineId: main
@@ -956,21 +944,21 @@ MonoBehaviour:
     title: "Port\xE3o do Eanna"
     lineId: main
     requiredNodes:
-    - line_a.complete
-    - line_b.complete
-    - line_c.complete
+    - hub
     setsFlags: []
     grantsItems: []
     removesItems: []
     triggerPoiId: 
-    unlockedContext: "O Guarda do Eanna juntou os tr\xEAs fragmentos: a t\xE1bua
-      de l\xE1pis-laz\xFAli quase completa abriu o port\xE3o do santu\xE1rio de Inanna.
-      A Sacerdotisa entrou no p\xE1tio."
-    hintVague: "O Eanna, ao norte do mercado, s\xF3 abre para quem traz a t\xE1bua
-      inteira."
-    hintDirect: "Fale com o Guarda do Eanna, diante do port\xE3o do santu\xE1rio,
-      com os tr\xEAs fragmentos."
-    objectiveText: "Leve os tr\xEAs fragmentos ao Guarda do Eanna, ao norte do mercado."
+    unlockedContext: "O Guarda do Eanna reconheceu o l\xE1pis-laz\xFAli do santu\xE1rio
+      e abriu o port\xE3o. A t\xE1bua ainda n\xE3o est\xE1 inteira: o jogador entrou
+      com o que tinha, e os peda\xE7os que faltam continuam l\xE1 fora. A Sacerdotisa
+      entrou no p\xE1tio."
+    hintVague: "O Eanna, ao norte do mercado, abre para quem traz l\xE1pis-laz\xFAli
+      do santu\xE1rio \u2014 um peda\xE7o j\xE1 basta."
+    hintDirect: "Termine uma das tr\xEAs linhas, pegue o fragmento e mostre ao Guarda
+      do Eanna, diante do port\xE3o do santu\xE1rio."
+    objectiveText: "Mostre um peda\xE7o da t\xE1bua ao Guarda do Eanna, ao norte
+      do mercado."
     journalText: "Os tr\xEAs peda\xE7os encaixaram e o Guarda do Eanna abriu o port\xE3o.
       Mas a escrita da t\xE1bua continua apagada."
     navigatorLine: "O port\xE3o do Eanna abriu! Mas olha: os sinais da t\xE1bua continuam
@@ -1251,14 +1239,6 @@ MonoBehaviour:
       nodeIds:
       - side.merchant.accept
       - side.merchant
-  - id: apprentice
-    title: "A li\xE7\xE3o do Aprendiz"
-    sideQuest: 1
-    subQuests:
-    - id: lesson
-      title: Conversar com o Aprendiz
-      nodeIds:
-      - side.apprentice
   - id: brickworks
     title: Um tijolo da olaria
     sideQuest: 1

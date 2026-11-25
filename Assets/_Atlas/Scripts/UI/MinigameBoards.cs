@@ -262,4 +262,117 @@ namespace Atlas.UI
                 : $"<color={HoloStyle.DimHex}>Faltam {left} cone{(left == 1 ? "" : "s")} no lugar certo.</color>";
         }
     }
+    /// <summary>
+    /// Line B's shaduf: a beam that keeps falling to one side, a narrow band in the middle where the
+    /// bucket stays upright, and a bar that fills while it is there. Hold left / right (A / D, the
+    /// stick, the d-pad) against the fall. Letting the beam out of the band spills the water and the
+    /// bar starts over: the lift costs time, never the quest.
+    /// <para>
+    /// No buttons: a beam is held, not clicked, so there is nothing for the EventSystem to select and
+    /// <see cref="Build"/> returns null. The whole interface is the track and the bar.
+    /// </para>
+    /// </summary>
+    internal sealed class BalanceBoard : IMinigameBoard
+    {
+        private const float TrackWidth = 620f;
+
+        private readonly WaterBalancePuzzle puzzle;
+        private readonly Color accent;
+        private RectTransform beam, fill;
+        private TextMeshProUGUI readout;
+
+        public BalanceBoard(WaterBalancePuzzle puzzle, Color accent)
+        {
+            this.puzzle = puzzle;
+            this.accent = accent;
+        }
+
+        public bool IsSolved => puzzle.IsSolved;
+
+        public Selectable Build(RectTransform frame)
+        {
+            HoloStyle.Label(frame,
+                $"<b>O shaduf</b>\n<size=15><color={HoloStyle.DimHex}>Segure ESQUERDA e DIREITA (A / D) para manter a " +
+                "viga no fio. Enquanto ela ficar na faixa, a água sobe do canal para o sulco; " +
+                "fora dela, o balde entorna e você recomeça.</color></size>",
+                22f, TextAlignmentOptions.TopLeft, new Vector2(20f, -108f), new Vector2(-20f, -16f));
+
+            // O trilho, e a faixa do fio desenhada sobre ele na largura da tolerância.
+            var track = HoloStyle.Box(frame, "Track", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(-TrackWidth * 0.5f, -4f), new Vector2(TrackWidth * 0.5f, 4f),
+                HoloStyle.Tint(accent, 0.18f));
+            HoloStyle.Border(track, 1f, HoloStyle.Tint(accent, 0.45f));
+
+            float band = TrackWidth * puzzle.Tolerance;
+            var level = HoloStyle.Box(frame, "Level", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(-band, -26f), new Vector2(band, 26f), HoloStyle.Tint(accent, 0.14f));
+            HoloStyle.Border(level, 1f, HoloStyle.Tint(accent, 0.5f));
+
+            beam = HoloStyle.Box(frame, "Beam", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(-7f, -34f), new Vector2(7f, 34f), HoloStyle.Tint(accent, 0.95f));
+
+            // A barra do que já subiu. É um tempo acabando, que informa: a única coisa que cresce aqui.
+            var bar = HoloStyle.Box(frame, "Bar", new Vector2(0f, 0f), new Vector2(1f, 0f),
+                new Vector2(20f, 48f), new Vector2(-20f, 70f), HoloStyle.Tint(accent, 0.12f));
+            HoloStyle.Border(bar, 1f, HoloStyle.Tint(accent, 0.45f));
+            fill = HoloStyle.Box(bar, "Fill", Vector2.zero, new Vector2(0f, 1f), Vector2.zero, Vector2.zero,
+                HoloStyle.Tint(accent, 0.8f));
+
+            var under = HoloStyle.Box(frame, "Readout", Vector2.zero, new Vector2(1f, 0f),
+                new Vector2(20f, 20f), new Vector2(-20f, 44f), Color.clear);
+            readout = HoloStyle.Label(under, string.Empty, 16f, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+
+            Redraw();
+            return null;
+        }
+
+        public void Tick()
+        {
+            // O painel congela o jogo, então o relógio é o sem escala.
+            puzzle.Tick(Time.unscaledDeltaTime, Push());
+            Redraw();
+        }
+
+        private static int Push()
+        {
+            int push = 0;
+            var kb = Keyboard.current;
+            if (kb != null)
+            {
+                if (kb.leftArrowKey.isPressed || kb.aKey.isPressed) push--;
+                if (kb.rightArrowKey.isPressed || kb.dKey.isPressed) push++;
+            }
+            var pad = Gamepad.current;
+            if (pad != null)
+            {
+                float x = pad.leftStick.x.ReadValue();
+                if (pad.dpad.left.isPressed || x < -0.4f) push--;
+                if (pad.dpad.right.isPressed || x > 0.4f) push++;
+            }
+            return push;
+        }
+
+        private void Redraw()
+        {
+            if (beam != null)
+            {
+                float x = puzzle.Tilt * TrackWidth * 0.5f;
+                beam.anchoredPosition = new Vector2(x, 0f);
+            }
+            if (fill != null)
+            {
+                float done = Mathf.Clamp01(puzzle.Held / puzzle.Goal);
+                fill.anchorMax = new Vector2(done, 1f);
+                fill.offsetMax = Vector2.zero;
+            }
+            if (readout == null) return;
+            if (puzzle.IsSolved)
+                readout.text = $"<color={HoloStyle.AccentHex}>O sulco encheu: a água corre para a cevada.</color>";
+            else if (puzzle.IsLevel)
+                readout.text = $"<color={HoloStyle.AccentHex}>No fio. A água está subindo.</color>";
+            else
+                readout.text = $"<color={HoloStyle.DimHex}>A viga está caindo para a " +
+                               (puzzle.Tilt < 0f ? "esquerda" : "direita") + ". Empurre para o outro lado.</color>";
+        }
+    }
 }

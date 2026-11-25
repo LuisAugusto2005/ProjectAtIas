@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Balde de junco
   nodes:
-  - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado numa casa
-      de junco."
+  - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado no posto da
+      estrada."
     againText: 
     choices:
     - text: Levar o balde.
@@ -57,8 +57,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado numa casa
-      de junco. Uma moradora olha de longe, sem dizer nada."
+  - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado no posto da
+      estrada que sai do port\xE3o leste. Algu\xE9m o esqueceu aqui."
     againText: 
     choices:
     - text: Levar o balde.
@@ -100,8 +100,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Um balde de junco tran\xE7ado, vedado com betume. Uma moradora da aldeia
-      acena: pode levar, se for para a \xE1gua voltar."
+  - text: "O balde de junco do Agricultor, vedado com betume, esquecido no posto
+      da estrada. \xC9 este que falta no shaduf."
     againText: 
     choices:
     - text: Levar o balde.
@@ -143,8 +143,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Voc\xEA j\xE1 leva o balde de junco. A moradora acena de longe: as comportas
-      esperam."
+  - text: "Voc\xEA j\xE1 leva o balde de junco. O shaduf espera, canal acima."
     againText: 
     choices:
     - text: Levar o balde.
@@ -186,8 +185,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "A moradora acena e sorri: a \xE1gua chegou at\xE9 a aldeia, e o balde
-      cumpriu o seu papel."
+  - text: "O balde est\xE1 de volta no posto, seco e limpo. A \xE1gua chegou at\xE9
+      a aldeia de junco, rio abaixo."
     againText: 
     choices:
     - text: Voltar.
@@ -201,8 +200,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "A moradora olha o rio seco e n\xE3o acena. O balde j\xE1 cumpriu o seu
-      papel, mas a aldeia continua sem \xE1gua."
+  - text: "O balde est\xE1 de volta no posto. Cumpriu o seu papel nos campos da cidade,
+      e a aldeia de junco continua sem \xE1gua."
     againText: 
     choices:
     - text: Voltar.
@@ -216,7 +215,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "O balde j\xE1 cumpriu o seu papel: a \xE1gua voltou aos campos."
+  - text: "O balde j\xE1 cumpriu o seu papel: a \xE1gua subiu do canal e voltou aos
+      campos."
     againText: 
     choices:
     - text: Voltar.
@@ -230,10 +230,10 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Voc\xEA pega o balde de junco. \xC9 leve, e a moradora assente."
+  - text: "Voc\xEA pega o balde de junco. \xC9 leve, e ainda cheira a betume."
     againText: 
     choices:
-    - text: "Levar \xE0s comportas."
+    - text: Levar ao shaduf.
       nextNode: -1
       setsFlags: []
       grantsItems: []
@@ -244,7 +244,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Voc\xEA devolve o balde, encostado de novo na casa de junco."
+  - text: "Voc\xEA devolve o balde, encostado de novo no posto da estrada."
     againText: 
     choices:
     - text: "At\xE9 logo."

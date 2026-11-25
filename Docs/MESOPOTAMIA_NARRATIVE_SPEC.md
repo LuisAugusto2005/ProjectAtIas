@@ -48,7 +48,7 @@ Player-facing text in PT-BR, everything else in English. Rules in `CLAUDE.md` st
 | `line_c.contact` | talk to Sacerdote de Anu | `hub` | – |
 | `line_c.lit` | Anu altar takes `item.eanna_ember` (exists) | `line_c.contact` | removes ember; `fogo_aceso` |
 | `line_c.complete` | Sacerdote's decision choice | `line_c.lit` | `fragment_c`; flag `ouviu_os_dois` |
-| `side.apprentice` | talk to Aprendiz (lesson on the tablet house) | `hub` | – |
+| ~~`side.apprentice`~~ | removed on 2026-11-25 with the Aprendiz: his two lines became the Escriba's `years` node | – | – |
 | `side.brickworks` | mould a brick at the Olaria (prop) | `start` | `item.brick` |
 | `side.residents` | a resident gives dates | `hub` | `item.dates` |
 | `side.merchant` | trade with the Merchant | `hub` | `item.cylinder_seal` |

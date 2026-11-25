@@ -31,6 +31,8 @@ public sealed class MinigameStationTests
             new QuestNodeDefinition { id = "line_a.puzzle", requiredNodes = new[] { "line_a.clay" } },
             new QuestNodeDefinition { id = "courtyard", requiredNodes = new[] { "start" } },
             new QuestNodeDefinition { id = "final_puzzle", requiredNodes = new[] { "courtyard" } },
+            new QuestNodeDefinition { id = "line_b.contact", requiredNodes = new[] { "start" } },
+            new QuestNodeDefinition { id = "line_b.water", requiredNodes = new[] { "line_b.contact" } },
         };
 
         sessionGo = new GameObject("Level Session");
@@ -65,6 +67,14 @@ public sealed class MinigameStationTests
         foreach (var es in Object.FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsSortMode.None))
             Object.Destroy(es.gameObject);
     }
+
+    /// <summary>
+    /// One frame of a player who keeps correcting towards the middle. A push is faster than the
+    /// fall, so holding one direction the whole time throws the beam out the other side — that is
+    /// the game, and it is why this lets go once the beam is centred.
+    /// </summary>
+    private static void Correct(WaterBalancePuzzle beam) =>
+        beam.Tick(1f / 60f, beam.Tilt > 0.03f ? -1 : beam.Tilt < -0.03f ? 1 : 0);
 
     private IEnumerator WaitClosed()
     {
@@ -180,6 +190,54 @@ public sealed class MinigameStationTests
         yield return null;
 
         Assert.IsTrue(station.IsOpen);
+        station.Close();
+    }
+
+    /// <summary>
+    /// The shaduf. The board reads the keyboard, which a test cannot press, so the beam is held by
+    /// ticking the rules directly — the same thing <c>BalanceBoard.Tick</c> does every frame.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator TheShaduf_SolvesLineBOnceTheBeamHasBeenHeldLevel()
+    {
+        station.kind = MinigameKind.Balance;
+        station.solvesNode = "line_b.water";
+        station.balanceSeconds = 1f;
+        session.ReachNode("line_b.contact");
+        station.Open();
+        Assert.IsNotNull(station.Balance, "abrir a estação de equilíbrio cria a viga");
+
+        var beam = station.Balance;
+        Assert.IsFalse(session.State.HasReached("line_b.water"),
+            "abrir não resolve: a água só sobe enquanto alguém segura a viga");
+        for (float t = 0f; t < 4f && !beam.IsSolved; t += 1f / 60f) Correct(beam);
+        Assert.IsTrue(beam.IsSolved);
+        yield return WaitClosed();
+
+        Assert.IsTrue(session.State.HasReached("line_b.water"));
+    }
+
+    [UnityTest]
+    public IEnumerator TheShaduf_KeepsTheBeamWhenClosedEarly()
+    {
+        station.kind = MinigameKind.Balance;
+        station.solvesNode = "line_b.water";
+        station.balanceSeconds = 10f;
+        session.ReachNode("line_b.contact");
+        station.Open();
+
+        var beam = station.Balance;
+        for (int i = 0; i < 60; i++) Correct(beam);
+        float banked = beam.Held;
+        Assert.Greater(banked, 0f);
+
+        station.Close();
+        yield return null;
+        station.Open();
+
+        Assert.AreSame(beam, station.Balance,
+            "fechar o painel no meio da subida não derruba a água já levantada");
+        Assert.AreEqual(banked, station.Balance.Held, 0.001f);
         station.Close();
     }
 

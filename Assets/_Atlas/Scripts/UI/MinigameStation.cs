@@ -12,7 +12,8 @@ namespace Atlas.UI
     public enum MinigameKind
     {
         Receipt,
-        Mosaic
+        Mosaic,
+        Balance
     }
 
     /// <summary>
@@ -38,6 +39,12 @@ namespace Atlas.UI
         public int[] lineCounts = new int[0];
         [Tooltip("Mosaico: cones por linha e número de linhas.")]
         public Vector2Int mosaicSize = new Vector2Int(12, 6);
+        [Tooltip("Equilíbrio: quantos segundos de viga no fio a água leva para encher o sulco.")]
+        [Min(0.1f)] public float balanceSeconds = 6f;
+        [Tooltip("Equilíbrio: meia largura da faixa do fio, em inclinação (0 a 1).")]
+        [Range(0.05f, 0.9f)] public float balanceTolerance = 0.22f;
+        [Tooltip("Equilíbrio: quanto a viga cai por segundo para o lado pesado.")]
+        [Min(0.05f)] public float balanceDrift = 0.55f;
         [Tooltip("Dono do objeto: o minijogo liga e desliga o InteractableTarget conforme pode ser " +
                  "resolvido. Desmarque quando a estação mora numa PESSOA — desligar o alvo dela " +
                  "calaria o NPC inteiro.")]
@@ -53,6 +60,7 @@ namespace Atlas.UI
         /// <summary>The puzzle in progress (one of the two is set), kept across close and reopen until solved.</summary>
         public ReceiptPuzzle Receipt { get; private set; }
         public ConeMosaicPuzzle Mosaic { get; private set; }
+        public WaterBalancePuzzle Balance { get; private set; }
 
         private InteractableTarget target;
         private LevelSession session;
@@ -147,25 +155,34 @@ namespace Atlas.UI
         public void Open()
         {
             if (IsOpen || !Available) return;
-            if (kind == MinigameKind.Receipt)
+            switch (kind)
             {
-                if (Receipt == null)
-                {
-                    if (lineCounts == null || lineCounts.Length == 0)
+                case MinigameKind.Receipt:
+                    if (Receipt == null)
                     {
-                        Debug.LogWarning($"[Minigame] '{name}' has no receipt lines.", this);
-                        return;
+                        if (lineCounts == null || lineCounts.Length == 0)
+                        {
+                            Debug.LogWarning($"[Minigame] '{name}' has no receipt lines.", this);
+                            return;
+                        }
+                        Receipt = new ReceiptPuzzle(lineCounts);
                     }
-                    Receipt = new ReceiptPuzzle(lineCounts);
-                }
-                board = new ReceiptBoard(Receipt, lineLabels, holoColor);
-            }
-            else
-            {
-                if (Mosaic == null)
-                    Mosaic = new ConeMosaicPuzzle(mosaicSize.x, mosaicSize.y,
-                        ConeMosaicPuzzle.DefaultGaps(mosaicSize.x, mosaicSize.y));
-                board = new MosaicBoard(Mosaic, holoColor);
+                    board = new ReceiptBoard(Receipt, lineLabels, holoColor);
+                    break;
+                case MinigameKind.Balance:
+                    // The seed is the object: two shadufs would lean the same way otherwise, and a
+                    // reopened lift keeps the beam it had, because Balance survives Close().
+                    if (Balance == null)
+                        Balance = new WaterBalancePuzzle(balanceSeconds, balanceTolerance, balanceDrift,
+                            name.GetHashCode());
+                    board = new BalanceBoard(Balance, holoColor);
+                    break;
+                default:
+                    if (Mosaic == null)
+                        Mosaic = new ConeMosaicPuzzle(mosaicSize.x, mosaicSize.y,
+                            ConeMosaicPuzzle.DefaultGaps(mosaicSize.x, mosaicSize.y));
+                    board = new MosaicBoard(Mosaic, holoColor);
+                    break;
             }
 
             IsOpen = true;
@@ -198,6 +215,7 @@ namespace Atlas.UI
                 Close();
                 Receipt = null;
                 Mosaic = null;
+                Balance = null;
                 session?.ReachNode(solvesNode);
                 return;
             }

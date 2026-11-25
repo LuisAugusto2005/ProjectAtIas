@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Atlas.Core;
 using Atlas.Dialogue;
-using Atlas.Puzzles;
 using Atlas.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -90,7 +89,6 @@ public class MesopotamiaSceneWiringTests
             .SelectMany(t => NodesReachedBy(t.dialogue))
             .Concat(InScene<QuestNpcTrigger>().SelectMany(t => t.reachesNodes ?? Array.Empty<string>()))
             .Concat(InScene<MinigameStation>().Select(m => m.solvesNode))
-            .Concat(InScene<PuzzleBase>().Select(p => p.solvesNode))
             .Concat(InScene<Atlas.Battle.BattleController>().Select(b => b.battleNode))
             .Concat(InScene<LevelExitPortal>().Select(p => p.enabledOnNode));
 
@@ -152,6 +150,54 @@ public class MesopotamiaSceneWiringTests
     }
 
     [Test]
+    public void TheCityIsOpen_AndTheMarketDoesNotWaitForTheGuard()
+    {
+        Assert.IsNotNull(level, $"'{LevelPath}' não carregou.");
+
+        var blockers = InScene<QuestGate>().Where(g => g.opensOnNode == "city_gate").Select(g => g.name).ToArray();
+        Assert.IsEmpty(blockers,
+            "Um QuestGate ainda tranca a cidade em 'city_gate'. O portão fica aberto desde o " +
+            "primeiro minuto: a pergunta do Guarda do Portão vale o respeito dele, não a passagem. " +
+            string.Join(", ", blockers));
+
+        var hub = level.FindNode("hub");
+        Assert.IsNotNull(hub, "O nó 'hub' sumiu do grafo.");
+        Assert.That(hub.requiredNodes, Has.No.Member("city_gate"),
+            "'hub' voltou a exigir 'city_gate'. Com o portão aberto e o mercado ainda esperando o " +
+            "guarda, o jogador entra na cidade e nenhuma linha começa.");
+    }
+
+    [Test]
+    public void TheEanna_OpensForOneFragment()
+    {
+        Assert.IsNotNull(level, $"'{LevelPath}' não carregou.");
+        var gate = level.FindNode("eanna_gate");
+        Assert.IsNotNull(gate, "O nó 'eanna_gate' sumiu do grafo.");
+
+        foreach (var line in new[] { "line_a.complete", "line_b.complete", "line_c.complete" })
+            Assert.That(gate.requiredNodes, Has.No.Member(line),
+                $"'eanna_gate' voltou a exigir '{line}'. Um fragmento basta para entrar; exigir as " +
+                "três linhas devolve o portão ao estado em que o duelo só existia no fim de tudo.");
+
+        // Uma linha qualquer, e o guarda já deixa passar: o estado prova o caminho inteiro.
+        foreach (var line in new[] { "line_a", "line_b", "line_c" })
+        {
+            var state = new QuestState();
+            state.Level = level;
+            foreach (var id in new[] { "start", "hub", line + ".contact", line + ".water", line + ".clay",
+                                       line + ".lit", line + ".puzzle", line + ".complete" })
+            {
+                var node = level.FindNode(id);
+                if (node != null && state.CanReach(node)) state.Reach(node);
+            }
+            Assert.IsTrue(state.HasReached(line + ".complete"), $"'{line}.complete' não foi alcançado no teste.");
+            Assert.IsTrue(state.CanReach(gate),
+                $"Com só a {line} terminada o Guarda do Eanna não pode abrir: o duelo volta a " +
+                "precisar das três linhas.");
+        }
+    }
+
+    [Test]
     public void EveryLineContact_IsReachableFromTheScene()
     {
         var all = AllReachedNodes();
@@ -196,75 +242,58 @@ public class MesopotamiaSceneWiringTests
             Assert.IsNotNull(level.FindNode(station.solvesNode),
                 $"'{station.name}' resolve o nó '{station.solvesNode}', que não existe no grafo.");
 
-            if (station.kind == MinigameKind.Receipt)
+            switch (station.kind)
             {
-                Assert.IsNotEmpty(station.lineCounts,
-                    $"'{station.name}' é um recibo sem nenhuma linha para contar.");
-                Assert.AreEqual(station.lineLabels.Length, station.lineCounts.Length,
-                    $"'{station.name}': cada linha do recibo precisa de um rótulo e de uma " +
-                    "quantidade, e as duas listas estão com tamanhos diferentes.");
-            }
-            else
-            {
-                Assert.Greater(station.mosaicSize.x * station.mosaicSize.y, 0,
-                    $"'{station.name}' é um mosaico de tamanho zero.");
+                case MinigameKind.Receipt:
+                    Assert.IsNotEmpty(station.lineCounts,
+                        $"'{station.name}' é um recibo sem nenhuma linha para contar.");
+                    Assert.AreEqual(station.lineLabels.Length, station.lineCounts.Length,
+                        $"'{station.name}': cada linha do recibo precisa de um rótulo e de uma " +
+                        "quantidade, e as duas listas estão com tamanhos diferentes.");
+                    break;
+                case MinigameKind.Mosaic:
+                    Assert.Greater(station.mosaicSize.x * station.mosaicSize.y, 0,
+                        $"'{station.name}' é um mosaico de tamanho zero.");
+                    break;
+                case MinigameKind.Balance:
+                    Assert.Greater(station.balanceSeconds, 0f,
+                        $"'{station.name}' pede zero segundo de equilíbrio: resolve sozinho ao abrir.");
+                    Assert.That(station.balanceTolerance, Is.GreaterThan(0f).And.LessThan(1f),
+                        $"'{station.name}': a faixa de equilíbrio tem de ser estreita e existir.");
+                    Assert.Greater(station.balanceDrift, 0f,
+                        $"'{station.name}' não tem deriva: a viga fica parada e não há o que equilibrar.");
+                    break;
+                default:
+                    Assert.Fail($"'{station.name}' é de um tipo que este teste ainda não conhece.");
+                    break;
             }
         }
     }
 
-    // ---------------------------------------------------------------- o canal da Linha B
+    // ---------------------------------------------------------------- o shaduf da Linha B
 
     [Test]
-    public void TheCanal_IsOnItsProps_AndEveryGateReportsToTheShaduf()
+    public void TheShaduf_CarriesTheBalanceStation_AndItIsWhatClosesLineB()
     {
-        var shaduf = Find("Shaduf")?.GetComponent<ShadufWaterPuzzle>();
+        var shaduf = Find("Shaduf");
         Assert.IsNotNull(shaduf,
-            "O Shaduf perdeu o ShadufWaterPuzzle, então a Linha B não tem regras e nenhuma " +
-            "comporta tem a quem relatar. Rode Atlas > Mesopotamia > Setup Content In Scene.");
-        Assert.IsNotNull(shaduf.definition, "O Shaduf não aponta para o PuzzleDefinition do canal.");
-        Assert.AreEqual("line_b.water", shaduf.solvesNode,
-            "Resolver o canal é o que alcança 'line_b.water'. Sem isso a linha não fecha.");
+            "O Shaduf sumiu do mapa. É nele que a Linha B acontece: sem ele não há onde equilibrar " +
+            "a água, e 'line_b.water' fica inalcançável.");
 
-        var gates = InScene<SluiceGate>().ToArray();
-        Assert.AreEqual(3, gates.Length,
-            "O canal são três comportas: a cabeceira, a dos campos e a da aldeia. " +
-            "Encontrei " + gates.Length + ".");
-
-        var authored = shaduf.definition.gates.Select(g => g.id).ToArray();
-        foreach (var gate in gates)
-        {
-            Assert.AreSame(shaduf, gate.puzzle,
-                $"'{gate.name}' não aponta para o ShadufWaterPuzzle, então mexer nela não " +
-                "chega às regras: a prancha gira e o canal não sabe.");
-            Assert.Contains(gate.gateId, authored,
-                $"'{gate.name}' tem gateId '{gate.gateId}', que não existe no PuzzleDefinition. " +
-                "SluiceNetwork responde Unknown e a comporta nunca entra na ordem.");
-            Assert.AreEqual(shaduf.definition.puzzleId, gate.puzzleId,
-                $"'{gate.name}' escuta o puzzleId '{gate.puzzleId}' e o canal é " +
-                $"'{shaduf.definition.puzzleId}': a escolha é relatada e ela ignora.");
-        }
-
-        Assert.That(gates.Select(g => g.gateId).Distinct().Count(), Is.EqualTo(gates.Length),
-            "Duas comportas com o mesmo gateId: abrir uma abre a outra.");
-    }
-
-    [Test]
-    public void TheCanal_AsksForTheBucket_AndOnlyAfterTheFarmerHasSpoken()
-    {
-        var shaduf = Find("Shaduf")?.GetComponent<ShadufWaterPuzzle>();
-        if (shaduf == null) Assert.Ignore("o canal não está na cena.");
-
-        Assert.AreEqual("item.bucket", shaduf.requiresItem,
-            "O balde é a ferramenta da Linha B. Sem exigi-lo, dá para resolver o canal antes de " +
-            "ir buscá-lo, e a rota inteira — que é o conteúdo da linha — some.");
-        Assert.AreEqual("line_b.contact", shaduf.requiresNode,
-            "O canal só se abre depois de o Agricultor dizer o que precisa: um puzzle que se " +
-            "resolve antes do contato alcança 'line_b.water' com a missão ainda fechada.");
-        Assert.IsNotEmpty(shaduf.missingToolLine,
-            "Faltando o balde, quem fala é o próprio objeto, nunca um popup.");
-        Assert.IsEmpty(shaduf.removesItems,
-            "'line_b.water' já devolve o balde (removesItems do nó). Remover aqui também o " +
-            "tiraria duas vezes.");
+        var station = shaduf.GetComponent<MinigameStation>();
+        Assert.IsNotNull(station,
+            "O Shaduf perdeu a MinigameStation, então puxar a vara não abre nada. " +
+            "Rode Atlas > Mesopotamia > Setup Systems.");
+        Assert.AreEqual(MinigameKind.Balance, station.kind,
+            "A estação do Shaduf tem de ser a do equilíbrio.");
+        Assert.AreEqual("line_b.water", station.solvesNode,
+            "Equilibrar a água é o que alcança 'line_b.water'. Sem isso a linha não fecha.");
+        Assert.AreEqual("line_b", station.opensOnChoice,
+            "A estação só abre pela escolha que carrega opensPuzzle 'line_b'; vazia, qualquer " +
+            "'até logo' no shaduf abriria o painel.");
+        Assert.IsFalse(station.ownsTarget,
+            "Com ownsTarget o shaduf ficaria mudo antes da Linha B e depois dela, e ele tem fala " +
+            "para os dois estados. Quem decide quando o painel abre é opensOnChoice.");
     }
 
     // ---------------------------------------------------------------- o mundo que reage

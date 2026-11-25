@@ -299,3 +299,129 @@ EditMode **220/220**. Check Content clean: 24 dialogues, 119 matrix rows, 0 erro
   the POI — less into the water, much further along the canal — which lands it at
   (86.2, -0.9, 152.8) against the bridge POI at (81.5, 139.8).
 - Not run: no tests this pass, at the user's request. Nothing here has been seen on screen.
+
+## Polimento: o Escriba, a quest de água e a ordem dos diálogos (2026-11-25)
+
+O usuário pediu três coisas: reposicionar os NPCs da quest do Escriba, reposicionar o da quest de
+água e **trocar** essa quest, e uma regra nova para toda lista de opções de diálogo.
+
+### As distâncias, que eram o problema
+Medido na cena, antes e depois:
+
+| trajeto | antes | depois |
+|---|---|---|
+| Escriba → argila | 71 m (ida) | **22,9 m** |
+| balde → shaduf | 265 m (ida) | **18,5 m** |
+
+A argila estava amarrada ao `POI - Canais da Cidade`, que mora numa ponte a nordeste. O canal da
+cidade também passa por (72, 95), na altura da Casa das Tábuas: a margem oeste fica em x ≈ 68, à
+vista de quem sai da mesa. O balde estava na aldeia de junco, a oeste, e o canal a nordeste —
+meio quilômetro de ida e volta antes de o puzzle começar; agora fica no posto da estrada que sai
+do portão leste, com o shaduf e o Agricultor visíveis do mesmo ponto.
+
+### Linha A
+- **A argila** veio para a margem do canal ao lado da Casa das Tábuas, e todo texto que mandava o
+  jogador "a nordeste" agora diz "logo ali a leste".
+- **O Aprendiz saiu.** Ele sentava na mesma mesa repetindo o que o Escriba diz. Saíram com ele o
+  diálogo `Apprentice`, o nó `side.apprentice`, o eco `echo.apprentice.a`, a side quest
+  `apprentice`, as linhas de matriz e o `Sitting Idle` que só ele usava. Nada obrigatório se
+  perdeu: o eco de `memoria_fiel` continua na Moradora (`echo.resident.a`). As duas falas boas
+  dele viraram o nó `years` do Escriba, com o lore novo `lore.scribe_years`.
+- **A mesa cresceu** de 1,6 m para 2,4 × 1,1. A malha é um asset gerado, então o menu novo a
+  regrava com `CopySerialized` (GUID preservado, a cena pega sozinha), e a `BoxCollider` cresce
+  junto. O Escriba é afastado se o tampo maior alcançá-lo.
+
+### Linha B: fora o canal, entra o shaduf
+As três comportas, o `SluiceNetwork`, o `SluiceGate`, o `ShadufWaterPuzzle`, o `PuzzleBase`, o
+`PuzzleDefinition` e a assembly `Atlas.Puzzles` inteira saíram — o `ShadufWaterPuzzle` era a única
+subclasse de `PuzzleBase`, e o `PuzzleDefinition` só servia ao canal. Saíram também o
+`Sluice Puzzle.asset`, os diálogos `Head Sluice` / `Sluices` / `Village Sluice` e os 14 pares de
+matriz deles.
+
+No lugar, **`MinigameKind.Balance`**: `Atlas.Core.WaterBalancePuzzle` (regras puras, sem Unity, no
+molde de `ReceiptPuzzle`) e `BalanceBoard` (`HoloStyle`, sem botão nenhum — uma viga não se
+clica, se segura). A viga cai para um lado, o lado troca a cada 1,6 s, e um empurrão é duas vezes
+mais rápido que a queda: segurar uma direção o tempo todo joga a viga para fora do outro lado, que
+é o jogo. Sair da faixa entorna o que já subiu e zera o relógio — custa tempo, nunca a missão,
+como o recibo. A estação mora no próprio `Shaduf`, com `ownsTarget = false` e
+`opensOnChoice = "line_b"`, porque ele tem fala antes e depois da linha.
+
+O `partilha` não mudou de sentido: a aldeia de junco continua rio abaixo e continua seca. Só a
+frase "a aldeia, que te emprestou o balde" saiu. As reações do mundo (`Lama`/`Água nas Comportas`)
+viraram `Sulco Seco` / `Água no Sulco`, ancoradas no shaduf — **do lado dos campos** (`-forward`;
+a viga aponta para o canal, e do outro lado a água era desenhada por cima do próprio canal).
+
+### A ordem das opções
+Progresso no topo, informação no meio, sair embaixo, em todo diálogo. A ordenação é de **autoria**:
+`Ch` ganhou um `ChKind` (`C` → Progress, `Info` → Info, `Bye` → Exit) e `Talk.Node` faz um
+`OrderBy` estável — estável porque o nó de decisão tem de manter "a verdade" antes de "o que o rei
+mandou". Não dá para ordenar em tempo de execução: o único sinal seria `nextNode == -1`, e isso
+pegaria errado uma escolha de progresso que encerra a conversa (`C("Eu levo.", null, grants:
+item.water_jar)`). `MesopotamiaContentCheck.OutOfOrder` e `DialogueChoiceOrderTests` guardam a
+regra nos assets gerados. De quebra, `C("Agora não.", null)` do Mercador virou `Bye("Agora não.")`,
+que é o que ela sempre foi.
+
+### O menu novo
+**Atlas > Mesopotamia > Place Quest Props** (`MesopotamiaPlacementSetup`), chamado no fim de
+`Setup Content In Scene`. Existe porque `Build Map` é proibido nesta cena: mudar uma coordenada no
+builder não mexe na cena que existe. Ele aposenta por nome o que o nível não tem mais (o Aprendiz,
+as três comportas, a lama e a água delas e seus ativadores), regrava as malhas que mudaram de
+forma e afasta o Escriba da mesa maior. Idempotente.
+
+### Verificado
+- EditMode **217/217**, PlayMode **37/37**. Check Content limpo: 20 diálogos, 0 erros.
+- Testes novos: `WaterBalancePuzzleTests` (6), `DialogueChoiceOrderTests` (2), dois casos de
+  equilíbrio em `MinigameStationTests`. `SluiceNetworkTests` (10) e os dois testes de canal em
+  `MesopotamiaSceneWiringTests` saíram; `EveryMinigameStation_IsAuthoredAndSolvesARealNode` virou
+  um `switch` (com `if/else` a estação de equilíbrio cairia no ramo do mosaico) e ganhou
+  `TheShaduf_CarriesTheBalanceStation_AndItIsWhatClosesLineB`.
+- `MesopotamiaContentCapture`: nada flutuando nem enterrado (folga ≤ 4 cm em tudo que mudou,
+  nenhum collider sobreposto), e as fotos confirmam a mesa grande sem o Escriba dentro dela, a
+  argila na margem ao lado da ponte, e o balde no descampado com o shaduf à vista.
+- **Não jogado ainda.** O minijogo foi exercitado pelas regras e pela estação, não com as mãos:
+  falta sentir se 6 s de equilíbrio, faixa 0,22 e queda 0,55 são o ajuste certo.
+
+## Nada trancado atrás de uma conversa (2026-11-25)
+
+Três travas saíram, a pedido do usuário.
+
+### A cidade fica aberta
+Os quatro portões da muralha carregavam um `QuestGate` em `city_gate`, e `hub` exigia `city_gate`:
+a fase inteira ficava atrás de uma conversa com o Guarda do Portão. Agora `SetupCityGates` só
+levanta a grade que alguns modelos trazem (ela sozinha barra um jogador de 2 m) e não cria mais
+bloqueio nenhum; `Place Quest Props` apaga os quatro `Portão da Cidade N` que já estavam na cena;
+`hub` depende de `start` e é alcançado ao entrar no POI do mercado.
+
+O guarda não some: ele continua perguntando de que é feita a muralha, e responder certo continua
+alcançando `city_gate`. O que mudou é o que isso vale — o respeito dele, não a passagem. As falas
+foram reescritas para não prometerem o que não é mais verdade ("Entre, viajante, o portão fica
+aberto... mas eu tenho uma pergunta"), e errar manda ao Barqueiro sem barrar ninguém.
+
+### O Eanna abre com um fragmento
+`eanna_gate` exigia `line_a.complete`, `line_b.complete` e `line_c.complete`; agora exige só `hub`,
+e quem decide é o Guarda do Eanna: basta **um** pedaço na mão. Como as condições são ANDadas e não
+existe "qualquer um destes", a opção está escrita três vezes, e cada uma exige também **não** ter
+os fragmentos listados acima dela (`items: A("fragment_b", "!fragment_a")`) — assim exatamente uma
+aparece, qualquer que seja a combinação. Quem chega com os três ganha uma saudação própria
+(`whole`), mas a ação é a mesma. O opener que alcançava `eanna_gate` no "olá" saiu: entregar é uma
+escolha, como manda a regra dos nós de contato.
+
+Com isso o duelo fica alcançável depois de uma linha só. O `BattleModel` já lida com isso: memórias
+e itens dependem do que a quest deu, então entrar cedo é entrar mais fraco, não entrar quebrado.
+
+### A HUD dos fragmentos só aparece com o primeiro
+`FragmentHud` desenhava as três vagas desde o começo. Três vagas vazias na primeira hora são um
+placar de zero, não um objetivo. `ShowOrHide` liga o canvas só fora do duelo **e** com ao menos um
+fragmento; a partir daí ela fica, e as vagas vazias passam a dizer o que falta — que é o que Navin
+anuncia no primeiro minuto de qualquer jeito. O comentário da classe, que defendia o contrário,
+foi reescrito.
+
+### Verificado
+- EditMode **219/219**, PlayMode **40/40**. Check Content limpo: 20 diálogos, 0 erros.
+- Testes novos: `MesopotamiaSceneWiringTests.TheCityIsOpen_AndTheMarketDoesNotWaitForTheGuard` e
+  `TheEanna_OpensForOneFragment` (este monta um `QuestState` com uma linha só e exige que
+  `CanReach(eanna_gate)` dê true, para as três linhas), e `FragmentHudTests` (3 casos: escondida
+  com zero, aparece no primeiro e fica, sai no duelo e volta).
+- Cena salva com os quatro bloqueios apagados; só sobrou o `QuestGate` do Eanna.
+- **Não jogado.** Falta andar da plataforma até o mercado sem falar com ninguém, e entrar no Eanna
+  com um fragmento só, com as mãos.

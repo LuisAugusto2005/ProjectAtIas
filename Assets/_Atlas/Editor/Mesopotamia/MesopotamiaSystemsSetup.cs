@@ -77,6 +77,7 @@ namespace Atlas.EditorTools.Mesopotamia
             // havia uma estação separada ao lado da mesa, e o jogador tinha de descobrir sozinho
             // que depois de falar com ele precisava apertar E num segundo objeto.
             Count(ScribeStation());
+            Count(ShadufStation());
             Count(SetupStation(root, "Estação: Mosaico", MinigameKind.Mosaic, "final_puzzle", "Cone Mosaic",
                 Eanna + new Vector3(-5f, 0f, 3.9f) + Vector3.up * GroundY(new Vector2(EannaX - 5f, EannaSouthZ + 3.9f)),
                 0f, "Aperte E / X para completar o mosaico", false));
@@ -121,28 +122,28 @@ namespace Atlas.EditorTools.Mesopotamia
         // ------------------------------------------------------------ gates
 
         /// <summary>
-        /// One blocker in each of the city wall's gates, opened by <c>city_gate</c>: blocking only the south gate
-        /// would let the player walk round to the west, north or east one. The south gate is the scene's original
-        /// <c>Desert_Gate</c> (under <c>Walls</c>); the other three are the generated <c>Portão</c> pieces.
+        /// The city's four gates stand open. They used to carry a <c>QuestGate</c> on <c>city_gate</c>, so
+        /// the level could not start before the Guarda do Portão was answered — one conversation between the
+        /// player and everything there is to do. The guard still asks his question and answering it still
+        /// reaches <c>city_gate</c>, but it buys his respect, not the doorway; <c>hub</c> hangs off
+        /// <c>start</c> now and is reached by walking into the market.
+        /// <para>
+        /// What is left here is the portcullis: some gate models carry their own, hanging low enough to stop
+        /// a 2 m player, and nothing else lifts it. The old <c>Portão da Cidade N</c> blockers are deleted by
+        /// <c>Place Quest Props</c>.
+        /// </para>
         /// </summary>
         private static bool SetupCityGates(Transform root)
         {
             var gates = Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
                 .Where(t => t.name == "Desert_Gate" || (t.name == "Portão" && t.parent != null && t.parent.name == "Muralha de Uruk"))
                 .OrderBy(t => t.position.z).ThenBy(t => t.position.x).ToList();
-            for (int i = 0; i < gates.Count; i++)
+            foreach (var gate in gates)
             {
-                var bounds = RendererBounds(gates[i].gameObject);
-                bool alongX = bounds.size.x >= bounds.size.z; // the wall runs along the gate's long side
-                float span = alongX ? bounds.size.x : bounds.size.z;
+                var bounds = RendererBounds(gate.gameObject);
                 // Cast from inside the opening: from above, the ray lands on the gate's own roof.
                 float floor = GroundY(new Vector2(bounds.center.x, bounds.center.z), bounds.min.y + 2.5f);
-                // shortcut: the opening is guessed as 40% of the gate's width and 55% of its height; check it in the editor.
-                var size = new Vector3(span * 0.4f, (bounds.max.y - floor) * 0.55f, 0.5f);
-                Gate(root, $"Portão da Cidade {i + 1}", "city_gate",
-                    new Vector3(bounds.center.x, floor, bounds.center.z), alongX ? 0f : 90f, size,
-                    new Vector3(span * 0.95f, bounds.max.y - floor, 1.5f));
-                RaisePortcullis(gates[i], floor);
+                RaisePortcullis(gate, floor);
             }
             if (gates.Count == 0) Debug.LogWarning("[Systems] no city gate found (Desert_Gate / Portão). Run Build Map first.");
             return gates.Count > 0;
@@ -296,6 +297,39 @@ namespace Atlas.EditorTools.Mesopotamia
             station.lineLabels = ReceiptLabels;
             station.lineCounts = ReceiptCounts;
             EditorUtility.SetDirty(scribe);
+            return true;
+        }
+
+        /// <summary>
+        /// A Linha B acontece no shaduf, que já era malha do mapa e nunca tinha servido para nada.
+        /// A estação mora nele como a do recibo mora no Escriba: <c>ownsTarget = false</c>, porque
+        /// desligar o alvo deixaria o shaduf sem fala antes da linha e depois dela, e ele tem texto
+        /// para os dois estados. Quem decide quando o painel abre é <c>opensOnChoice</c>, casado com
+        /// o <c>opens: "line_b"</c> da escolha "Puxar a vara e equilibrar a água".
+        /// <para>
+        /// O balde não é exigido aqui: a própria escolha só aparece com <c>item.bucket</c> na mão, e
+        /// o nó <c>line_b.water</c> o devolve.
+        /// </para>
+        /// </summary>
+        private static bool ShadufStation()
+        {
+            var shaduf = GameObject.Find("Shaduf");
+            if (shaduf == null)
+            {
+                Debug.LogWarning("[Systems] 'Shaduf' não está na cena; a Linha B fica sem onde acontecer.");
+                return false;
+            }
+
+            if (!shaduf.TryGetComponent(out MinigameStation station))
+                station = shaduf.AddComponent<MinigameStation>();
+            station.kind = MinigameKind.Balance;
+            station.solvesNode = "line_b.water";
+            station.ownsTarget = false;
+            station.opensOnChoice = "line_b";
+            station.balanceSeconds = 6f;
+            station.balanceTolerance = 0.22f;
+            station.balanceDrift = 0.55f;
+            EditorUtility.SetDirty(shaduf);
             return true;
         }
 

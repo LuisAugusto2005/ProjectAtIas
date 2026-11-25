@@ -156,10 +156,19 @@ namespace Atlas.EditorTools.Mesopotamia
             return t;
         }
 
+        /// <summary>
+        /// One fragment opens the Eanna, not three. The same option is written once per fragment because
+        /// the conditions are ANDed and there is no "any of": each later one also requires NOT holding the
+        /// fragments above it, so exactly one is ever visible, whatever the player is carrying.
+        /// </summary>
         private static Ch[] TempleGuardMenu() => new[]
         {
-            C("Trouxe os três pedaços da tábua.", "deliver", nodes: A("!eanna_gate"),
-                items: A("fragment_a", "fragment_b", "fragment_c"), reaches: A("eanna_gate")),
+            C("Olhe o que eu trouxe.", "deliver", nodes: A("!eanna_gate"),
+                items: A("fragment_a"), reaches: A("eanna_gate")),
+            C("Olhe o que eu trouxe.", "deliver", nodes: A("!eanna_gate"),
+                items: A("fragment_b", "!fragment_a"), reaches: A("eanna_gate")),
+            C("Olhe o que eu trouxe.", "deliver", nodes: A("!eanna_gate"),
+                items: A("fragment_c", "!fragment_a", "!fragment_b"), reaches: A("eanna_gate")),
             Info("Quem é Inanna?", "inanna", "lore.inanna"),
             Info("Que paredes coloridas são essas?", "cones", "lore.inanna"),
             Bye()
@@ -169,24 +178,24 @@ namespace Atlas.EditorTools.Mesopotamia
         {
             var t = new Talk();
             t.Node("menu", "Pois não?", TempleGuardMenu());
-            t.Node("hi", "Este é o portão do Eanna, a casa do céu, sagrada para a deusa Inanna. Ninguém entra enquanto a tábua da cidade estiver partida.", TempleGuardMenu());
-            t.Node("partial", "Já vejo um pedaço azul com você. A tábua é de três, e o portão só abre para a tábua inteira.", TempleGuardMenu());
+            t.Node("hi", "Este é o portão do Eanna, a casa do céu, sagrada para a deusa Inanna. Não abro para mãos vazias: traga um pedaço da tábua da cidade, nem que seja um só, e eu abro.", TempleGuardMenu());
+            t.Node("partial", "Já vejo um pedaço azul com você. Lápis-lazúli do santuário, eu reconheço de longe. Mostre, e o portão é seu.", TempleGuardMenu());
+            t.Node("whole", "Três pedaços azuis. A tábua inteira, depois de tudo isso. Mostre, e eu abro o que nunca abri.", TempleGuardMenu());
             t.Node("open", "O portão está aberto, mas os sinais da tábua continuam apagados. Fale com a Sacerdotisa no pátio: ela sabe o que falta.", TempleGuardMenu());
             t.Node("mosaic", "Os sinais da tábua acenderam quando o mosaico ficou inteiro. O rei espera na arena. Vá.", TempleGuardMenu());
             t.Node("after", "O duelo acabou, e o rei desceu a voz. Dizem que ele convidou o Barqueiro a subir a muralha. Quem diria.", TempleGuardMenu());
-            t.Node("carry", "Esse peso aí não é uma tábua. Aqui só entram os três pedaços. Mas fale.", TempleGuardMenu());
-            t.Node("deliver", "Os três pedaços... encaixam. Azul como o céu da noite. Só que os sinais seguem apagados: a tábua inteira ainda não fala. O portão é seu. A Sacerdotisa espera no pátio.", Bye("Obrigado, guarda."));
+            t.Node("carry", "Esse peso aí não é uma tábua. Aqui só entra quem traz lápis-lazúli do santuário. Mas fale.", TempleGuardMenu());
+            t.Node("deliver", "Azul como o céu da noite, e do santuário, não há dúvida. Os sinais seguem apagados, e o que falta da tábua continua lá fora — mas o portão é seu. A Sacerdotisa espera no pátio.", Bye("Obrigado, guarda."));
             t.Node("inanna", "Inanna é a deusa do amor e da guerra. Uruk a honra aqui há muitos séculos, reconstruindo seus templos de novo e de novo.", Info("Que paredes coloridas são essas?", "cones", "lore.inanna"), Bye());
             t.Node("cones", "São milhares de cones de argila com as pontas pintadas de vermelho, preto e branco, encaixados na parede formando desenhos.", Info("Quem é Inanna?", "inanna", "lore.inanna"), Bye());
 
-            t.Open("deliver", nodes: A("!eanna_gate"), items: A("fragment_a", "fragment_b", "fragment_c"),
-                reaches: A("eanna_gate"));
             t.Open("after", nodes: A("battle"));
             t.Open("mosaic", nodes: A("final_puzzle"));
             t.Open("open", nodes: A("eanna_gate"));
-            t.Open("partial", nodes: A("!eanna_gate", "line_a.complete"));
-            t.Open("partial", nodes: A("!eanna_gate", "line_b.complete"));
-            t.Open("partial", nodes: A("!eanna_gate", "line_c.complete"));
+            t.Open("whole", nodes: A("!eanna_gate"), items: A("fragment_a", "fragment_b", "fragment_c"));
+            t.Open("partial", nodes: A("!eanna_gate"), items: A("fragment_a"));
+            t.Open("partial", nodes: A("!eanna_gate"), items: A("fragment_b"));
+            t.Open("partial", nodes: A("!eanna_gate"), items: A("fragment_c"));
             t.OpenCarrying("carry", A("!eanna_gate"));
             t.Open("hi");
             return t;
@@ -321,15 +330,15 @@ namespace Atlas.EditorTools.Mesopotamia
         private static Talk ReedBucket()
         {
             var t = new Talk();
-            t.Node("menu", "Um balde de junco trançado, vedado com betume, encostado numa casa de junco.", BucketMenu());
-            t.Node("hi", "Um balde de junco trançado, vedado com betume, encostado numa casa de junco. Uma moradora olha de longe, sem dizer nada.", BucketMenu());
-            t.Node("offer", "Um balde de junco trançado, vedado com betume. Uma moradora da aldeia acena: pode levar, se for para a água voltar.", BucketMenu());
-            t.Node("have", "Você já leva o balde de junco. A moradora acena de longe: as comportas esperam.", BucketMenu());
-            t.Node("shareA", "A moradora acena e sorri: a água chegou até a aldeia, e o balde cumpriu o seu papel.", Bye("Voltar."));
-            t.Node("shareB", "A moradora olha o rio seco e não acena. O balde já cumpriu o seu papel, mas a aldeia continua sem água.", Bye("Voltar."));
-            t.Node("done", "O balde já cumpriu o seu papel: a água voltou aos campos.", Bye("Voltar."));
-            t.Node("took", "Você pega o balde de junco. É leve, e a moradora assente.", Bye("Levar às comportas."));
-            t.Node("gave", "Você devolve o balde, encostado de novo na casa de junco.", Bye());
+            t.Node("menu", "Um balde de junco trançado, vedado com betume, encostado no posto da estrada.", BucketMenu());
+            t.Node("hi", "Um balde de junco trançado, vedado com betume, encostado no posto da estrada que sai do portão leste. Alguém o esqueceu aqui.", BucketMenu());
+            t.Node("offer", "O balde de junco do Agricultor, vedado com betume, esquecido no posto da estrada. É este que falta no shaduf.", BucketMenu());
+            t.Node("have", "Você já leva o balde de junco. O shaduf espera, canal acima.", BucketMenu());
+            t.Node("shareA", "O balde está de volta no posto, seco e limpo. A água chegou até a aldeia de junco, rio abaixo.", Bye("Voltar."));
+            t.Node("shareB", "O balde está de volta no posto. Cumpriu o seu papel nos campos da cidade, e a aldeia de junco continua sem água.", Bye("Voltar."));
+            t.Node("done", "O balde já cumpriu o seu papel: a água subiu do canal e voltou aos campos.", Bye("Voltar."));
+            t.Node("took", "Você pega o balde de junco. É leve, e ainda cheira a betume.", Bye("Levar ao shaduf."));
+            t.Node("gave", "Você devolve o balde, encostado de novo no posto da estrada.", Bye());
             t.Open("shareA", nodes: A("line_b.complete"), flags: A("partilha"));
             t.Open("shareB", nodes: A("line_b.complete"));
             t.Open("done", nodes: A("line_b.water"));
@@ -347,51 +356,23 @@ namespace Atlas.EditorTools.Mesopotamia
             Bye("Deixar.")
         };
 
-        // ------------------------------------------------------------ o canal da Linha B
+        // ------------------------------------------------------------ o shaduf da Linha B
         //
-        // Three gates and a shaduf, each a prop of its own along the irrigation canal, instead of
-        // one choice that clears the mud. The rules are Atlas.Core.Puzzles.SluiceNetwork and the
-        // scene side is Atlas.Puzzles: the head gate opens, the shaduf lifts what the head gate let
-        // through, then the field gate opens. Working one out of turn refuses in the gate's own
-        // words, counts a mistake and changes nothing — the canal never resets and never locks.
+        // Antes a linha B eram três comportas espalhadas por oitenta metros de canal, trabalhadas na
+        // ordem que a água permitia. Ninguém chegou a andar esse canal, e o balde que ele pedia vinha
+        // da aldeia de junco, a 265 m dali: meio quilômetro de ida e volta antes de o puzzle começar.
         //
-        // The order is the route. The head gate sits upstream at the river end, the shaduf 43 m
-        // along, the field gate 38 m past that: doing it in order IS a walk of about eighty metres
-        // down the canal, so the walk comes out of the puzzle instead of being bolted onto it. And
-        // the state is readable in the world — planks turning, water running — which is why this
-        // one has no panel while line A's receipt does.
-        //
-        // None of these choices carries reachesNodes. The puzzle reaches line_b.water itself when
-        // the canal is solved (PuzzleBase.solvesNode), so no single gate can close the line.
-
-        /// <summary>What every gate offers: dig it out, or walk away. "line_b" addresses the canal.</summary>
-        private static Ch[] GateMenu() => new[]
-        {
-            C("Cavar a lama e mexer na prancha.", null, nodes: A("line_b.contact", "!line_b.water"),
-                items: A("item.bucket"), opens: "line_b"),
-            Bye("Voltar.")
-        };
-
-        private static Talk HeadSluice()
-        {
-            var t = new Talk();
-            t.Node("menu", "A comporta da cabeceira, onde o canal sai do rio. A prancha está atolada de lama seca.", GateMenu());
-            t.Node("hi", "A comporta da cabeceira, onde o canal sai do rio. A prancha está atolada, e ninguém ainda disse o que fazer com ela.", GateMenu());
-            t.Node("need", "A comporta da cabeceira está atolada de lama seca. Com um balde, dá para cavar até a prancha ceder.", GateMenu());
-            t.Node("open", "A prancha da cabeceira está erguida, e a água do rio entra no canal.", Bye("Voltar."));
-            t.Node("done", "A cabeceira está aberta, e a água corre por ela sem parar.", Bye("Voltar."));
-            t.Open("done", nodes: A("line_b.water"));
-            t.Open("need", nodes: A("line_b.contact"));
-            t.Open("hi");
-            return t;
-        }
+        // Agora a linha inteira cabe em volta do shaduf. O balde fica no posto do portão leste, a uns
+        // vinte metros, e o trabalho é manter a viga equilibrada enquanto a água sobe do canal para o
+        // sulco: esquerda e direita, pelo tempo que a água leva para passar. O shaduf já estava no
+        // mapa e nunca tinha servido para nada.
 
         private static Talk ShadufLever()
         {
             var t = new Talk();
             t.Node("menu", "O shaduf: uma vara comprida sobre um apoio, balde de um lado e contrapeso de barro do outro.", ShadufMenu());
             t.Node("hi", "O shaduf: uma vara comprida sobre um apoio, balde de um lado e contrapeso de barro do outro. Parado, apontando para o sulco seco.", ShadufMenu());
-            t.Node("need", "O shaduf espera. A vara desce até o canal e sobe até o sulco, e é assim que a água passa de um nível para o outro.", ShadufMenu());
+            t.Node("need", "O shaduf espera. A vara desce até o canal e sobe até o sulco, e só passa água enquanto ela fica no fio: pesada demais de um lado, o balde entorna.", ShadufMenu());
             t.Node("done", "O shaduf descansa erguido. A água já corre sozinha pelo sulco.", Bye("Voltar."));
             t.Open("done", nodes: A("line_b.water"));
             t.Open("need", nodes: A("line_b.contact"));
@@ -399,53 +380,17 @@ namespace Atlas.EditorTools.Mesopotamia
             return t;
         }
 
+        /// <summary>
+        /// A porta do minijogo. "line_b" endereça a <c>MinigameStation</c> que mora no shaduf; o balde
+        /// na mão é o que faz a opção existir, e o nó line_b.water o devolve. Nenhuma escolha daqui
+        /// carrega reachesNodes: quem alcança o nó é a estação, depois de o jogador equilibrar.
+        /// </summary>
         private static Ch[] ShadufMenu() => new[]
         {
-            C("Levantar o shaduf.", null, nodes: A("line_b.contact", "!line_b.water"),
+            C("Puxar a vara e equilibrar a água.", null, nodes: A("line_b.contact", "!line_b.water"),
                 items: A("item.bucket"), opens: "line_b"),
             Bye("Voltar.")
         };
-
-        /// <summary>
-        /// The field gate, where the mud and the water of the world reactions already sit. Keeps the
-        /// asset name <c>Sluices</c> so the prop that was there since the first pass carries it.
-        /// </summary>
-        private static Talk Sluices()
-        {
-            var t = new Talk();
-            t.Node("menu", "A comporta dos campos, a última antes da cevada. Entupida de lama, e a água para logo antes dela.", GateMenu());
-            t.Node("hi", "A comporta dos campos, a última antes da cevada. Entupida de lama, e ninguém ainda disse como limpar.", GateMenu());
-            t.Node("need", "A comporta dos campos está entupida de lama. Com um balde, dá para tirar balde após balde.", GateMenu());
-            t.Node("running", "A comporta dos campos está limpa, e a água corre pelos sulcos da cevada. A lama que sobrou secou na margem.", Bye("Voltar."));
-            t.Node("shareA", "A água corre para os dois lados da comporta, para os campos da cidade e para o canal da aldeia.", Bye("Voltar."));
-            t.Node("shareB", "A água corre só para o lado dos campos da cidade. O outro canal, o da aldeia de junco, continua seco.", Bye("Voltar."));
-            t.Open("shareA", nodes: A("line_b.complete"), flags: A("partilha"));
-            t.Open("shareB", nodes: A("line_b.complete"));
-            t.Open("running", nodes: A("line_b.water"));
-            t.Open("need", nodes: A("line_b.contact"));
-            t.Open("hi");
-            return t;
-        }
-
-        /// <summary>
-        /// The village gate is outside the solution on purpose (<c>order: 0</c>): it exists so the
-        /// <c>partilha</c> decision has something to be about. The player may work it before or
-        /// after the canal runs, or never.
-        /// </summary>
-        private static Talk VillageSluice()
-        {
-            var t = new Talk();
-            t.Node("menu", "Uma comporta menor, de lado, para o canal que desce até a aldeia de junco. A prancha está baixada.", GateMenu());
-            t.Node("hi", "Uma comporta menor, de lado, para o canal que desce até a aldeia de junco. A prancha está baixada, e o canal atrás dela, seco.", GateMenu());
-            t.Node("need", "A comporta da aldeia está baixada. Abri-la é escolha de quem mexe nela: a água que desce por aqui não desce para a cevada.", GateMenu());
-            t.Node("shareA", "A prancha da aldeia está erguida, e a água desce pelo canal de junco.", Bye("Voltar."));
-            t.Node("shareB", "A prancha da aldeia continua baixada. O canal de junco atrás dela segue seco.", Bye("Voltar."));
-            t.Open("shareA", nodes: A("line_b.complete"), flags: A("partilha"));
-            t.Open("shareB", nodes: A("line_b.complete"));
-            t.Open("need", nodes: A("line_b.contact"));
-            t.Open("hi");
-            return t;
-        }
 
         private static Talk ReceiptStation()
         {

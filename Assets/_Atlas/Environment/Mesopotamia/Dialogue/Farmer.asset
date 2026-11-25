@@ -43,6 +43,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -65,19 +78,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -132,6 +132,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -154,19 +167,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -192,8 +192,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "J\xE1 tem o balde? As comportas est\xE3o cada vez mais entupidas. A aldeia
-      de junco fica a oeste."
+  - text: "J\xE1 tem o balde? Ele ficou no posto da estrada, logo depois do port\xE3o
+      leste. Sem ele a vara n\xE3o sobe cheia."
     againText: 
     choices:
     - text: Como posso ajudar?
@@ -222,6 +222,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -244,19 +257,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -282,8 +282,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Esse balde de junco \xE9 da aldeia, n\xE3o \xE9? Serve. As comportas ficam
-      logo ali, no canal. Pode tirar a lama."
+  - text: "Achou o meu balde! Ent\xE3o pendure nele e puxe a vara do shaduf, ali
+      na beira do canal. O dif\xEDcil \xE9 segurar a viga no fio."
     againText: 
     choices:
     - text: Como posso ajudar?
@@ -312,6 +312,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -334,19 +347,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -372,8 +372,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Ou\xE7a s\xF3 a \xE1gua correndo! Os campos j\xE1 est\xE3o bebendo. Falta
-      eu decidir para onde mandar o resto."
+  - text: "Ou\xE7a s\xF3 a \xE1gua correndo pelo sulco! Os campos j\xE1 est\xE3o
+      bebendo. Falta eu decidir para onde mandar o resto."
     againText: 
     choices:
     - text: Como posso ajudar?
@@ -402,6 +402,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -424,19 +437,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -462,8 +462,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "A \xE1gua desce para os dois lados, e a aldeia de junco j\xE1 vem buscar
-      o balde de volta. Foi bem decidido."
+  - text: "A \xE1gua desce para os dois lados, e a aldeia de junco, rio abaixo, j\xE1
+      mandou agradecer. Foi bem decidido."
     againText: 
     choices:
     - text: Como posso ajudar?
@@ -492,6 +492,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -514,19 +527,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -582,6 +582,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -604,19 +617,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -672,6 +672,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -694,19 +707,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -732,8 +732,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Esse peso a\xED n\xE3o \xE9 balde de junco, \xE9? Eu s\xF3 preciso do
-      balde. Mas diga, o que quer?"
+  - text: "Esse peso a\xED n\xE3o \xE9 o meu balde, \xE9? \xC9 o balde que me falta.
+      Mas diga, o que quer?"
     againText: 
     choices:
     - text: Como posso ajudar?
@@ -762,6 +762,19 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
+    - text: "A \xE1gua voltou! Para onde ela vai agora?"
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.water
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que voc\xEAs plantam?"
       nextNode: 11
       setsFlags: []
@@ -784,19 +797,6 @@ MonoBehaviour:
       reachesNodes:
       - lore.barley_canals
       dimWhenRead: 1
-      opensPuzzle: 
-    - text: "A \xE1gua voltou! Para onde ela vai agora?"
-      nextNode: 14
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.water
-      - '!line_b.complete'
-      reachesNodes: []
-      dimWhenRead: 0
       opensPuzzle: 
     - text: "Conte a hist\xF3ria de Enkidu."
       nextNode: 13
@@ -822,9 +822,10 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "A \xE1gua parou, e a cevada seca no p\xE9. As comportas entupiram de lama.
-      Eu tiraria a lama com um balde, mas o meu rachou. Na aldeia de junco, a oeste,
-      eles t\xEAm baldes de junco vedados com betume."
+  - text: "A \xE1gua parou, e a cevada seca no p\xE9. O shaduf levanta a \xE1gua
+      do canal para o sulco, mas sozinho eu n\xE3o seguro a viga no fio: entorna
+      tudo. Preciso do meu balde, que ficou no posto da estrada, logo depois do port\xE3o
+      leste."
     againText: 
     choices:
     - text: Vou buscar um balde.
@@ -838,8 +839,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Um balde de junco, da aldeia de junco, a oeste. Leve at\xE9 as comportas,
-      no canal, e tire a lama."
+  - text: "O meu balde de junco, no posto da estrada depois do port\xE3o leste. Traga
+      e puxe a vara do shaduf comigo."
     againText: 
     choices:
     - text: Vou buscar.
@@ -882,7 +883,8 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "Quase n\xE3o chove aqui. Sem os canais, estes campos seriam s\xF3 poeira.
-      E os canais enchem de lama: precisam ser limpos sempre."
+      E a \xE1gua do canal corre abaixo do sulco: \xE9 o shaduf que a levanta, balde
+      por balde."
     againText: 
     choices:
     - text: "O que voc\xEAs plantam?"
@@ -923,9 +925,9 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Agora a \xE1gua ainda \xE9 pouca, e a comporta s\xF3 abre para um lado.
-      Os campos da cidade est\xE3o pedindo, e a aldeia de junco, que te emprestou
-      o balde, est\xE1 seca faz dias. Para onde eu mando?"
+  - text: "Agora a \xE1gua ainda \xE9 pouca, e o sulco s\xF3 desce para um lado.
+      Os campos da cidade est\xE3o pedindo, e a aldeia de junco, rio abaixo, est\xE1
+      seca faz dias. Para onde eu mando?"
     againText: 
     choices:
     - text: Primeiro os campos da cidade.
@@ -971,8 +973,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Assim ser\xE1: a cidade come primeiro. Tome, achei na lama da comporta
-      um caco azul com pontinhos dourados. E leve esta l\xE2mina estranha: \xE9 longa
+  - text: "Assim ser\xE1: a cidade come primeiro. Tome, veio no balde do shaduf um
+      caco azul com pontinhos dourados. E leve esta l\xE2mina estranha: \xE9 longa
       demais para a colheita, e ningu\xE9m aqui sabe de onde veio."
     againText: 
     choices:
@@ -988,8 +990,8 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "A \xE1gua desce para os dois lados, ent\xE3o. A aldeia vai lembrar disso.
-      Tome, esse peda\xE7o azul apareceu na lama da comporta. E leve esta l\xE2mina
-      estranha: longa demais para a colheita, ningu\xE9m sabe de onde veio."
+      Tome, esse peda\xE7o azul veio no balde do shaduf. E leve esta l\xE2mina estranha:
+      longa demais para a colheita, ningu\xE9m sabe de onde veio."
     againText: 
     choices:
     - text: Boa colheita!

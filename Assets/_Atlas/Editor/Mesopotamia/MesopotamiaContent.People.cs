@@ -16,7 +16,6 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Boatman", "Barqueiro", () => Boatman().Nodes()),
             ("Merchant", "Mercador", () => Merchant().Nodes()),
             ("Resident", "Moradora", () => Resident().Nodes()),
-            ("Apprentice", "Aprendiz de Escriba", () => Apprentice().Nodes()),
             ("Scribe", "Escriba", () => Scribe().Nodes()),
             ("Farmer", "Agricultor", () => Farmer().Nodes()),
             ("Priest of Anu", "Sacerdote de Anu", () => AnuPriest().Nodes()),
@@ -28,10 +27,7 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Clay Bank", "Margem do canal", () => ClayBank().Nodes()),
             ("Scribe Desk", "Mesa do Escriba", () => ScribeDesk().Nodes()),
             ("Reed Bucket", "Balde de junco", () => ReedBucket().Nodes()),
-            ("Head Sluice", "Comporta da cabeceira", () => HeadSluice().Nodes()),
             ("Shaduf Lever", "Shaduf", () => ShadufLever().Nodes()),
-            ("Sluices", "Comporta dos campos", () => Sluices().Nodes()),
-            ("Village Sluice", "Comporta da aldeia", () => VillageSluice().Nodes()),
             ("Brick Mould", "Forma de tijolo", () => BrickMould().Nodes()),
             ("Eanna Brazier", "Braseiro do Eanna", () => EannaBrazier().Nodes()),
             ("Anu Altar", "Altar de Anu", () => AnuAltar().Nodes()),
@@ -48,7 +44,6 @@ namespace Atlas.EditorTools.Mesopotamia
                 case "Boatman": return Boatman();
                 case "Merchant": return Merchant();
                 case "Resident": return Resident();
-                case "Apprentice": return Apprentice();
                 case "Scribe": return Scribe();
                 case "Farmer": return Farmer();
                 case "Priest of Anu": return AnuPriest();
@@ -59,10 +54,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 case "Clay Bank": return ClayBank();
                 case "Scribe Desk": return ScribeDesk();
                 case "Reed Bucket": return ReedBucket();
-                case "Head Sluice": return HeadSluice();
                 case "Shaduf Lever": return ShadufLever();
-                case "Sluices": return Sluices();
-                case "Village Sluice": return VillageSluice();
                 case "Brick Mould": return BrickMould();
                 case "Eanna Brazier": return EannaBrazier();
                 case "Anu Altar": return AnuAltar();
@@ -76,8 +68,8 @@ namespace Atlas.EditorTools.Mesopotamia
 
         private static Ch[] GuardMenu() => new[]
         {
-            C("Quero entrar na cidade.", "q", nodes: A("!city_gate", "!access_quest")),
-            C("Quero entrar na cidade.", "q", nodes: A("!city_gate", "access_quest.sealed")),
+            C("Pode me fazer a sua pergunta.", "q", nodes: A("!city_gate", "!access_quest")),
+            C("Pode me fazer a sua pergunta.", "q", nodes: A("!city_gate", "access_quest.sealed")),
             C("O Mercador mandou este jarro d'água.", "jar", nodes: A("side.merchant.accept", "!side.merchant"),
                 items: A("item.water_jar"), reaches: A("side.merchant")),
             Info("Me fale da muralha.", "wall", nodes: A("city_gate")),
@@ -88,18 +80,18 @@ namespace Atlas.EditorTools.Mesopotamia
         {
             var t = new Talk();
             t.Node("menu", "Pois não, viajante?", GuardMenu());
-            t.Node("hi", "Alto lá, viajante! Esta é Uruk, a cidade das muralhas fortes. Quem vem de fora tem de provar que conhece a cidade.", GuardMenu());
-            t.Node("sent", "Ainda por aqui? O Barqueiro, lá no porto, ao sul, conhece esta muralha melhor do que eu. Fale com ele antes de me responder de novo.", GuardMenu());
+            t.Node("hi", "Entre, viajante, o portão fica aberto. Esta é Uruk, a cidade das muralhas fortes. Mas eu gosto de saber quem passa por aqui, e tenho uma pergunta para quem vem de fora.", GuardMenu());
+            t.Node("sent", "Ainda por aqui? O Barqueiro, lá no porto, ao sul, conhece esta muralha melhor do que eu. Fale com ele e volte para me responder.", GuardMenu());
             t.Node("back", "Voltou do porto! Então o Barqueiro te contou alguma coisa. Quer tentar de novo?", GuardMenu());
-            t.Node("through", "Pode passar, você já provou que conhece Uruk. O mercado é logo à frente.", GuardMenu());
-            t.Node("thanks", "Aquela água do Mercador foi um alívio, e o selo já é seu. Pode passar quando quiser.", GuardMenu());
+            t.Node("through", "Você já provou que conhece Uruk. Entre quando quiser: o mercado é logo à frente.", GuardMenu());
+            t.Node("thanks", "Aquela água do Mercador foi um alívio, e o selo já é seu. Entre quando quiser.", GuardMenu());
             t.Node("carry", "Isso que você carrega não me serve de nada. Diga, o que quer saber?", GuardMenu());
             t.Node("carryBit", "Esse pote de betume é do Barqueiro, lá no porto, ao sul. Leve a ele, que o casco dele está vazando.", GuardMenu());
             t.Node("eanna", "O Eanna abriu o portão! Em todos estes anos, nunca vi isso. A tábua da cidade está quase inteira.", GuardMenu());
             t.Node("after", "Dizem que o rei está calmo lá em cima, e a cidade voltou a andar. O portão fica aberto hoje.", GuardMenu());
 
             // 1: a pergunta. Errar manda ao Barqueiro; depois de vedado o barco, a resposta certa tem sua variante.
-            t.Node("q", "Só entra quem conhece a cidade. De que é feita esta muralha, e quem a ergueu, segundo a tradição?",
+            t.Node("q", "É simples. De que é feita esta muralha, e quem a ergueu, segundo a tradição?",
                 C("Tijolos de barro secos ao sol. A tradição diz que foi o rei Gilgamesh.", "ok",
                     nodes: A("!access_quest.sealed"), reaches: A("city_gate")),
                 C("O Barqueiro me contou: tijolos de barro secos ao sol, e a tradição diz que foi Gilgamesh.", "ok_boat",
@@ -110,9 +102,9 @@ namespace Atlas.EditorTools.Mesopotamia
                     reaches: A("access_quest")),
                 C("Não sei.", "wrong", nodes: A("!access_quest.sealed"), reaches: A("access_quest")),
                 Bye("Volto depois."));
-            t.Node("ok", "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Pode passar: o mercado fica logo à frente.", Bye("Obrigado, guarda."));
-            t.Node("ok_boat", "O Barqueiro, é? Ele sabe mesmo. Tijolo por tijolo, a cidade saiu do barro. Pode passar: o mercado fica logo à frente.", Bye("Obrigado, guarda."));
-            t.Node("wrong", "Não é bem assim. Quem conhece esta muralha de todos os lados é o Barqueiro, lá no porto, ao sul. Fale com ele e volte.", Bye("Vou procurar o Barqueiro."));
+            t.Node("ok", "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Entre como quem é de casa: o mercado fica logo à frente.", Bye("Obrigado, guarda."));
+            t.Node("ok_boat", "O Barqueiro, é? Ele sabe mesmo. Tijolo por tijolo, a cidade saiu do barro. Entre como quem é de casa: o mercado fica logo à frente.", Bye("Obrigado, guarda."));
+            t.Node("wrong", "Não é bem assim. Entre assim mesmo, mas quem conhece esta muralha de todos os lados é o Barqueiro, lá no porto, ao sul. Fale com ele e volte para me contar.", Bye("Vou procurar o Barqueiro."));
             t.Node("wall", "São uns nove quilômetros de muralha em volta da cidade. A história do rei convida quem chega a subir nela e olhar os tijolos.", Bye("Obrigado."));
             t.Node("jar", "Água, enfim! Estou no sol desde cedo. O Mercador deixou um selo comigo e disse que seria seu quando a água chegasse. Tome.", Bye("Obrigado, guarda."));
 
@@ -213,7 +205,7 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("pay", "Com cevada, nas compras pequenas. Nos negócios maiores, com prata pesada na balança. O siclo é um peso de prata, não uma moeda.", C("Tenho outra pergunta.", "menu"), Bye("Obrigado, mercador."));
             t.Node("task", "Preciso, e as suas pernas são mais novas que as minhas. O Guarda do Portão está no sol desde cedo, e eu deixei um selo com ele. Leve este jarro d'água: ele te entrega o selo, e o selo fica com você.",
                 C("Eu levo.", null, grants: A("item.water_jar"), reaches: A("side.merchant.accept")),
-                C("Agora não.", null));
+                Bye("Agora não."));
             t.Node("again", "Aqui, outro jarro, cheio até a boca. Não derrame no caminho!", Bye("Obrigado."));
 
             t.Echo("shareA", "echo.merchant.b", A("line_b.complete"), A("partilha"));
@@ -266,39 +258,6 @@ namespace Atlas.EditorTools.Mesopotamia
             return t;
         }
 
-        // ------------------------------------------------ Aprendiz
-
-        private static Ch[] ApprenticeMenu() => new[]
-        {
-            Info("Para que servem os sinais?", "signs", "side.apprentice"),
-            Info("Faz tempo que você estuda?", "years"),
-            Bye()
-        };
-
-        private static Talk Apprentice()
-        {
-            var t = new Talk();
-            t.Node("menu", "Psiu. O que foi?", ApprenticeMenu());
-            t.Node("hi", "Psiu, o mestre está olhando. Eu copio sinais na argila o dia inteiro, até a mão decorar.", ApprenticeMenu());
-            t.Node("working", "O mestre está pegando argila nova, eu vi. As tábuas ainda estão lisas. Se você ajudar, talvez voltem a falar.", ApprenticeMenu());
-            t.Node("truth", "O mestre gravou a verdade na tábua! Disse que um escriba que escreve o que o rei manda e não o que aconteceu não é escriba, é eco.", ApprenticeMenu());
-            t.Node("order", "O mestre gravou o que o rei mandou. Os sinais saíram tortos, e ele passou o dia calado. Acho que ele sabe que não devia.", ApprenticeMenu());
-            t.Node("after", "A escrita voltou às tábuas! Hoje copiei três linhas sem errar nenhuma. O mestre até sorriu.", ApprenticeMenu());
-            t.Node("carryClay", "Argila fresca! Essa é para a mesa do mestre, ali ao lado. Ele está esperando por ela.", ApprenticeMenu());
-            t.Node("carry", "Cuidado com isso perto das tábuas, hein? Eu só copio. Mas diga, o que quer?", ApprenticeMenu());
-            t.Node("signs", "Para contar! Cevada entregue, ovelhas, trabalhadores. A escrita começou assim, fazendo contas. O mestre diz que as tábuas mais velhas que ele conhece vêm do Eanna.", Info("Faz tempo que você estuda?", "years"), Bye());
-            t.Node("years", "Anos. Os escribas estudam por anos. E agora as tábuas estão ficando lisas, como se a cidade estivesse esquecendo tudo.", Info("Para que servem os sinais?", "signs", "side.apprentice"), Bye());
-
-            t.Echo("truth", "echo.apprentice.a", A("line_a.complete"), A("memoria_fiel"));
-            t.Echo("order", "echo.apprentice.a", A("line_a.complete"), A("memoria_fiel=false"));
-            t.Open("after", nodes: A("battle"));
-            t.Open("carryClay", items: A("item.clay"));
-            t.Open("working", nodes: A("line_a.contact", "!line_a.puzzle"));
-            t.OpenCarrying("carry", null, "item.clay");
-            t.Open("hi");
-            return t;
-        }
-
         // ------------------------------------------------ Escriba
 
         private static Ch[] ScribeMenu() => new[]
@@ -307,6 +266,7 @@ namespace Atlas.EditorTools.Mesopotamia
             C("O que você precisa de novo?", "needAgain", nodes: A("line_a.contact", "!line_a.clay")),
             Info("O que você escreve?", "writes", "lore.writing_use"),
             Info("Como se escreve na argila?", "how"),
+            Info("Faz tempo que você estuda?", "years", "lore.scribe_years"),
             // O recibo abre aqui, na mão do Escriba: opensPuzzle vai para a MinigameStation que
             // mora nele. Antes isto só dizia "use a tábua ali" e o jogador tinha de adivinhar que
             // precisava apertar E num segundo objeto ao lado da mesa.
@@ -321,7 +281,7 @@ namespace Atlas.EditorTools.Mesopotamia
             var t = new Talk();
             t.Node("menu", "Pois não?", ScribeMenu());
             t.Node("hi", "Olhe isto: as tábuas estão ficando lisas. Os sinais somem da argila, como se a cidade estivesse esquecendo.", ScribeMenu());
-            t.Node("waiting", "Ainda sem a argila fresca? A margem do canal fica a nordeste daqui. Sem ela eu não refaço o recibo.", ScribeMenu());
+            t.Node("waiting", "Ainda sem a argila fresca? A margem do canal fica logo ali a leste. Sem ela eu não refaço o recibo.", ScribeMenu());
             t.Node("clay", "Argila fresca! Perfeita: mole e escura, ainda aceita qualquer marca. Ponha na minha mesa, ali, e depois me diga: eu dito o recibo e você aperta os sinais.", ScribeMenu());
             t.Node("clayDone", "A argila já está na mesa. Falta só refazer o recibo de rações: diga quando quiser começar, que eu dito.", ScribeMenu());
             t.Node("puzzleDone", "O recibo ficou certo, conta por conta. Agora falta o que escrever na tábua do rei.", ScribeMenu());
@@ -331,10 +291,11 @@ namespace Atlas.EditorTools.Mesopotamia
             t.Node("after", "O rei sorriu, dizem. Hoje copiei os recibos sem uma mancha. A cidade lembra de si mesma.", ScribeMenu());
             t.Node("carry", "Isso que você leva não é argila, e não é meu. A minha mesa é só de argila e junco. Mas fale.", ScribeMenu());
 
-            t.Node("need", "Preciso refazer o recibo de rações antes que ele suma de vez, mas a minha argila secou. Argila fresca tem na margem do canal da cidade, a nordeste daqui. Traga e ponha na minha mesa.", Bye("Vou buscar."));
-            t.Node("needAgain", "Argila fresca, da margem do canal da cidade, a nordeste daqui. Ponha na minha mesa, ali ao lado.", Bye("Vou buscar."));
+            t.Node("need", "Preciso refazer o recibo de rações antes que ele suma de vez, mas a minha argila secou. Argila fresca tem na margem do canal da cidade, logo ali a leste. Traga e ponha na minha mesa.", Bye("Vou buscar."));
+            t.Node("needAgain", "Argila fresca, da margem do canal da cidade, logo ali a leste. Ponha na minha mesa, ali ao lado.", Bye("Vou buscar."));
             t.Node("writes", "Recibos, quase sempre: rações entregues, ovelhas contadas, trabalhadores pagos. A escrita aqui começou como um jeito de fazer contas.", Info("Como se escreve na argila?", "how"), Bye());
             t.Node("how", "Eu aperto a ponta de um junco cortado na argila mole. Para os números, uso uma ponta redonda: um entalhe pequeno, um círculo, um entalhe grande.", Info("O que você escreve?", "writes", "lore.writing_use"), Bye());
+            t.Node("years", "Anos. Um escriba estuda por anos, copiando sinais até a mão decorar. As tábuas mais velhas que eu conheço vieram do Eanna, e nelas já se contava cevada e ovelhas.", Info("Como se escreve na argila?", "how"), Bye());
             t.Node("ready", "Já. Tome a tábua de argila fresca, e o junco de ponta redonda: o recibo precisa ser refeito do jeito antigo, com os sinais de contar. Eu dito, você aperta.", Bye("Vamos lá."));
 
             // 4: a decisão. Só aparece depois do recibo, e "Ainda não sei" é a saída sem condição.
@@ -378,29 +339,29 @@ namespace Atlas.EditorTools.Mesopotamia
             var t = new Talk();
             t.Node("menu", "Pois não?", FarmerMenu());
             t.Node("hi", "Olhe estes campos: a água parou, e a cevada está secando no pé.", FarmerMenu());
-            t.Node("waiting", "Já tem o balde? As comportas estão cada vez mais entupidas. A aldeia de junco fica a oeste.", FarmerMenu());
-            t.Node("bucket", "Esse balde de junco é da aldeia, não é? Serve. As comportas ficam logo ali, no canal. Pode tirar a lama.", FarmerMenu());
-            t.Node("water", "Ouça só a água correndo! Os campos já estão bebendo. Falta eu decidir para onde mandar o resto.", FarmerMenu());
-            t.Node("shareA", "A água desce para os dois lados, e a aldeia de junco já vem buscar o balde de volta. Foi bem decidido.", FarmerMenu());
+            t.Node("waiting", "Já tem o balde? Ele ficou no posto da estrada, logo depois do portão leste. Sem ele a vara não sobe cheia.", FarmerMenu());
+            t.Node("bucket", "Achou o meu balde! Então pendure nele e puxe a vara do shaduf, ali na beira do canal. O difícil é segurar a viga no fio.", FarmerMenu());
+            t.Node("water", "Ouça só a água correndo pelo sulco! Os campos já estão bebendo. Falta eu decidir para onde mandar o resto.", FarmerMenu());
+            t.Node("shareA", "A água desce para os dois lados, e a aldeia de junco, rio abaixo, já mandou agradecer. Foi bem decidido.", FarmerMenu());
             t.Node("shareB", "A cidade comeu primeiro, como pedi. Mas a aldeia continua seca, e a vergonha é minha. A cevada nasce, e eu não durmo bem.", FarmerMenu());
             t.Node("after", "Os campos nunca estiveram tão verdes. A cevada vai dar pão e cerveja para o inverno inteiro.", FarmerMenu());
-            t.Node("carry", "Esse peso aí não é balde de junco, é? Eu só preciso do balde. Mas diga, o que quer?", FarmerMenu());
+            t.Node("carry", "Esse peso aí não é o meu balde, é? É o balde que me falta. Mas diga, o que quer?", FarmerMenu());
 
-            t.Node("need", "A água parou, e a cevada seca no pé. As comportas entupiram de lama. Eu tiraria a lama com um balde, mas o meu rachou. Na aldeia de junco, a oeste, eles têm baldes de junco vedados com betume.", Bye("Vou buscar um balde."));
-            t.Node("needAgain", "Um balde de junco, da aldeia de junco, a oeste. Leve até as comportas, no canal, e tire a lama.", Bye("Vou buscar."));
+            t.Node("need", "A água parou, e a cevada seca no pé. O shaduf levanta a água do canal para o sulco, mas sozinho eu não seguro a viga no fio: entorna tudo. Preciso do meu balde, que ficou no posto da estrada, logo depois do portão leste.", Bye("Vou buscar um balde."));
+            t.Node("needAgain", "O meu balde de junco, no posto da estrada depois do portão leste. Traga e puxe a vara do shaduf comigo.", Bye("Vou buscar."));
             t.Node("grow", "Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo. Fazemos pão e cerveja com ela, e muitos trabalhadores recebem o pagamento em cevada.", Info("Por que precisam dos canais?", "canals", "lore.barley_canals"), Bye());
-            t.Node("canals", "Quase não chove aqui. Sem os canais, estes campos seriam só poeira. E os canais enchem de lama: precisam ser limpos sempre.", Info("O que vocês plantam?", "grow"), Bye());
+            t.Node("canals", "Quase não chove aqui. Sem os canais, estes campos seriam só poeira. E a água do canal corre abaixo do sulco: é o shaduf que a levanta, balde por balde.", Info("O que vocês plantam?", "grow"), Bye());
             t.Node("enkidu", "Contam que Enkidu, o amigo do rei, foi criado entre os animais. Só passou a viver como gente quando os pastores lhe deram pão e cerveja. Os dois feitos de cevada, como esta.", Bye());
 
             // 5: a decisão. "Ainda não sei" é a saída sem condição.
-            t.Node("water2", "Agora a água ainda é pouca, e a comporta só abre para um lado. Os campos da cidade estão pedindo, e a aldeia de junco, que te emprestou o balde, está seca faz dias. Para onde eu mando?",
+            t.Node("water2", "Agora a água ainda é pouca, e o sulco só desce para um lado. Os campos da cidade estão pedindo, e a aldeia de junco, rio abaixo, está seca faz dias. Para onde eu mando?",
                 C("Primeiro os campos da cidade.", "gCity", nodes: A("line_b.water", "!line_b.complete"),
                     sets: A("partilha=false"), reaches: A("decision.b.city", "line_b.complete")),
                 C("Divida a água com a aldeia.", "gShare", nodes: A("line_b.water", "!line_b.complete"),
                     sets: A("partilha"), reaches: A("decision.b.share", "line_b.complete")),
                 Bye("Ainda não sei."));
-            t.Node("gCity", "Assim será: a cidade come primeiro. Tome, achei na lama da comporta um caco azul com pontinhos dourados. E leve esta lâmina estranha: é longa demais para a colheita, e ninguém aqui sabe de onde veio.", Bye("Boa colheita!"));
-            t.Node("gShare", "A água desce para os dois lados, então. A aldeia vai lembrar disso. Tome, esse pedaço azul apareceu na lama da comporta. E leve esta lâmina estranha: longa demais para a colheita, ninguém sabe de onde veio.", Bye("Boa colheita!"));
+            t.Node("gCity", "Assim será: a cidade come primeiro. Tome, veio no balde do shaduf um caco azul com pontinhos dourados. E leve esta lâmina estranha: é longa demais para a colheita, e ninguém aqui sabe de onde veio.", Bye("Boa colheita!"));
+            t.Node("gShare", "A água desce para os dois lados, então. A aldeia vai lembrar disso. Tome, esse pedaço azul veio no balde do shaduf. E leve esta lâmina estranha: longa demais para a colheita, ninguém sabe de onde veio.", Bye("Boa colheita!"));
 
             // "A água voltou" leva à decisão: o nó water diz a fala e continua em water2.
             t.Open("after", nodes: A("battle"));

@@ -532,21 +532,26 @@ namespace Atlas.EditorTools.Mesopotamia
         }
 
         /// <summary>Banco e mesa baixa do escriba, com tábuas de argila</summary>
+        /// <summary>
+        /// A mesa do Escriba. Era de 1,6 m e sumia ao lado do NPC: a linha A começa nela, e o jogador
+        /// precisa reconhecê-la de longe como o lugar onde a argila é entregue. Agora tem 2,4 m de
+        /// frente e 1,1 m de profundidade, com as tábuas espalhadas pelo tampo inteiro.
+        /// </summary>
         public static Mesh ScribeDesk(int seed)
         {
             var rng = new Random(seed);
             var mb = new MeshBuilder();
             Color wood = MeshBuilder.Col(0.5f, 0.38f, 0.25f), clay = MeshBuilder.Col(0.67f, 0.56f, 0.41f), wetClay = MeshBuilder.Col(0.5f, 0.41f, 0.3f);
-            mb.Box(new Vector3(0f, 0.22f, -0.7f), new Vector3(1.6f, 0.44f, 0.45f), wood);
-            mb.Box(new Vector3(0f, 0.2f, 0.15f), new Vector3(1.3f, 0.4f, 0.75f), wood);
-            for (int i = 0; i < 9; i++)
+            mb.Box(new Vector3(0f, 0.24f, -0.78f), new Vector3(2.4f, 0.48f, 0.6f), wood);
+            mb.Box(new Vector3(0f, 0.22f, 0.2f), new Vector3(2f, 0.44f, 1.1f), wood);
+            for (int i = 0; i < 14; i++)
             {
-                Vector3 p = new Vector3(Range(rng, -0.55f, 0.55f), 0.415f + (i % 3) * 0.027f, Range(rng, -0.15f, 0.42f));
+                Vector3 p = new Vector3(Range(rng, -0.85f, 0.85f), 0.455f + (i % 3) * 0.027f, Range(rng, -0.25f, 0.62f));
                 mb.Box(p, new Vector3(0.1f, 0.025f, 0.14f), Quaternion.Euler(0f, Range(rng, -40f, 40f), 0f), i == 0 ? wetClay : clay);
             }
-            // pilha de tábuas no chão
+            // pilha de tábuas no chão, encostada na quina
             for (int i = 0; i < 6; i++)
-                mb.Box(new Vector3(0.95f, 0.0125f + i * 0.026f, 0.5f), new Vector3(0.11f, 0.025f, 0.15f), Quaternion.Euler(0f, Range(rng, -15f, 15f), 0f), clay);
+                mb.Box(new Vector3(1.3f, 0.0125f + i * 0.026f, 0.7f), new Vector3(0.11f, 0.025f, 0.15f), Quaternion.Euler(0f, Range(rng, -15f, 15f), 0f), clay);
             return mb.ToMesh("Scribe Desk");
         }
 

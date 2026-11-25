@@ -17,29 +17,6 @@ MonoBehaviour:
   - text: "Pois n\xE3o? Tecidos, cer\xE2mica, t\xE2maras e tesouros de muito longe."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -66,6 +43,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -82,29 +82,6 @@ MonoBehaviour:
       muito longe."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -131,6 +108,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -147,29 +147,6 @@ MonoBehaviour:
       n\xE3o se entrega sozinha."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -196,6 +173,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -212,29 +212,6 @@ MonoBehaviour:
       com cuidado."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -261,6 +238,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -277,29 +277,6 @@ MonoBehaviour:
       e bons neg\xF3cios."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -326,6 +303,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -342,29 +342,6 @@ MonoBehaviour:
       ideia, estou aqui."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -391,6 +368,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -407,29 +407,6 @@ MonoBehaviour:
       junco. Bom para o com\xE9rcio: junco e cevada passam por aqui."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -456,6 +433,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -472,29 +472,6 @@ MonoBehaviour:
       dizem que a aldeia de junco est\xE1 seca. M\xE1 sorte para quem vende junco."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -521,6 +498,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -537,29 +537,6 @@ MonoBehaviour:
       azul e com a boa mem\xF3ria deste dia."
     againText: 
     choices:
-    - text: De muito longe?
-      nextNode: 9
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: Como as pessoas pagam?
-      nextNode: 11
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.silver
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Precisa de ajuda?
       nextNode: 12
       setsFlags: []
@@ -586,6 +563,29 @@ MonoBehaviour:
       - '!side.merchant'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: De muito longe?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como as pessoas pagam?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.silver
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1

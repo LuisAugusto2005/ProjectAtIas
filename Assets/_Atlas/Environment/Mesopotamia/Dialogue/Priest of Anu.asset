@@ -17,18 +17,6 @@ MonoBehaviour:
   - text: "Pois n\xE3o, viajante?"
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -67,6 +55,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -83,18 +83,6 @@ MonoBehaviour:
       apagou, e o Templo Branco ficou mudo."
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -133,6 +121,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -149,18 +149,6 @@ MonoBehaviour:
       Traga-as ao altar, e ande: correndo, o vento apaga."
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -199,6 +187,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -215,18 +215,6 @@ MonoBehaviour:
       apressado \xE9 um sopro contra elas."
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -265,6 +253,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -281,18 +281,6 @@ MonoBehaviour:
       aceita a minha vers\xE3o da hist\xF3ria?"
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -331,6 +319,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -348,18 +348,6 @@ MonoBehaviour:
       o conselho."
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -398,6 +386,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -414,18 +414,6 @@ MonoBehaviour:
       esteve. O templo canta de novo, e eu tamb\xE9m."
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -464,6 +452,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -480,18 +480,6 @@ MonoBehaviour:
       de quem culpei e ainda assim ver o port\xE3o abrir."
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -530,6 +518,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -546,18 +546,6 @@ MonoBehaviour:
       mito tem v\xE1rios lados, e o duelo mostrou isso ao rei."
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -596,6 +584,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
@@ -611,18 +611,6 @@ MonoBehaviour:
   - text: "Isso que voc\xEA carrega n\xE3o \xE9 brasa de Anu. Mas fale, o que quer?"
     againText: 
     choices:
-    - text: "Por que o templo \xE9 branco?"
-      nextNode: 10
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.white_temple
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: Por que o fogo apagou?
       nextNode: 11
       setsFlags: []
@@ -661,6 +649,18 @@ MonoBehaviour:
       - '!line_c.complete'
       reachesNodes: []
       dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
       opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1

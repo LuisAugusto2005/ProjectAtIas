@@ -18,7 +18,7 @@ MonoBehaviour:
       de barro do outro.'
     againText: 
     choices:
-    - text: Levantar o shaduf.
+    - text: "Puxar a vara e equilibrar a \xE1gua."
       nextNode: -1
       setsFlags: []
       grantsItems: []
@@ -47,7 +47,7 @@ MonoBehaviour:
       de barro do outro. Parado, apontando para o sulco seco.'
     againText: 
     choices:
-    - text: Levantar o shaduf.
+    - text: "Puxar a vara e equilibrar a \xE1gua."
       nextNode: -1
       setsFlags: []
       grantsItems: []
@@ -73,10 +73,11 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "O shaduf espera. A vara desce at\xE9 o canal e sobe at\xE9 o sulco, e
-      \xE9 assim que a \xE1gua passa de um n\xEDvel para o outro."
+      s\xF3 passa \xE1gua enquanto ela fica no fio: pesada demais de um lado, o balde
+      entorna."
     againText: 
     choices:
-    - text: Levantar o shaduf.
+    - text: "Puxar a vara e equilibrar a \xE1gua."
       nextNode: -1
       setsFlags: []
       grantsItems: []
