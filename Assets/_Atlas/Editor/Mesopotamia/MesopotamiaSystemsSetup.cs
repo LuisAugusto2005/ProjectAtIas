@@ -122,28 +122,36 @@ namespace Atlas.EditorTools.Mesopotamia
         // ------------------------------------------------------------ gates
 
         /// <summary>
-        /// The city's four gates stand open. They used to carry a <c>QuestGate</c> on <c>city_gate</c>, so
-        /// the level could not start before the Guarda do Portão was answered — one conversation between the
-        /// player and everything there is to do. The guard still asks his question and answering it still
-        /// reaches <c>city_gate</c>, but it buys his respect, not the doorway; <c>hub</c> hangs off
-        /// <c>start</c> now and is reached by walking into the market.
+        /// One blocker in each of the city wall's gates, opened by <c>city_gate</c>: blocking only the south
+        /// gate would let the player walk round to the west, north or east one. The south gate is the scene's
+        /// original <c>Desert_Gate</c> (under <c>Walls</c>); the other three are the generated <c>Portão</c>
+        /// pieces.
         /// <para>
-        /// What is left here is the portcullis: some gate models carry their own, hanging low enough to stop
-        /// a 2 m player, and nothing else lifts it. The old <c>Portão da Cidade N</c> blockers are deleted by
-        /// <c>Place Quest Props</c>.
+        /// The Guarda do Portão opens it by being answered, and no quest tracks that: <c>city_gate</c> belongs
+        /// to no sub-quest, so the gate is a door in the world and not a line in the tracker. <c>hub</c> hangs
+        /// off <c>start</c> rather than off <c>city_gate</c> — the wall is what keeps the player out, so the
+        /// graph does not need a second lock saying the same thing.
         /// </para>
+        /// <para>Some gate models also carry their own portcullis, low enough to stop a 2 m player; it is lifted here.</para>
         /// </summary>
         private static bool SetupCityGates(Transform root)
         {
             var gates = Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
                 .Where(t => t.name == "Desert_Gate" || (t.name == "Portão" && t.parent != null && t.parent.name == "Muralha de Uruk"))
                 .OrderBy(t => t.position.z).ThenBy(t => t.position.x).ToList();
-            foreach (var gate in gates)
+            for (int i = 0; i < gates.Count; i++)
             {
-                var bounds = RendererBounds(gate.gameObject);
+                var bounds = RendererBounds(gates[i].gameObject);
+                bool alongX = bounds.size.x >= bounds.size.z; // the wall runs along the gate's long side
+                float span = alongX ? bounds.size.x : bounds.size.z;
                 // Cast from inside the opening: from above, the ray lands on the gate's own roof.
                 float floor = GroundY(new Vector2(bounds.center.x, bounds.center.z), bounds.min.y + 2.5f);
-                RaisePortcullis(gate, floor);
+                // shortcut: the opening is guessed as 40% of the gate's width and 55% of its height; check it in the editor.
+                var size = new Vector3(span * 0.4f, (bounds.max.y - floor) * 0.55f, 0.5f);
+                Gate(root, $"Portão da Cidade {i + 1}", "city_gate",
+                    new Vector3(bounds.center.x, floor, bounds.center.z), alongX ? 0f : 90f, size,
+                    new Vector3(span * 0.95f, bounds.max.y - floor, 1.5f));
+                RaisePortcullis(gates[i], floor);
             }
             if (gates.Count == 0) Debug.LogWarning("[Systems] no city gate found (Desert_Gate / Portão). Run Build Map first.");
             return gates.Count > 0;

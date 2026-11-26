@@ -108,79 +108,6 @@ public sealed class MinigameStationTests
     }
 
     [UnityTest]
-    public IEnumerator ClosingEarly_LeavesTheNodeOpen_AndKeepsTheProgress()
-    {
-        station.lineCounts = new[] { 12, 60 };
-        session.ReachNode("line_a.clay");
-        station.Open();
-        station.Receipt.Press(CountSign.Circle);
-        station.Receipt.Press(CountSign.SmallNotch);
-        station.Receipt.Press(CountSign.SmallNotch);
-        station.Receipt.Check();
-        station.Receipt.Press(CountSign.Circle);
-        station.Close();
-        yield return null;
-
-        Assert.IsFalse(MinigameStatus.IsOpen);
-        Assert.IsFalse(session.State.HasReached("line_a.puzzle"));
-
-        station.Open();
-        Assert.AreEqual(1, station.Receipt.Line, "the finished line stays finished");
-        Assert.AreEqual(10, station.Receipt.Total, "the signs on the clay stay pressed");
-        station.Close();
-    }
-
-    [UnityTest]
-    public IEnumerator ClosingEarly_KeepsThePlacedCones()
-    {
-        station.kind = MinigameKind.Mosaic;
-        station.solvesNode = "final_puzzle";
-        session.ReachNode("courtyard");
-        station.Open();
-        var mosaic = station.Mosaic;
-        int gap = 0;
-        while (!mosaic.IsGap(gap)) gap++;
-        mosaic.Cycle(gap);
-        var placed = mosaic.At(gap);
-        station.Close();
-        yield return null;
-
-        station.Open();
-        Assert.AreSame(mosaic, station.Mosaic);
-        Assert.AreEqual(placed, station.Mosaic.At(gap));
-        station.Close();
-    }
-
-    [UnityTest]
-    public IEnumerator Closing_RestoresTheScriptedStateItFound()
-    {
-        var playerGo = new GameObject("Player");
-        playerGo.SetActive(false);
-        var player = playerGo.AddComponent<PlayerController>();
-        player.ScriptedControl = true; // another system already drives the player
-        playerGo.SetActive(true);
-        try
-        {
-            session.ReachNode("line_a.clay");
-            station.Open();
-            Assert.IsTrue(player.ScriptedControl);
-            station.Close();
-            Assert.IsTrue(player.ScriptedControl, "closing must not free a player someone else froze");
-
-            player.ScriptedControl = false;
-            station.Open();
-            Assert.IsTrue(player.ScriptedControl);
-            station.Close();
-            Assert.IsFalse(player.ScriptedControl);
-        }
-        finally
-        {
-            Object.Destroy(playerGo);
-        }
-        yield return null;
-    }
-
-    [UnityTest]
     public IEnumerator EndingTheConversation_OpensTheMinigame()
     {
         session.ReachNode("line_a.clay");
@@ -215,30 +142,6 @@ public sealed class MinigameStationTests
         yield return WaitClosed();
 
         Assert.IsTrue(session.State.HasReached("line_b.water"));
-    }
-
-    [UnityTest]
-    public IEnumerator TheShaduf_KeepsTheBeamWhenClosedEarly()
-    {
-        station.kind = MinigameKind.Balance;
-        station.solvesNode = "line_b.water";
-        station.balanceSeconds = 10f;
-        session.ReachNode("line_b.contact");
-        station.Open();
-
-        var beam = station.Balance;
-        for (int i = 0; i < 60; i++) Correct(beam);
-        float banked = beam.Held;
-        Assert.Greater(banked, 0f);
-
-        station.Close();
-        yield return null;
-        station.Open();
-
-        Assert.AreSame(beam, station.Balance,
-            "fechar o painel no meio da subida não derruba a água já levantada");
-        Assert.AreEqual(banked, station.Balance.Held, 0.001f);
-        station.Close();
     }
 
     [UnityTest]

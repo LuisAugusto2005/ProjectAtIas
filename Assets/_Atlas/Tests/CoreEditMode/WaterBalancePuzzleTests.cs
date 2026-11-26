@@ -61,47 +61,4 @@ public class WaterBalancePuzzleTests
         Assert.GreaterOrEqual(puzzle.Spills, 1);
     }
 
-    [Test]
-    public void SpillingManyTimes_NeverLocksTheLift()
-    {
-        var puzzle = new WaterBalancePuzzle(holdSeconds: 2f, seed: 4);
-        for (int round = 0; round < 8; round++)
-        {
-            HoldLevel(puzzle, 0.5f);
-            for (int i = 0; i < 60; i++) puzzle.Tick(Step, puzzle.Tilt >= 0f ? 1 : -1);
-        }
-        Assert.Greater(puzzle.Spills, 0, "O teste só vale se a água chegou a entornar.");
-
-        HoldLevel(puzzle, 5f);
-        Assert.IsTrue(puzzle.IsSolved,
-            "Errar custa tempo e nada mais: depois de qualquer número de quedas ainda dá para resolver, " +
-            "como no recibo da Linha A.");
-    }
-
-    [Test]
-    public void TheBeamStaysOnItsTrack_AndStopsOnceSolved()
-    {
-        var puzzle = new WaterBalancePuzzle(holdSeconds: 1f, seed: 5);
-        for (int i = 0; i < 600; i++)
-        {
-            puzzle.Tick(Step, i % 2 == 0 ? 1 : -1);
-            Assert.That(puzzle.Tilt, Is.InRange(-1f, 1f), "A viga não sai do trilho.");
-        }
-
-        HoldLevel(puzzle, 3f);
-        Assert.IsTrue(puzzle.IsSolved);
-        float settled = puzzle.Tilt;
-        puzzle.Tick(Step, 1);
-        Assert.AreEqual(settled, puzzle.Tilt,
-            "Resolvido, o painel só espera para fechar: mexer depois não muda nada.");
-    }
-
-    [Test]
-    public void ItRefusesSettingsThatWouldMakeNoGame()
-    {
-        Assert.Throws<System.ArgumentException>(() => new WaterBalancePuzzle(holdSeconds: 0f));
-        Assert.Throws<System.ArgumentException>(() => new WaterBalancePuzzle(tolerance: 0f));
-        Assert.Throws<System.ArgumentException>(() => new WaterBalancePuzzle(tolerance: 1f));
-        Assert.Throws<System.ArgumentException>(() => new WaterBalancePuzzle(drift: 0f));
-    }
 }

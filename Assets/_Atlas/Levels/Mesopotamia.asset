@@ -53,6 +53,25 @@ MonoBehaviour:
       de l\xE1pis-laz\xFAli onde a hist\xF3ria da cidade est\xE1 escrita. O port\xE3o
       fica logo ao norte.\n\nAnda com WASD, segura Shift para correr, E para falar
       e pegar as coisas. Esc abre o menu, e eu estou nele."
+  - id: uruk.news
+    title: O que houve com Uruk
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador falou com algu\xE9m de Uruk e ouviu de primeira m\xE3o
+      o que a cidade virou: o tempo parado, o rei que n\xE3o deixa nada mudar."
+    hintVague: "Algu\xE9m aqui h\xE1 de saber. H\xE1 gente no port\xE3o, no porto
+      e dentro das muralhas."
+    hintDirect: "Fale com qualquer pessoa: o Guarda do Port\xE3o, o Barqueiro no
+      porto, ou qualquer um l\xE1 dentro. Qualquer conversa serve."
+    objectiveText: "Fale com algu\xE9m em Uruk e descubra o que aconteceu com a cidade."
+    journalText: "Falei com gente de Uruk. O tempo aqui est\xE1 parado por ordem
+      do rei, e ningu\xE9m sabe dizer desde quando."
+    navigatorLine: 
   - id: explore.harbor
     title: Porto
     lineId: main
@@ -177,15 +196,15 @@ MonoBehaviour:
     triggerPoiId: 
     unlockedContext: "O jogador respondeu certo ao Guarda do Port\xE3o: a muralha
       \xE9 de tijolos de barro secos ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh
-      quem a ergueu. O port\xE3o nunca esteve trancado \u2014 o que o jogador ganhou
-      foi o respeito do guarda, que agora o trata como gente de casa."
-    hintVague: "O port\xE3o est\xE1 aberto, mas o guarda gosta de quem conhece a
-      cidade. Antes de responder, vale olhar a muralha, a olaria e o porto."
+      quem a ergueu. O port\xE3o da cidade se abriu. Nenhuma miss\xE3o acompanha
+      isso: o port\xE3o \xE9 uma porta no mundo, n\xE3o um passo no rastreador."
+    hintVague: O guarda gosta de quem conhece a cidade. Antes de responder, vale
+      olhar a muralha, a olaria e o porto.
     hintDirect: "A pergunta \xE9 sobre a muralha: de que ela \xE9 feita e quem a
       ergueu, segundo a tradi\xE7\xE3o. A muralha e a olaria contam isso; se errar,
       o Barqueiro do porto ajuda."
-    objectiveText: "Responda \xE0 pergunta do Guarda do Port\xE3o, ao lado do port\xE3o
-      da cidade."
+    objectiveText: "Responda \xE0 pergunta do Guarda do Port\xE3o para entrar na
+      cidade."
     journalText: "O Guarda do Port\xE3o me deixou entrar: a muralha \xE9 de barro
       seco ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh quem a ergueu."
     navigatorLine: "Boa! O guarda abriu o port\xE3o. Agora s\xF3 falta achar os peda\xE7os
@@ -204,8 +223,8 @@ MonoBehaviour:
       Casa das T\xE1buas (leste); a cevada, com o Agricultor nos campos (nordeste);
       e o c\xE9u, com o Sacerdote de Anu no Templo Branco (oeste). O Mercador mostra
       pedras e metais trazidos de terras distantes."
-    hintVague: "O port\xE3o est\xE1 aberto. O mercado fica logo depois dele."
-    hintDirect: "Entre pelo port\xE3o da cidade, ao norte da plataforma, e siga em
+    hintVague: "O mercado fica logo depois do port\xE3o da cidade."
+    hintDirect: "Passe pelo port\xE3o da cidade, ao norte da plataforma, e siga em
       frente at\xE9 o po\xE7o do mercado."
     objectiveText: "Atravesse o port\xE3o e chegue ao mercado, no centro da cidade."
     journalText: "O mercado, no centro de Uruk. H\xE1 tr\xEAs caminhos para os fragmentos,
@@ -959,8 +978,9 @@ MonoBehaviour:
       do Eanna, diante do port\xE3o do santu\xE1rio."
     objectiveText: "Mostre um peda\xE7o da t\xE1bua ao Guarda do Eanna, ao norte
       do mercado."
-    journalText: "Os tr\xEAs peda\xE7os encaixaram e o Guarda do Eanna abriu o port\xE3o.
-      Mas a escrita da t\xE1bua continua apagada."
+    journalText: "Mostrei l\xE1pis-laz\xFAli do santu\xE1rio ao Guarda do Eanna e
+      ele abriu o port\xE3o. A t\xE1bua ainda n\xE3o est\xE1 inteira, e a escrita
+      dela continua apagada."
     navigatorLine: "O port\xE3o do Eanna abriu! Mas olha: os sinais da t\xE1bua continuam
       apagados, mesmo com os peda\xE7os juntos.\n\nE mais um defeito: o zigurate
       do Eanna \xE9 bem mais novo que o rei, de cerca de 2100 a.C. Nesta cidade recriada,
@@ -1165,22 +1185,22 @@ MonoBehaviour:
     expiredLine: 
     expiredLineAgain: 
   quests:
-  - id: entrance
-    title: A cidade de Uruk
+  - id: discovery
+    title: "Descubra o que est\xE1 acontecendo em Uruk"
     sideQuest: 0
     subQuests:
-    - id: gate
-      title: "O port\xE3o da cidade"
+    - id: ask
+      title: "Falar com algu\xE9m de Uruk"
       nodeIds:
-      - city_gate
+      - uruk.news
+  - id: tablet
+    title: Pegue os 3 fragmentos e derrote Gilgamesh
+    sideQuest: 0
+    subQuests:
     - id: market
       title: O mercado
       nodeIds:
       - hub
-  - id: fragments
-    title: "Os tr\xEAs fragmentos"
-    sideQuest: 0
-    subQuests:
     - id: line_a
       title: Caminho da escrita
       nodeIds:
@@ -1200,10 +1220,6 @@ MonoBehaviour:
       - line_c.contact
       - line_c.lit
       - line_c.complete
-  - id: tablet
-    title: "A t\xE1bua de l\xE1pis-laz\xFAli"
-    sideQuest: 0
-    subQuests:
     - id: eanna
       title: "O port\xE3o do Eanna"
       nodeIds:

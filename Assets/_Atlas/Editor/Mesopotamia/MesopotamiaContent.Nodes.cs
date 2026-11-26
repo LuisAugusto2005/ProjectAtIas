@@ -127,6 +127,20 @@ namespace Atlas.EditorTools.Mesopotamia
                                   "que a IA da cidade tomou a forma do rei Gilgamesh, perdeu Enkidu, tem medo da " +
                                   "morte e congelou Uruk, e pediu os 3 fragmentos da tábua de lápis-lazúli."
             },
+            // A primeira quest inteira: falar com qualquer pessoa de Uruk. Todo NPC com fala alcança
+            // este nó ao começar a conversa (o campo reaches da tabela de NPCs em
+            // MesopotamiaPuzzleSetup), então não há ninguém "certo" para encontrar.
+            new QuestNodeDefinition
+            {
+                id = "uruk.news", title = "O que houve com Uruk",
+                requiredNodes = new[] { "start" },
+                objectiveText = "Fale com alguém em Uruk e descubra o que aconteceu com a cidade.",
+                hintVague = "Alguém aqui há de saber. Há gente no portão, no porto e dentro das muralhas.",
+                hintDirect = "Fale com qualquer pessoa: o Guarda do Portão, o Barqueiro no porto, ou " +
+                             "qualquer um lá dentro. Qualquer conversa serve.",
+                unlockedContext = "O jogador falou com alguém de Uruk e ouviu de primeira mão o que a " +
+                                  "cidade virou: o tempo parado, o rei que não deixa nada mudar."
+            },
             Explore("explore.harbor", "Porto", "uruk_harbor",
                 "O porto fica ao sul da plataforma de chegada.",
                 "Desça para o sul até os cais do rio.",
@@ -175,23 +189,23 @@ namespace Atlas.EditorTools.Mesopotamia
             {
                 id = "city_gate", title = "Portão da cidade",
                 requiredNodes = new[] { "start" },
-                objectiveText = "Responda à pergunta do Guarda do Portão, ao lado do portão da cidade.",
-                hintVague = "O portão está aberto, mas o guarda gosta de quem conhece a cidade. Antes de " +
-                            "responder, vale olhar a muralha, a olaria e o porto.",
+                objectiveText = "Responda à pergunta do Guarda do Portão para entrar na cidade.",
+                hintVague = "O guarda gosta de quem conhece a cidade. Antes de responder, vale olhar a " +
+                            "muralha, a olaria e o porto.",
                 hintDirect = "A pergunta é sobre a muralha: de que ela é feita e quem a ergueu, segundo a " +
                              "tradição. A muralha e a olaria contam isso; se errar, o Barqueiro do porto ajuda.",
                 unlockedContext = "O jogador respondeu certo ao Guarda do Portão: a muralha é de tijolos de " +
                                   "barro secos ao sol, e a tradição diz que foi Gilgamesh quem a ergueu. O " +
-                                  "portão nunca esteve trancado — o que o jogador ganhou foi o respeito do " +
-                                  "guarda, que agora o trata como gente de casa."
+                                  "portão da cidade se abriu. Nenhuma missão acompanha isso: o portão é uma " +
+                                  "porta no mundo, não um passo no rastreador."
             },
             new QuestNodeDefinition
             {
                 id = "hub", title = "Mercado", triggerPoiId = "mesopotamia_market",
                 requiredNodes = new[] { "start" },
                 objectiveText = "Atravesse o portão e chegue ao mercado, no centro da cidade.",
-                hintVague = "O portão está aberto. O mercado fica logo depois dele.",
-                hintDirect = "Entre pelo portão da cidade, ao norte da plataforma, e siga em frente até o " +
+                hintVague = "O mercado fica logo depois do portão da cidade.",
+                hintDirect = "Passe pelo portão da cidade, ao norte da plataforma, e siga em frente até o " +
                              "poço do mercado.",
                 unlockedContext = "O jogador chegou ao mercado, o centro da cidade. Há três caminhos para os " +
                                   "fragmentos, em qualquer ordem: a escrita, com o Escriba na Casa das Tábuas " +
@@ -506,7 +520,7 @@ namespace Atlas.EditorTools.Mesopotamia
             id = id, title = title, requiredNodes = new[] { requires }
         };
 
-        /// <summary>Tracker quests. Entrance, the three lines, the tablet, then the optional side quests.</summary>
+        /// <summary>Tracker quests: the two main ones, then the optional side quests.</summary>
         public static QuestDefinition[] Quests()
         {
             var quests = QuestList();
@@ -519,30 +533,26 @@ namespace Atlas.EditorTools.Mesopotamia
 
         private static QuestDefinition[] QuestList() => new[]
         {
+            // Duas missões principais. A primeira é uma pergunta e se fecha com uma conversa, qualquer
+            // uma; a segunda é a fase inteira. O portão da cidade saiu do rastreador junto com a trava:
+            // ele fica aberto, e responder ao guarda é opcional.
             new QuestDefinition
             {
-                id = "entrance", title = "A cidade de Uruk",
+                id = "discovery", title = "Descubra o que está acontecendo em Uruk",
                 subQuests = new[]
                 {
-                    Sub("gate", "O portão da cidade", "city_gate"),
-                    Sub("market", "O mercado", "hub")
+                    Sub("ask", "Falar com alguém de Uruk", "uruk.news")
                 }
             },
             new QuestDefinition
             {
-                id = "fragments", title = "Os três fragmentos",
+                id = "tablet", title = "Pegue os 3 fragmentos e derrote Gilgamesh",
                 subQuests = new[]
                 {
+                    Sub("market", "O mercado", "hub"),
                     Sub("line_a", "Caminho da escrita", "line_a.contact", "line_a.clay", "line_a.puzzle", "line_a.complete"),
                     Sub("line_b", "Caminho da cevada", "line_b.contact", "line_b.water", "line_b.complete"),
-                    Sub("line_c", "Caminho do céu", "line_c.contact", "line_c.lit", "line_c.complete")
-                }
-            },
-            new QuestDefinition
-            {
-                id = "tablet", title = "A tábua de lápis-lazúli",
-                subQuests = new[]
-                {
+                    Sub("line_c", "Caminho do céu", "line_c.contact", "line_c.lit", "line_c.complete"),
                     Sub("eanna", "O portão do Eanna", "eanna_gate"),
                     Sub("courtyard", "O pátio do Eanna", "courtyard", "final_puzzle"),
                     Sub("duel", "O duelo", "battle"),

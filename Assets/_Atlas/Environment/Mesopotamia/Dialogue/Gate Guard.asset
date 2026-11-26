@@ -17,7 +17,7 @@ MonoBehaviour:
   - text: "Pois n\xE3o, viajante?"
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -30,7 +30,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -81,12 +81,11 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Entre, viajante, o port\xE3o fica aberto. Esta \xE9 Uruk, a cidade das
-      muralhas fortes. Mas eu gosto de saber quem passa por aqui, e tenho uma pergunta
-      para quem vem de fora."
+  - text: "Alto l\xE1, viajante! Esta \xE9 Uruk, a cidade das muralhas fortes. Quem
+      vem de fora tem de provar que conhece a cidade."
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -99,7 +98,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -151,10 +150,10 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "Ainda por aqui? O Barqueiro, l\xE1 no porto, ao sul, conhece esta muralha
-      melhor do que eu. Fale com ele e volte para me responder."
+      melhor do que eu. Fale com ele antes de me responder de novo."
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -167,7 +166,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -222,7 +221,7 @@ MonoBehaviour:
       de novo?"
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -235,7 +234,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -286,11 +285,11 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Voc\xEA j\xE1 provou que conhece Uruk. Entre quando quiser: o mercado
-      \xE9 logo \xE0 frente."
+  - text: "Pode passar, voc\xEA j\xE1 provou que conhece Uruk. O mercado \xE9 logo
+      \xE0 frente."
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -303,7 +302,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -355,10 +354,10 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "Aquela \xE1gua do Mercador foi um al\xEDvio, e o selo j\xE1 \xE9 seu.
-      Entre quando quiser."
+      Pode passar quando quiser."
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -371,7 +370,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -425,7 +424,7 @@ MonoBehaviour:
   - text: "Isso que voc\xEA carrega n\xE3o me serve de nada. Diga, o que quer saber?"
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -438,7 +437,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -493,7 +492,7 @@ MonoBehaviour:
       ele, que o casco dele est\xE1 vazando."
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -506,7 +505,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -561,7 +560,7 @@ MonoBehaviour:
       da cidade est\xE1 quase inteira."
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -574,7 +573,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -629,7 +628,7 @@ MonoBehaviour:
       O port\xE3o fica aberto hoje."
     againText: 
     choices:
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -642,7 +641,7 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Pode me fazer a sua pergunta.
+    - text: Quero entrar na cidade.
       nextNode: 10
       setsFlags: []
       grantsItems: []
@@ -693,8 +692,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "\xC9 simples. De que \xE9 feita esta muralha, e quem a ergueu, segundo
-      a tradi\xE7\xE3o?"
+  - text: "S\xF3 entra quem conhece a cidade. De que \xE9 feita esta muralha, e quem
+      a ergueu, segundo a tradi\xE7\xE3o?"
     againText: 
     choices:
     - text: "Tijolos de barro secos ao sol. A tradi\xE7\xE3o diz que foi o rei Gilgamesh."
@@ -774,8 +773,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Entre como
-      quem \xE9 de casa: o mercado fica logo \xE0 frente."
+  - text: "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Pode passar:
+      o mercado fica logo \xE0 frente."
     againText: 
     choices:
     - text: Obrigado, guarda.
@@ -790,7 +789,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "O Barqueiro, \xE9? Ele sabe mesmo. Tijolo por tijolo, a cidade saiu do
-      barro. Entre como quem \xE9 de casa: o mercado fica logo \xE0 frente."
+      barro. Pode passar: o mercado fica logo \xE0 frente."
     againText: 
     choices:
     - text: Obrigado, guarda.
@@ -804,9 +803,8 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "N\xE3o \xE9 bem assim. Entre assim mesmo, mas quem conhece esta muralha
-      de todos os lados \xE9 o Barqueiro, l\xE1 no porto, ao sul. Fale com ele e
-      volte para me contar."
+  - text: "N\xE3o \xE9 bem assim. Quem conhece esta muralha de todos os lados \xE9
+      o Barqueiro, l\xE1 no porto, ao sul. Fale com ele e volte."
     againText: 
     choices:
     - text: Vou procurar o Barqueiro.

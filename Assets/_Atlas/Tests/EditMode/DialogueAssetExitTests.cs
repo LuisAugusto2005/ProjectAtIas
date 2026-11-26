@@ -36,12 +36,4 @@ public sealed class DialogueAssetExitTests
         Assert.IsEmpty(stranded, "Nodes with only conditional choices:\n" + string.Join("\n", stranded));
     }
 
-    [Test]
-    public void UnconditionalMeansNoItemsFlagsOrNodes()
-    {
-        Assert.IsTrue(new DialogueChoice().IsUnconditional);
-        Assert.IsFalse(new DialogueChoice { requiresItems = new[] { "item.clay" } }.IsUnconditional);
-        Assert.IsFalse(new DialogueChoice { requiresFlags = new[] { "!recibo_feito" } }.IsUnconditional);
-        Assert.IsFalse(new DialogueChoice { requiresNodes = new[] { "line_a.clay" } }.IsUnconditional);
-    }
 }

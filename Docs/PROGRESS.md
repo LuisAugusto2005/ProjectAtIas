@@ -425,3 +425,68 @@ foi reescrito.
 - Cena salva com os quatro bloqueios apagados; só sobrou o `QuestGate` do Eanna.
 - **Não jogado.** Falta andar da plataforma até o mercado sem falar com ninguém, e entrar no Eanna
   com um fragmento só, com as mãos.
+
+## Duas missões, o portão de volta, e uma suíte do tamanho certo (2026-11-26)
+
+### O rastreador agora tem duas missões
+Eram três (`entrance`, `fragments`, `tablet`), e a primeira era "A cidade de Uruk (0/2) — escolha um
+caminho: o portão da cidade / o mercado", que é um menu, não uma missão. Agora:
+
+1. **`discovery` — "Descubra o que está acontecendo em Uruk".** Um passo só, o nó novo `uruk.news`,
+   e **qualquer** pessoa com fala o alcança ao começar a conversa. Não existe a pessoa certa.
+2. **`tablet` — "Pegue os 3 fragmentos e derrote Gilgamesh".** A fase inteira em oito passos:
+   mercado, as três linhas em qualquer ordem, portão do Eanna, pátio e mosaico, duelo, convite.
+
+`MesopotamiaPuzzleSetup` ganhou `SpreadTheNews()`: além dos nove NPCs das tabelas de conteúdo, ele
+varre a cena e dá `uruk.news` a **todo** `NpcDialogue`, porque "fale com alguém" quer dizer alguém.
+Isso pegou dois que estavam de fora: o Gilgamesh do zigurate e o `Guide NPC`, sobra da demo antiga
+de diálogo. E pegou um defeito junto: o Guide alcançava `city_gate` e `hub` ao ser cumprimentado —
+um NPC de demonstração parado no mercado que abria o portão da cidade pelas costas do guarda.
+Quem não é do conteúdo agora fica só com a notícia; progresso só sai das tabelas.
+
+### O portão da cidade voltou
+Tinha sido destrancado de manhã; o usuário o quis de volta, com uma diferença: **sem missão**. Os
+quatro bloqueios voltaram em `SetupCityGates`, o Guarda do Portão volta a abrir ao ser respondido, e
+as falas dele voltaram ao tom de quem barra. O que não voltou foi o passo no rastreador: `city_gate`
+não pertence a nenhuma sub-missão. `hub` continua pendurado em `start`, não em `city_gate` — a
+muralha já é a tranca, e uma segunda, no grafo, só repetiria a primeira.
+
+### A suíte encolheu de ~220 para 42 testes de jogo
+A pedido do usuário. Ficou o que pega erro de verdade:
+
+| arquivo | casos | o que protege |
+|---|---|---|
+| `MesopotamiaSceneWiringTests` | 14 | inteiro. É o único que pega a fase não abrir, e existe por causa de uma falha real |
+| `QuestItemTests` | 4 | bolsa, descarte, devolução no fim da missão, contagem de objetivos |
+| `ChoiceRequirementsTests` | 4 | a semântica de itens/flags/nós, inclusive o `!item` em que o Guarda do Eanna se apoia |
+| `BattleModelTests` | 3 | fases, pergunta final, memórias que dependem da recompensa da quest |
+| `MinigamePuzzleTests` | 3 | recibo e mosaico |
+| `WaterBalancePuzzleTests` | 3 | o shaduf |
+| `QuestProgressTests` | 3 | estado das sub-missões e o "escolha um caminho" |
+| `DialogueSessionTests` | 3 | índice das escolhas visíveis, openers, opções esmaecidas |
+| `DialogueChoiceOrderTests` | 2 | progresso em cima, informação no meio, sair embaixo |
+| `DialogueAssetExitTests` | 1 | ninguém fica preso numa conversa |
+| `PlayerAnimationAssetTests` | 2 | as velocidades de passo que o `CLAUDE.md` manda casar |
+| `MinigameStationTests` | 4 | abrir pela conversa e resolver os três minijogos |
+| `FragmentHudTests` | 3 | a faixa escondida até o primeiro fragmento |
+
+Apagados: `BurnClockTests`, `GlobeMappingTests`, `NavigatorBubblesTests`, `NavigatorContextTests`,
+`NavinMemoryTests`, `WorldReactionTests`, `BattleFlowTests`, `BurningItemTests`,
+`DialogueInteractionTests`, `GlobeMenuTests`, `MesopotamiaUiCaptureTests`, `PauseMenuTests`,
+`PlayerOutfitTests`. O Gemini (`GeminiProtocolTests`, `GeminiRetryTests`, `GeminiSettingsTests`,
+`NavigatorGeminiIntegrationTests`, 46 casos) ficou intacto, por decisão do usuário.
+
+**O que se perdeu, para ninguém descobrir do jeito difícil:** não há mais teste do relógio da brasa,
+dos balões e do contexto do Navin, das reações do mundo, do fluxo do duelo em cena, da interação de
+diálogo com o jogador, do menu de pausa, do globo, das roupas do jogador, nem as capturas de tela da
+UI. O `git` guarda tudo; `git show <commit anterior>` traz qualquer um de volta.
+
+De quebra, saiu a instabilidade conhecida: `PlayerOutfitTests.JapanOutfitInJapan`, que falhava de vez
+em quando com o log de partículas do Japão, era um dos apagados. Antes de apagar ele rodou duas
+vezes, uma vermelha e uma verde, confirmando que era intermitente e não desta mudança.
+
+### Verificado
+- EditMode **85/85** (42 de jogo + 43 do Gemini), PlayMode **10/10** (7 + 3).
+- Check Content limpo: 20 diálogos, 0 erros. Cena salva, com os quatro portões trancados de novo,
+  as duas missões no `Mesopotamia.asset` e os onze falantes alcançando `uruk.news`.
+- **Não jogado.** Falta ver na tela as duas missões e o portão abrindo pela resposta do guarda.

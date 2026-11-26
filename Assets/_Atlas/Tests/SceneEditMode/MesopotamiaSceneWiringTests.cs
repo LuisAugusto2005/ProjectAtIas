@@ -150,21 +150,54 @@ public class MesopotamiaSceneWiringTests
     }
 
     [Test]
-    public void TheCityIsOpen_AndTheMarketDoesNotWaitForTheGuard()
+    public void TheCityGate_IsADoorInTheWorld_AndNoQuestTracksIt()
     {
         Assert.IsNotNull(level, $"'{LevelPath}' não carregou.");
 
-        var blockers = InScene<QuestGate>().Where(g => g.opensOnNode == "city_gate").Select(g => g.name).ToArray();
-        Assert.IsEmpty(blockers,
-            "Um QuestGate ainda tranca a cidade em 'city_gate'. O portão fica aberto desde o " +
-            "primeiro minuto: a pergunta do Guarda do Portão vale o respeito dele, não a passagem. " +
-            string.Join(", ", blockers));
+        var blockers = InScene<QuestGate>().Where(g => g.opensOnNode == "city_gate").ToArray();
+        Assert.IsNotEmpty(blockers,
+            "Nenhum QuestGate tranca a cidade em 'city_gate'. O Guarda do Portão é quem abre o " +
+            "portão, respondendo à pergunta dele; sem bloqueio a pergunta não vale nada. " +
+            "Rode Atlas > Mesopotamia > Setup Systems.");
+
+        // Um bloqueio só no portão sul deixaria entrar pelo oeste, pelo norte ou pelo leste.
+        Assert.GreaterOrEqual(blockers.Length, 4,
+            $"Só {blockers.Length} dos quatro portões da muralha estão trancados: dá para contornar " +
+            "e entrar por outro.");
+
+        var tracked = level.quests
+            .SelectMany(q => q.subQuests.Select(c => (q, c)))
+            .Where(pair => pair.c.nodeIds.Contains("city_gate"))
+            .Select(pair => $"{pair.q.id}/{pair.c.id}")
+            .ToArray();
+        Assert.IsEmpty(tracked,
+            "'city_gate' voltou a ser passo de missão. O portão é uma porta no mundo: o guarda " +
+            "abre quando é respondido, e o rastreador não acompanha isso. " + string.Join(", ", tracked));
 
         var hub = level.FindNode("hub");
         Assert.IsNotNull(hub, "O nó 'hub' sumiu do grafo.");
         Assert.That(hub.requiredNodes, Has.No.Member("city_gate"),
-            "'hub' voltou a exigir 'city_gate'. Com o portão aberto e o mercado ainda esperando o " +
-            "guarda, o jogador entra na cidade e nenhuma linha começa.");
+            "'hub' voltou a exigir 'city_gate'. A muralha já é a tranca; uma segunda, no grafo, " +
+            "só repete a primeira e volta a deixar a fase inteira atrás de uma conversa.");
+    }
+
+    [Test]
+    public void TheFirstQuest_IsClosedByTalkingToAnyone()
+    {
+        Assert.IsNotNull(level, $"'{LevelPath}' não carregou.");
+        Assert.IsNotNull(level.FindNode("uruk.news"), "O nó 'uruk.news' sumiu do grafo.");
+
+        // Toda pessoa com fala alcança o nó ao começar a conversa. Props não contam.
+        var people = InScene<NpcDialogue>().Select(n => n.GetComponent<QuestNpcTrigger>()).Where(t => t != null).ToArray();
+        Assert.IsNotEmpty(people, "Nenhum NPC com QuestNpcTrigger na cena.");
+
+        var silent = people
+            .Where(t => !(t.reachesNodes ?? Array.Empty<string>()).Contains("uruk.news"))
+            .Select(t => t.name).ToArray();
+        Assert.IsEmpty(silent,
+            "Estas pessoas não alcançam 'uruk.news' ao falar, então encontrá-las não fecha a " +
+            "primeira missão — e a missão é justamente 'fale com alguém, qualquer um'. " +
+            "Rode Atlas > Mesopotamia > Setup Content In Scene. " + string.Join(", ", silent));
     }
 
     [Test]

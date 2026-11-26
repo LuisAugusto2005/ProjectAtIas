@@ -68,8 +68,8 @@ namespace Atlas.EditorTools.Mesopotamia
 
         private static Ch[] GuardMenu() => new[]
         {
-            C("Pode me fazer a sua pergunta.", "q", nodes: A("!city_gate", "!access_quest")),
-            C("Pode me fazer a sua pergunta.", "q", nodes: A("!city_gate", "access_quest.sealed")),
+            C("Quero entrar na cidade.", "q", nodes: A("!city_gate", "!access_quest")),
+            C("Quero entrar na cidade.", "q", nodes: A("!city_gate", "access_quest.sealed")),
             C("O Mercador mandou este jarro d'água.", "jar", nodes: A("side.merchant.accept", "!side.merchant"),
                 items: A("item.water_jar"), reaches: A("side.merchant")),
             Info("Me fale da muralha.", "wall", nodes: A("city_gate")),
@@ -80,18 +80,18 @@ namespace Atlas.EditorTools.Mesopotamia
         {
             var t = new Talk();
             t.Node("menu", "Pois não, viajante?", GuardMenu());
-            t.Node("hi", "Entre, viajante, o portão fica aberto. Esta é Uruk, a cidade das muralhas fortes. Mas eu gosto de saber quem passa por aqui, e tenho uma pergunta para quem vem de fora.", GuardMenu());
-            t.Node("sent", "Ainda por aqui? O Barqueiro, lá no porto, ao sul, conhece esta muralha melhor do que eu. Fale com ele e volte para me responder.", GuardMenu());
+            t.Node("hi", "Alto lá, viajante! Esta é Uruk, a cidade das muralhas fortes. Quem vem de fora tem de provar que conhece a cidade.", GuardMenu());
+            t.Node("sent", "Ainda por aqui? O Barqueiro, lá no porto, ao sul, conhece esta muralha melhor do que eu. Fale com ele antes de me responder de novo.", GuardMenu());
             t.Node("back", "Voltou do porto! Então o Barqueiro te contou alguma coisa. Quer tentar de novo?", GuardMenu());
-            t.Node("through", "Você já provou que conhece Uruk. Entre quando quiser: o mercado é logo à frente.", GuardMenu());
-            t.Node("thanks", "Aquela água do Mercador foi um alívio, e o selo já é seu. Entre quando quiser.", GuardMenu());
+            t.Node("through", "Pode passar, você já provou que conhece Uruk. O mercado é logo à frente.", GuardMenu());
+            t.Node("thanks", "Aquela água do Mercador foi um alívio, e o selo já é seu. Pode passar quando quiser.", GuardMenu());
             t.Node("carry", "Isso que você carrega não me serve de nada. Diga, o que quer saber?", GuardMenu());
             t.Node("carryBit", "Esse pote de betume é do Barqueiro, lá no porto, ao sul. Leve a ele, que o casco dele está vazando.", GuardMenu());
             t.Node("eanna", "O Eanna abriu o portão! Em todos estes anos, nunca vi isso. A tábua da cidade está quase inteira.", GuardMenu());
             t.Node("after", "Dizem que o rei está calmo lá em cima, e a cidade voltou a andar. O portão fica aberto hoje.", GuardMenu());
 
             // 1: a pergunta. Errar manda ao Barqueiro; depois de vedado o barco, a resposta certa tem sua variante.
-            t.Node("q", "É simples. De que é feita esta muralha, e quem a ergueu, segundo a tradição?",
+            t.Node("q", "Só entra quem conhece a cidade. De que é feita esta muralha, e quem a ergueu, segundo a tradição?",
                 C("Tijolos de barro secos ao sol. A tradição diz que foi o rei Gilgamesh.", "ok",
                     nodes: A("!access_quest.sealed"), reaches: A("city_gate")),
                 C("O Barqueiro me contou: tijolos de barro secos ao sol, e a tradição diz que foi Gilgamesh.", "ok_boat",
@@ -102,9 +102,9 @@ namespace Atlas.EditorTools.Mesopotamia
                     reaches: A("access_quest")),
                 C("Não sei.", "wrong", nodes: A("!access_quest.sealed"), reaches: A("access_quest")),
                 Bye("Volto depois."));
-            t.Node("ok", "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Entre como quem é de casa: o mercado fica logo à frente.", Bye("Obrigado, guarda."));
-            t.Node("ok_boat", "O Barqueiro, é? Ele sabe mesmo. Tijolo por tijolo, a cidade saiu do barro. Entre como quem é de casa: o mercado fica logo à frente.", Bye("Obrigado, guarda."));
-            t.Node("wrong", "Não é bem assim. Entre assim mesmo, mas quem conhece esta muralha de todos os lados é o Barqueiro, lá no porto, ao sul. Fale com ele e volte para me contar.", Bye("Vou procurar o Barqueiro."));
+            t.Node("ok", "Isso mesmo. Tijolo por tijolo, a cidade inteira saiu do barro. Pode passar: o mercado fica logo à frente.", Bye("Obrigado, guarda."));
+            t.Node("ok_boat", "O Barqueiro, é? Ele sabe mesmo. Tijolo por tijolo, a cidade saiu do barro. Pode passar: o mercado fica logo à frente.", Bye("Obrigado, guarda."));
+            t.Node("wrong", "Não é bem assim. Quem conhece esta muralha de todos os lados é o Barqueiro, lá no porto, ao sul. Fale com ele e volte.", Bye("Vou procurar o Barqueiro."));
             t.Node("wall", "São uns nove quilômetros de muralha em volta da cidade. A história do rei convida quem chega a subir nela e olhar os tijolos.", Bye("Obrigado."));
             t.Node("jar", "Água, enfim! Estou no sol desde cedo. O Mercador deixou um selo comigo e disse que seria seu quando a água chegasse. Tome.", Bye("Obrigado, guarda."));
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Atlas.Dialogue;
 using UnityEditor;
@@ -32,18 +33,25 @@ namespace Atlas.EditorTools.Mesopotamia
         private static readonly Vector2 BucketSeed = new Vector2(119f, 150f);
         private static readonly Vector2 BrickYard = new Vector2(-44f, 6f);
 
+        /// <summary>
+        /// Toda pessoa com fala alcança <c>uruk.news</c> ao começar a conversa: a primeira missão é
+        /// "descubra o que está acontecendo em Uruk", e qualquer um daqui serve para responder isso.
+        /// Não vale para props — uma pilha de tijolos não conta uma notícia.
+        /// </summary>
+        private static readonly string[] News = { "uruk.news" };
+
         /// <summary>NPC (nome na cena) -> diálogo e nós alcançados ao começar a conversa.</summary>
         private static readonly (string npc, string dialogue, string[] reaches)[] Npcs =
         {
-            ("Guarda do Portão", "Gate Guard", new string[0]),
-            ("Barqueiro", "Boatman", new string[0]),
-            ("Mercador", "Merchant", new string[0]),
-            ("Moradora das Tâmaras", "Resident", new string[0]),
-            ("Escriba", "Scribe", new string[0]),
-            ("Agricultor", "Farmer", new string[0]),
-            ("Sacerdote de Anu", "Priest of Anu", new string[0]),
-            ("Sacerdotisa", "Priestess", new string[0]),
-            ("Guarda do Eanna", "Temple Guard", new string[0])
+            ("Guarda do Portão", "Gate Guard", News),
+            ("Barqueiro", "Boatman", News),
+            ("Mercador", "Merchant", News),
+            ("Moradora das Tâmaras", "Resident", News),
+            ("Escriba", "Scribe", News),
+            ("Agricultor", "Farmer", News),
+            ("Sacerdote de Anu", "Priest of Anu", News),
+            ("Sacerdotisa", "Priestess", News),
+            ("Guarda do Eanna", "Temple Guard", News)
         };
 
         [MenuItem("Atlas/Mesopotamia/Setup Content In Scene")]
@@ -61,6 +69,7 @@ namespace Atlas.EditorTools.Mesopotamia
             EnsureMerchant();
             EnsureResident();
             int npcs = Npcs.Count(n => WireNpc(n.npc, n.dialogue, n.reaches));
+            npcs += SpreadTheNews();
 
             var root = (GameObject.Find(PuzzleRoot) ?? new GameObject(PuzzleRoot)).transform;
             int props = 0;
@@ -235,6 +244,40 @@ namespace Atlas.EditorTools.Mesopotamia
         }
 
         // ------------------------------------------------------------ NPCs
+
+        /// <summary>
+        /// "Fale com alguém de Uruk" means anyone, so every person in the scene reaches
+        /// <c>uruk.news</c> — including the ones the content tables do not own: Gilgamesh, who is
+        /// built by Setup Systems, and the leftover <c>Guide NPC</c> from the old dialogue demo.
+        /// <para>
+        /// Those unowned ones also lose every OTHER node they reach. The Guide was reaching
+        /// <c>city_gate</c> and <c>hub</c>: a demo NPC standing in the market that opened the city
+        /// gate by being greeted, behind the Guarda do Portão's back. Only the content tables hand
+        /// out progress.
+        /// </para>
+        /// </summary>
+        private static int SpreadTheNews()
+        {
+            var owned = new HashSet<string>(Npcs.Select(n => n.npc));
+            int touched = 0;
+            foreach (var person in Object.FindObjectsByType<NpcDialogue>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (owned.Contains(person.name)) continue;
+                if (!person.TryGetComponent(out QuestNpcTrigger trigger))
+                    trigger = person.gameObject.AddComponent<QuestNpcTrigger>();
+                if (trigger.reachesNodes.Length != 1 || trigger.reachesNodes[0] != News[0])
+                {
+                    var stale = trigger.reachesNodes.Where(id => id != News[0]).ToArray();
+                    if (stale.Length > 0)
+                        Debug.Log($"[Conteúdo] '{person.name}' não é do conteúdo e alcançava " +
+                                  $"{string.Join(", ", stale)}; só a notícia fica.");
+                    trigger.reachesNodes = News;
+                    EditorUtility.SetDirty(person);
+                }
+                touched++;
+            }
+            return touched;
+        }
 
         private static bool WireNpc(string name, string dialogueFile, string[] reaches)
         {

@@ -26,15 +26,12 @@ namespace Atlas.EditorTools.Mesopotamia
         /// <list type="bullet">
         /// <item>the Aprendiz: he sat at the Escriba's desk repeating what the Escriba says;</item>
         /// <item>the three sluice gates and the mud and water that reacted to them: line B is the
-        /// shaduf now, and the gates were eighty metres of canal nobody ever walked;</item>
-        /// <item>the four city-gate blockers: the city is open from the first minute, and the
-        /// Guarda do Portão's question is now about his respect, not the doorway.</item>
+        /// shaduf now, and the gates were eighty metres of canal nobody ever walked.</item>
         /// </list>
         /// </summary>
         private static readonly string[] Retired =
         {
             "Aprendiz de Escriba",
-            "Portão da Cidade 1", "Portão da Cidade 2", "Portão da Cidade 3", "Portão da Cidade 4",
             "Comporta da Cabeceira", "Comportas Assoreadas", "Comporta da Aldeia",
             "Lama das Comportas", "Água nas Comportas",
             "Lama das Comportas (Ativador)", "Água nas Comportas (Ativador)"

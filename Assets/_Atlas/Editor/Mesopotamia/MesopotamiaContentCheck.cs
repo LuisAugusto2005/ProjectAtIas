@@ -18,10 +18,10 @@ namespace Atlas.EditorTools.Mesopotamia
         private static readonly string[] Matrix =
         {
             // Guarda do Portão
-            "Gate Guard|start|||o portão fica aberto",
+            "Gate Guard|start|||Alto lá",
             "Gate Guard|start,access_quest|||conhece esta muralha melhor",
             "Gate Guard|start,access_quest,access_quest.sealed|||Voltou do porto",
-            "Gate Guard|start,city_gate|||já provou que conhece Uruk",
+            "Gate Guard|start,city_gate|||Pode passar",
             "Gate Guard|start,hub,side.merchant.accept||item.water_jar|Água, enfim",
             "Gate Guard|start,city_gate,hub,side.merchant|||já é seu",
             "Gate Guard|start||item.clay|não me serve",

@@ -18,6 +18,7 @@ namespace Atlas.EditorTools.Mesopotamia
             { "explore.date_palms", "As tamareiras davam tâmaras, doces e fáceis de guardar, e folhas para cestos, esteiras e cordas." },
             { "access_quest", "Errei a pergunta do guarda. O Barqueiro, no porto, sabe a resposta, mas o barco dele está vazando." },
             { "access_quest.sealed", "Levei o betume ao Barqueiro e ele vedou o barco. Contou que a muralha é de tijolos de barro secos ao sol e que, pela tradição, foi Gilgamesh quem a ergueu." },
+            { "uruk.news", "Falei com gente de Uruk. O tempo aqui está parado por ordem do rei, e ninguém sabe dizer desde quando." },
             { "city_gate", "O Guarda do Portão me deixou entrar: a muralha é de barro seco ao sol, e a tradição diz que foi Gilgamesh quem a ergueu." },
             { "hub", "O mercado, no centro de Uruk. Há três caminhos para os fragmentos, em qualquer ordem: a escrita a leste, a cevada a nordeste e o céu a oeste." },
 
@@ -59,7 +60,7 @@ namespace Atlas.EditorTools.Mesopotamia
             { "decision.c.both", "Contei ao Sacerdote de Anu que também ouvi a Sacerdotisa. Um templo sozinho talvez não conte tudo." },
             { "decision.c.priest", "Aceitei a versão do Sacerdote de Anu: a culpa do fogo apagado é do santuário de Inanna." },
 
-            { "eanna_gate", "Os três pedaços encaixaram e o Guarda do Eanna abriu o portão. Mas a escrita da tábua continua apagada." },
+            { "eanna_gate", "Mostrei lápis-lazúli do santuário ao Guarda do Eanna e ele abriu o portão. A tábua ainda não está inteira, e a escrita dela continua apagada." },
             { "courtyard", "A Sacerdotisa contou que, depois de perder Enkidu, Gilgamesh procurou Utnapishtim, o sobrevivente do dilúvio, para escapar da morte, e voltou sem o que foi buscar." },
             { "final_puzzle", "Completei o mosaico de cones do pátio e a escrita da tábua acendeu. Gilgamesh me espera na arena." },
             { "battle", "Venci o duelo de memória: o que Uruk lembra pesou mais que o medo do rei." },
