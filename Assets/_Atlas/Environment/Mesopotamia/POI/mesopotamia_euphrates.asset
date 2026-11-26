@@ -17,8 +17,9 @@ MonoBehaviour:
   facts: "A Mesopot\xE2mia ficava entre dois grandes rios: o Tigre e o Eufrates.\nO
     nome Mesopot\xE2mia vem do grego e significa terra entre rios.\nAs cheias dos
     rios aconteciam na primavera e podiam ser fortes e imprevis\xEDveis.\nOs rios
-    funcionavam como estradas: barcos levavam gr\xE3os, tijolos e pessoas.\nO quffa
-    era um barco redondo de junco ou vime tran\xE7ado, vedado com betume."
+    funcionavam como estradas: barcos levavam gr\xE3os, tijolos e pessoas.\nOs barcos
+    eram de junco, vedados com betume para a \xE1gua n\xE3o entrar."
   fallbackText: "Este \xE9 o rio Eufrates! Mesopot\xE2mia quer dizer terra entre
     rios, e era essa \xE1gua que mantinha as cidades vivas."
   onlyOnce: 1
+  requiresNode: 

@@ -1,0 +1,16 @@
+{
+  "name": "Atlas.Scene.EditModeTests",
+  "references": [
+    "Atlas.Core",
+    "Atlas.Exploration",
+    "Atlas.Navigator",
+    "Atlas.UI",
+    "Atlas.Battle"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

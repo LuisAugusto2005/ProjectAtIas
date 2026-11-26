@@ -3,18 +3,52 @@ using UnityEngine;
 
 namespace Atlas.Dialogue
 {
+    /// <summary>
+    /// One option on a dialogue node. The quest ids below are opaque here on purpose: Atlas.Exploration
+    /// does not reference Atlas.Core, so dialogue carries the strings and quest code interprets them
+    /// (see QuestNpcTrigger). A decision the player takes is therefore authored next to its words.
+    /// </summary>
     [Serializable]
     public sealed class DialogueChoice
     {
         public string text;
         [Tooltip("Node index to visit. Use -1 to end the conversation.")]
         public int nextNode = -1;
+        [Tooltip("Flags gravadas ao escolher. \"partilha\" grava true; \"memoria_fiel=false\" grava false.")]
+        public string[] setsFlags = Array.Empty<string>();
+        [Tooltip("Ids de item concedidos ao escolher.")]
+        public string[] grantsItems = Array.Empty<string>();
+        [Tooltip("Ids de item retirados ao escolher — entregar a encomenda devolve as mãos.")]
+        public string[] removesItems = Array.Empty<string>();
+        [Tooltip("A opção só aparece se o jogador tiver estes itens. Todo nó precisa de pelo menos " +
+                 "uma saída sem condição, ou o jogador fica sem opção nenhuma.")]
+        public string[] requiresItems = Array.Empty<string>();
+        [Tooltip("A opção só aparece se estas flags valerem. \"x\": x verdadeira; \"x=false\": x gravada falsa " +
+                 "(ausente não conta); \"!x\": x não verdadeira (ausente ou falsa).")]
+        public string[] requiresFlags = Array.Empty<string>();
+        [Tooltip("A opção só aparece conforme estes nós. \"id\": nó alcançado; \"!id\": nó ainda não alcançado.")]
+        public string[] requiresNodes = Array.Empty<string>();
+
+        /// <summary>True when the option carries no condition at all: the kind every node needs one of.</summary>
+        public bool IsUnconditional =>
+            (requiresItems == null || requiresItems.Length == 0) &&
+            (requiresFlags == null || requiresFlags.Length == 0) &&
+            (requiresNodes == null || requiresNodes.Length == 0);
+        [Tooltip("Ids de QuestNodeDefinition alcançados ao escolher, em ordem.")]
+        public string[] reachesNodes = Array.Empty<string>();
+        [Tooltip("Opção só de informação: depois de escolhida uma vez, aparece esmaecida (ainda dá para repetir).")]
+        public bool dimWhenRead;
+        [Tooltip("Id do puzzle a quem esta escolha se dirige, ex. line_b. Outra string opaca: " +
+                 "A MinigameStation é quem lhe dá sentido, como o QuestNpcTrigger faz com reachesNodes.")]
+        public string opensPuzzle = "";
     }
 
     [Serializable]
     public sealed class DialogueNode
     {
         [TextArea(2, 6)] public string text;
+        [Tooltip("Dito no lugar de 'text' quando o jogador volta a este nó. Vazio: repete 'text'.")]
+        [TextArea(2, 6)] public string againText;
         public DialogueChoice[] choices = Array.Empty<DialogueChoice>();
     }
 
@@ -23,6 +57,9 @@ namespace Atlas.Dialogue
     {
         public string speakerName = "Guide";
         public DialogueNode[] nodes = Array.Empty<DialogueNode>();
+        [Tooltip("Aberturas em ordem: a primeira cujas condições valem escolhe o nó de entrada (nextNode) e aplica " +
+                 "seus efeitos. O texto é ignorado. Nenhuma vale: nó 0.")]
+        public DialogueChoice[] openers = Array.Empty<DialogueChoice>();
 
         public bool IsValid(out string error)
         {
@@ -50,6 +87,13 @@ namespace Atlas.Dialogue
                     }
                 }
             }
+            if (openers != null)
+                for (int i = 0; i < openers.Length; i++)
+                    if (openers[i] == null || openers[i].nextNode < 0 || openers[i].nextNode >= nodes.Length)
+                    {
+                        error = $"Opener {i} needs a valid entry node.";
+                        return false;
+                    }
             error = null;
             return true;
         }

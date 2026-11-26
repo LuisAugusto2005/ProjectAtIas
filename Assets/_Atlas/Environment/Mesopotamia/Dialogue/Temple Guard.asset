@@ -14,40 +14,912 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Guarda do Eanna
   nodes:
-  - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
-      Inanna."
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 1
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 2
-    - text: "O que tem l\xE1 dentro?"
-      nextNode: 3
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
+      Inanna. N\xE3o abro para m\xE3os vazias: traga um peda\xE7o da t\xE1bua da
+      cidade, nem que seja um s\xF3, e eu abro."
+    againText: 
+    choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "J\xE1 vejo um peda\xE7o azul com voc\xEA. L\xE1pis-laz\xFAli do santu\xE1rio,
+      eu reconhe\xE7o de longe. Mostre, e o port\xE3o \xE9 seu."
+    againText: 
+    choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tr\xEAs peda\xE7os azuis. A t\xE1bua inteira, depois de tudo isso. Mostre,
+      e eu abro o que nunca abri."
+    againText: 
+    choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O port\xE3o est\xE1 aberto, mas os sinais da t\xE1bua continuam apagados.
+      Fale com a Sacerdotisa no p\xE1tio: ela sabe o que falta."
+    againText: 
+    choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os sinais da t\xE1bua acenderam quando o mosaico ficou inteiro. O rei
+      espera na arena. V\xE1."
+    againText: 
+    choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: O duelo acabou, e o rei desceu a voz. Dizem que ele convidou o Barqueiro
+      a subir a muralha. Quem diria.
+    againText: 
+    choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Esse peso a\xED n\xE3o \xE9 uma t\xE1bua. Aqui s\xF3 entra quem traz l\xE1pis-laz\xFAli
+      do santu\xE1rio. Mas fale."
+    againText: 
+    choices:
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu trouxe.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Azul como o c\xE9u da noite, e do santu\xE1rio, n\xE3o h\xE1 d\xFAvida.
+      Os sinais seguem apagados, e o que falta da t\xE1bua continua l\xE1 fora \u2014
+      mas o port\xE3o \xE9 seu. A Sacerdotisa espera no p\xE1tio."
+    againText: 
+    choices:
+    - text: Obrigado, guarda.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Inanna \xE9 a deusa do amor e da guerra. Uruk a honra aqui h\xE1 muitos
       s\xE9culos, reconstruindo seus templos de novo e de novo."
+    againText: 
     choices:
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 2
-    - text: "O que tem l\xE1 dentro?"
-      nextNode: 3
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "S\xE3o milhares de cones de argila com as pontas pintadas de vermelho,
-      preto e branco, encaixados na parede formando desenhos. Eles protegem o tijolo
-      de barro e s\xE3o lindos."
+      preto e branco, encaixados na parede formando desenhos."
+    againText: 
     choices:
-    - text: "O que tem l\xE1 dentro?"
-      nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "O grande p\xE1tio e, depois dele, o zigurate. Mas cuidado: sons estranhos
-      v\xEAm do p\xE1tio nestas noites. Se voc\xEA entrar, esteja preparado."
-    choices:
-    - text: Vou tomar cuidado.
-      nextNode: -1
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - final_puzzle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - eanna_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_b
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_c
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

@@ -13,245 +13,1287 @@ MonoBehaviour:
   m_Name: Mesopotamia
   m_EditorClassIdentifier: Atlas.Core::Atlas.Core.LevelDefinition
   levelId: mesopotamia
-  displayName: "Uruk, Mesopotâmia"
-  baseContext: "Cenário: Uruk, no sul da Mesopotâmia, por volta de 2700 a.C. (data aproximada). A IA da cidade assumiu a forma do rei Gilgamesh. Com medo da morte depois de perder seu amigo Enkidu, ele congelou a cidade para que nada mude nem morra: os canais pararam, as tábuas de argila estão se apagando e o Templo Branco escureceu.\nObjetivo: recuperar os 3 fragmentos da Tábua de Lápis-Lazúli, onde a história da cidade está escrita.\nMapa: o jogador chega numa plataforma fora das muralhas. Fora das muralhas ficam o porto (ao sul), a olaria com tijolos secando (a oeste) e as tamareiras (a leste). O portão da cidade leva ao mercado, no centro. A Casa das Tábuas e os canais ficam a leste; os campos de cevada, a nordeste; a aldeia de junco e o Distrito de Anu, com o Templo Branco, a oeste. Ao norte do mercado fica o Eanna, santuário de Inanna, e atrás dele o grande zigurate.\nO jogo usa a época do rei Gilgamesh como cenário e a Epopeia de Gilgamesh, escrita séculos depois, como enredo."
+  displayName: "Uruk, Mesopot\xE2mia"
+  baseContext: "Cen\xE1rio: Uruk, no sul da Mesopot\xE2mia, por volta de 2700 a.C.
+    (data aproximada). A IA da cidade assumiu a forma do rei Gilgamesh. Com medo
+    da morte depois de perder seu amigo Enkidu, ele congelou a cidade para que nada
+    mude nem morra: os canais pararam, as t\xE1buas de argila est\xE3o se apagando
+    e o Templo Branco escureceu.\nObjetivo: recuperar os 3 fragmentos da T\xE1bua
+    de L\xE1pis-Laz\xFAli, onde a hist\xF3ria da cidade est\xE1 escrita.\nMapa: o
+    jogador chega numa plataforma fora das muralhas. Fora das muralhas ficam o porto
+    (ao sul), a olaria com tijolos secando (a oeste) e as tamareiras (a leste). O
+    port\xE3o da cidade leva ao mercado, no centro. A Casa das T\xE1buas e os canais
+    ficam a leste; os campos de cevada, a nordeste; a aldeia de junco e o Distrito
+    de Anu, com o Templo Branco, a oeste. Ao norte do mercado fica o Eanna, santu\xE1rio
+    de Inanna, e atr\xE1s dele o grande zigurate.\nO jogo usa a \xE9poca do rei Gilgamesh
+    como cen\xE1rio e a Epopeia de Gilgamesh, escrita s\xE9culos depois, como enredo."
   nodes:
-  - id: "start"
-    title: "Despertar em Uruk"
-    lineId: "main"
+  - id: start
+    title: Despertar em Uruk
+    lineId: main
     requiredNodes: []
     setsFlags: []
     grantsItems: []
-    triggerPoiId: ""
-    unlockedContext: "O jogador acordou na plataforma de chegada, fora das muralhas. Navin explicou que a cidade está congelada e pediu os 3 fragmentos da tábua."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: ""
-  - id: "explore.harbor"
-    title: "Porto"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador acordou na plataforma de chegada, fora das muralhas.
+      Navin explicou que a IA da cidade tomou a forma do rei Gilgamesh, perdeu Enkidu,
+      tem medo da morte e congelou Uruk, e pediu os 3 fragmentos da t\xE1bua de l\xE1pis-laz\xFAli."
+    hintVague: "O Navin est\xE1 ao seu lado na plataforma."
+    hintDirect: Fique perto do Navin e escute o que aconteceu com a cidade.
+    objectiveText: "Ou\xE7a o Navin na plataforma de chegada."
+    journalText: "Uruk, por volta de 2700 a.C., recriada. A IA da cidade tomou a
+      forma de Gilgamesh, perdeu Enkidu, teme a morte e congelou tudo. Preciso dos
+      tr\xEAs peda\xE7os da t\xE1bua de l\xE1pis-laz\xFAli."
+    navigatorLine: "Ei, acordou! Estamos em Uruk, no sul da Mesopot\xE2mia, por volta
+      de 2700 a.C., numa cidade recriada.\n\nA IA que cuida dela tomou a forma do
+      rei Gilgamesh. Como na epopeia, ele perdeu o amigo Enkidu e passou a ter medo
+      da morte.\n\nEnt\xE3o congelou tudo: os canais pararam, as t\xE1buas se apagam
+      e o Templo Branco ficou mudo.\n\nPrecisamos dos tr\xEAs peda\xE7os da t\xE1bua
+      de l\xE1pis-laz\xFAli onde a hist\xF3ria da cidade est\xE1 escrita. O port\xE3o
+      fica logo ao norte.\n\nAnda com WASD, segura Shift para correr, E para falar
+      e pegar as coisas. Esc abre o menu, e eu estou nele."
+  - id: uruk.news
+    title: O que houve com Uruk
+    lineId: main
     requiredNodes:
-    - "start"
+    - start
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "uruk_harbor"
-    unlockedContext: "O jogador visitou o porto, com barcos de junco e quffas, os barcos redondos. O rio funcionava como estrada."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: ""
-  - id: "explore.walls"
-    title: "Muralhas"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador falou com algu\xE9m de Uruk e ouviu de primeira m\xE3o
+      o que a cidade virou: o tempo parado, o rei que n\xE3o deixa nada mudar."
+    hintVague: "Algu\xE9m aqui h\xE1 de saber. H\xE1 gente no port\xE3o, no porto
+      e dentro das muralhas."
+    hintDirect: "Fale com qualquer pessoa: o Guarda do Port\xE3o, o Barqueiro no
+      porto, ou qualquer um l\xE1 dentro. Qualquer conversa serve."
+    objectiveText: "Fale com algu\xE9m em Uruk e descubra o que aconteceu com a cidade."
+    journalText: "Falei com gente de Uruk. O tempo aqui est\xE1 parado por ordem
+      do rei, e ningu\xE9m sabe dizer desde quando."
+    navigatorLine: 
+  - id: explore.harbor
+    title: Porto
+    lineId: main
     requiredNodes:
-    - "start"
+    - start
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "uruk_walls"
-    unlockedContext: "O jogador viu as muralhas de Uruk. Na Epopeia de Gilgamesh, elas são atribuídas ao rei Gilgamesh."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: ""
-  - id: "explore.date_palms"
-    title: "Tamareiras"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: uruk_harbor
+    unlockedContext: "O jogador visitou o porto. Barcos de junco vedados com betume
+      levavam gr\xE3os, tijolos e pessoas: o rio funcionava como estrada."
+    hintVague: O porto fica ao sul da plataforma de chegada.
+    hintDirect: "Des\xE7a para o sul at\xE9 os cais do rio."
+    objectiveText: 
+    journalText: "No porto, barcos de junco vedados com betume levavam gr\xE3os,
+      tecidos, cer\xE2mica, tijolos e gente. Hoje as ru\xEDnas de Uruk ficam no deserto,
+      porque o Eufrates mudou de curso."
+    navigatorLine: 
+  - id: explore.walls
+    title: Muralhas
+    lineId: main
     requiredNodes:
-    - "start"
+    - start
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "mesopotamia_date_palms"
-    unlockedContext: "O jogador visitou as tamareiras. As tâmaras eram um alimento do dia a dia."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: ""
-  - id: "city_gate"
-    title: "Portão da cidade"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: uruk_walls
+    unlockedContext: "O jogador viu as muralhas de Uruk, feitas de tijolos de barro
+      secos ao sol. A tradi\xE7\xE3o, e a Epopeia de Gilgamesh, dizem que foi o rei
+      Gilgamesh quem as ergueu."
+    hintVague: A muralha da cidade fica logo ao norte da plataforma.
+    hintDirect: "Chegue perto da muralha, ao lado do port\xE3o da cidade."
+    objectiveText: 
+    journalText: A muralha de Uruk tinha cerca de 9 km e era de tijolos de barro
+      secos ao sol. A epopeia a atribui ao rei Gilgamesh.
+    navigatorLine: 
+  - id: explore.brickworks
+    title: Olaria
+    lineId: main
     requiredNodes:
-    - "start"
+    - start
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "mesopotamia_market"
-    unlockedContext: "O jogador passou pelo portão da cidade e entrou em Uruk."
-    hintVague: "Antes de entrar, vale a pena conhecer as muralhas e o porto. O guarda gosta de quem conhece a cidade."
-    hintDirect: "O Guarda do Portão vai perguntar do que são feitas as muralhas e quem as construiu. Visite as muralhas para descobrir."
-    objectiveText: "Entre na cidade pelo portão e chegue ao mercado. O Guarda do Portão fica na entrada."
-  - id: "hub"
-    title: "Mercado"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: mesopotamia_brickworks
+    unlockedContext: "O jogador visitou a olaria: tijolos de barro secando ao sol.
+      A Mesopot\xE2mia tinha pouca pedra e pouca madeira, ent\xE3o se constru\xEDa
+      com barro."
+    hintVague: "Fora das muralhas, a oeste da plataforma, h\xE1 tijolos secando no
+      ch\xE3o."
+    hintDirect: "V\xE1 para oeste da plataforma de chegada at\xE9 a olaria."
+    objectiveText: 
+    journalText: "Na olaria, tijolos de barro secam ao sol. Havia pouca pedra e pouca
+      madeira, ent\xE3o se constru\xEDa com barro."
+    navigatorLine: 
+  - id: explore.date_palms
+    title: Tamareiras
+    lineId: main
     requiredNodes:
-    - "city_gate"
+    - start
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "mesopotamia_market"
-    unlockedContext: "O jogador chegou ao mercado, o centro da cidade. Há três caminhos para os fragmentos, em qualquer ordem: a escrita, com o Escriba na Casa das Tábuas (leste); a cevada, com o Agricultor nos campos (nordeste); e o céu, com o Sacerdote de Anu no Templo Branco (oeste). O mercado mostra trocas com terras distantes."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: ""
-  - id: "line_a.contact"
-    title: "Caminho da escrita"
-    lineId: "line_a"
+    removesItems: []
+    triggerPoiId: mesopotamia_date_palms
+    unlockedContext: "O jogador visitou as tamareiras. As t\xE2maras eram um alimento
+      doce e f\xE1cil de guardar, e das folhas e do tronco se faziam cestos, esteiras,
+      cordas e vigas."
+    hintVague: "H\xE1 palmeiras fora das muralhas, a leste da plataforma de chegada."
+    hintDirect: "V\xE1 para leste da plataforma de chegada at\xE9 as tamareiras."
+    objectiveText: 
+    journalText: "As tamareiras davam t\xE2maras, doces e f\xE1ceis de guardar, e
+      folhas para cestos, esteiras e cordas."
+    navigatorLine: 
+  - id: access_quest
+    title: O barco do Barqueiro
+    lineId: main
     requiredNodes:
-    - "hub"
+    - start
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "mesopotamia_writing"
-    unlockedContext: "O Escriba contou que as tábuas da Casa das Tábuas estão ficando em branco. Para recuperar o fragmento é preciso reconstruir um recibo de cevada escrito com números antigos."
-    hintVague: "O Escriba trabalha na Casa das Tábuas, a leste do mercado."
-    hintDirect: "Siga para leste a partir do mercado, perto dos canais da cidade, e procure a mesa do escriba."
-    objectiveText: "Encontre o Escriba na Casa das Tábuas, a leste do mercado."
-  - id: "line_b.contact"
-    title: "Caminho da cevada"
-    lineId: "line_b"
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador n\xE3o soube responder ao Guarda do Port\xE3o e foi
+      mandado ao Barqueiro, no porto. O barco de junco dele est\xE1 vazando e precisa
+      de betume; o pote ficou no cais."
+    hintVague: O Barqueiro fica no porto, ao sul da plataforma de chegada.
+    hintDirect: "Des\xE7a at\xE9 o porto, ao sul, e fale com o Barqueiro no cais."
+    objectiveText: 
+    journalText: "Errei a pergunta do guarda. O Barqueiro, no porto, sabe a resposta,
+      mas o barco dele est\xE1 vazando."
+    navigatorLine: 
+  - id: access_quest.sealed
+    title: Barco vedado
+    lineId: main
     requiredNodes:
-    - "hub"
+    - access_quest
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "mesopotamia_irrigation"
-    unlockedContext: "O Agricultor contou que os canais congelaram e a cevada está secando. Para recuperar o fragmento é preciso fazer a água chegar aos campos de novo, com o shaduf e as comportas."
-    hintVague: "Os campos de cevada ficam a nordeste, depois dos canais."
-    hintDirect: "Saia do mercado para nordeste, siga o canal de irrigação até os campos e procure o Agricultor perto do shaduf."
-    objectiveText: "Encontre o Agricultor nos campos de cevada, a nordeste."
-  - id: "line_c.contact"
-    title: "Caminho do céu"
-    lineId: "line_c"
+    removesItems:
+    - item.bitumen
+    triggerPoiId: 
+    unlockedContext: "O jogador levou o betume ao Barqueiro, que vedou o barco de
+      junco e contou a resposta da pergunta do guarda: a muralha \xE9 de tijolos
+      de barro secos ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh quem a ergueu."
+    hintVague: O betume fica numa ponta do cais, no porto, ao sul da plataforma de
+      chegada.
+    hintDirect: Pegue o pote de betume na ponta do cais e entregue ao Barqueiro,
+      que fica no mesmo porto.
+    objectiveText: Leve o pote de betume do cais ao Barqueiro.
+    journalText: "Levei o betume ao Barqueiro e ele vedou o barco. Contou que a muralha
+      \xE9 de tijolos de barro secos ao sol e que, pela tradi\xE7\xE3o, foi Gilgamesh
+      quem a ergueu."
+    navigatorLine: 
+  - id: city_gate
+    title: "Port\xE3o da cidade"
+    lineId: main
     requiredNodes:
-    - "hub"
+    - start
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "uruk_white_temple"
-    unlockedContext: "O Sacerdote de Anu contou que o Templo Branco escureceu. Ele contou que Anu enviou o Touro do Céu contra Gilgamesh a pedido de Inanna. Para recuperar o fragmento é preciso subir o terraço e reacender o templo."
-    hintVague: "O Templo Branco fica no alto do Distrito de Anu, a oeste."
-    hintDirect: "Vá para oeste, passe pela aldeia de junco e suba o terraço do Distrito de Anu."
-    objectiveText: "Encontre o Sacerdote de Anu no terraço do Templo Branco, a oeste."
-  - id: "line_a.complete"
-    title: "Fragmento da escrita"
-    lineId: "line_a"
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador respondeu certo ao Guarda do Port\xE3o: a muralha
+      \xE9 de tijolos de barro secos ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh
+      quem a ergueu. O port\xE3o da cidade se abriu. Nenhuma miss\xE3o acompanha
+      isso: o port\xE3o \xE9 uma porta no mundo, n\xE3o um passo no rastreador."
+    hintVague: O guarda gosta de quem conhece a cidade. Antes de responder, vale
+      olhar a muralha, a olaria e o porto.
+    hintDirect: "A pergunta \xE9 sobre a muralha: de que ela \xE9 feita e quem a
+      ergueu, segundo a tradi\xE7\xE3o. A muralha e a olaria contam isso; se errar,
+      o Barqueiro do porto ajuda."
+    objectiveText: "Responda \xE0 pergunta do Guarda do Port\xE3o para entrar na
+      cidade."
+    journalText: "O Guarda do Port\xE3o me deixou entrar: a muralha \xE9 de barro
+      seco ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh quem a ergueu."
+    navigatorLine: "Boa! O guarda abriu o port\xE3o. Agora s\xF3 falta achar os peda\xE7os
+      da t\xE1bua, e a cidade inteira est\xE1 \xE0 nossa frente."
+  - id: hub
+    title: Mercado
+    lineId: main
     requiredNodes:
-    - "line_a.contact"
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: mesopotamia_market
+    unlockedContext: "O jogador chegou ao mercado, o centro da cidade. H\xE1 tr\xEAs
+      caminhos para os fragmentos, em qualquer ordem: a escrita, com o Escriba na
+      Casa das T\xE1buas (leste); a cevada, com o Agricultor nos campos (nordeste);
+      e o c\xE9u, com o Sacerdote de Anu no Templo Branco (oeste). O Mercador mostra
+      pedras e metais trazidos de terras distantes."
+    hintVague: "O mercado fica logo depois do port\xE3o da cidade."
+    hintDirect: "Passe pelo port\xE3o da cidade, ao norte da plataforma, e siga em
+      frente at\xE9 o po\xE7o do mercado."
+    objectiveText: "Atravesse o port\xE3o e chegue ao mercado, no centro da cidade."
+    journalText: "O mercado, no centro de Uruk. H\xE1 tr\xEAs caminhos para os fragmentos,
+      em qualquer ordem: a escrita a leste, a cevada a nordeste e o c\xE9u a oeste."
+    navigatorLine: "Este \xE9 o mercado, o cora\xE7\xE3o de Uruk. H\xE1 tr\xEAs caminhos
+      para os peda\xE7os: a escrita a leste, a cevada a nordeste e o c\xE9u a oeste,
+      em qualquer ordem.\n\nO que a gente est\xE1 fazendo agora aparece no canto
+      da tela. Se travar, abra o menu e me pergunte."
+  - id: line_a.contact
+    title: Caminho da escrita
+    lineId: line_a
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Escriba contou que as t\xE1buas da Casa das T\xE1buas est\xE3o
+      ficando lisas: a escrita est\xE1 sumindo. Para refazer um recibo ele precisa
+      de argila fresca, que se tira na margem do canal da cidade, logo a leste da
+      mesa dele."
+    hintVague: "O Escriba trabalha na Casa das T\xE1buas, a leste do mercado."
+    hintDirect: Siga para leste a partir do mercado, perto dos canais da cidade,
+      e procure a mesa do escriba.
+    objectiveText: "Fale com o Escriba na Casa das T\xE1buas, a leste do mercado."
+    journalText: "O Escriba conta que as t\xE1buas est\xE3o ficando lisas, como se
+      a cidade esquecesse. Para refazer um recibo ele precisa de argila fresca da
+      margem do canal."
+    navigatorLine: 
+  - id: line_a.clay
+    title: Argila fresca
+    lineId: line_a
+    requiredNodes:
+    - line_a.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.clay
+    triggerPoiId: 
+    unlockedContext: "O jogador trouxe argila fresca para a mesa do Escriba. Agora
+      falta refazer o recibo de ra\xE7\xF5es na t\xE1bua nova, com os sinais de contar."
+    hintVague: "Argila boa se forma onde a \xE1gua encosta na terra, e o canal da
+      cidade passa logo a leste da Casa das T\xE1buas."
+    hintDirect: "Ande uns vinte passos para leste da mesa, at\xE9 a margem do canal
+      da cidade, pegue a argila e entregue na mesa do Escriba."
+    objectiveText: Traga argila fresca da margem do canal para a mesa do Escriba.
+    journalText: "Pus argila fresca na mesa do Escriba. Falta refazer o recibo de
+      ra\xE7\xF5es."
+    navigatorLine: 
+  - id: line_a.puzzle
+    title: "O recibo de ra\xE7\xF5es"
+    lineId: line_a
+    requiredNodes:
+    - line_a.clay
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador refez o recibo de ra\xE7\xF5es com a escrita mais
+      antiga de Uruk, a protocuneiforme: as t\xE1buas mais antigas dessa escrita,
+      de cerca de 3300 a 2900 a.C., foram achadas no Eanna, e ela nasceu para fazer
+      contas. Para contar coisas, o entalhe pequeno valia 1, o c\xEDrculo 10 e o
+      entalhe grande 60. A base 60 sobrevive at\xE9 hoje nos minutos e nos graus.
+      Agora o Escriba precisa decidir o que escrever na t\xE1bua."
+    hintVague: "Os n\xFAmeros antigos eram marcas apertadas na argila, e cada forma
+      valia uma quantidade diferente."
+    hintDirect: "Some as marcas at\xE9 chegar ao n\xFAmero pedido: o entalhe pequeno
+      vale 1, o c\xEDrculo vale 10 e o entalhe grande vale 60."
+    objectiveText: "Refa\xE7a o recibo de ra\xE7\xF5es na t\xE1bua da mesa do Escriba."
+    journalText: "Refiz o recibo com os sinais mais antigos de Uruk, feitos para
+      contar: o entalhe pequeno vale 1, o c\xEDrculo 10 e o entalhe grande 60. A
+      base 60 sobrevive nos minutos e nos graus."
+    navigatorLine: "Viu o entalhe grande? Valia 60. A gente ainda conta assim: 60
+      minutos numa hora, 360 graus num c\xEDrculo.\n\nEssa base 60 vem de muito longe,
+      de contas como esta."
+  - id: line_a.complete
+    title: Fragmento da escrita
+    lineId: line_a
+    requiredNodes:
+    - line_a.puzzle
     setsFlags: []
     grantsItems:
-    - "fragment_a"
-    triggerPoiId: "mesopotamia_writing_quest"
-    unlockedContext: "O jogador recuperou o fragmento da escrita. Aprendeu que a escrita começou para registrar contas, e que os números antigos usavam base 60, que ainda aparece nos 60 minutos de uma hora."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: "Resolva o enigma do recibo de cevada na Casa das Tábuas."
-  - id: "line_b.complete"
-    title: "Fragmento da cevada"
-    lineId: "line_b"
+    - fragment_a
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador decidiu o que o Escriba gravou: a verdade ou a ordem
+      do rei de que ele nunca vai morrer (veja as decis\xF5es). O Escriba entregou
+      o Fragmento da escrita, o peda\xE7o esquerdo da t\xE1bua de l\xE1pis-laz\xFAli."
+    hintVague: "O rei mandou escrever uma coisa; o of\xEDcio do Escriba \xE9 registrar
+      o que aconteceu."
+    hintDirect: 'Fale com o Escriba e escolha o que ele grava: a verdade ou a ordem
+      do rei.'
+    objectiveText: "Ajude o Escriba a decidir o que gravar na t\xE1bua."
+    journalText: "O Escriba me deu o Fragmento da escrita, o peda\xE7o esquerdo da
+      t\xE1bua."
+    navigatorLine: O fragmento da escrita! O Escriba voltou a gravar, e eu sinto
+      a cidade lembrando um pouco de si mesma.
+  - id: line_b.contact
+    title: Caminho da cevada
+    lineId: line_b
     requiredNodes:
-    - "line_b.contact"
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Agricultor contou que a \xE1gua parou e a cevada est\xE1
+      secando. O shaduf levanta a \xE1gua do canal para o sulco, mas sozinho ele
+      n\xE3o consegue segurar a viga no fio: precisa de um balde e de algu\xE9m na
+      outra ponta. O balde dele ficou no posto da estrada, logo depois do port\xE3o
+      leste."
+    hintVague: Os campos de cevada ficam a nordeste, depois dos canais.
+    hintDirect: "Saia do mercado para nordeste, passe pelo port\xE3o leste e siga
+      a estrada at\xE9 os campos; o Agricultor fica junto do shaduf, na beira do
+      canal."
+    objectiveText: Fale com o Agricultor nos campos de cevada, a nordeste.
+    journalText: "O Agricultor conta que a \xE1gua parou e a cevada seca. O shaduf
+      levanta a \xE1gua do canal, mas ele n\xE3o segura a viga sozinho: o balde dele
+      ficou no posto do port\xE3o leste."
+    navigatorLine: 
+  - id: line_b.water
+    title: "A \xE1gua volta"
+    lineId: line_b
+    requiredNodes:
+    - line_b.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.bucket
+    triggerPoiId: 
+    unlockedContext: "O jogador segurou a viga do shaduf no fio o tempo todo da subida,
+      e a \xE1gua voltou a correr do canal para o sulco da cevada. A \xE1gua ainda
+      \xE9 pouca, e \xE9 sobre para onde mandar o resto que o Agricultor precisa
+      decidir."
+    hintVague: "O balde ficou no posto da estrada, perto do port\xE3o leste. E uma
+      vara sobre um apoio s\xF3 carrega \xE1gua enquanto fica no fio."
+    hintDirect: "Pegue o balde de junco no posto da estrada, logo depois do port\xE3o
+      leste, volte ao shaduf e puxe a vara. Segure esquerda e direita para manter
+      a viga na faixa do meio: fora dela o balde entorna e a conta recome\xE7a."
+    objectiveText: "Pegue o balde no posto do port\xE3o leste e equilibre a viga
+      do shaduf at\xE9 o sulco encher."
+    journalText: "Segurei a viga do shaduf no fio at\xE9 o sulco encher, e a \xE1gua
+      voltou aos campos."
+    navigatorLine: "Ouviu? A \xE1gua correndo de novo! Lembra que os canais tinham
+      parado? Um j\xE1 voltou."
+  - id: line_b.complete
+    title: Fragmento da cevada
+    lineId: line_b
+    requiredNodes:
+    - line_b.water
     setsFlags: []
     grantsItems:
-    - "fragment_b"
-    triggerPoiId: "mesopotamia_irrigation_quest"
-    unlockedContext: "O jogador recuperou o fragmento da cevada. Aprendeu como a irrigação levava a água do rio até os campos."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: "Faça a água voltar aos campos de cevada."
-  - id: "line_c.complete"
-    title: "Fragmento do céu"
-    lineId: "line_c"
+    - fragment_b
+    - item.scimitar
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Agricultor contou que, na epopeia, Enkidu, criado entre os
+      animais, passa a viver entre as pessoas quando os pastores lhe d\xE3o p\xE3o
+      e cerveja, os dois feitos de cevada. O jogador decidiu se a \xE1gua seria dividida
+      com a aldeia de junco (veja as decis\xF5es). O Agricultor entregou o Fragmento
+      da cevada e uma l\xE2mina estranha, longa demais para a colheita: a cimitarra,
+      que veio de muitos s\xE9culos depois, um defeito da cidade recriada."
+    hintVague: "A \xE1gua ainda \xE9 pouca, e a aldeia de junco, rio abaixo, tamb\xE9m
+      est\xE1 seca."
+    hintDirect: 'Fale com o Agricultor e escolha: primeiro os campos da cidade ou
+      dividir com a aldeia de junco.'
+    objectiveText: "Ajude o Agricultor a decidir para onde vai a \xE1gua."
+    journalText: "O Agricultor me deu o Fragmento da cevada e uma l\xE2mina que n\xE3o
+      \xE9 deste tempo: uma cimitarra, s\xE9culos adiante do rei."
+    navigatorLine: "Espera... essa l\xE2mina n\xE3o \xE9 daqui. Uma cimitarra s\xF3
+      apareceu muitos s\xE9culos depois.\n\nA cidade recriada est\xE1 com defeito,
+      e o defeito veio parar na sua m\xE3o."
+  - id: line_c.contact
+    title: "Caminho do c\xE9u"
+    lineId: line_c
     requiredNodes:
-    - "line_c.contact"
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Sacerdote de Anu contou que o fogo do Templo Branco apagou.
+      Ele contou, sem luta, que Anu enviou o Touro do C\xE9u contra Gilgamesh a pedido
+      de Inanna, e culpa o santu\xE1rio de Inanna. O \xFAnico fogo vivo da cidade
+      queima no braseiro diante do port\xE3o do Eanna, ao lado do Guarda do Eanna."
+    hintVague: O Templo Branco fica no alto do Distrito de Anu, a oeste.
+    hintDirect: "V\xE1 para oeste, passe pela aldeia de junco e suba o terra\xE7o
+      do Distrito de Anu."
+    objectiveText: "Fale com o Sacerdote de Anu no terra\xE7o do Templo Branco, a
+      oeste."
+    journalText: "O Sacerdote de Anu conta que o fogo do Templo Branco apagou. O
+      \xFAnico fogo vivo queima no braseiro diante do port\xE3o do Eanna, e as brasas
+      t\xEAm de chegar ao altar sem correr."
+    navigatorLine: 
+  - id: line_c.lit
+    title: O fogo de Anu
+    lineId: line_c
+    requiredNodes:
+    - line_c.contact
+    setsFlags:
+    - fogo_aceso
+    grantsItems: []
+    removesItems:
+    - item.eanna_ember
+    triggerPoiId: 
+    unlockedContext: "O jogador reacendeu o altar de Anu com brasas do braseiro do
+      Eanna, e o Templo Branco voltou a brilhar. Agora o Sacerdote espera que o jogador
+      aceite a vers\xE3o dele sobre o Touro do C\xE9u."
+    hintVague: "O \xFAnico fogo vivo da cidade queima diante do port\xE3o do Eanna."
+    hintDirect: "Encha o pote no braseiro ao lado do Guarda do Eanna, volte andando
+      ao terra\xE7o e despeje as brasas no altar de Anu."
+    objectiveText: "Leve brasas do braseiro diante do port\xE3o do Eanna at\xE9 o
+      altar do Templo Branco, sem correr."
+    journalText: Reacendi o altar de Anu com brasas do Eanna, e o Templo Branco brilha
+      de novo.
+    navigatorLine: "O Templo Branco brilha de novo! Eu disse que ele tinha ficado
+      mudo. Agora d\xE1 para ver o gesso de longe, como diz a hist\xF3ria."
+  - id: line_c.complete
+    title: "Fragmento do c\xE9u"
+    lineId: line_c
+    requiredNodes:
+    - line_c.lit
     setsFlags: []
     grantsItems:
-    - "fragment_c"
-    triggerPoiId: "mesopotamia_sky_quest"
-    unlockedContext: "O jogador recuperou o fragmento do céu. Aprendeu que os mitos podem ter mais de uma versão."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: "Reacenda o Templo Branco."
-  - id: "eanna_gate"
-    title: "Portão do Eanna"
-    lineId: "main"
+    - fragment_c
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador respondeu ao Sacerdote de Anu: aceitou a vers\xE3o
+      dele ou contou que ouviu tamb\xE9m a Sacerdotisa (veja as decis\xF5es). O Sacerdote
+      entregou o Fragmento do c\xE9u, o peda\xE7o direito da t\xE1bua. Um mito pode
+      ter mais de uma vers\xE3o: cada templo conta a hist\xF3ria do lado do seu deus."
+    hintVague: "Um mito pode ter mais de uma vers\xE3o. A Sacerdotisa de Inanna fica
+      diante do port\xE3o do Eanna."
+    hintDirect: "Se quiser ouvir os dois lados, fale com a Sacerdotisa diante do
+      port\xE3o do Eanna antes de responder ao Sacerdote."
+    objectiveText: "Responda ao Sacerdote de Anu sobre a vers\xE3o dele do Touro
+      do C\xE9u."
+    journalText: "O Sacerdote me deu o Fragmento do c\xE9u, o peda\xE7o direito da
+      t\xE1bua. Um mito pode ter mais de uma vers\xE3o."
+    navigatorLine: "O fragmento do c\xE9u! Cada templo conta a hist\xF3ria do seu
+      lado, e a t\xE1bua guarda as duas pontas."
+  - id: side.brickworks
+    title: Um tijolo da olaria
+    lineId: main
     requiredNodes:
-    - "line_a.complete"
-    - "line_b.complete"
-    - "line_c.complete"
+    - start
+    setsFlags: []
+    grantsItems:
+    - item.brick
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: O jogador moldou um tijolo de barro na olaria e o deixou secar
+      ao sol. Tijolo seco ao sol era o material mais comum de Uruk.
+    hintVague: "Fora das muralhas, a oeste, h\xE1 uma olaria com tijolos secando."
+    hintDirect: "V\xE1 \xE0 olaria, a oeste da plataforma de chegada, e use a forma
+      de tijolo."
+    objectiveText: 
+    journalText: Moldei um tijolo na olaria e ele ficou secando ao sol. Quem sabe
+      serve mais adiante.
+    navigatorLine: 
+  - id: side.residents
+    title: "T\xE2maras de uma moradora"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems:
+    - item.dates
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "Uma moradora deu t\xE2maras ao jogador. T\xE2maras eram doces,
+      nutritivas e f\xE1ceis de guardar."
+    hintVague: Os moradores perto do mercado conhecem o dia a dia da cidade.
+    hintDirect: "Fale com a moradora ao lado do mercado; ela tem t\xE2maras para
+      dar."
+    objectiveText: 
+    journalText: "Uma moradora me deu t\xE2maras: doces, nutritivas e f\xE1ceis de
+      guardar."
+    navigatorLine: 
+  - id: side.merchant.accept
+    title: O recado do Mercador
+    lineId: main
+    requiredNodes:
+    - hub
     setsFlags: []
     grantsItems: []
-    triggerPoiId: ""
-    unlockedContext: "O Guarda do Eanna juntou os três fragmentos e abriu o portão do santuário de Inanna."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: "Leve os três fragmentos ao Guarda do Eanna, ao norte do mercado."
-  - id: "courtyard"
-    title: "Pátio do Eanna"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Mercador pediu um favor: levar um jarro d'\xE1gua ao Guarda
+      do Port\xE3o, que est\xE1 no sol desde cedo e guarda um selo cil\xEDndrico
+      dele."
+    hintVague: "O Mercador, no mercado, parece precisar de algu\xE9m com pernas mais
+      novas."
+    hintDirect: "Fale com o Mercador, no mercado, e ofere\xE7a ajuda."
+    objectiveText: 
+    journalText: "O Mercador pediu que eu leve um jarro d'\xE1gua ao Guarda do Port\xE3o,
+      que guarda um selo dele."
+    navigatorLine: 
+  - id: side.merchant
+    title: O selo do Mercador
+    lineId: main
     requiredNodes:
-    - "eanna_gate"
+    - side.merchant.accept
+    setsFlags: []
+    grantsItems:
+    - item.cylinder_seal
+    removesItems:
+    - item.water_jar
+    triggerPoiId: 
+    unlockedContext: "O jogador levou o jarro d'\xE1gua ao Guarda do Port\xE3o, que
+      entregou o selo cil\xEDndrico do Mercador. O selo \xE9 um objeto pequeno, de
+      pedra gravada, usado para assinar na argila."
+    hintVague: "O jarro d'\xE1gua \xE9 do Mercador, no mercado. Quem espera por ele
+      est\xE1 no port\xE3o."
+    hintDirect: "Pegue o jarro com o Mercador e leve ao Guarda do Port\xE3o, ao sul
+      do mercado."
+    objectiveText: "Leve o jarro d'\xE1gua do Mercador ao Guarda do Port\xE3o."
+    journalText: "Entreguei a \xE1gua ao guarda e ele me deu o selo cil\xEDndrico
+      do Mercador, uma pedra pequena e gravada."
+    navigatorLine: 
+  - id: lore.boats
+    title: O rio e os barcos
+    lineId: main
+    requiredNodes:
+    - start
     setsFlags: []
     grantsItems: []
-    triggerPoiId: "uruk_eanna"
-    unlockedContext: "A Sacerdotisa contou que, depois de perder Enkidu, Gilgamesh buscou Utnapishtim, o sobrevivente do dilúvio, para escapar da morte, e não conseguiu. O pátio tem um mosaico de cones de argila incompleto."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: "Fale com a Sacerdotisa no pátio do Eanna."
-  - id: "final_puzzle"
-    title: "Mosaico de cones"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Dois rios cortam esta terra, o Eufrates
+      e o Tigre. Os barcos eram de junco, vedados com betume, e levavam muito mais
+      do que carregar por terra.'
+    hintVague: "O Barqueiro sabe muito sobre o rio e sobre o pr\xF3prio barco."
+    hintDirect: Fale com o Barqueiro, no porto, e pergunte do rio e do barco dele.
+    objectiveText: 
+    journalText: Dois rios cortam esta terra, o Eufrates e o Tigre. Os barcos eram
+      de junco, vedados com betume, e levavam muito mais do que carregar por terra.
+    navigatorLine: 
+  - id: lore.lapis
+    title: A pedra azul
+    lineId: main
     requiredNodes:
-    - "courtyard"
+    - hub
     setsFlags: []
     grantsItems: []
-    triggerPoiId: ""
-    unlockedContext: "O jogador completou o mosaico de cones e a tábua foi montada. A arena se fechou para o duelo com Gilgamesh."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: "Complete o mosaico de cones no pátio."
-  - id: "battle"
-    title: "Duelo de memória"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O l\xE1pis-laz\xFAli, a pedra azul, vem
+      de montanhas distantes, a leste. Uruk tem solo f\xE9rtil, mas pouca pedra,
+      madeira e metal, e troca gr\xE3os e tecidos por eles."
+    hintVague: A pedra azul do mercado veio de muito longe.
+    hintDirect: Pergunte ao Mercador, no mercado, de onde vem a pedra azul.
+    objectiveText: 
+    journalText: "O l\xE1pis-laz\xFAli, a pedra azul, vem de montanhas distantes,
+      a leste. Uruk tem solo f\xE9rtil, mas pouca pedra, madeira e metal, e troca
+      gr\xE3os e tecidos por eles."
+    navigatorLine: 
+  - id: lore.silver
+    title: "Prata na balan\xE7a"
+    lineId: main
     requiredNodes:
-    - "final_puzzle"
+    - hub
     setsFlags: []
     grantsItems: []
-    triggerPoiId: ""
-    unlockedContext: "O jogador venceu o duelo de memória contra Gilgamesh. No duelo, o Medo do rei caía pouco com ataques e muito com os fragmentos (Lembrar); entre as fases, Gilgamesh fazia perguntas sobre Uruk, e cada resposta certa era um golpe forte."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: "Vença o duelo de memória contra Gilgamesh na arena."
-  - id: "ending"
-    title: "A tábua na muralha"
-    lineId: "main"
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Nos neg\xF3cios maiores se paga com prata
+      pesada na balan\xE7a. O siclo \xE9 um peso, n\xE3o uma moeda; moedas s\xF3
+      vieram muito depois."
+    hintVague: Nem tudo se paga em cevada.
+    hintDirect: "Pergunte ao Mercador como se paga nos neg\xF3cios maiores."
+    objectiveText: 
+    journalText: "Nos neg\xF3cios maiores se paga com prata pesada na balan\xE7a.
+      O siclo \xE9 um peso, n\xE3o uma moeda; moedas s\xF3 vieram muito depois."
+    navigatorLine: 
+  - id: lore.daily_barley
+    title: Cevada de cada dia
+    lineId: main
     requiredNodes:
-    - "battle"
+    - hub
     setsFlags: []
     grantsItems: []
-    triggerPoiId: ""
-    unlockedContext: "Gilgamesh entendeu que sua imortalidade é a cidade, sua escrita e seu povo. A Epopeia chegou até nós em tábuas de argila; a cópia mais completa veio da biblioteca de Assurbanipal, em Nínive."
-    hintVague: ""
-    hintDirect: ""
-    objectiveText: "Suba o zigurate e atravesse o portal."
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: P\xE3o e cerveja de cevada todo dia, e
+      muita gente recebe o pagamento em cevada."
+    hintVague: Quem mora na cidade sabe o que se come todo dia.
+    hintDirect: "Pergunte \xE0 moradora ao lado do mercado o que se come no dia a
+      dia."
+    objectiveText: 
+    journalText: "P\xE3o e cerveja de cevada todo dia, e muita gente recebe o pagamento
+      em cevada."
+    navigatorLine: 
+  - id: lore.writing_use
+    title: Para que se escrevia
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O Escriba escreve recibos: ra\xE7\xF5es
+      entregues, ovelhas contadas, trabalhadores pagos. A escrita aqui come\xE7ou
+      como um jeito de fazer contas."
+    hintVague: O Escriba pode contar o que costuma escrever.
+    hintDirect: "Pergunte ao Escriba, na Casa das T\xE1buas, o que ele escreve."
+    objectiveText: 
+    journalText: "O Escriba escreve recibos: ra\xE7\xF5es entregues, ovelhas contadas,
+      trabalhadores pagos. A escrita aqui come\xE7ou como um jeito de fazer contas."
+    navigatorLine: 
+  - id: lore.scribe_years
+    title: Os anos do escriba
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Um escriba estuda por anos, copiando sinais
+      at\xE9 a m\xE3o decorar. As t\xE1buas escritas mais antigas que o Escriba conhece
+      vieram do Eanna."
+    hintVague: "O Escriba pode contar como se aprende o of\xEDcio."
+    hintDirect: "Pergunte ao Escriba, na Casa das T\xE1buas, h\xE1 quanto tempo ele
+      estuda."
+    objectiveText: 
+    journalText: "Um escriba estuda por anos, copiando sinais at\xE9 a m\xE3o decorar.
+      As t\xE1buas escritas mais antigas que o Escriba conhece vieram do Eanna."
+    navigatorLine: 
+  - id: lore.barley_canals
+    title: Canais e cevada
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Quase n\xE3o chove, ent\xE3o os campos
+      dependem dos canais, que enchem de lama e precisam ser limpos sempre. A cevada
+      aguenta o solo salgado melhor que o trigo."
+    hintVague: O Agricultor sabe por que os campos precisam dos canais.
+    hintDirect: Pergunte ao Agricultor, nos campos de cevada, por que precisam dos
+      canais.
+    objectiveText: 
+    journalText: "Quase n\xE3o chove, ent\xE3o os campos dependem dos canais, que
+      enchem de lama e precisam ser limpos sempre. A cevada aguenta o solo salgado
+      melhor que o trigo."
+    navigatorLine: 
+  - id: lore.enkidu_bread
+    title: "Enkidu e o p\xE3o"
+    lineId: main
+    requiredNodes:
+    - line_b.water
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Na epopeia, Enkidu foi criado entre os
+      animais e passou a viver como gente quando os pastores lhe deram p\xE3o e cerveja,
+      feitos de cevada."
+    hintVague: "O Agricultor conhece uma hist\xF3ria de Enkidu ligada \xE0 cevada."
+    hintDirect: "Volte ao Agricultor depois que a \xE1gua voltar e pe\xE7a para ele
+      contar a hist\xF3ria de Enkidu."
+    objectiveText: 
+    journalText: "Na epopeia, Enkidu foi criado entre os animais e passou a viver
+      como gente quando os pastores lhe deram p\xE3o e cerveja, feitos de cevada."
+    navigatorLine: 
+  - id: lore.white_temple
+    title: O Templo Branco
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O Templo Branco tem paredes de gesso branco,
+      que brilham ao sol e se veem de longe, com reentr\xE2ncias e sali\xEAncias
+      ao estilo sum\xE9rio."
+    hintVague: "O Sacerdote de Anu cuida de um templo que se v\xEA de longe."
+    hintDirect: "Pergunte ao Sacerdote de Anu por que o templo \xE9 branco."
+    objectiveText: 
+    journalText: "O Templo Branco tem paredes de gesso branco, que brilham ao sol
+      e se veem de longe, com reentr\xE2ncias e sali\xEAncias ao estilo sum\xE9rio."
+    navigatorLine: 
+  - id: lore.inanna
+    title: Inanna e os cones
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Inanna \xE9 a deusa do amor e da guerra,
+      honrada no Eanna. Algumas paredes dali s\xE3o mosaicos de cones de argila com
+      pontas vermelhas, pretas e brancas."
+    hintVague: "O Guarda do Eanna conhece a deusa a quem o santu\xE1rio pertence."
+    hintDirect: "Pergunte ao Guarda do Eanna quem \xE9 Inanna."
+    objectiveText: 
+    journalText: "Inanna \xE9 a deusa do amor e da guerra, honrada no Eanna. Algumas
+      paredes dali s\xE3o mosaicos de cones de argila com pontas vermelhas, pretas
+      e brancas."
+    navigatorLine: 
+  - id: lore.ziggurat
+    title: O zigurate
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O zigurate \xE9 uma torre em degraus com
+      um templo no topo. N\xE3o \xE9 tumba: faz parte do templo."
+    hintVague: "A Sacerdotisa pode explicar o que \xE9 um zigurate."
+    hintDirect: "Pergunte \xE0 Sacerdotisa o que \xE9 um zigurate."
+    objectiveText: 
+    journalText: "O zigurate \xE9 uma torre em degraus com um templo no topo. N\xE3o
+      \xE9 tumba: faz parte do templo."
+    navigatorLine: 
+  - id: line_c.priestess
+    title: "A vers\xE3o da Sacerdotisa"
+    lineId: main
+    requiredNodes:
+    - line_c.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A Sacerdotisa de Inanna conta o outro lado
+      do Touro do C\xE9u: Inanna pediu, mas quem tinha o Touro para dar era Anu.
+      A hist\xF3ria \xE9 a mesma; muda o lado de quem conta."
+    hintVague: "H\xE1 outra vers\xE3o da hist\xF3ria do Touro do C\xE9u."
+    hintDirect: "Conte \xE0 Sacerdotisa, diante do port\xE3o do Eanna, o que o Sacerdote
+      de Anu disse."
+    objectiveText: 
+    journalText: "A Sacerdotisa de Inanna conta o outro lado do Touro do C\xE9u:
+      Inanna pediu, mas quem tinha o Touro para dar era Anu. A hist\xF3ria \xE9 a
+      mesma; muda o lado de quem conta."
+    navigatorLine: 
+  - id: echo.resident.a
+    title: Eco da moradora (escrita)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.resident.b
+    title: "Eco da moradora (\xE1gua)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.resident.c
+    title: "Eco da moradora (c\xE9u)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.merchant.b
+    title: "Eco do Mercador (\xE1gua)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.priest.c
+    title: "Eco do Sacerdote (c\xE9u)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.priestess.c
+    title: "Eco da Sacerdotisa (c\xE9u)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: decision.a.truth
+    title: "A t\xE1bua diz a verdade"
+    lineId: main
+    requiredNodes:
+    - line_a.puzzle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Pedi ao Escriba que gravasse a verdade
+      na t\xE1bua, mesmo sabendo que o rei mandou escrever que nunca morrer\xE1."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Pedi ao Escriba que gravasse a verdade na t\xE1bua, mesmo sabendo
+      que o rei mandou escrever que nunca morrer\xE1."
+    navigatorLine: 
+  - id: decision.a.order
+    title: "A t\xE1bua diz a ordem do rei"
+    lineId: main
+    requiredNodes:
+    - line_a.puzzle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Deixei o Escriba gravar o que o rei mandou:
+      que ele nunca vai morrer.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 'Deixei o Escriba gravar o que o rei mandou: que ele nunca vai morrer.'
+    navigatorLine: 
+  - id: decision.b.share
+    title: "A \xE1gua \xE9 dividida"
+    lineId: main
+    requiredNodes:
+    - line_b.water
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A \xE1gua dos canais desceu para os dois
+      lados, para os campos da cidade e para a aldeia de junco."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "A \xE1gua dos canais desceu para os dois lados, para os campos
+      da cidade e para a aldeia de junco."
+    navigatorLine: 
+  - id: decision.b.city
+    title: A cidade bebe primeiro
+    lineId: main
+    requiredNodes:
+    - line_b.water
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Mandei a \xE1gua primeiro para os campos
+      da cidade. A aldeia de junco continua seca."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Mandei a \xE1gua primeiro para os campos da cidade. A aldeia de
+      junco continua seca."
+    navigatorLine: 
+  - id: decision.c.both
+    title: Dois lados do mito
+    lineId: main
+    requiredNodes:
+    - line_c.lit
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Contei ao Sacerdote de Anu que tamb\xE9m
+      ouvi a Sacerdotisa. Um templo sozinho talvez n\xE3o conte tudo."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Contei ao Sacerdote de Anu que tamb\xE9m ouvi a Sacerdotisa. Um
+      templo sozinho talvez n\xE3o conte tudo."
+    navigatorLine: 
+  - id: decision.c.priest
+    title: "A vers\xE3o de Anu"
+    lineId: main
+    requiredNodes:
+    - line_c.lit
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Aceitei a vers\xE3o do Sacerdote de Anu:
+      a culpa do fogo apagado \xE9 do santu\xE1rio de Inanna."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Aceitei a vers\xE3o do Sacerdote de Anu: a culpa do fogo apagado
+      \xE9 do santu\xE1rio de Inanna."
+    navigatorLine: 
+  - id: eanna_gate
+    title: "Port\xE3o do Eanna"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Guarda do Eanna reconheceu o l\xE1pis-laz\xFAli do santu\xE1rio
+      e abriu o port\xE3o. A t\xE1bua ainda n\xE3o est\xE1 inteira: o jogador entrou
+      com o que tinha, e os peda\xE7os que faltam continuam l\xE1 fora. A Sacerdotisa
+      entrou no p\xE1tio."
+    hintVague: "O Eanna, ao norte do mercado, abre para quem traz l\xE1pis-laz\xFAli
+      do santu\xE1rio \u2014 um peda\xE7o j\xE1 basta."
+    hintDirect: "Termine uma das tr\xEAs linhas, pegue o fragmento e mostre ao Guarda
+      do Eanna, diante do port\xE3o do santu\xE1rio."
+    objectiveText: "Mostre um peda\xE7o da t\xE1bua ao Guarda do Eanna, ao norte
+      do mercado."
+    journalText: "Mostrei l\xE1pis-laz\xFAli do santu\xE1rio ao Guarda do Eanna e
+      ele abriu o port\xE3o. A t\xE1bua ainda n\xE3o est\xE1 inteira, e a escrita
+      dela continua apagada."
+    navigatorLine: "O port\xE3o do Eanna abriu! Mas olha: os sinais da t\xE1bua continuam
+      apagados, mesmo com os peda\xE7os juntos.\n\nE mais um defeito: o zigurate
+      do Eanna \xE9 bem mais novo que o rei, de cerca de 2100 a.C. Nesta cidade recriada,
+      o tempo est\xE1 misturado."
+  - id: courtyard
+    title: "P\xE1tio do Eanna"
+    lineId: main
+    requiredNodes:
+    - eanna_gate
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "A Sacerdotisa contou que, depois de perder Enkidu, Gilgamesh
+      foi procurar Utnapishtim, o sobrevivente do dil\xFAvio, para escapar da morte,
+      e n\xE3o conseguiu. No p\xE1tio h\xE1 um mosaico de cones de argila incompleto,
+      com as pontas em vermelho, preto e branco."
+    hintVague: "A Sacerdotisa entrou no p\xE1tio do Eanna."
+    hintDirect: "Atravesse o port\xE3o do Eanna e fale com a Sacerdotisa no p\xE1tio."
+    objectiveText: "Fale com a Sacerdotisa no p\xE1tio do Eanna."
+    journalText: "A Sacerdotisa contou que, depois de perder Enkidu, Gilgamesh procurou
+      Utnapishtim, o sobrevivente do dil\xFAvio, para escapar da morte, e voltou
+      sem o que foi buscar."
+    navigatorLine: 
+  - id: final_puzzle
+    title: Mosaico de cones
+    lineId: main
+    requiredNodes:
+    - courtyard
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador completou o mosaico de cones e a t\xE1bua ficou inteira.
+      Gilgamesh fechou a arena para um duelo de mem\xF3ria. No duelo, o Medo do rei
+      cai pouco com a cimitarra e muito com os fragmentos (Lembrar); t\xE2maras,
+      tijolo e selo s\xE3o itens de apoio. Entre as fases, o rei faz perguntas sobre
+      Uruk."
+    hintVague: "Os cones formam um desenho que se repete; siga o padr\xE3o."
+    hintDirect: Olhe as fileiras completas do mosaico e preencha cada buraco com
+      a cor que continua o zigue-zague.
+    objectiveText: "Complete o mosaico de cones no p\xE1tio do Eanna."
+    journalText: "Completei o mosaico de cones do p\xE1tio e a escrita da t\xE1bua
+      acendeu. Gilgamesh me espera na arena."
+    navigatorLine: "A t\xE1bua acendeu! O rei fechou a arena aqui mesmo, no p\xE1tio
+      do Eanna, e \xE9 l\xE1 que ele espera. V\xE1 com o que aprendeu, e eu vou com
+      voc\xEA."
+  - id: battle
+    title: "Duelo de mem\xF3ria"
+    lineId: main
+    requiredNodes:
+    - final_puzzle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador venceu o duelo de mem\xF3ria contra Gilgamesh. O
+      rei e o Barqueiro subiram ao topo do zigurate, ao lado do portal."
+    hintVague: "O rei tem medo de ser esquecido; o que voc\xEA aprendeu em Uruk \xE9
+      a sua for\xE7a."
+    hintDirect: "Use Lembrar com os fragmentos e responda \xE0s perguntas do rei
+      com o que a cidade te contou."
+    objectiveText: "Ven\xE7a o duelo de mem\xF3ria contra Gilgamesh na arena."
+    journalText: "Venci o duelo de mem\xF3ria: o que Uruk lembra pesou mais que o
+      medo do rei."
+    navigatorLine: 
+  - id: ending
+    title: O convite do rei
+    lineId: main
+    requiredNodes:
+    - battle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "No topo do zigurate, Gilgamesh apontou a muralha e convidou
+      o Barqueiro a ir at\xE9 ela, subir e olhar os tijolos, os jardins e a cidade,
+      como no fim da epopeia, e guardou a t\xE1bua na sua caixa. A imortalidade do
+      rei \xE9 a cidade, sua escrita e seu povo. A epopeia chegou at\xE9 n\xF3s em
+      t\xE1buas de argila; a c\xF3pia mais completa veio da biblioteca de Assurbanipal,
+      em N\xEDnive. O jogo usou a \xE9poca do rei como cen\xE1rio e a epopeia como
+      enredo. O portal no topo do zigurate se abriu."
+    hintVague: Gilgamesh e o Barqueiro esperam no alto do zigurate.
+    hintDirect: "Suba as escadarias do zigurate do Eanna at\xE9 o topo, ao lado do
+      portal, e fale com Gilgamesh."
+    objectiveText: Suba ao topo do zigurate e fale com Gilgamesh.
+    journalText: "No topo do zigurate, Gilgamesh convidou o Barqueiro a subir a muralha
+      e olhar os tijolos, os jardins e a cidade. O que fica dele \xE9 a cidade, a
+      escrita e o povo."
+    navigatorLine: "A epopeia de Gilgamesh chegou at\xE9 n\xF3s em t\xE1buas de argila.
+      A c\xF3pia mais completa veio da biblioteca de Assurbanipal, em N\xEDnive,
+      escrita muitos s\xE9culos depois do rei.\n\nO portal no topo do zigurate est\xE1
+      aberto."
   keyItems:
   - id: fragment_a
-    displayName: "Fragmento da Escrita"
+    displayName: Fragmento da Escrita
+    description: "O peda\xE7o esquerdo da t\xE1bua de l\xE1pis-laz\xFAli: azul profundo,
+      com pontinhos dourados e linhas de escrita."
+    icon: {fileID: 21300000, guid: 60e2875a4087c3948b2c2e35bc6e834c, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: fragment_b
-    displayName: "Fragmento da Cevada"
+    displayName: Fragmento da Cevada
+    description: "O peda\xE7o do meio da t\xE1bua de l\xE1pis-laz\xFAli."
+    icon: {fileID: 21300000, guid: 96ae2b037ad8f3d4eb82483f688f0ca7, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
   - id: fragment_c
-    displayName: "Fragmento do Céu"
+    displayName: "Fragmento do C\xE9u"
+    description: "O peda\xE7o direito da t\xE1bua de l\xE1pis-laz\xFAli."
+    icon: {fileID: 21300000, guid: da245931215b2a144baa98af2e46bf64, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.bitumen
+    displayName: Pote de betume
+    description: "Betume grosso e escuro, do cais do porto. \xC9 com ele que se vedam
+      os barcos de junco."
+    icon: {fileID: 21300000, guid: eae766f6c39941b4c8c131ab9727440f, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.clay
+    displayName: Argila fresca
+    description: Um bolo de argila mole da margem do canal. Molhada, ainda aceita
+      qualquer marca.
+    icon: {fileID: 21300000, guid: 6a83a36af3cae234bac4e08efbb764ee, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.bucket
+    displayName: Balde de junco
+    description: "Junco tran\xE7ado e vedado com betume para n\xE3o vazar. Emprestado
+      pela aldeia de junco."
+    icon: {fileID: 21300000, guid: 0eb2a1bd5825bdd4cb2c63b7456b0b3f, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.eanna_ember
+    displayName: Brasas do Eanna
+    description: "Pote de boca larga com brasas do braseiro diante do Eanna. Ande:
+      correndo, o vento apaga as brasas antes de voc\xEA chegar. Largue o pote e
+      elas se apagam."
+    icon: {fileID: 21300000, guid: 16b6e89cb60b5884cb1a7a0164713a93, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 'As brasas apagaram! O vento levou o fogo. O braseiro do Eanna ainda
+      tem brasas: encha o pote de novo e ande devagar, sem correr.'
+    expiredLineAgain: "De novo? Brasas s\xF3 vivem enquanto voc\xEA anda. O braseiro
+      tem mais; respire, e v\xE1 em passo de prociss\xE3o."
+  - id: item.water_jar
+    displayName: "Jarro d'\xE1gua"
+    description: "O jarro do Mercador, cheio at\xE9 a boca, para o Guarda do Port\xE3o.
+      Pesado, e a \xE1gua balan\xE7a a cada passo."
+    icon: {fileID: 21300000, guid: fd796e8c3750faa4d91d10c06c04985a, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.scimitar
+    displayName: Cimitarra
+    description: "Uma l\xE2mina curva, longa demais para a colheita. N\xE3o pertence
+      a este tempo."
+    icon: {fileID: 21300000, guid: 3b90deaceb1d4c04584db9a1f26fb83d, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.dates
+    displayName: "T\xE2maras"
+    description: "Doces, nutritivas e f\xE1ceis de guardar. Uma moradora de Uruk
+      as deu a voc\xEA."
+    icon: {fileID: 21300000, guid: 1d72e6b3ab8640947a64efcd6e493196, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.brick
+    displayName: Tijolo de barro
+    description: "Um tijolo seco ao sol, moldado por voc\xEA na olaria. Pesado e
+      firme como a muralha."
+    icon: {fileID: 21300000, guid: e77f17de82a26074cafdf4089e90c5d4, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.cylinder_seal
+    displayName: "Selo cil\xEDndrico"
+    description: Um pequeno cilindro de pedra gravado, que era do Mercador. Rolado
+      na argila mole, deixa a sua marca.
+    icon: {fileID: 21300000, guid: 9fe22e301ede48b46924abdd0fd57edd, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
   quests:
-  - id: "fragments"
-    title: "Os três fragmentos"
+  - id: discovery
+    title: "Descubra o que est\xE1 acontecendo em Uruk"
+    sideQuest: 0
     subQuests:
-    - id: "line_a"
-      title: "Caminho da escrita"
+    - id: ask
+      title: "Falar com algu\xE9m de Uruk"
       nodeIds:
-      - "line_a.contact"
-      - "line_a.complete"
-    - id: "line_b"
-      title: "Caminho da cevada"
+      - uruk.news
+  - id: tablet
+    title: Pegue os 3 fragmentos e derrote Gilgamesh
+    sideQuest: 0
+    subQuests:
+    - id: market
+      title: O mercado
       nodeIds:
-      - "line_b.contact"
-      - "line_b.complete"
-    - id: "line_c"
-      title: "Caminho do céu"
+      - hub
+    - id: line_a
+      title: Caminho da escrita
       nodeIds:
-      - "line_c.contact"
-      - "line_c.complete"
+      - line_a.contact
+      - line_a.clay
+      - line_a.puzzle
+      - line_a.complete
+    - id: line_b
+      title: Caminho da cevada
+      nodeIds:
+      - line_b.contact
+      - line_b.water
+      - line_b.complete
+    - id: line_c
+      title: "Caminho do c\xE9u"
+      nodeIds:
+      - line_c.contact
+      - line_c.lit
+      - line_c.complete
+    - id: eanna
+      title: "O port\xE3o do Eanna"
+      nodeIds:
+      - eanna_gate
+    - id: courtyard
+      title: "O p\xE1tio do Eanna"
+      nodeIds:
+      - courtyard
+      - final_puzzle
+    - id: duel
+      title: O duelo
+      nodeIds:
+      - battle
+    - id: invitation
+      title: O convite do rei
+      nodeIds:
+      - ending
+  - id: boatman
+    title: O barco do Barqueiro
+    sideQuest: 1
+    subQuests:
+    - id: sealed
+      title: Vedar o barco
+      nodeIds:
+      - access_quest
+      - access_quest.sealed
+  - id: merchant
+    title: O recado do Mercador
+    sideQuest: 1
+    subQuests:
+    - id: delivery
+      title: "Levar o jarro d'\xE1gua"
+      nodeIds:
+      - side.merchant.accept
+      - side.merchant
+  - id: brickworks
+    title: Um tijolo da olaria
+    sideQuest: 1
+    subQuests:
+    - id: brick
+      title: Moldar um tijolo
+      nodeIds:
+      - side.brickworks
+  - id: residents
+    title: "T\xE2maras de uma moradora"
+    sideQuest: 1
+    subQuests:
+    - id: dates
+      title: "Aceitar as t\xE2maras"
+      nodeIds:
+      - side.residents
+  recapTitle: "O que Uruk guarda de voc\xEA"
+  recapLines:
+  - requiresFlags:
+    - memoria_fiel
+    text: "Na Casa das T\xE1buas, a t\xE1bua ficou com a verdade."
+  - requiresFlags:
+    - memoria_fiel=false
+    text: "Na Casa das T\xE1buas, a t\xE1bua ficou com a ordem do rei."
+  - requiresFlags:
+    - partilha
+    text: "A \xE1gua correu para a cidade e para a aldeia de junco."
+  - requiresFlags:
+    - partilha=false
+    text: "A \xE1gua foi primeiro para os campos da cidade, e a aldeia de junco ficou
+      seca."
+  - requiresFlags:
+    - ouviu_os_dois
+    text: "Voc\xEA ouviu o Sacerdote de Anu e a Sacerdotisa de Inanna."
+  - requiresFlags:
+    - ouviu_os_dois=false
+    text: "Voc\xEA ficou com a vers\xE3o do Sacerdote de Anu."
   levelSelectScene: SampleScene
   quickQuestions:
-  - "O que faço agora?"
-  - "O que está faltando?"
-  - "O que já aprendi?"
+  - "O que fa\xE7o agora?"
+  - "O que est\xE1 faltando?"
+  - "O que j\xE1 aprendi?"

@@ -1,0 +1,215 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Anu Altar
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Altar de Anu
+  nodes:
+  - text: "O altar de Anu est\xE1 frio. Resta cinza velha, e o vento do terra\xE7o
+      passa por ela sem acender nada."
+    againText: 
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O altar de Anu est\xE1 frio. Resta cinza velha, e o vento do terra\xE7o
+      passa por ela sem acender nada."
+    againText: 
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: 'Frio, sem sinal de fogo. O Sacerdote de Anu sabe o que fazer: falar com
+      ele ajuda.'
+    againText: 
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: O altar espera as brasas. Se estiverem vivas, despeje-as sobre a cinza.
+    againText: 
+    choices:
+    - text: Despejar as brasas no altar.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.eanna_ember
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes:
+      - line_c.lit
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O altar queima alto. O gesso branco devolve a luz, e l\xE1 da plan\xEDcie
+      o templo se v\xEA de novo."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A cinza pega primeiro, depois a lenha. A chama sobe e o gesso branco das
+      paredes devolve a luz: l\xE1 da plan\xEDcie, d\xE1 para ver o templo de novo."
+    againText: 
+    choices:
+    - text: Falar com o Sacerdote.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.lit
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    - '!line_c.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - '!line_c.contact'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

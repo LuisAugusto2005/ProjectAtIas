@@ -1,0 +1,278 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Clay Bank
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Margem do canal
+  nodes:
+  - text: "Na margem do canal, o barro est\xE1 mole e escuro, bom de moldar."
+    againText: 
+    choices:
+    - text: Pegar um bolo de argila.
+      nextNode: 5
+      setsFlags: []
+      grantsItems:
+      - item.clay
+      removesItems: []
+      requiresItems:
+      - '!item.clay'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a argila ao canal.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.clay
+      requiresItems:
+      - item.clay
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Na margem do canal, o barro est\xE1 mole e escuro. Sem uma t\xE1bua para
+      refazer, \xE9 s\xF3 barro."
+    againText: 
+    choices:
+    - text: Pegar um bolo de argila.
+      nextNode: 5
+      setsFlags: []
+      grantsItems:
+      - item.clay
+      removesItems: []
+      requiresItems:
+      - '!item.clay'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a argila ao canal.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.clay
+      requiresItems:
+      - item.clay
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Na margem do canal, o barro est\xE1 mole e escuro, bom de moldar. O Escriba
+      precisa de um bolo dele."
+    againText: 
+    choices:
+    - text: Pegar um bolo de argila.
+      nextNode: 5
+      setsFlags: []
+      grantsItems:
+      - item.clay
+      removesItems: []
+      requiresItems:
+      - '!item.clay'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a argila ao canal.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.clay
+      requiresItems:
+      - item.clay
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva um bolo de argila fresca. Leve ao Escriba antes que
+      seque."
+    againText: 
+    choices:
+    - text: Pegar um bolo de argila.
+      nextNode: 5
+      setsFlags: []
+      grantsItems:
+      - item.clay
+      removesItems: []
+      requiresItems:
+      - '!item.clay'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.clay'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a argila ao canal.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.clay
+      requiresItems:
+      - item.clay
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A margem continua mole e escura, mas o Escriba j\xE1 tem a argila que
+      precisa."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA pega um bolo de argila: fria, \xFAmida, aceita qualquer marca."
+    againText: 
+    choices:
+    - text: Levar ao Escriba.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA devolve a argila ao canal, e ela se desfaz na \xE1gua."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.clay
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

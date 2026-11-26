@@ -21,3 +21,4 @@ MonoBehaviour:
   fallbackText: "Essas s\xE3o tamareiras! As t\xE2maras eram doces e f\xE1ceis de
     guardar, e das folhas se faziam cestos e esteiras."
   onlyOnce: 1
+  requiresNode: 

@@ -1,0 +1,333 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Reed Bucket
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Balde de junco
+  nodes:
+  - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado no posto da
+      estrada."
+    againText: 
+    choices:
+    - text: Levar o balde.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.bucket
+      removesItems: []
+      requiresItems:
+      - '!item.bucket'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o balde.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.bucket
+      requiresItems:
+      - item.bucket
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Um balde de junco tran\xE7ado, vedado com betume, encostado no posto da
+      estrada que sai do port\xE3o leste. Algu\xE9m o esqueceu aqui."
+    againText: 
+    choices:
+    - text: Levar o balde.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.bucket
+      removesItems: []
+      requiresItems:
+      - '!item.bucket'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o balde.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.bucket
+      requiresItems:
+      - item.bucket
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O balde de junco do Agricultor, vedado com betume, esquecido no posto
+      da estrada. \xC9 este que falta no shaduf."
+    againText: 
+    choices:
+    - text: Levar o balde.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.bucket
+      removesItems: []
+      requiresItems:
+      - '!item.bucket'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o balde.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.bucket
+      requiresItems:
+      - item.bucket
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva o balde de junco. O shaduf espera, canal acima."
+    againText: 
+    choices:
+    - text: Levar o balde.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.bucket
+      removesItems: []
+      requiresItems:
+      - '!item.bucket'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.water'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o balde.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.bucket
+      requiresItems:
+      - item.bucket
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O balde est\xE1 de volta no posto, seco e limpo. A \xE1gua chegou at\xE9
+      a aldeia de junco, rio abaixo."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O balde est\xE1 de volta no posto. Cumpriu o seu papel nos campos da cidade,
+      e a aldeia de junco continua sem \xE1gua."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O balde j\xE1 cumpriu o seu papel: a \xE1gua subiu do canal e voltou aos
+      campos."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA pega o balde de junco. \xC9 leve, e ainda cheira a betume."
+    againText: 
+    choices:
+    - text: Levar ao shaduf.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA devolve o balde, encostado de novo no posto da estrada."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - partilha
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.water
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

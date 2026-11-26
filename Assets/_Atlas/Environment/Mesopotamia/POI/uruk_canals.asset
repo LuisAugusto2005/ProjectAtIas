@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "Um canal dentro da cidade! Uruk tinha tantos canais que j\xE1 foi
     comparada a uma Veneza no deserto."
   onlyOnce: 1
+  requiresNode: 

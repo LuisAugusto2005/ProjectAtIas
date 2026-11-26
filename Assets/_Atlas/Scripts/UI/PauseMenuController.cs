@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Atlas.Core;
 using Atlas.Dialogue;
 using TMPro;
@@ -40,6 +41,9 @@ namespace Atlas.UI
 
         private const float Width = 780f, Height = 440f;
         private const float RowHeight = 92f; // quest rows in the Quests page
+        // Itens: 5 colunas de 86 px cabem nos ~530 px úteis da página (5*86 + 4*10 = 470).
+        private const float TileSize = 86f, TileGap = 10f, ItemDetailTop = 0f;
+        private const int ItemColumns = 5;
         private readonly NavigatorChat chat = new NavigatorChat();
         private readonly System.Text.StringBuilder log = new System.Text.StringBuilder();
 
@@ -49,8 +53,9 @@ namespace Atlas.UI
         private CanvasGroup group;
         private RawImage scanlines;
         private LineRenderer beam;
-        private GameObject homePage, questsPage, chatPage, exitPage;
-        private TextMeshProUGUI objectiveText, chatLog;
+        private GameObject homePage, questsPage, itemsPage, chatPage, exitPage, journalPage;
+        private TextMeshProUGUI objectiveText, chatLog, itemDetail;
+        private Button discardButton;
         private TMP_InputField input;
         private Button continueButton, navigatorButton, sendButton;
         private Button[] quickButtons;
@@ -80,6 +85,7 @@ namespace Atlas.UI
 
         private void Update()
         {
+            ScrollQuests();
             bool esc = Keyboard.current?.escapeKey.wasPressedThisFrame == true;
             bool start = Gamepad.current?.startButton.wasPressedThisFrame == true;
             bool inputFocused = input.isFocused || inputFocusedLastFrame;
@@ -92,7 +98,7 @@ namespace Atlas.UI
             }
             // An open NPC dialogue owns Esc: PlayerDialogueInteractor closes it this frame.
             // shortcut: the boss fight owns Esc too (it means "back" in its menus); no pause during a fight yet.
-            if ((esc || start) && !BattleStatus.InBattle && (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
+            if ((esc || start) && !BattleStatus.InBattle && !MinigameStatus.OwnsInput && (dialogueInteractor == null || !dialogueInteractor.Session.IsOpen)) Open();
         }
 
         public void Open()
@@ -229,6 +235,8 @@ namespace Atlas.UI
             Select(continueButton);
         }
 
+        private RectTransform questContent, questViewport;
+
         private void ShowQuests()
         {
             SetPage(questsPage);
@@ -237,6 +245,7 @@ namespace Atlas.UI
                 child.gameObject.SetActive(false); // Destroy only lands at the end of the frame
                 Destroy(child.gameObject);
             }
+            questContent = questViewport = null;
 
             if (Session == null || Session.Definition == null)
             {
@@ -247,43 +256,134 @@ namespace Atlas.UI
 
             var level = Session.Definition;
             var state = Session.State;
-            var active = QuestProgress.ActiveQuests(level, state);
-            if (active.Count == 0)
+            var main = new List<(QuestDefinition q, SubQuestDefinition c)>();
+            var side = new List<(QuestDefinition q, SubQuestDefinition c)>();
+            var done = new List<(QuestDefinition q, SubQuestDefinition c)>();
+            foreach (var quest in level.quests)
+                foreach (var child in quest.subQuests)
+                {
+                    var status = QuestProgress.SubQuestStatus(level, state, child);
+                    if (status == QuestStageStatus.Complete) done.Add((quest, child));
+                    else if (status == QuestStageStatus.Active) (quest.sideQuest ? side : main).Add((quest, child));
+                    else if (status == QuestStageStatus.Available && !quest.sideQuest) main.Add((quest, child));
+                }
+
+            if (main.Count + side.Count + done.Count == 0)
             {
-                Label(questsPage.transform, "<color=#9FB8C0>Nenhuma quest ativa agora. Explore a cidade e converse com as pessoas.</color>",
+                Label(questsPage.transform, "<color=#9FB8C0>Nenhuma missão ainda. Explore a cidade e converse com as pessoas.</color>",
                     18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
                 Select(continueButton);
                 return;
             }
 
-            var tracked = QuestProgress.Tracked(level, state);
+            questViewport = Box(questsPage.transform, "Viewport", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, Color.clear);
+            questViewport.gameObject.AddComponent<RectMask2D>();
+            questContent = Box(questViewport, "Content", new Vector2(0f, 1f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero, Color.clear);
+            questContent.pivot = new Vector2(0.5f, 1f);
+
+            var tracker = QuestProgress.Tracker(level, state);
+            string trackedId = tracker?.Child?.id;
+            float y = 0f;
             Button firstButton = null;
-            for (int i = 0; i < active.Count; i++)
-            {
-                var quest = active[i];
-                bool isTracked = quest == tracked;
-                float top = -i * RowHeight;
-                var row = Box(questsPage.transform, "Quest", new Vector2(0f, 1f), new Vector2(1f, 1f),
-                    new Vector2(0f, top - RowHeight + 8f), new Vector2(0f, top), Tint(isTracked ? 0.12f : 0.05f));
-
-                var subQuest = QuestProgress.CurrentSubQuest(level, state, quest);
-                var node = subQuest != null ? QuestProgress.CurrentNode(level, state, subQuest) : null;
-                string objective = node != null && !string.IsNullOrWhiteSpace(node.objectiveText)
-                    ? node.objectiveText
-                    : subQuest != null ? subQuest.title : "";
-                string marker = isTracked ? "► " : "";
-                string color = isTracked ? "#FFFFFF" : "#9FB8C0";
-                Label(row, $"<color={color}><b>{marker}{quest.title}</b>\n<size=15>{objective}</size></color>",
-                    17, TextAlignmentOptions.TopLeft, new Vector2(10f, 6f), new Vector2(-124f, -6f));
-
-                var questId = quest.id;
-                var button = ButtonAt(row, isTracked ? "Rastreando" : "Rastrear", 14,
-                    new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-114f, -16f), new Vector2(-10f, 16f),
-                    () => { Session.TrackQuest(questId); ShowQuests(); });
-                button.interactable = !isTracked;
-                if (firstButton == null && button.interactable) firstButton = button;
-            }
+            y = QuestSection("Principal", main, level, state, trackedId, y, ref firstButton);
+            y = QuestSection("Secundárias", side, level, state, trackedId, y, ref firstButton);
+            y = QuestSection("Concluídas", done, level, state, trackedId, y, ref firstButton);
+            questContent.sizeDelta = new Vector2(0f, -y);
             Select(firstButton != null ? firstButton : continueButton);
+        }
+
+        private float QuestSection(string title, List<(QuestDefinition q, SubQuestDefinition c)> rows, LevelDefinition level,
+            QuestState state, string trackedId, float y, ref Button firstButton)
+        {
+            if (rows.Count == 0) return y;
+            var header = Box(questContent, "Section", new Vector2(0f, 1f), new Vector2(1f, 1f),
+                new Vector2(0f, y - 26f), new Vector2(0f, y), Color.clear);
+            Label(header, $"<color=#9FEFFF>{title}</color>", 15, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+            y -= 30f;
+            foreach (var (quest, child) in rows)
+            {
+                bool complete = QuestProgress.SubQuestStatus(level, state, child) == QuestStageStatus.Complete;
+                bool isTracked = !complete && child.id == trackedId;
+                var row = Box(questContent, "Quest", new Vector2(0f, 1f), new Vector2(1f, 1f),
+                    new Vector2(0f, y - RowHeight + 8f), new Vector2(0f, y), Tint(isTracked ? 0.12f : 0.05f));
+                var step = complete ? null : QuestProgress.StepOf(level, state, child);
+                string objective = step != null ? step.objectiveText : "";
+                string color = isTracked ? "#FFFFFF" : "#9FB8C0";
+                string marker = isTracked ? "► " : complete ? "(ok) " : "";
+                Label(row, $"<color={color}><b>{marker}{quest.title} › {child.title}</b>\n<size=15>{objective}</size></color>",
+                    17, TextAlignmentOptions.TopLeft, new Vector2(10f, 6f), new Vector2(-124f, -6f));
+                if (!complete)
+                {
+                    var childId = child.id;
+                    var button = ButtonAt(row, isTracked ? "Rastreando" : "Rastrear", 14,
+                        new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-114f, -16f), new Vector2(-10f, 16f),
+                        () => { state.TrackChild(childId); ShowQuests(); });
+                    button.interactable = !isTracked;
+                    if (firstButton == null && button.interactable) firstButton = button;
+                }
+                y -= RowHeight;
+            }
+            return y - 8f;
+        }
+
+        /// <summary>Mouse wheel / stick scroll for the mission log, and keep the selected row in view for gamepad.</summary>
+        private void ScrollQuests()
+        {
+            if (questContent == null || questViewport == null || !(questsPage.activeInHierarchy || journalPage.activeInHierarchy)) return;
+            float max = Mathf.Max(0f, questContent.sizeDelta.y - questViewport.rect.height);
+            float pos = questContent.anchoredPosition.y;
+            float wheel = Mouse.current != null ? Mouse.current.scroll.ReadValue().y : 0f;
+            pos -= Mathf.Sign(wheel) * (Mathf.Abs(wheel) > 0.01f ? 60f : 0f);
+            var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            if (selected != null && selected.transform.IsChildOf(questContent))
+            {
+                var rect = (RectTransform)selected.transform;
+                var row = rect.parent as RectTransform;
+                if (row != null && row.parent == questContent)
+                {
+                    float rowTop = -row.offsetMax.y, rowBottom = -row.offsetMin.y;
+                    if (rowTop < pos) pos = rowTop;
+                    else if (rowBottom > pos + questViewport.rect.height) pos = rowBottom - questViewport.rect.height;
+                }
+            }
+            questContent.anchoredPosition = new Vector2(0f, Mathf.Clamp(pos, 0f, max));
+        }
+
+        /// <summary>The diary: what Navin wrote down, one entry per reached node that has journal text.</summary>
+        private void ShowJournal()
+        {
+            SetPage(journalPage);
+            foreach (Transform child in journalPage.transform)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
+            questContent = questViewport = null;
+            if (Session == null || Session.Definition == null)
+            {
+                Label(journalPage.transform, "Jogo pausado.", 18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+                Select(continueButton);
+                return;
+            }
+            var entries = ProgressSummary.Journal(Session.Definition, Session.State);
+            if (entries.Count == 0)
+            {
+                Label(journalPage.transform, "<color=#9FB8C0>O diário do Navin está vazio. Explore, converse e ele anota.</color>",
+                    18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+                Select(continueButton);
+                return;
+            }
+            questViewport = Box(journalPage.transform, "Viewport", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, Color.clear);
+            questViewport.gameObject.AddComponent<RectMask2D>();
+            questContent = Box(questViewport, "Content", new Vector2(0f, 1f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero, Color.clear);
+            questContent.pivot = new Vector2(0.5f, 1f);
+            var text = new System.Text.StringBuilder();
+            foreach (var entry in entries)
+                text.Append($"<color=#9FEFFF><b>{entry.title}</b></color>\n<color=#C8D6DA>{entry.journalText.Trim()}</color>\n\n");
+            var label = Label(questContent, text.ToString(), 16, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+            float height = label.GetPreferredValues(label.text, Width - 270f, 0f).y + 12f;
+            questContent.sizeDelta = new Vector2(0f, height);
+            Select(continueButton);
         }
 
         private void ShowChat()
@@ -307,12 +407,130 @@ namespace Atlas.UI
             Select(exitPage.GetComponentInChildren<Button>());
         }
 
+        /// <summary>
+        /// Itens que o jogador tem. Eles são só visuais: o ícone é a representação inteira.
+        /// <para>
+        /// Os fragmentos aparecem mesmo faltando, porque são o objetivo declarado e Navin já os
+        /// anuncia. Item narrativo que o jogador não tem não aparece de jeito nenhum — uma grade de
+        /// vagas travadas entregaria quantos existem por linha e que há variantes a perder, que é
+        /// exatamente o que o NavigatorContextBuilder evita ao nunca citar nó não alcançado.
+        /// </para>
+        /// </summary>
+        private void ShowItems()
+        {
+            SetPage(itemsPage);
+            foreach (Transform child in itemsPage.transform)
+            {
+                child.gameObject.SetActive(false); // Destroy only lands at the end of the frame
+                Destroy(child.gameObject);
+            }
+            itemDetail = null;
+            discardButton = null;
+
+            if (Session == null || Session.Definition == null)
+            {
+                Label(itemsPage.transform, "Jogo pausado.", 18, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+                Select(continueButton);
+                return;
+            }
+
+            var level = Session.Definition;
+            var state = Session.State;
+            var objective = ProgressSummary.ObjectiveItems(level);
+            // One row for everything on the player: the bag first, then the kept extras (weapon, battle items).
+            var owned = ProgressSummary.CarriedItems(level, state);
+            owned.AddRange(ProgressSummary.KeptItems(level, state));
+
+            itemDetail = Label(itemsPage.transform,
+                "<color=#9FB8C0>Escolha um item para ler sobre ele.</color>",
+                15, TextAlignmentOptions.BottomLeft, Vector2.zero, new Vector2(-190f, -ItemDetailTop));
+
+            float y = 0f;
+            if (objective.Count > 0) y = ItemSection("Fragmentos da tábua", objective, state, true, y);
+            if (owned.Count > 0) ItemSection("Com você", owned, state, false, y);
+
+            // "Largar aqui" appears when a carried tile is selected; mission items only.
+            discardButton = ButtonAt(itemsPage.transform, "Largar aqui", 16, new Vector2(1f, 0f), new Vector2(1f, 0f),
+                new Vector2(-170f, 0f), new Vector2(0f, 40f), null);
+            discardButton.gameObject.SetActive(false);
+
+            Select(continueButton);
+        }
+
+        /// <summary>Desenha um título e sua grade de ícones. Devolve o topo da próxima seção.</summary>
+        private float ItemSection(string title, List<KeyItem> items, QuestState state, bool showMissing, float y)
+        {
+            var header = Box(itemsPage.transform, "Section", new Vector2(0f, 1f), new Vector2(1f, 1f),
+                new Vector2(0f, y - 22f), new Vector2(0f, y), Color.clear);
+            Label(header, $"<color=#9FEFFF>{title}</color>", 15, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+            y -= 28f;
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                var item = items[i];
+                bool has = state.Has(item.id);
+                if (!has && !showMissing) continue;
+
+                int column = i % ItemColumns;
+                float x = column * (TileSize + TileGap);
+                float top = y - i / ItemColumns * (TileSize + TileGap);
+                var tile = Box(itemsPage.transform, "Item", new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(x, top - TileSize), new Vector2(x + TileSize, top), Tint(has ? 0.12f : 0.04f));
+                Border(tile, 1f, Tint(has ? 0.5f : 0.18f));
+
+                if (has && item.icon != null)
+                {
+                    var icon = Box(tile, "Icon", Vector2.zero, Vector2.one,
+                        new Vector2(8f, 8f), new Vector2(-8f, -8f), Color.white).GetComponent<Image>();
+                    icon.sprite = item.icon;
+                    icon.preserveAspect = true;
+                }
+                else
+                {
+                    Label(tile, has ? "<color=#9FEFFF>•</color>" : "<color=#4E6B74>?</color>",
+                        26, TextAlignmentOptions.Center, Vector2.zero, Vector2.zero);
+                }
+
+                string name = has ? item.displayName : "???";
+                string detail = has
+                    ? $"<b>{item.displayName}</b>\n<color=#9FB8C0>{item.description}</color>"
+                    : "<color=#9FB8C0>Você ainda não encontrou este fragmento.</color>";
+                var button = tile.gameObject.AddComponent<Button>();
+                tile.GetComponent<Image>().raycastTarget = true;
+                var colors = button.colors;
+                colors.normalColor = Color.white;
+                colors.highlightedColor = new Color(1f, 1f, 1f, 0.6f);
+                colors.selectedColor = new Color(1f, 1f, 1f, 0.6f);
+                button.colors = colors;
+                button.targetGraphic = tile.GetComponent<Image>();
+                string itemId = item.id;
+                button.onClick.AddListener(() =>
+                {
+                    if (itemDetail != null) itemDetail.text = detail;
+                    if (discardButton == null) return;
+                    bool carried = has && state.IsCarried(itemId);
+                    discardButton.gameObject.SetActive(carried);
+                    discardButton.onClick.RemoveAllListeners();
+                    if (carried) discardButton.onClick.AddListener(() => { state.Discard(itemId); ShowItems(); });
+                });
+
+                var caption = Box(itemsPage.transform, "Caption", new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(x, top - TileSize - 20f), new Vector2(x + TileSize, top - TileSize), Color.clear);
+                Label(caption, $"<color=#9FB8C0>{name}</color>", 11, TextAlignmentOptions.Top, Vector2.zero, Vector2.zero);
+            }
+
+            int rows = Mathf.CeilToInt(items.Count / (float)ItemColumns);
+            return y - rows * (TileSize + TileGap) - 24f;
+        }
+
         private void SetPage(GameObject page)
         {
             homePage.SetActive(page == homePage);
             questsPage.SetActive(page == questsPage);
+            itemsPage.SetActive(page == itemsPage);
             chatPage.SetActive(page == chatPage);
             exitPage.SetActive(page == exitPage);
+            journalPage.SetActive(page == journalPage);
         }
 
         private static void Select(Selectable selectable)
@@ -348,6 +566,7 @@ namespace Atlas.UI
 
         private void OnReply(string reply)
         {
+            if (!string.IsNullOrEmpty(chat.Notice)) log.Append($"<color=#9FB8C0><i>{chat.Notice}</i></color>\n\n");
             AppendLine(NavigatorName, reply);
             RefreshChatControls();
             if (IsOpen && chatPage.activeSelf) input.ActivateInputField();
@@ -411,14 +630,18 @@ namespace Atlas.UI
 
             continueButton = MenuButton(frame, "Continuar", 0, Close);
             MenuButton(frame, "Quests", 1, ShowQuests);
-            navigatorButton = MenuButton(frame, "Navegador", 2, ShowChat);
-            MenuButton(frame, "Sair do nível", 3, ShowExit);
+            MenuButton(frame, "Itens", 2, ShowItems);
+            navigatorButton = MenuButton(frame, "Navegador", 3, ShowChat);
+            MenuButton(frame, "Diário", 4, ShowJournal);
+            MenuButton(frame, "Sair do nível", 5, ShowExit);
 
             homePage = Page(frame, "Home");
             objectiveText = Label(homePage.transform, "", 20, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
             Label(homePage.transform, "<color=#9FB8C0>Esc para voltar ao jogo</color>", 14, TextAlignmentOptions.BottomLeft, Vector2.zero, Vector2.zero);
 
             questsPage = Page(frame, "Quests");
+            itemsPage = Page(frame, "Items");
+            journalPage = Page(frame, "Journal");
 
             chatPage = Page(frame, "Navigator");
             var logArea = Box(chatPage.transform, "Log", Vector2.zero, Vector2.one, new Vector2(0f, 96f), Vector2.zero, Tint(0.06f));
@@ -517,22 +740,7 @@ namespace Atlas.UI
         private Button ButtonAt(Transform parent, string text, float size, Vector2 anchorMin, Vector2 anchorMax,
             Vector2 offsetMin, Vector2 offsetMax, UnityEngine.Events.UnityAction onClick)
         {
-            var rt = Box(parent, "Button", anchorMin, anchorMax, offsetMin, offsetMax, Color.white);
-            var image = rt.GetComponent<Image>();
-            image.raycastTarget = true;
-            Border(rt, 1f, Tint(0.6f));
-            var button = rt.gameObject.AddComponent<Button>();
-            var colors = button.colors;
-            colors.normalColor = Tint(0.12f);
-            colors.highlightedColor = Tint(0.4f);
-            colors.selectedColor = Tint(0.4f);
-            colors.pressedColor = Tint(0.7f);
-            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.1f);
-            colors.fadeDuration = 0.08f;
-            button.colors = colors;
-            button.onClick.AddListener(onClick);
-            Label(rt, text, size, TextAlignmentOptions.Center, new Vector2(6f, 2f), new Vector2(-6f, -2f));
-            return button;
+            return HoloStyle.Button(parent, text, size, anchorMin, anchorMax, offsetMin, offsetMax, holoColor, onClick);
         }
 
         private TMP_InputField InputField(Transform parent)

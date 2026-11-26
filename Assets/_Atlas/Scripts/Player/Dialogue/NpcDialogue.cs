@@ -1,42 +1,36 @@
-using System;
 using UnityEngine;
 
 namespace Atlas.Dialogue
 {
+    /// <summary>
+    /// Uma pessoa com quem falar. É um <see cref="InteractableTarget"/> que também vira o corpo
+    /// para o interlocutor e volta à pose de descanso depois — o que um braseiro não deve fazer,
+    /// e é por isso que o giro mora aqui e não na base.
+    /// </summary>
     [RequireComponent(typeof(CapsuleCollider))]
-    public sealed class NpcDialogue : MonoBehaviour
+    public sealed class NpcDialogue : InteractableTarget
     {
-        /// <summary>Raised when the player starts talking to this NPC. Quest code listens; this class stays quest-agnostic.</summary>
-        public event Action ConversationStarted;
-        public event Action ConversationEnded;
-
-        public DialogueAsset dialogue;
-        public Vector3 talkPointOffset = new Vector3(0f, 1.2f, 0f);
-        public Vector3 TalkPoint => transform.TransformPoint(talkPointOffset);
-        public Vector3 speechPointOffset = new Vector3(0f, 1.85f, 0f);
-        public Vector3 SpeechPoint => transform.TransformPoint(speechPointOffset);
         [Min(1f)] public float turnSpeed = 240f;
+
         private Transform conversationPartner;
         private Quaternion restingRotation;
         private bool hasRestingRotation;
 
-        public void BeginConversation(Transform partner)
+        public override void BeginConversation(Transform partner)
         {
             if (!hasRestingRotation)
             {
                 restingRotation = transform.rotation;
                 hasRestingRotation = true;
             }
-            bool wasTalking = conversationPartner != null;
             conversationPartner = partner;
-            if (!wasTalking) ConversationStarted?.Invoke();
+            base.BeginConversation(partner);
         }
 
-        public void EndConversation()
+        public override void EndConversation()
         {
-            bool wasTalking = conversationPartner != null;
             conversationPartner = null;
-            if (wasTalking) ConversationEnded?.Invoke();
+            base.EndConversation();
         }
 
         private void LateUpdate()
@@ -62,8 +56,7 @@ namespace Atlas.Dialogue
             if (hasRestingRotation) transform.rotation = restingRotation;
             hasRestingRotation = false;
             conversationPartner = null;
+            EndConversation();
         }
-
-        public bool CanTalk => isActiveAndEnabled && dialogue != null && dialogue.IsValid(out _);
     }
 }

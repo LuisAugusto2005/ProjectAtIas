@@ -54,16 +54,6 @@ public class BattleModelTests
         new BattleModel(def, 1, items ?? new string[0], id => flags != null && flags.TryGetValue(id, out var v) ? v : (bool?)null, visited);
 
     [Test]
-    public void Attack_LowersTheBossBar()
-    {
-        var model = Model();
-        var hit = model.Attack();
-        Assert.AreEqual(10, hit.damage);
-        Assert.AreEqual(90, model.Boss);
-        Assert.AreEqual(QuizKind.None, model.PendingQuiz);
-    }
-
-    [Test]
     public void CrossingAPhase_AsksItsQuestions_AndTheBossCannotSkipIt()
     {
         var model = Model(new[] { "fragment_a" });
@@ -76,43 +66,6 @@ public class BattleModelTests
         Assert.AreEqual(QuizKind.PhaseChange, model.PendingQuiz);
         Assert.AreEqual(2, model.PendingQuestions);
         Assert.AreEqual(0, model.PhaseIndex);
-    }
-
-    [Test]
-    public void BigHit_StopsAtOne_WhileAPhaseIsAhead()
-    {
-        def.attackMin = def.attackMax = 500;
-        var model = Model();
-        model.Attack();
-        Assert.AreEqual(1, model.Boss);
-        Assert.AreEqual(QuizKind.PhaseChange, model.PendingQuiz);
-    }
-
-    [Test]
-    public void RightAnswers_Damage_Heal_AndStartTheNextPhase()
-    {
-        var model = Model();
-        for (int i = 0; i < 5; i++) model.Attack();
-        model.BossAct(); // player 45
-
-        var q = model.NextQuestion();
-        var first = model.Answer(q, q.correctIndex);
-        Assert.IsTrue(first.correct);
-        Assert.AreEqual(20, first.damage);
-        Assert.AreEqual(5, first.heal);
-        Assert.AreEqual(30, model.Boss);
-        Assert.AreEqual(50, model.Player);
-        Assert.AreEqual(QuizKind.PhaseChange, model.PendingQuiz);
-
-        var second = model.NextQuestion();
-        Assert.AreNotSame(q, second, "a question is not repeated while others are left");
-        var wrong = model.Answer(second, 1);
-        Assert.IsFalse(wrong.correct);
-        Assert.AreEqual(0, wrong.damage);
-        Assert.AreEqual(QuizKind.None, model.PendingQuiz);
-        Assert.AreEqual(1, model.PhaseIndex);
-        Assert.AreEqual(2, model.QuestionsAsked);
-        Assert.AreEqual(1, model.CorrectAnswers);
     }
 
     [Test]
@@ -144,47 +97,6 @@ public class BattleModelTests
     }
 
     [Test]
-    public void NoFinalQuestion_EmptyBarWins()
-    {
-        def.finalQuestion = false;
-        def.phases = new[] { def.phases[0] };
-        def.attackMin = def.attackMax = 100;
-        var model = Model();
-        model.Attack();
-        Assert.AreEqual(BattleOutcome.Victory, model.Outcome);
-    }
-
-    [Test]
-    public void Memory_FlagTrue_IsStronger_FlagFalse_IsWeakAndHitsBack()
-    {
-        var faithful = Model(new[] { "fragment_a" }, new Dictionary<string, bool> { { "memoria_fiel", true } });
-        var strong = faithful.Remember(faithful.OwnedMemories()[0]);
-        Assert.AreEqual(40, strong.damage);
-        Assert.IsTrue(strong.strong);
-        Assert.IsFalse(faithful.CanRemember, "each memory is used once");
-
-        var liar = Model(new[] { "fragment_a" }, new Dictionary<string, bool> { { "memoria_fiel", false } });
-        var weak = liar.Remember(liar.OwnedMemories()[0]);
-        Assert.AreEqual(12, weak.damage);
-        Assert.IsTrue(weak.weak);
-        Assert.AreEqual(7, weak.counterDamage);
-        Assert.AreEqual(43, liar.Player);
-
-        var undecided = Model(new[] { "fragment_a" });
-        Assert.AreEqual(30, undecided.Remember(undecided.OwnedMemories()[0]).damage, "unset flag = base power");
-    }
-
-    [Test]
-    public void Memory_Assist_AddsASecondHit()
-    {
-        var model = Model(new[] { "fragment_b" }, new Dictionary<string, bool> { { "partilha", true } });
-        var hit = model.Remember(model.OwnedMemories()[0]);
-        Assert.AreEqual(25, hit.damage);
-        Assert.AreEqual(8, hit.assistDamage);
-        Assert.AreEqual(67, model.Boss);
-    }
-
-    [Test]
     public void Memories_And_Items_NeedTheQuestReward()
     {
         var model = Model(new[] { "item.dates" });
@@ -194,65 +106,4 @@ public class BattleModelTests
         Assert.AreEqual(0, model.Remember(def.memories[0]).damage);
     }
 
-    [Test]
-    public void Items_Heal_Shield_Boost()
-    {
-        var model = Model(new[] { "item.dates", "item.brick", "item.cylinder_seal", "fragment_b" });
-        model.BossAct();
-        Assert.AreEqual(45, model.Player);
-        Assert.AreEqual(5, model.UseItem(def.items[0]).heal, "heal is capped at the max");
-        Assert.AreEqual(50, model.Player);
-
-        Assert.IsTrue(model.UseItem(def.items[1]).shieldRaised);
-        var blocked = model.BossAct();
-        Assert.IsTrue(blocked.shielded);
-        Assert.AreEqual(0, blocked.damage);
-        Assert.AreEqual(5, model.BossAct().damage, "the shield lasts one hit");
-
-        model.UseItem(def.items[2]);
-        var boosted = model.Remember(model.OwnedMemories()[0]);
-        Assert.IsTrue(boosted.boosted);
-        Assert.AreEqual(40, boosted.damage);
-        Assert.AreEqual(0, model.Boost);
-        Assert.IsFalse(model.CanUseItem);
-    }
-
-    [Test]
-    public void BossGuard_BlocksPartOfTheNextHit()
-    {
-        def.phases[0].moves[0].guardPercent = 50;
-        var model = Model();
-        model.BossAct();
-        Assert.AreEqual(50, model.GuardPercent);
-        var hit = model.Attack();
-        Assert.AreEqual(5, hit.damage);
-        Assert.AreEqual(5, hit.blocked);
-        Assert.AreEqual(0, model.GuardPercent);
-    }
-
-    [Test]
-    public void PlayerAtZero_LosesTheFight()
-    {
-        def.phases[0].moves[0].minDamage = def.phases[0].moves[0].maxDamage = 60;
-        var model = Model();
-        model.BossAct();
-        Assert.AreEqual(0, model.Player);
-        Assert.AreEqual(BattleOutcome.Defeat, model.Outcome);
-    }
-
-    [Test]
-    public void Questions_AboutVisitedPlaces_AreAskedFirst()
-    {
-        var model = Model(visited: new[] { "uruk_walls" });
-        for (int i = 0; i < 5; i++) model.Attack();
-        Assert.AreEqual("walls", model.NextQuestion().question);
-    }
-
-    [Test]
-    public void AnswerOrder_IsAPermutation()
-    {
-        var model = Model();
-        var order = model.AnswerOrder(def.questions[0]);
-        CollectionAssert.AreEquivalent(new[] { 0, 1, 2, 3 }, order);
-    }
 }

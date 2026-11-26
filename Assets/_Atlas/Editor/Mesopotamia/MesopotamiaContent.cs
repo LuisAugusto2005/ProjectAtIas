@@ -1,14 +1,17 @@
+using System.Collections.Generic;
+using Atlas.Core;
 using Atlas.Dialogue;
 
 namespace Atlas.EditorTools.Mesopotamia
 {
     /// <summary>
     /// Textos dos Pontos de Interesse (fatos reais que o Navegador reformula) e diálogos dos NPCs.
-    /// POIs: só usados para CRIAR os assets na primeira vez; depois edite direto em Assets/_Atlas/Environment/Mesopotamia/POI.
+    /// POIs: ESTE arquivo é a fonte. "Atlas/Mesopotamia/Update All Content" copia daqui para os assets em
+    /// Assets/_Atlas/Environment/Mesopotamia/POI (edições no Inspector seriam sobrescritas).
     /// Diálogos: ESTE arquivo é a fonte. "Build Map" e "Atlas/Mesopotamia/Update NPC Dialogues" copiam daqui para os assets
     /// (edições feitas no Inspector seriam sobrescritas, então edite aqui).
     /// </summary>
-    internal static class MesopotamiaContent
+    internal static partial class MesopotamiaContent
     {
         internal sealed class PoiInfo
         {
@@ -24,7 +27,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Name = "Grande Zigurate",
             Facts =
                 "Zigurates eram grandes torres em degraus construídas nas cidades da antiga Mesopotâmia.\n" +
-                "O núcleo era de tijolos de barro secos ao sol, e a parte de fora era revestida de tijolos cozidos, mais resistentes à chuva.\n" +
+                "Os zigurates de Ur-Nammu, como o de Ur e o do Eanna, tinham núcleo de tijolos secos ao sol e revestimento de tijolos cozidos assentados com betume, mais resistentes à chuva.\n" +
                 "No topo ficava um templo dedicado ao deus da cidade.\n" +
                 "Zigurates não eram tumbas: faziam parte do complexo do templo.\n" +
                 "O Grande Zigurate de Ur foi construído por volta de 2100 a.C., no reinado de Ur-Nammu, e era dedicado ao deus da lua Nanna.",
@@ -40,7 +43,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 "O nome Mesopotâmia vem do grego e significa terra entre rios.\n" +
                 "As cheias dos rios aconteciam na primavera e podiam ser fortes e imprevisíveis.\n" +
                 "Os rios funcionavam como estradas: barcos levavam grãos, tijolos e pessoas.\n" +
-                "O quffa era um barco redondo de junco ou vime trançado, vedado com betume.",
+                "Os barcos eram de junco, vedados com betume para a água não entrar.",
             Fallback = "Este é o rio Eufrates! Mesopotâmia quer dizer terra entre rios, e era essa água que mantinha as cidades vivas."
         };
 
@@ -53,8 +56,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 "Os agricultores cavavam canais para levar a água dos rios até os campos.\n" +
                 "Os canais precisavam ser limpos com frequência, porque acumulavam lama.\n" +
                 "A cevada era o principal cereal, porque tolera o solo salgado melhor do que o trigo.\n" +
-                "Com a cevada se fazia pão e cerveja, e ela também era usada para pagar trabalhadores.\n" +
-                "O shaduf, uma vara com um balde numa ponta e um contrapeso na outra, ajudava a erguer a água.",
+                "Com a cevada se fazia pão e cerveja, e ela também era usada para pagar trabalhadores.",
             Fallback = "Esses canais levam a água do rio até os campos de cevada. Sem irrigação, quase nada cresceria aqui!"
         };
 
@@ -80,7 +82,8 @@ namespace Atlas.EditorTools.Mesopotamia
                 "Os escribas pressionavam um junco cortado em placas de argila mole, formando marcas em forma de cunha.\n" +
                 "O nome cuneiforme vem do latim cuneus, que significa cunha.\n" +
                 "No começo, a escrita servia principalmente para registrar contas, como entregas de cevada e animais.\n" +
-                "Os escribas estudavam por anos numa escola chamada edubba, a casa das tábuas.",
+                "Os escribas estudavam por anos para aprender os sinais.\n" +
+                "As tábuas mais antigas da escrita de Uruk, a protocuneiforme, de cerca de 3300 a 2900 a.C., foram achadas no Eanna; ela nasceu para fazer contas.",
             Fallback = "Aqui os escribas aprendiam a escrever! Eles marcavam a argila com um junco, criando a escrita cuneiforme."
         };
 
@@ -120,6 +123,18 @@ namespace Atlas.EditorTools.Mesopotamia
             Fallback = "As casas eram de tijolos de barro secos ao sol. As paredes grossas guardavam o frescor, e o telhado plano também era usado."
         };
 
+        public static readonly PoiInfo Brickworks = new PoiInfo
+        {
+            Id = "mesopotamia_brickworks",
+            Name = "Olaria",
+            Facts =
+                "A Mesopotâmia tinha pouca pedra e pouca madeira, por isso quase tudo se construía com barro.\n" +
+                "Os tijolos de barro eram secos ao sol, um material barato e fácil de produzir.\n" +
+                "As casas e a muralha de Uruk eram feitas de tijolos de barro secos ao sol.\n" +
+                "Tijolos cozidos resistiam melhor à chuva; os zigurates de Ur-Nammu eram revestidos com eles.",
+            Fallback = "Uma olaria! Aqui o barro vira tijolo, deixado secando ao sol."
+        };
+
         // ---------------------------------------------------------------- Uruk
 
         public static readonly PoiInfo UrukWalls = new PoiInfo
@@ -129,6 +144,8 @@ namespace Atlas.EditorTools.Mesopotamia
             Facts =
                 "Uruk foi uma das maiores cidades do mundo antigo, com cerca de 6 km² e dezenas de milhares de habitantes.\n" +
                 "A muralha da cidade tinha cerca de 9 quilômetros de comprimento.\n" +
+                // TODO(facts): revestimento de tijolo cozido na muralha da cidade não confirmado; não acrescentar.
+                "A muralha era feita de tijolos de barro secos ao sol.\n" +
                 "Na Epopeia de Gilgamesh, um dos textos literários mais antigos que se conhece, as muralhas de Uruk são atribuídas ao rei Gilgamesh.\n" +
                 "Gilgamesh provavelmente foi um rei de verdade de Uruk, por volta de 2700 a.C., que depois virou herói de lendas.",
             Fallback = "Bem-vindo a Uruk! Uma das maiores cidades do mundo antigo, cercada por uma muralha de quase 9 quilômetros."
@@ -141,6 +158,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Facts =
                 "Na Antiguidade, o rio Eufrates e seus canais passavam junto de Uruk.\n" +
                 "Barcos traziam e levavam grãos, tecidos, cerâmica, tijolos e pessoas.\n" +
+                "Os barcos de junco eram vedados com betume.\n" +
                 "Hoje as ruínas de Uruk ficam no deserto, longe do rio, porque o curso do Eufrates mudou ao longo dos séculos.\n" +
                 "O lugar das ruínas é conhecido hoje como Warka, no sul do Iraque.",
             Fallback = "Este é o porto de Uruk. Hoje as ruínas ficam no deserto, porque o rio Eufrates mudou de lugar com o tempo!"
@@ -189,126 +207,18 @@ namespace Atlas.EditorTools.Mesopotamia
             Name = "Zigurate do Eanna",
             Facts =
                 "Zigurates eram grandes torres em degraus feitas de tijolos de barro.\n" +
-                "O núcleo era de tijolos secos ao sol, e a parte de fora era revestida de tijolos cozidos, mais resistentes à chuva.\n" +
+                "Os zigurates de Ur-Nammu, como o de Ur e o do Eanna, tinham núcleo de tijolos secos ao sol e revestimento de tijolos cozidos assentados com betume, mais resistentes à chuva.\n" +
                 "No topo ficava um templo.\n" +
                 "Zigurates não eram tumbas: faziam parte do complexo do templo.\n" +
                 "O zigurate do Eanna, em Uruk, foi construído pelo rei Ur-Nammu por volta de 2100 a.C.",
             Fallback = "Olha o zigurate do Eanna! Uma torre de degraus de tijolos de barro, com um templo lá no topo."
         };
 
-        // ---------------------------------------------------------------- Diálogos (sempre sincronizados com os assets)
-
-        /// <summary>Arquivo do asset (não muda, para não quebrar as referências), nome que aparece no jogo e falas</summary>
-        public static readonly (string file, string speaker, System.Func<DialogueNode[]> nodes)[] Dialogues =
+        /// <summary>Every POI written by Update All Content.</summary>
+        public static PoiInfo[] AllPois => new[]
         {
-            ("Gate Guard", "Guarda do Portão", GateGuardDialogue),
-            ("Temple Guard", "Guarda do Eanna", TempleGuardDialogue),
-            ("Priest of Anu", "Sacerdote de Anu", AnuPriestDialogue),
-            ("Scribe", "Escriba", ScribeDialogue),
-            ("Farmer", "Agricultor", FarmerDialogue),
-            ("Merchant", "Mercador", MerchantDialogue),
-            ("Boatman", "Barqueiro", BoatmanDialogue),
-            ("Priestess", "Sacerdotisa", PriestessDialogue)
+            Ziggurat, River, Irrigation, Market, Writing, ReedHouse, DatePalms, Houses, Brickworks,
+            UrukWalls, Harbor, CityCanals, Eanna, WhiteTemple, UrukZiggurat
         };
-
-        public static DialogueNode[] GateGuardDialogue() => new[]
-        {
-            Node("Alto lá, viajante! Bem-vindo a Uruk, a cidade das muralhas fortes. Poucas cidades no mundo são tão grandes quanto a nossa.",
-                Choice("Quem construiu essas muralhas?", 1), Choice("Qual é o tamanho de Uruk?", 2), Choice("Até logo.", -1)),
-            Node("As histórias dizem que foi o rei Gilgamesh. A epopeia dele convida os visitantes a subir na muralha e admirar seus tijolos. Um rei de verdade chamado Gilgamesh provavelmente governou aqui há muito tempo.",
-                Choice("Me fale de Gilgamesh.", 3), Choice("Qual é o tamanho de Uruk?", 2), Choice("Até logo.", -1)),
-            Node("A muralha tem uns nove quilômetros em volta da cidade. Lá dentro vivem dezenas de milhares de pessoas, entre casas, templos, jardins e canais.",
-                Choice("Quem construiu essas muralhas?", 1), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("A Epopeia de Gilgamesh é uma das histórias mais antigas já escritas. Ela conta a amizade dele com Enkidu e a busca por um jeito de viver para sempre.",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, guarda.", -1))
-        };
-
-        public static DialogueNode[] TempleGuardDialogue() => new[]
-        {
-            Node("Este é o portão do Eanna, a casa do céu, sagrada para a deusa Inanna.",
-                Choice("Quem é Inanna?", 1), Choice("Que paredes coloridas são essas?", 2), Choice("O que tem lá dentro?", 3), Choice("Até logo.", -1)),
-            Node("Inanna é a deusa do amor e da guerra. Uruk a honra aqui há muitos séculos, reconstruindo seus templos de novo e de novo.",
-                Choice("Que paredes coloridas são essas?", 2), Choice("O que tem lá dentro?", 3), Choice("Até logo.", -1)),
-            Node("São milhares de cones de argila com as pontas pintadas de vermelho, preto e branco, encaixados na parede formando desenhos. Eles protegem o tijolo de barro e são lindos.",
-                Choice("O que tem lá dentro?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("O grande pátio e, depois dele, o zigurate. Mas cuidado: sons estranhos vêm do pátio nestas noites. Se você entrar, esteja preparado.",
-                Choice("Vou tomar cuidado.", -1), Choice("Tenho outra pergunta.", 0))
-        };
-
-        public static DialogueNode[] AnuPriestDialogue() => new[]
-        {
-            Node("Bem-vindo à casa de Anu, o deus do céu. Você subiu bem alto para chegar até nós!",
-                Choice("Por que o templo é branco?", 1), Choice("Quantos anos ele tem?", 2), Choice("Até logo.", -1)),
-            Node("As paredes são cobertas de gesso branco. Brilhando no alto deste terraço, o templo pode ser visto de muito longe na planície.",
-                Choice("Quantos anos ele tem?", 2), Choice("Por que as paredes têm tantos recortes?", 3), Choice("Até logo.", -1)),
-            Node("É muito antigo! Foi erguido bem antes do zigurate do Eanna. Os historiadores datam o Templo Branco de cerca de 3500 a 3000 a.C.",
-                Choice("Por que as paredes têm tantos recortes?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("São reentrâncias e saliências. Os templos sumérios eram construídos com paredes que entram e saem assim, brincando com a luz e a sombra.",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, sacerdote.", -1))
-        };
-
-        public static DialogueNode[] ScribeDialogue() => new[]
-        {
-            Node("Cuidado, essa tábua ainda está molhada! Eu sou escriba. Aprendi a escrever na edubba, a casa das tábuas.",
-                Choice("O que você está escrevendo?", 1), Choice("Como se escreve na argila?", 2), Choice("Até logo.", -1)),
-            Node("Recibos, quase sempre. Cevada entregue ao templo, ovelhas contadas, trabalhadores pagos. A escrita aqui começou como um jeito de fazer contas.",
-                Choice("Como se escreve na argila?", 2), Choice("Quem aprende a escrever?", 3), Choice("Até logo.", -1)),
-            Node("Eu pressiono um junco cortado na argila mole. Cada toque deixa uma marca em forma de cunha. Muito tempo depois, essa escrita ganhou o nome de cuneiforme, da palavra latina para cunha.",
-                Choice("O que você está escrevendo?", 1), Choice("Quem aprende a escrever?", 3), Choice("Até logo.", -1)),
-            Node("Pouquíssimas pessoas. Os alunos passam anos copiando sinais e longas listas de palavras. São centenas de sinais para aprender!",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, escriba.", -1))
-        };
-
-        public static DialogueNode[] FarmerDialogue() => new[]
-        {
-            Node("Que a paz esteja com você! O rio alimenta estes campos, mas só porque cavamos e limpamos os canais todo ano.",
-                Choice("O que vocês plantam?", 1), Choice("Por que precisam dos canais?", 2), Choice("Até logo.", -1)),
-            Node("Cevada, principalmente. Ela aguenta o solo salgado melhor que o trigo. Fazemos pão e cerveja com ela, e muitos trabalhadores recebem o pagamento em cevada.",
-                Choice("Por que precisam dos canais?", 2), Choice("Que vara de madeira é aquela?", 3), Choice("Até logo.", -1)),
-            Node("Quase não chove aqui. Sem os canais, estes campos seriam só poeira. O rio enche na primavera, às vezes com força demais, então vigiamos as margens.",
-                Choice("O que vocês plantam?", 1), Choice("Que vara de madeira é aquela?", 3), Choice("Até logo.", -1)),
-            Node("Aquilo é um shaduf. Um balde fica pendurado numa ponta e um peso na outra, assim uma pessoa sozinha consegue erguer a água do canal até o campo.",
-                Choice("Tenho outra pergunta.", 0), Choice("Boa colheita!", -1))
-        };
-
-        public static DialogueNode[] MerchantDialogue() => new[]
-        {
-            Node("Bem-vindo, bem-vindo! Tecidos, cerâmica, tâmaras... e tesouros que vêm de muito longe.",
-                Choice("De muito longe?", 1), Choice("Como as pessoas pagam?", 3), Choice("Até logo.", -1)),
-            Node("Nossa terra tem solo fértil, mas pouca pedra, madeira e metal. Por isso trocamos grãos e tecidos por cobre, madeira e pedras preciosas.",
-                Choice("Que pedra azul é essa?", 2), Choice("Como as pessoas pagam?", 3), Choice("Até logo.", -1)),
-            Node("Lápis-lazúli! Ele vem de montanhas muito a leste, onde hoje fica o Afeganistão. Templos e reis adoram essa pedra.",
-                Choice("Como as pessoas pagam?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("Com cevada, nas compras pequenas. Nos negócios maiores, com prata pesada na balança. O siclo é um peso de prata, não uma moeda. As moedas só surgiram muito depois.",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, mercador.", -1))
-        };
-
-        public static DialogueNode[] BoatmanDialogue() => new[]
-        {
-            Node("Cuidado onde pisa, o cais está molhado. Este é o Eufrates, o rio que mantém a cidade inteira viva.",
-                Choice("Me fale do rio.", 1), Choice("Que barco redondo é aquele?", 2), Choice("Até logo.", -1)),
-            Node("Dois grandes rios atravessam esta terra: o Eufrates e o Tigre. Muito tempo depois, os gregos a chamaram de Mesopotâmia, a terra entre rios.",
-                Choice("Que barco redondo é aquele?", 2), Choice("O que os barcos levam?", 3), Choice("Até logo.", -1)),
-            Node("Um quffa. Junco trançado e vedado com betume, para a água não entrar. Barcos redondos são lentos e difíceis de guiar, mas carregam muito peso.",
-                Choice("O que os barcos levam?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("Grãos, tijolos, cerâmica, gente! Levar carga pesada pelo rio é muito mais fácil do que carregar por terra.",
-                Choice("Tenho outra pergunta.", 0), Choice("Boa viagem!", -1))
-        };
-
-        public static DialogueNode[] PriestessDialogue() => new[]
-        {
-            Node("Você está diante do Eanna, a grande casa da deusa Inanna. Fale baixo aqui.",
-                Choice("O que é um zigurate?", 1), Choice("Como ele foi construído?", 2), Choice("Até logo.", -1)),
-            Node("Uma grande torre em degraus, com um templo no topo. Não é uma tumba: faz parte do templo, erguido bem acima da cidade.",
-                Choice("Como ele foi construído?", 2), Choice("Qualquer um pode subir?", 3), Choice("Até logo.", -1)),
-            Node("Com incontáveis tijolos. O núcleo é de tijolo de barro seco ao sol. Por fora, tijolo cozido assentado com betume, que resiste muito melhor à chuva.",
-                Choice("Qualquer um pode subir?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            Node("O santuário lá no alto pertence à deusa e aos sacerdotes que a servem. O povo se reúne nos pátios lá embaixo para oferendas e festas.",
-                Choice("Tenho outra pergunta.", 0), Choice("Obrigado, sacerdotisa.", -1))
-        };
-
-        private static DialogueChoice Choice(string text, int target) => new DialogueChoice { text = text, nextNode = target };
-
-        private static DialogueNode Node(string text, params DialogueChoice[] choices) => new DialogueNode { text = text, choices = choices };
     }
 }

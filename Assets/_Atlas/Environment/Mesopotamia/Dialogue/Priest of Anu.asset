@@ -14,37 +14,978 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Sacerdote de Anu
   nodes:
-  - text: "Bem-vindo \xE0 casa de Anu, o deus do c\xE9u. Voc\xEA subiu bem alto para
-      chegar at\xE9 n\xF3s!"
+  - text: "Pois n\xE3o, viajante?"
+    againText: 
     choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "Por que o templo \xE9 branco?"
-      nextNode: 1
-    - text: Quantos anos ele tem?
-      nextNode: 2
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Bem-vindo \xE0 casa de Anu, o deus do c\xE9u. Mas olhe: o fogo do altar
+      apagou, e o Templo Branco ficou mudo."
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ainda sem as brasas? O fogo vivo queima diante do port\xE3o do Eanna.
+      Traga-as ao altar, e ande: correndo, o vento apaga."
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Brasas! Ainda vermelhas. V\xE1 ao altar e despeje, e devagar: cada passo
+      apressado \xE9 um sopro contra elas."
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O altar queima de novo, e o gesso devolve a luz. Agora falta saber: voc\xEA
+      aceita a minha vers\xE3o da hist\xF3ria?"
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA ouviu a Sacerdotisa e voltou, e eu agrade\xE7o a franqueza. Um
+      templo s\xF3 n\xE3o conta tudo. O c\xE9u agradece o fogo, e eu agrade\xE7o
+      o conselho."
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Fico feliz que concorde comigo. O fogo acende, a culpa fica onde sempre
+      esteve. O templo canta de novo, e eu tamb\xE9m."
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Dizem que o port\xE3o do Eanna abriu. Estranho: pedir fogo emprestado
+      de quem culpei e ainda assim ver o port\xE3o abrir."
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u est\xE1 claro, e o altar nunca se apagou desde aquele dia. Um
+      mito tem v\xE1rios lados, e o duelo mostrou isso ao rei."
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que voc\xEA carrega n\xE3o \xE9 brasa de Anu. Mas fale, o que quer?"
+    againText: 
+    choices:
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como acendo o altar mesmo?
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O fogo voltou a queimar.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Por que o templo \xE9 branco?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.white_temple
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "As paredes s\xE3o cobertas de gesso branco. Brilhando no alto deste terra\xE7o,
-      o templo pode ser visto de muito longe na plan\xEDcie."
+      o templo pode ser visto de muito longe. T\xEAm reentr\xE2ncias e sali\xEAncias,
+      como os templos sum\xE9rios."
+    againText: 
     choices:
-    - text: Quantos anos ele tem?
-      nextNode: 2
-    - text: "Por que as paredes t\xEAm tantos recortes?"
-      nextNode: 3
+    - text: Por que o fogo apagou?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "\xC9 muito antigo! Foi erguido bem antes do zigurate do Eanna. Os historiadores
-      datam o Templo Branco de cerca de 3500 a 3000 a.C."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Por causa de Inanna, eu digo. Anu mandou o Touro do C\xE9u contra o rei
+      Gilgamesh a pedido dela. Agora o fogo de Anu apagou, e para mim a culpa \xE9
+      do santu\xE1rio dela, l\xE1 embaixo."
+    againText: 
     choices:
-    - text: "Por que as paredes t\xEAm tantos recortes?"
-      nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
-    - text: "At\xE9 logo."
+    - text: E como se acende de novo?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O \xFAnico fogo vivo da cidade queima no braseiro diante do port\xE3o
+      do Eanna, do lado de Inanna. Ironia, eu sei: pedir fogo ao port\xE3o que culpo.
+      Traga brasas at\xE9 este altar, e ande: correndo, o vento apaga."
+    againText: 
+    choices:
+    - text: Vou buscar as brasas.
       nextNode: -1
-  - text: "S\xE3o reentr\xE2ncias e sali\xEAncias. Os templos sum\xE9rios eram constru\xEDdos
-      com paredes que entram e saem assim, brincando com a luz e a sombra."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O braseiro diante do port\xE3o do Eanna guarda o \xFAnico fogo vivo. Traga
+      as brasas ao altar, andando: correndo, o vento apaga."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: Vou buscar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O altar queima de novo. Agora diga: voc\xEA aceita a minha vers\xE3o?
+      A culpa \xE9 do santu\xE1rio de Inanna."
+    againText: 
+    choices:
+    - text: "Aceito a sua vers\xE3o."
+      nextNode: 15
+      setsFlags:
+      - ouviu_os_dois=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      reachesNodes:
+      - decision.c.priest
+      - line_c.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ouvi tamb\xE9m a Sacerdotisa."
+      nextNode: 16
+      setsFlags:
+      - ouviu_os_dois
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.lit
+      - '!line_c.complete'
+      - line_c.priestess
+      reachesNodes:
+      - decision.c.both
+      - line_c.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Bom. Ent\xE3o leve isto: um peda\xE7o azul, estava debaixo da cinza do
+      altar."
+    againText: 
+    choices:
     - text: Obrigado, sacerdote.
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ouviu, \xE9? Ent\xE3o j\xE1 sabe que a hist\xF3ria \xE9 a mesma, e o que
+      muda \xE9 de quem \xE9 a culpa. Talvez um templo sozinho n\xE3o conte tudo.
+      Leve o que achei sob a cinza."
+    againText: 
+    choices:
+    - text: Obrigado, sacerdote.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois
+    requiresNodes:
+    - line_c.complete
+    - '!echo.priest.c'
+    reachesNodes:
+    - echo.priest.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois=false
+    requiresNodes:
+    - line_c.complete
+    - '!echo.priest.c'
+    reachesNodes:
+    - echo.priest.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - eanna_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.lit
+    - '!line_c.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.eanna_ember
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    - '!line_c.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bitumen
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    - '!line_c.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.clay
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    - '!line_c.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.bucket
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    - '!line_c.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.water_jar
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    - '!line_c.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

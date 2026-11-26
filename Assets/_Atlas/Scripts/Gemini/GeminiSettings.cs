@@ -10,6 +10,8 @@ namespace Atlas.Gemini
         public static event Action Changed;
         public string apiKey = "";
         public string model = GeminiService.DefaultModel;
+        [Tooltip("Optional model tried once when the main one keeps failing. Empty: none.")]
+        public string fallbackModel = "";
 
         public static string LocalPath
         {
@@ -50,7 +52,7 @@ namespace Atlas.Gemini
         public static void Save(GeminiSettings settings)
         {
             if (settings == null) throw new ArgumentNullException(nameof(settings));
-            var local = Normalize(new GeminiSettings { apiKey = settings.apiKey, model = settings.model });
+            var local = Normalize(new GeminiSettings { apiKey = settings.apiKey, model = settings.model, fallbackModel = settings.fallbackModel });
             Directory.CreateDirectory(Path.GetDirectoryName(LocalPath));
             File.WriteAllText(LocalPath, JsonUtility.ToJson(local, true));
             Changed?.Invoke();
@@ -60,6 +62,7 @@ namespace Atlas.Gemini
         {
             settings = settings ?? new GeminiSettings();
             settings.apiKey = settings.apiKey?.Trim() ?? "";
+            settings.fallbackModel = settings.fallbackModel?.Trim() ?? "";
             settings.model = string.IsNullOrWhiteSpace(settings.model) ? GeminiService.DefaultModel : settings.model.Trim();
             return settings;
         }

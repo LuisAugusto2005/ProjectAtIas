@@ -14,16 +14,17 @@ namespace Atlas.Dialogue
         public LayerMask obstructionMask = ~0;
 
         public DialogueSession Session { get; } = new DialogueSession();
-        public NpcDialogue CurrentTarget { get; private set; }
-        public NpcDialogue SpeakingNpc => speakingNpc;
+        public InteractableTarget CurrentTarget { get; private set; }
+        public InteractableTarget SpeakingNpc => speakingNpc;
         private readonly Collider[] nearby = new Collider[32];
         private PlayerController player;
-        private NpcDialogue speakingNpc;
+        private InteractableTarget speakingNpc;
         private int lastActionFrame = -1;
 
         private void Awake() => player = GetComponent<PlayerController>();
 
-        private bool ControlsReady => player != null && player.isActiveAndEnabled &&
+        // A scripted player (boss fight, minigame) is busy: no prompt, no new conversation.
+        private bool ControlsReady => player != null && player.isActiveAndEnabled && !player.ScriptedControl &&
             explorationCamera != null && explorationCamera.isActiveAndEnabled && explorationCamera.target != null;
 
         private static bool InteractionPressed => Keyboard.current?.eKey.wasPressedThisFrame == true ||
@@ -58,15 +59,15 @@ namespace Atlas.Dialogue
                 TryBegin(CurrentTarget);
         }
 
-        public NpcDialogue FindTarget()
+        public InteractableTarget FindTarget()
         {
             int count = Physics.OverlapSphereNonAlloc(transform.position, interactionRange, nearby,
                 interactionMask, QueryTriggerInteraction.Ignore);
-            NpcDialogue nearest = null;
+            InteractableTarget nearest = null;
             float bestDistance = interactionRange * interactionRange;
             for (int i = 0; i < count; i++)
             {
-                var npc = nearby[i].GetComponentInParent<NpcDialogue>();
+                var npc = nearby[i].GetComponentInParent<InteractableTarget>();
                 if (npc == null || !npc.CanTalk) continue;
                 float distance = (npc.transform.position - transform.position).sqrMagnitude;
                 if (distance > bestDistance || !HasLineOfSight(npc)) continue;
@@ -76,14 +77,14 @@ namespace Atlas.Dialogue
             return nearest;
         }
 
-        private bool HasLineOfSight(NpcDialogue npc)
+        private bool HasLineOfSight(InteractableTarget npc)
         {
             Vector3 origin = transform.position + Vector3.up * 1.2f;
             return !Physics.Linecast(origin, npc.TalkPoint, out var hit, obstructionMask,
-                QueryTriggerInteraction.Ignore) || hit.collider.GetComponentInParent<NpcDialogue>() == npc;
+                QueryTriggerInteraction.Ignore) || hit.collider.GetComponentInParent<InteractableTarget>() == npc;
         }
 
-        public bool TryBegin(NpcDialogue npc)
+        public bool TryBegin(InteractableTarget npc)
         {
             if (!isActiveAndEnabled || !ControlsReady || view == null || !view.isActiveAndEnabled || npc == null || !npc.CanTalk ||
                 Vector3.Distance(transform.position, npc.transform.position) > interactionRange ||
@@ -91,6 +92,7 @@ namespace Atlas.Dialogue
 
             speakingNpc = npc;
             npc.BeginConversation(transform);
+            if (Session.EntryOpener != null) npc.ReportChoice(Session.EntryOpener); // opener effects, once
             lastActionFrame = Time.frameCount;
             player.SetDialogueActive(true);
             explorationCamera.BeginDialogueShot(npc.transform);
@@ -103,6 +105,9 @@ namespace Atlas.Dialogue
         {
             if (view == null || !view.CanChoose || lastActionFrame == Time.frameCount || !Session.Choose(index)) return;
             lastActionFrame = Time.frameCount;
+            // Before EndDialogue: a node reached by this choice must land ahead of ConversationEnded,
+            // so an onConversationEnd trigger already sees the decision.
+            if (speakingNpc != null) speakingNpc.ReportChoice(Session.LastChoice);
             if (Session.IsOpen) view.Show(Session, this);
             else EndDialogue();
         }

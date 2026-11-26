@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "As casas eram de tijolos de barro secos ao sol. As paredes grossas
     guardavam o frescor, e o telhado plano tamb\xE9m era usado."
   onlyOnce: 1
+  requiresNode: 
