@@ -65,6 +65,7 @@ Short version of the plan, in order:
 | `Atlas.Navigator` | `Assets/_Atlas/Scripts/Navigator` | POI narration; refs Core |
 | `Atlas.UI` | `Assets/_Atlas/Scripts/UI` | pause menu, wrist pose, chat |
 | `Atlas.Battle` | `Assets/_Atlas/Scripts/Battle` | boss fight scene side (rules are `Atlas.Core.BattleModel`) |
+| `Atlas.Audio` | `Assets/_Atlas/Scripts/Audio` | `MusicDirector`: plays `Resources/MusicLibrary.asset` (data and choice logic in `Atlas.Core`, see Docs/MUSIC.md) |
 
 ## The test suite
 

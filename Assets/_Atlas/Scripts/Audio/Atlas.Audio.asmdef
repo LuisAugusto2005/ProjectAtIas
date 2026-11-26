@@ -1,0 +1,5 @@
+{
+  "name": "Atlas.Audio",
+  "rootNamespace": "Atlas.Audio",
+  "references": ["Atlas.Core"]
+}

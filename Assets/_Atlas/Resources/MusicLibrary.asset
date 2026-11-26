@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef43ce2a1a8b2449a7cce27970cac39, type: 3}
+  m_Name: MusicLibrary
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.MusicLibrary
+  musicEnabled: 1
+  masterVolume: 0.7
+  crossfadeSeconds: 2
+  pausedVolume: 0.35
+  zoneExitMargin: 6
+  resumeTracks: 1
+  scenes:
+  - sceneName: SampleScene
+    exploration:
+      clip: {fileID: 0}
+      volume: 0.8
+    battle:
+      clip: {fileID: 0}
+      volume: 0.8
+    zones: []
+  - sceneName: Mesopotamia
+    exploration:
+      clip: {fileID: 8300000, guid: f950a646ef3cff74fa5f2fda206a802a, type: 3}
+      volume: 0.8
+    battle:
+      clip: {fileID: 0}
+      volume: 0.8
+    zones: []
+  - sceneName: Greece
+    exploration:
+      clip: {fileID: 8300000, guid: af052f19435d4f94a8d6b84fb4ead8a1, type: 3}
+      volume: 0.8
+    battle:
+      clip: {fileID: 0}
+      volume: 0.8
+    zones: []
+  - sceneName: Japan
+    exploration:
+      clip: {fileID: 8300000, guid: 874319d9bfce1b742b30c275855e996f, type: 3}
+      volume: 0.8
+    battle:
+      clip: {fileID: 8300000, guid: bdc3a50f0de426c4f83bd61055b18c88, type: 3}
+      volume: 0.8
+    zones:
+    - name: Cidade-castelo
+      center: {x: 15, y: 0, z: 90}
+      radius: 60
+      music:
+        clip: {fileID: 8300000, guid: c571eed99507bb54a9516dfb7bb30acb, type: 3}
+        volume: 0.8
+    - name: Castelo
+      center: {x: 8, y: 0, z: 222}
+      radius: 45
+      music:
+        clip: {fileID: 8300000, guid: c571eed99507bb54a9516dfb7bb30acb, type: 3}
+        volume: 0.8
+    - name: "Santu\xE1rio Inari"
+      center: {x: -178, y: 0, z: 160}
+      radius: 50
+      music:
+        clip: {fileID: 8300000, guid: 6ea8fe0b392fe924fab2a0d5e6e9e6f6, type: 3}
+        volume: 0.8
+    - name: Templo
+      center: {x: -185, y: 0, z: -25}
+      radius: 45
+      music:
+        clip: {fileID: 8300000, guid: 160c926ff32e6ea42933517d03767fd7, type: 3}
+        volume: 0.8
+    - name: "Casa de ch\xE1"
+      center: {x: -103, y: 0, z: -105}
+      radius: 35
+      music:
+        clip: {fileID: 8300000, guid: 160c926ff32e6ea42933517d03767fd7, type: 3}
+        volume: 0.8
+    - name: Bambuzal
+      center: {x: -177, y: 0, z: -146}
+      radius: 35
+      music:
+        clip: {fileID: 8300000, guid: 160c926ff32e6ea42933517d03767fd7, type: 3}
+        volume: 0.8
+    - name: Vila de arrozais
+      center: {x: 12, y: 0, z: -185}
+      radius: 60
+      music:
+        clip: {fileID: 8300000, guid: d5d212fdf805ce846a21bac469e0e494, type: 3}
+        volume: 0.8
+    - name: Vila de pescadores
+      center: {x: 190, y: 0, z: 42}
+      radius: 50
+      music:
+        clip: {fileID: 8300000, guid: d5d212fdf805ce846a21bac469e0e494, type: 3}
+        volume: 0.8
+    - name: Torii do Mar
+      center: {x: 224, y: 0, z: -154}
+      radius: 30
+      music:
+        clip: {fileID: 8300000, guid: f7d54527e3f1c1f4cbdd22ae75bb05d8, type: 3}
+        volume: 0.8
+    - name: Ilha de Susanoo
+      center: {x: 311, y: 0, z: -154}
+      radius: 70
+      music:
+        clip: {fileID: 8300000, guid: f7d54527e3f1c1f4cbdd22ae75bb05d8, type: 3}
+        volume: 0.8
+  - sceneName: Brazil
+    exploration:
+      clip: {fileID: 0}
+      volume: 0.8
+    battle:
+      clip: {fileID: 0}
+      volume: 0.8
+    zones: []

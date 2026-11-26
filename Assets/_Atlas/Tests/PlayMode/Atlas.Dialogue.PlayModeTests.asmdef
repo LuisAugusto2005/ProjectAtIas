@@ -8,7 +8,8 @@
     "Unity.InputSystem",
     "Unity.ugui",
     "Unity.TextMeshPro",
-    "Atlas.Battle"
+    "Atlas.Battle",
+    "Atlas.Audio"
   ],
   "optionalUnityReferences": [
     "TestAssemblies"
