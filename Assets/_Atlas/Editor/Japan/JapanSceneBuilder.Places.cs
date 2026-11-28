@@ -1052,13 +1052,14 @@ namespace Atlas.EditorTools.Japan
             var talkers = new (string name, Vector2 p, float yaw, int cloth, string dialogue, float y)[]
             {
                 ("Samurai", V(CastleCenter.x + CastlePlateau.x - 5f, CastleStairZ - 3f), 90f, JSlot.ClothIndigo, "Samurai", castleTop),
+                ("Viajante", V(9f, 8f), 200f, JSlot.ClothOchre, "Traveler", float.NaN),
                 ("Miko", ShrineCenter + V(-9.5f, 1f), 240f, JSlot.ClothRed, "Miko", shrineTop),
                 ("Monge", TempleCenter + V(7f, 3f), 90f, JSlot.ClothBrown, "Monk", float.NaN),
-                ("Mestre do Chá", TeaGarden.center + V(5f, 13f), -90f, JSlot.ClothBrown, "TeaMaster", float.NaN),
+                ("Mestre do Chá", TeaGarden.center + V(5f, 13f), -90f, JSlot.ClothBrown, "Tea Master", float.NaN),
                 ("Agricultora", VillageCenter + V(-7f, 6f), 20f, JSlot.ClothIndigo, "Farmer", float.NaN),
                 ("Pescador", HarborCenter + V(-8f, -4f), 300f, JSlot.ClothIndigo, "Fisherman", float.NaN),
                 ("Ferreiro", V(StreetX(ForgeZ) + 7.5f, ForgeZ - 3f), -90f, JSlot.ClothBrown, "Swordsmith", float.NaN),
-                ("Ator de Nô", ShrineCenter + V(-8f, 6.5f), 160f, JSlot.ClothWhite, "NohActor", shrineTop),
+                ("Ator de Nô", ShrineCenter + V(-8f, 6.5f), 160f, JSlot.ClothWhite, "Noh Actor", shrineTop),
             };
             foreach (var t in talkers)
             {
@@ -1067,34 +1068,34 @@ namespace Atlas.EditorTools.Japan
                 Character(group, t.name, t.p, t.yaw, t.cloth, dialogues[t.dialogue], position);
             }
 
+            // Colour means "this person speaks": every resident without a dialogue wears the same undyed linen.
             var residents = new (string name, Vector2 p, float yaw, int cloth, float y)[]
             {
-                ("Viajante", V(9f, 8f), 200f, JSlot.ClothBrown, float.NaN),
-                ("Viajante", V(-28f, 7f), 260f, JSlot.ClothWhite, float.NaN),
-                ("Mercador Ambulante", V(42f, -10f), 110f, JSlot.ClothBrown, float.NaN),
-                ("Mercador", MarketCenter + V(-6f, -3f), 90f, JSlot.ClothIndigo, float.NaN),
-                ("Mercadora", MarketCenter + V(6f, 3f), 230f, JSlot.ClothRed, float.NaN),
-                ("Cliente", MarketCenter + V(-2f, 4f), 160f, JSlot.ClothWhite, float.NaN),
-                ("Cliente", MarketCenter + V(3f, -4f), 300f, JSlot.ClothBrown, float.NaN),
-                ("Samurai", V(-3f, 66f), 180f, JSlot.ClothIndigo, float.NaN),
-                ("Moradora", V(5f, 82f), 0f, JSlot.ClothRed, float.NaN),
-                ("Guarda", V(CastleCenter.x - 4f, 96f), 180f, JSlot.ClothIndigo, float.NaN),
-                ("Guarda", V(CastleCenter.x + 4f, 96f), 180f, JSlot.ClothIndigo, float.NaN),
-                ("Samurai", CastleCenter + V(4f, -6f), 135f, JSlot.ClothIndigo, castleTop),
-                ("Peregrino", ShrinePath[0] + V(-4f, -3f), 70f, JSlot.ClothWhite, float.NaN),
-                ("Peregrina", ShrineCenter + V(0f, -10f), 0f, JSlot.ClothRed, shrineTop),
-                ("Peregrino", V(-86f, 44f), 330f, JSlot.ClothWhite, float.NaN),
-                ("Monge", TempleCenter + V(15f, -17f), 0f, JSlot.ClothBrown, float.NaN),
-                ("Visitante", TempleCenter + ZenOffset + V(5f, -6f), 0f, JSlot.ClothWhite, float.NaN),
-                ("Agricultor", V(-170f, -40f), 90f, JSlot.ClothBrown, float.NaN),
-                ("Agricultor", V(-115f, -108f), 270f, JSlot.ClothIndigo, float.NaN),
-                ("Criança", VillageCenter + V(6f, 3f), 300f, JSlot.ClothRed, float.NaN),
-                ("Pescadora", HarborCenter + V(10f, 8f), 120f, JSlot.ClothBrown, float.NaN),
-                ("Pescador", V(PierX[0], PierStartZ - 12f), 180f, JSlot.ClothIndigo, GroundY + 0.25f),
-                ("Pescador", V(50f, -146f), 120f, JSlot.ClothIndigo, float.NaN),
-                ("Colhedora de Chá", V(TeaPathX(5), TeaField.center.y + 6f), 90f, JSlot.ClothIndigo, float.NaN),
-                ("Colhedora de Chá", V(TeaPathX(8), TeaField.center.y - 8f), 270f, JSlot.ClothRed, float.NaN),
-                ("Camponês", V(VegetablePlots.center.x + 4f, VegetablePlots.center.y), 200f, JSlot.ClothBrown, float.NaN),
+                ("Viajante", V(-28f, 7f), 260f, JSlot.ClothPlain, float.NaN),
+                ("Mercador Ambulante", V(42f, -10f), 110f, JSlot.ClothPlain, float.NaN),
+                ("Mercador", MarketCenter + V(-6f, -3f), 90f, JSlot.ClothPlain, float.NaN),
+                ("Mercadora", MarketCenter + V(6f, 3f), 230f, JSlot.ClothPlain, float.NaN),
+                ("Cliente", MarketCenter + V(-2f, 4f), 160f, JSlot.ClothPlain, float.NaN),
+                ("Cliente", MarketCenter + V(3f, -4f), 300f, JSlot.ClothPlain, float.NaN),
+                ("Samurai", V(-3f, 66f), 180f, JSlot.ClothPlain, float.NaN),
+                ("Moradora", V(5f, 82f), 0f, JSlot.ClothPlain, float.NaN),
+                ("Guarda", V(CastleCenter.x - 4f, 96f), 180f, JSlot.ClothPlain, float.NaN),
+                ("Guarda", V(CastleCenter.x + 4f, 96f), 180f, JSlot.ClothPlain, float.NaN),
+                ("Samurai", CastleCenter + V(4f, -6f), 135f, JSlot.ClothPlain, castleTop),
+                ("Peregrino", ShrinePath[0] + V(-4f, -3f), 70f, JSlot.ClothPlain, float.NaN),
+                ("Peregrina", ShrineCenter + V(0f, -10f), 0f, JSlot.ClothPlain, shrineTop),
+                ("Peregrino", V(-86f, 44f), 330f, JSlot.ClothPlain, float.NaN),
+                ("Monge", TempleCenter + V(15f, -17f), 0f, JSlot.ClothPlain, float.NaN),
+                ("Visitante", TempleCenter + ZenOffset + V(5f, -6f), 0f, JSlot.ClothPlain, float.NaN),
+                ("Agricultor", V(-170f, -40f), 90f, JSlot.ClothPlain, float.NaN),
+                ("Agricultor", V(-115f, -108f), 270f, JSlot.ClothPlain, float.NaN),
+                ("Criança", VillageCenter + V(6f, 3f), 300f, JSlot.ClothPlain, float.NaN),
+                ("Pescadora", HarborCenter + V(10f, 8f), 120f, JSlot.ClothPlain, float.NaN),
+                ("Pescador", V(PierX[0], PierStartZ - 12f), 180f, JSlot.ClothPlain, GroundY + 0.25f),
+                ("Pescador", V(50f, -146f), 120f, JSlot.ClothPlain, float.NaN),
+                ("Colhedora de Chá", V(TeaPathX(5), TeaField.center.y + 6f), 90f, JSlot.ClothPlain, float.NaN),
+                ("Colhedora de Chá", V(TeaPathX(8), TeaField.center.y - 8f), 270f, JSlot.ClothPlain, float.NaN),
+                ("Camponês", V(VegetablePlots.center.x + 4f, VegetablePlots.center.y), 200f, JSlot.ClothPlain, float.NaN),
             };
             foreach (var r in residents)
             {
@@ -1104,7 +1105,7 @@ namespace Atlas.EditorTools.Japan
             }
         }
 
-        private static void Character(Transform parent, string name, Vector2 p, float yaw, int cloth, DialogueAsset dialogue, Vector3 exact)
+        internal static GameObject Character(Transform parent, string name, Vector2 p, float yaw, int cloth, DialogueAsset dialogue, Vector3 exact)
         {
             var root = new GameObject(name);
             root.transform.SetParent(parent, false);
@@ -1116,7 +1117,7 @@ namespace Atlas.EditorTools.Japan
             capsule.radius = 0.4f;
 
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterModelPath);
-            if (model == null) return;
+            if (model == null) return root;
             var visual = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform);
             visual.name = "Animated Model";
             visual.transform.localPosition = Vector3.zero;
@@ -1130,7 +1131,7 @@ namespace Atlas.EditorTools.Japan
             foreach (var renderer in visual.GetComponentsInChildren<Renderer>(true))
             {
                 var materials = renderer.sharedMaterials;
-                for (int i = 0; i < materials.Length; i++) materials[i] = palette[cloth];
+                for (int i = 0; i < materials.Length; i++) materials[i] = Cloth(cloth);
                 renderer.sharedMaterials = materials;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
             }
@@ -1140,6 +1141,25 @@ namespace Atlas.EditorTools.Japan
                 PrefabUtility.RecordPrefabInstancePropertyModifications(t);
             }
             PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
+            return root;
+        }
+
+        /// <summary>A cloth material by palette slot, also when the scene is not being built (the narrative setup alone).</summary>
+        internal static Material Cloth(int slot) => (palette ?? (palette = CreatePalette()))[slot];
+
+        /// <summary>Read-only view of the placement constants for <see cref="JapanNarrativeSetup"/>, so the builder's own stay private.</summary>
+        internal static class Layout
+        {
+            public const float GroundY = JapanSceneBuilder.GroundY, ForgeZ = JapanSceneBuilder.ForgeZ, ShrineHeight = JapanSceneBuilder.ShrineHeight;
+            public const float PierStartZ = JapanSceneBuilder.PierStartZ, PierLength = JapanSceneBuilder.PierLength, BridgeZ = JapanSceneBuilder.BridgeZ;
+            public const float BridgeDeck = JapanSceneBuilder.BridgeDeck, BridgeStartX = JapanSceneBuilder.BridgeStartX, BridgeEndX = JapanSceneBuilder.BridgeEndX;
+            public const float ArenaRadius = JapanSceneBuilder.ArenaRadius;
+            public static readonly Vector2 ShrineCenter = JapanSceneBuilder.ShrineCenter, HarborCenter = JapanSceneBuilder.HarborCenter;
+            public static float[] PierX => JapanSceneBuilder.PierX;
+            public static Vector2 ArenaCenter => JapanSceneBuilder.ArenaCenter;
+            public static float IslandTop => JapanSceneBuilder.IslandTop;
+            public static float IslandEdgeX => JapanSceneBuilder.IslandEdgeX;
+            public static float StreetX(float z) => JapanSceneBuilder.StreetX(z);
         }
     }
 }

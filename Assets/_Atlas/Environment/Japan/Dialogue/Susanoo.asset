@@ -1,0 +1,378 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Susanoo
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Susanoo
+  nodes:
+  - text: "O deus das tempestades olha o mar em sil\xEAncio, e as nuvens se abrem
+      devagar em volta dele."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A tempestade passou. Eu a carregava sem saber largar. O espelho, a joia
+      e o ramo me lembraram do c\xE9u de onde fui expulso, quando eu ainda era s\xF3
+      um irm\xE3o."
+    againText: 
+    choices:
+    - text: Susanoo...
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
+      reachesNodes:
+      - ending
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Em palavras, fique com isto: a espada que achei na cauda da serpente,
+      Kusanagi. \xC9 um dos tr\xEAs tesouros do imperador, com o espelho e a joia.
+      Dizem que a tradi\xE7\xE3o um dia ligar\xE1 os seus aos outros dois."
+    againText: 
+    choices:
+    - text: "E a l\xE2mina do ferreiro?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - forja_paciente
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "E a l\xE2mina do ferreiro?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - forja_paciente=false
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: E os seus versos de Izumo?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo, Susanoo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Em Izumo, depois da serpente, fiz uns versos sobre nuvens que sobem e
+      uma cerca de oito camadas. Segundo a tradi\xE7\xE3o, foi o primeiro waka."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA deixou a l\xE2mina esperar o polidor. A\xE7o apressado quebra,
+      e cora\xE7\xE3o apressado tamb\xE9m: eu sei bem."
+    againText: 
+    choices:
+    - text: E o homem do mar?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - acolheu_estrangeiro
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: E o homem do mar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - acolheu_estrangeiro=false
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA entregou a l\xE2mina crua, no prazo. Corta, mas a pressa cobra
+      o seu pre\xE7o: a minha sempre cobrou."
+    againText: 
+    choices:
+    - text: E o homem do mar?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - acolheu_estrangeiro
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: E o homem do mar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - acolheu_estrangeiro=false
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "No cais, voc\xEA abrigou o homem do mar antes de lev\xE1-lo ao magistrado.
+      Quem anda no mar \xE9 meu parente, e eu agrade\xE7o."
+    againText: 
+    choices:
+    - text: E os kami?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - dois_caminhos
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: E os kami?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - dois_caminhos=false
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA entregou o homem do mar sem demora. A prud\xEAncia pesa, eu entendo.
+      Mas o mar leva e traz, e ele chegou por ele."
+    againText: 
+    choices:
+    - text: E os kami?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - dois_caminhos
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: E os kami?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - dois_caminhos=false
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "E voc\xEA ouviu a Miko e o Monge. Santu\xE1rio e templo falaram na mesma
+      casa, e a tempestade ouviu."
+    againText: 
+    choices:
+    - text: "At\xE9 logo, Susanoo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA seguiu s\xF3 o caminho dos kami. \xC9 o meu tamb\xE9m, embora
+      haja outro: o do templo, de que voc\xEA ouviu falar."
+    againText: 
+    choices:
+    - text: "At\xE9 logo, Susanoo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O portal espera, viajante. O sol volta a cada manh\xE3 sem mim: aprendi
+      isso com voc\xEA."
+    againText: 
+    choices:
+    - text: "At\xE9 logo, Susanoo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A tempestade ainda ruge em mim. Volte quando o c\xE9u clarear."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - ending
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

@@ -58,6 +58,9 @@ namespace Atlas.EditorTools
             // Memória vence força: a primeira vez que o jogador usa Atacar, e a volta depois de uma derrota.
             Mesopotamia.MesopotamiaContent.SetField(d, "firstAttackNavigatorLine", "Viu? Força quase não abala o Medo dele. Memória vence força: use Lembrar com os fragmentos.");
             Mesopotamia.MesopotamiaContent.SetField(d, "retryNavigatorLine", "De novo! Agora você já conhece o rei, então vou pular a explicação. Lembre do que a cidade te contou.");
+            d.tutorialNavigatorLine = "A barra lá em cima é o Medo dele. Atacar tira pouco; lembrar o que você viveu em Uruk tira muito. E quando ele fraquejar, vai te testar com perguntas.";
+            d.noMemoriesHint = "Recupere os fragmentos nas quests de Uruk.";
+            d.bossRecoveredNavigatorLine = "Ele se recuperou um pouco. Continue lembrando de Uruk, você está perto!";
 
             var wall = new BossMove { name = "Muralha eterna", line = "Minhas muralhas nunca vão cair!", minDamage = 7, maxDamage = 11, guardPercent = 50, visual = BossMoveVisual.Wall, weight = 1f };
             var strike = new BossMove { name = "Golpe do rei", line = "", minDamage = 9, maxDamage = 13, visual = BossMoveVisual.Strike, weight = 1f };

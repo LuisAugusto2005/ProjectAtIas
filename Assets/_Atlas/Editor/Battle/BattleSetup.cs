@@ -25,34 +25,68 @@ namespace Atlas.EditorTools
         private const string FallbackFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
         private const string BossFolder = "Assets/_Atlas/Models/Bosses/Mesopotamia/Placeholder";
         private const string BossModelPath = BossFolder + "/GilgameshPlaceholder.fbx";
-        private const string BossPrefabPath = "Assets/_Atlas/Prefabs/Bosses/Gilgamesh (Placeholder).prefab";
-        private const string BattleAssetPath = "Assets/_Atlas/Levels/MesopotamiaBattle.asset";
         private const string ScenePath = "Assets/_Atlas/CulturalScenes/Mesopotamia.unity";
-        private const string BattleObjectName = "Duelo de Memória";
-        private const float BossScale = 2f; // the 1.8 m placeholder becomes a 3.6 m king
+
+        /// <summary>What differs between levels: the asset, the boss prefab (same placeholder model, own tint), the names.</summary>
+        private sealed class LevelConfig
+        {
+            public string definitionPath, bossPrefabPath, bossRootName, objectName;
+            public float bossScale;
+            public Color? bossTint; // multiplies the placeholder's textures; null = as drawn
+            public System.Action<BattleDefinition> fill;
+            public bool questGated; // real run: the duel waits for its node instead of the test switches
+        }
+
+        private static readonly LevelConfig MesoConfig = new LevelConfig
+        {
+            definitionPath = "Assets/_Atlas/Levels/MesopotamiaBattle.asset",
+            bossPrefabPath = "Assets/_Atlas/Prefabs/Bosses/Gilgamesh (Placeholder).prefab",
+            bossRootName = "Gilgamesh (placeholder)",
+            objectName = "Duelo de Memória",
+            bossScale = 2f, // the 1.8 m placeholder becomes a 3.6 m king
+            fill = MesopotamiaBattleContent.Fill,
+        };
+
+        private static readonly LevelConfig JapanConfig = new LevelConfig
+        {
+            definitionPath = "Assets/_Atlas/Levels/JapanBattle.asset",
+            bossPrefabPath = "Assets/_Atlas/Prefabs/Bosses/Susanoo (Placeholder).prefab",
+            bossRootName = "Susanoo (placeholder)",
+            objectName = "Duelo de Serenidade",
+            bossScale = 2f,
+            bossTint = new Color(0.5f, 0.55f, 0.85f), // storm grey and indigo; the real model replaces this
+            fill = JapanBattleContent.Fill,
+            questGated = true,
+        };
 
         [MenuItem("Atlas/Battle/Setup Mesopotamia Battle (open scene)")]
-        public static void SetupOpenScene() => SetupScene(SceneManager.GetActiveScene());
+        public static void SetupOpenScene() => SetupScene(SceneManager.GetActiveScene(), MesoConfig);
+
+        [MenuItem("Atlas/Battle/Setup Japan Battle (open scene)")]
+        public static void SetupJapanOpenScene() => SetupJapanScene(SceneManager.GetActiveScene());
+
+        /// <summary>The Susanoo duel in <paramref name="scene"/>. Does not save: the Japan scene builder calls it at the end of its build.</summary>
+        public static void SetupJapanScene(Scene scene) => SetupScene(scene, JapanConfig);
 
         // Batch mode: -executeMethod Atlas.EditorTools.BattleSetup.SetupMesopotamia
         public static void SetupMesopotamia()
         {
             var scene = EditorSceneManager.OpenScene(ScenePath);
-            SetupScene(scene);
+            SetupScene(scene, MesoConfig);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
         }
 
         /// <summary>Rebuilds the prefab in place (same asset, so the scene instance keeps pointing at it).</summary>
         [MenuItem("Atlas/Battle/Rebuild Boss Placeholder Prefab")]
-        public static void RebuildBossPrefab() => EnsureBossPrefab(true);
+        public static void RebuildBossPrefab() => EnsureBossPrefab(MesoConfig, true);
 
-        private static void SetupScene(Scene scene)
+        private static void SetupScene(Scene scene, LevelConfig config)
         {
             var title = EnsureFont("Cinzel/Cinzel.ttf", "Cinzel/Cinzel SDF.asset", "Cinzel SDF");
             var body = EnsureFont("EBGaramond/EBGaramond.ttf", "EBGaramond/EBGaramond SDF.asset", "EBGaramond SDF");
-            var bossPrefab = EnsureBossPrefab();
-            var definition = EnsureDefinition();
+            var bossPrefab = EnsureBossPrefab(config);
+            var definition = EnsureDefinition(config);
 
             var arena = Object.FindObjectsByType<BossArena>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
             if (arena == null)
@@ -65,12 +99,19 @@ namespace Atlas.EditorTools
             var controller = Object.FindObjectsByType<BattleController>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
             if (controller == null)
             {
-                var go = new GameObject(BattleObjectName);
+                var go = new GameObject(config.objectName);
                 go.transform.SetParent(parent, false);
                 go.transform.position = arena.transform.position;
                 controller = go.AddComponent<BattleController>();
                 controller.ignoreQuestRequirements = true;
                 controller.grantTestRewards = true;
+            }
+            if (config.questGated)
+            {
+                // The arena stays disarmed in the scene (like Mesopotamia's); onUnlocked arms it once the battle node's requirements are met.
+                controller.ignoreQuestRequirements = false;
+                controller.grantTestRewards = false;
+                controller.battleNode = "battle";
             }
 
             var puppet = Object.FindObjectsByType<BossPuppet>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
@@ -112,13 +153,13 @@ namespace Atlas.EditorTools
 
         // ---------- data ----------
 
-        private static BattleDefinition EnsureDefinition()
+        private static BattleDefinition EnsureDefinition(LevelConfig config)
         {
-            var existing = AssetDatabase.LoadAssetAtPath<BattleDefinition>(BattleAssetPath);
+            var existing = AssetDatabase.LoadAssetAtPath<BattleDefinition>(config.definitionPath);
             if (existing != null) return existing;
             var definition = ScriptableObject.CreateInstance<BattleDefinition>();
-            MesopotamiaBattleContent.Fill(definition);
-            AssetDatabase.CreateAsset(definition, BattleAssetPath);
+            config.fill(definition);
+            AssetDatabase.CreateAsset(definition, config.definitionPath);
             AssetDatabase.SaveAssets();
             return definition;
         }
@@ -164,9 +205,9 @@ namespace Atlas.EditorTools
 
         // ---------- boss placeholder ----------
 
-        private static GameObject EnsureBossPrefab(bool rebuild = false)
+        private static GameObject EnsureBossPrefab(LevelConfig config, bool rebuild = false)
         {
-            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(BossPrefabPath);
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(config.bossPrefabPath);
             if (existing != null && !rebuild) return existing;
             if (!(AssetImporter.GetAtPath(BossModelPath) is ModelImporter importer))
             {
@@ -189,15 +230,47 @@ namespace Atlas.EditorTools
             importer.SaveAndReimport();
 
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(BossModelPath);
-            var root = new GameObject("Gilgamesh (placeholder)");
+            var root = new GameObject(config.bossRootName);
             var child = (GameObject)PrefabUtility.InstantiatePrefab(model);
             child.transform.SetParent(root.transform, false);
-            child.transform.localScale = Vector3.one * BossScale;
+            child.transform.localScale = Vector3.one * config.bossScale;
+            if (config.bossTint.HasValue) Tint(child, config.bossTint.Value, config.bossRootName);
             root.AddComponent<BossPuppet>();
-            Directory.CreateDirectory(Path.GetDirectoryName(BossPrefabPath));
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, BossPrefabPath);
+            Directory.CreateDirectory(Path.GetDirectoryName(config.bossPrefabPath));
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, config.bossPrefabPath);
             Object.DestroyImmediate(root);
             return prefab;
+        }
+
+        /// <summary>Gives this boss its own copy of each material, multiplied by <paramref name="tint"/>, so the shared placeholder stays as drawn.</summary>
+        private static void Tint(GameObject model, Color tint, string bossName)
+        {
+            string folder = BossFolder + "/Materials/" + bossName;
+            Directory.CreateDirectory(folder);
+            var copies = new Dictionary<string, Material>();
+            foreach (var renderer in model.GetComponentsInChildren<Renderer>())
+            {
+                var shared = renderer.sharedMaterials;
+                for (int i = 0; i < shared.Length; i++)
+                {
+                    if (shared[i] == null) continue;
+                    if (!copies.TryGetValue(shared[i].name, out var copy))
+                    {
+                        string path = $"{folder}/{shared[i].name}.mat";
+                        copy = AssetDatabase.LoadAssetAtPath<Material>(path);
+                        if (copy == null)
+                        {
+                            copy = new Material(shared[i]);
+                            AssetDatabase.CreateAsset(copy, path);
+                        }
+                        copy.SetColor("_BaseColor", tint);
+                        EditorUtility.SetDirty(copy);
+                        copies[shared[i].name] = copy;
+                    }
+                    shared[i] = copy;
+                }
+                renderer.sharedMaterials = shared;
+            }
         }
 
         /// <summary>URP Lit, alpha-clipped and two-sided (cape, hair cards, eye and mouth decals), emission ready for hit flashes.</summary>

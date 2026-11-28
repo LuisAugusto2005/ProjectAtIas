@@ -61,15 +61,21 @@ public class ThirdPersonCameraController : MonoBehaviour
     private float transitionElapsed;
     private bool returningFromDialogue;
     private Transform dialogueNpc;
+    private Vector3 dialogueFocus;
 
-    public void BeginDialogueShot(Transform npc)
+    /// <param name="focus">
+    /// Where the conversation partner is, as seen from the player: for a person their feet, for a big prop the side
+    /// of it facing the player. Framed from the pivot, the harbour's stone lantern put the camera inside the stone.
+    /// </param>
+    public void BeginDialogueShot(Transform npc, Vector3? focus = null)
     {
         dialogueNpc = npc;
+        dialogueFocus = focus ?? npc.position;
         SetDialogueActive(true);
-        Vector3 axis = Vector3.ProjectOnPlane(npc.position - target.position, Vector3.up).normalized;
+        Vector3 axis = Vector3.ProjectOnPlane(dialogueFocus - target.position, Vector3.up).normalized;
         if (axis.sqrMagnitude < 0.01f) axis = target.forward;
         Vector3 side = Vector3.Cross(Vector3.up, axis);
-        Vector3 center = (npc.position + target.position) * 0.5f + Vector3.up * 1.35f;
+        Vector3 center = (dialogueFocus + target.position) * 0.5f + Vector3.up * 1.35f;
         Vector3 preferred = center + side * dialogueDistance + Vector3.up * 0.45f;
         Vector3 alternate = center - side * dialogueDistance + Vector3.up * 0.45f;
         // Favor a side-on view, keeping free screen space beside the speaker.
@@ -168,7 +174,7 @@ public class ThirdPersonCameraController : MonoBehaviour
             Vector3 position = Vector3.Lerp(transitionPosition, shotPosition, blend);
             if (target != null && dialogueNpc != null)
             {
-                Vector3 center = (target.position + dialogueNpc.position) * 0.5f + Vector3.up * 1.35f;
+                Vector3 center = (target.position + dialogueFocus) * 0.5f + Vector3.up * 1.35f;
                 position = ResolveDialogueCollision(center, position);
             }
             transform.SetPositionAndRotation(position, Quaternion.Slerp(transitionRotation, shotRotation, blend));

@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "L\xE1 longe, o Monte Fuji! Com 3.776 metros, \xE9 a montanha mais
     alta do Jap\xE3o e \xE9 considerado sagrado h\xE1 muito tempo."
   onlyOnce: 1
+  requiresNode: 

@@ -280,7 +280,11 @@ namespace Atlas.EditorTools.Japan
             orbit.enabled = true;
             orbit.space = ParticleSystemSimulationSpace.Local;
             orbit.orbitalY = 0.05f; // slow swirl around the island
+            // x, y and z must share one curve mode, or Unity logs "Particle Velocity curves must all be in the same mode"
+            // every few seconds: y is a range, so x and z are zero ranges.
+            orbit.x = new ParticleSystem.MinMaxCurve(0f, 0f);
             orbit.y = new ParticleSystem.MinMaxCurve(-0.2f, 0.4f);
+            orbit.z = new ParticleSystem.MinMaxCurve(0f, 0f);
             var color = clouds.colorOverLifetime;
             color.enabled = true;
             color.color = Fade(Color.white, Color.white, 0.2f, 0.75f, 0.6f);

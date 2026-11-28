@@ -51,6 +51,12 @@ MonoBehaviour:
     vence for\xE7a: use Lembrar com os fragmentos."
   retryNavigatorLine: "De novo! Agora voc\xEA j\xE1 conhece o rei, ent\xE3o vou pular
     a explica\xE7\xE3o. Lembre do que a cidade te contou."
+  tutorialNavigatorLine: "A barra l\xE1 em cima \xE9 o Medo dele. Atacar tira pouco;
+    lembrar o que voc\xEA viveu em Uruk tira muito. E quando ele fraquejar, vai te
+    testar com perguntas."
+  noMemoriesHint: Recupere os fragmentos nas quests de Uruk.
+  bossRecoveredNavigatorLine: "Ele se recuperou um pouco. Continue lembrando de Uruk,
+    voc\xEA est\xE1 perto!"
   phases:
   - name: A muralha
     startsAt: 1

@@ -1,0 +1,280 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Harbor Lantern
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Lanterna do cais
+  nodes:
+  - text: "Uma lanterna de pedra no fim do cais, fria e escura. Era a luz que guiava
+      os barcos \xE0 noite."
+    againText: 
+    choices:
+    - text: "Encher de \xF3leo e acender."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A lanterna de pedra do cais est\xE1 fria e apagada. Antes da tempestade,
+      era o farol da vila."
+    againText: 
+    choices:
+    - text: "Encher de \xF3leo e acender."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A lanterna de pedra est\xE1 fria. Sem \xF3leo, n\xE3o acende. Um jarro
+      de \xF3leo fica junto das casas dos pescadores, a poucos passos."
+    againText: 
+    choices:
+    - text: "Encher de \xF3leo e acender."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A lanterna espera o \xF3leo. Encha-a e acenda, mas proteja a chama: o
+      vento do mar quer apag\xE1-la."
+    againText: 
+    choices:
+    - text: "Encher de \xF3leo e acender."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A chama balan\xE7a, mas se mant\xE9m. Os barcos a veem de longe, e o cais
+      volta a ter luz."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A lanterna queima mesmo com sol: um farol que o dia dispensou, mas que
+      a vila n\xE3o quer apagar."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA carrega outra coisa, e a lanterna continua fria. O que ela quer
+      \xE9 \xF3leo."
+    againText: 
+    choices:
+    - text: "Encher de \xF3leo e acender."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.lit
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

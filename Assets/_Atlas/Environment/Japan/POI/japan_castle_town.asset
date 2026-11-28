@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Esta \xE9 a cidade-castelo. Os samurais moravam perto do castelo,
     e os mercadores tinham suas lojas nestas casas estreitas, as machiya."
   onlyOnce: 1
+  requiresNode: 

@@ -14,42 +14,517 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: "Ator de N\xF4"
   nodes:
-  - text: "Ah, um visitante! Logo mais teremos uma apresenta\xE7\xE3o de N\xF4 neste
-      palco."
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
     - text: "O que \xE9 o N\xF4?"
-      nextNode: 1
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.noh
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que voc\xEAs usam m\xE1scaras?"
-      nextNode: 2
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que h\xE1 um pinheiro pintado?"
-      nextNode: 3
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Dan\xE7a traz o sol de volta?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "\xC9 um teatro muito antigo, com dan\xE7a, canto e m\xFAsica de flautas
-      e tambores. Foi criado no s\xE9culo XIV por Kan'ami e seu filho Zeami, que
-      tamb\xE9m escreveu muitas pe\xE7as e textos sobre a arte de atuar."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ah, um visitante! Mesmo com o c\xE9u assim, o palco n\xE3o fica vazio:
+      logo mais teremos N\xF4 aqui."
+    againText: 
     choices:
+    - text: "O que \xE9 o N\xF4?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.noh
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que voc\xEAs usam m\xE1scaras?"
-      nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "As m\xE1scaras de madeira mostram deuses, dem\xF4nios, mulheres, velhos...
-      H\xE1 cerca de 250 tipos. Com uma pequena inclina\xE7\xE3o da cabe\xE7a, a
-      mesma m\xE1scara parece sorrir ou chorar."
-    choices:
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que h\xE1 um pinheiro pintado?"
-      nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Dan\xE7a traz o sol de volta?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ouvi dizer que voc\xEA escutou a Miko e o Monge. Dois caminhos para o
+      mesmo c\xE9u: no palco, a flauta e o tambor tamb\xE9m seguem caminhos diferentes
+      e chegam \xE0 mesma cena."
+    againText: 
+    choices:
+    - text: "O que \xE9 o N\xF4?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.noh
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que voc\xEAs usam m\xE1scaras?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um pinheiro pintado?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Dan\xE7a traz o sol de volta?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ficou s\xF3 com o caminho da Miko? Um ator tamb\xE9m escolhe um papel
+      e o leva at\xE9 o fim. S\xF3 n\xE3o esque\xE7a que a plateia tem muitos olhos."
+    againText: 
+    choices:
+    - text: "O que \xE9 o N\xF4?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.noh
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que voc\xEAs usam m\xE1scaras?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um pinheiro pintado?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Dan\xE7a traz o sol de volta?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sol! Hoje a plateia \xE9 o c\xE9u inteiro. Vou dan\xE7ar sem m\xE1scara,
+      s\xF3 para ele."
+    againText: 
+    choices:
+    - text: "O que \xE9 o N\xF4?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.noh
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que voc\xEAs usam m\xE1scaras?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um pinheiro pintado?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Dan\xE7a traz o sol de volta?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que voc\xEA leva n\xE3o \xE9 adere\xE7o de palco. Mas o teatro \xE9
+      feito de coisas estranhas. Pergunte o que quiser."
+    againText: 
+    choices:
+    - text: "O que \xE9 o N\xF4?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.noh
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que voc\xEAs usam m\xE1scaras?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um pinheiro pintado?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Dan\xE7a traz o sol de volta?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O N\xF4 \xE9 um teatro antigo, com dan\xE7a, canto, flauta e tambor. Foi
+      desenvolvido no s\xE9culo XIV por Kan'ami e seu filho Zeami. Os atores usam
+      m\xE1scaras de madeira, e quase n\xE3o h\xE1 cen\xE1rio."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "H\xE1 cerca de 250 tipos de m\xE1scara: deuses, dem\xF4nios, mulheres,
+      velhos. Com uma pequena inclina\xE7\xE3o da cabe\xE7a, a mesma m\xE1scara parece
+      sorrir ou chorar."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "O pinheiro pintado no fundo est\xE1 em todo palco de N\xF4. Fora ele,
-      quase n\xE3o h\xE1 cen\xE1rio: os gestos dos atores e a imagina\xE7\xE3o do
-      p\xFAblico fazem o resto."
+      quase n\xE3o h\xE1 cen\xE1rio: os gestos e a imagina\xE7\xE3o do p\xFAblico
+      fazem o resto."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "No mito de Amaterasu, uma festa com dan\xE7a fez os deuses rirem, e o
+      sol voltou do fundo da caverna. O N\xF4 tamb\xE9m \xE9 dan\xE7a. N\xE3o sei
+      se uma coisa vem da outra, mas gosto de pensar que sim."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - dois_caminhos
+    requiresNodes:
+    - line_c.complete
+    - '!echo.noh.c'
+    reachesNodes:
+    - echo.noh.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - dois_caminhos=false
+    requiresNodes:
+    - line_c.complete
+    - '!echo.noh.c'
+    reachesNodes:
+    - echo.noh.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

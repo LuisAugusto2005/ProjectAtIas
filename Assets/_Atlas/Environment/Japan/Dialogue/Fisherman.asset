@@ -14,53 +14,1179 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Pescador
   nodes:
-  - text: "Ei, cuidado com as redes! O mar est\xE1 calmo aqui, mas olhe aquela ilha
-      l\xE1 longe, no meio das nuvens..."
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que h\xE1 naquela ilha?"
-      nextNode: 1
-    - text: "Como \xE9 a vida de pescador?"
-      nextNode: 2
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que h\xE1 um torii dentro do mar?"
-      nextNode: 3
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Ali as tempestades nunca param. Os mais velhos dizem que \xE9 a ilha de
-      Susanoo, o kami das tempestades e do mar. No alto h\xE1 um palco de pedra cercado
-      por oito port\xF5es, cada um com uma tina de saqu\xEA, como na lenda da serpente
-      de oito cabe\xE7as."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ei, cuidado com as redes! A lanterna do cais est\xE1 apagada, e o mar
+      hoje n\xE3o perdoa."
+    againText: 
     choices:
-    - text: "Quem \xE9 Susanoo?"
-      nextNode: 4
-    - text: Tenho outra pergunta.
-      nextNode: 0
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "Sa\xEDmos cedo nos barcos e voltamos com peixe para a cidade. Peixe e
-      arroz s\xE3o a base da nossa comida. As redes secam nos varais, e a lanterna
-      de pedra no fim do cais guia os barcos \xE0 noite."
-    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que h\xE1 naquela ilha?"
-      nextNode: 1
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Em Itsukushima, na ilha de Miyajima, existe um torii assim, dentro do
-      mar. Na mar\xE9 alta, ele parece flutuar! Aquele santu\xE1rio \xE9 dedicado
-      a tr\xEAs deusas do mar, que as hist\xF3rias contam como filhas de Susanoo."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ainda sem \xF3leo? O jarro est\xE1 junto das casas dos pescadores. Sem
+      luz no cais, os barcos n\xE3o voltam."
+    againText: 
     choices:
-    - text: "Quem \xE9 Susanoo?"
-      nextNode: 4
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "\xC9 o irm\xE3o de Amaterasu, a deusa do sol. As hist\xF3rias dele est\xE3o
-      no Kojiki e no Nihon Shoki, livros escritos h\xE1 quase mil anos. \xC9 um kami
-      forte e impetuoso, mas tamb\xE9m um her\xF3i: venceu a serpente Yamata no Orochi."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Com o jarro na m\xE3o! A lanterna do cais \xE9 o lugar dele: encha, acenda
+      e n\xE3o deixe o vento apagar. Cada instante conta."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A luz voltou, e os barcos tamb\xE9m! Trouxeram um homem de cabelo claro,
+      que fala outra l\xEDngua, e algo curvo e verde preso na rede. Preciso decidir
+      o que fazer, e n\xE3o sei como."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O homem do mar comeu e se aqueceu antes de ir ao magistrado. A vila falou
+      muito, mas ningu\xE9m o botou para fora. Voc\xEA fez bem."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O magistrado j\xE1 sabe do estrangeiro, e a vila respira. Ainda penso
+      no olhar dele... Mas a prud\xEAncia protege os que ficam."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A ponte do mar est\xE1 aberta! Cuidado com a mar\xE9: a ponte \xE9 comprida,
+      e o torii fica dentro da \xE1gua."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u abriu! Amanh\xE3 os barcos saem com sol. A lanterna do cais fica
+      acesa por sua causa."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA leva a\xED n\xE3o ajuda com a lanterna. Mas fique, converse:
+      o mar \xE9 bom de ouvir."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde fica o \xF3leo mesmo?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que fazemos com o estrangeiro?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que h\xE1 naquela ilha?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii dentro do mar?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.itsukushima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que ele pode ser suspeito?
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.dejima
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A lanterna do cais apagou na tempestade, e os barcos ficaram no escuro,
+      sem achar o porto. O \xF3leo est\xE1 num jarro junto das casas dos pescadores,
+      a uns vinte passos. Leve, acenda a lanterna e segure a chama contra o vento."
+    againText: 
+    choices:
+    - text: "Vou buscar o \xF3leo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O jarro de \xF3leo fica junto das casas dos pescadores, a uns vinte passos
+      da lanterna. Encha a lanterna e acenda, mas proteja a chama do vento."
+    againText: 
+    choices:
+    - text: Vou buscar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Parece holand\xEAs. Dizem que eles v\xEAm s\xF3 para comerciar, mas desde
+      que o cristianismo foi proibido, em 1614, as autoridades desconfiam de todo
+      estrangeiro: pode ser mission\xE1rio. Vila que esconde um corre risco. O que
+      fazemos?"
+    againText: 
+    choices:
+    - text: 'Abrigue e alimente: eu mesmo o levo ao magistrado.'
+      nextNode: 13
+      setsFlags:
+      - acolheu_estrangeiro
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes:
+      - decision.b.shelter
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Entregue-o logo ao magistrado, \xE9 o mais prudente."
+      nextNode: 14
+      setsFlags:
+      - acolheu_estrangeiro=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.lit
+      - '!line_b.complete'
+      reachesNodes:
+      - decision.b.hand
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o primeiro a sopa quente, depois o magistrado, com voc\xEA ao lado
+      dele. Veio na rede junto com ele isto: uma joia curva e verde, como as dos
+      deuses antigos. Leve, ela n\xE3o \xE9 minha."
+    againText: 
+    choices:
+    - text: Obrigado, pescador.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Prud\xEAncia, sim. Mando um menino avisar o magistrado agora. O homem
+      n\xE3o parece mau, mas a vila \xE9 maior que um homem. Isto veio na rede com
+      ele: uma joia curva e verde. Leve."
+    againText: 
+    choices:
+    - text: Obrigado, pescador.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Aquela ilha das nuvens \xE9 de Susanoo, o kami das tempestades e do mar.
+      No alto h\xE1 um palco de pedra cercado por oito port\xF5es, cada um com uma
+      tina de saqu\xEA, como na lenda da serpente. Os mais velhos n\xE3o v\xE3o l\xE1."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Em Itsukushima, na ilha de Miyajima, h\xE1 um torii assim, dentro do mar.
+      O santu\xE1rio \xE9 de tr\xEAs deusas do mar, nascidas da espada de Susanoo,
+      mastigada pela irm\xE3 Amaterasu, numa prova entre os dois."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Com os Tokugawa, estrangeiro s\xF3 negocia onde o xogum deixa: os holandeses,
+      por exemplo, s\xF3 podem negociar em Dejima, uma ilhazinha artificial em Nagasaki.
+      Fora dali, todo forasteiro desperta desconfian\xE7a."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - sea_torii_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - acolheu_estrangeiro
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.lit
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes:
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes:
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

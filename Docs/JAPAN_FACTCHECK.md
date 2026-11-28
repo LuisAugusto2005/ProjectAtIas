@@ -1,0 +1,60 @@
+# Japan level fact-check
+
+Method note: sacred-texts.com (Chamberlain) returned 403 and the Met sword essay 429, so the cave quotes come from a UT Austin page of Kojiki excerpts (a different translation from Chamberlain, wording differs). "[memory]" marks things I know but did not confirm on a page I read.
+
+1. Susanoo's misdeeds and the cave. TRUE WITH NUANCE. The Kojiki says his behaviour got worse, and Amaterasu entered the cave after he dropped a flayed piebald colt into the weaving hall and a weaving maiden died. The world going dark is in the text. Earlier misdeeds: breaking rice-field ridges and defecating in the hall. Wikipedia's Susanoo article says the Kojiki gives five of the eight "heavenly sins" to him. https://laits.utexas.edu/~mr56267/HIST_341K/Asuka_and_Nara_pages/Kojiki-Amaterasu.html ; https://en.wikipedia.org/wiki/Susanoo-no-Mikoto
+
+2. Branch layout. TRUE, with two nuances. The text (UT Austin translation) gives upper branches "long strings of myriad magatama", middle branches "a large-dimensioned mirror", lower branches white and blue nikite cloth. Nuance A: the Kojiki names no "Yata no Kagami" here. The mirror is just made by Ishikori-dome (the identification is later tradition, see 6). Nuance B: the tree is a "masakaki" (true sakaki, dug up with roots) from Ame-no-Kaguyama; translations vary on details (Breen/Teeuwen differ). Cloth is white/blue (hemp/paper-mulberry), not generic "cloth". Same UT URL.
+
+3. Dance, laughter, mirror, rope. TRUE WITH NUANCE. Uzume danced "divinely possessed"; the eight hundred myriad kami laughed. Amaterasu asked why they rejoiced; Uzume answered "there is here a deity superior to you". The mirror was brought out and shown to her (by Ame-no-Koyane and Futotama, not Tajikarao). Tajikarao, hiding by the door, took her hand and pulled her out. Futotama then stretched a "sirikume" (shiri-kume) rope behind her: "you may go back no further than this". So "pulled out by Tajikarao" is right, but the mirror is shown by others; the rope is held by Futotama. She thinks it is another deity, not herself, which is the myth's point. Same UT URL.
+
+4. Roosters. TRUE. "Long-crying birds of the eternal world" were gathered and made to crow (cocks by tradition). Same UT URL.
+
+5. Orochi. TRUE WITH NUANCE. Kojiki: fence with eight gates, a vat of eightfold-refined sake at each, serpent drinks and sleeps, Susanoo cuts it up; his blade chips on the middle tail and inside is a sword, which he presents to Amaterasu. The Kojiki calls it Kusanagi-no-tachi (the "Ama-no-Murakumo" name is the Nihon Shoki variant; in Nihon Shoki version 1 he gives it to the gods of heaven). Expulsion from heaven is in the Kojiki (fines, beard and nails cut). Gate/vat counts are as stated; the count of vats "eight, one per gate" matches Wikipedia's retelling. https://en.wikipedia.org/wiki/Yamata_no_Orochi ; https://en.wikipedia.org/wiki/Imperial_Regalia_of_Japan (this one says "body", not tail)
+
+6. Regalia. TRUE WITH NUANCE. Sword Kusanagi, mirror Yata no Kagami, jewel Yasakani no Magatama. Traditional identification of the cave mirror and jewels with these is later tradition (Kojiki cave text gives no names for them). Where they are: sword at Atsuta, mirror at Ise, jewels at the palace, but locations are not confirmed publicly. Replicas of the sword and mirror existed as early as the 9th c. Do not show "the" real mirror as visible in a village. https://en.wikipedia.org/wiki/Imperial_Regalia_of_Japan
+
+7. Yakumo tatsu. TRUE WITH NUANCE. In the Kojiki Susanoo builds a palace at Suga in Izumo and makes a song; Suga Shrine claims the site. "First waka" is the later tradition (Kokinshu kana preface, Tsurayuki) [memory], not the Kojiki's own claim; I could not confirm that on a page. Say "traditionally counted as the first waka". The poem is about clouds rising and an eightfold fence. https://en.wikipedia.org/wiki/Susanoo-no-Mikoto ; https://en.wikipedia.org/wiki/Kana_preface (page does not mention it, so unconfirmed)
+
+8. Zeami and Uzume. UNVERIFIED on a primary page (TRUE by [memory]). I could not read the Fushikaden itself. One web source paraphrased Zeami as tying sarugaku to the cave myth and Uzume's dance; my memory agrees. Nuance that I did confirm: Fushikaden also gives a second origin, Prince Shotoku commissioning Hata no Kawakatsu. Britannica says kagura symbolically re-enacts the dance that lured Amaterasu out. Write "Zeami recounts" and keep Hata no Kawakatsu as a second story. https://www.britannica.com/art/Japanese-performing-arts (via search snippet only) ; https://en.wikipedia.org/wiki/Hata_no_Kawakatsu (snippet only). Mark for the writer: check the Rimer/Yamazaki translation before quoting.
+
+9. Jizo. TRUE. Beloved in Japan, protects children, travellers (and firefighters); roadside statues common. https://en.wikipedia.org/wiki/Jiz%C5%8D
+
+10. Sakaki/shide/tamagushi. TRUE. Tamagushi is a sakaki sprig with shide (paper streamers) or yu fibres, offered to the kami; stem toward the altar. https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9629 (via search summary; I read the summary, not the page)
+
+11. Temizu. TRUE WITH NUANCE. MLIT shrine guides give: ladle in right hand, rinse left; switch, rinse right; ladle back in right, pour into cupped left palm, rinse mouth, never from the ladle; the tilt-the-ladle-upright step to rinse the handle is common practice but I found it only in a non-official source, and some shrines word the order differently. Do not say "rinse left hand again" as an official step; it is not in the sources I read. https://www.mlit.go.jp/tagengo-db/en/R3-00112.html (search summary)
+
+12. Sword making. TRUE WITH NUANCE. Tamahagane from iron sand and charcoal in a clay tatara; forged, folded; clay mix applied to everything but the edge (the common description: thin at the edge, thicker on the back); heated and quenched in water; hamon forms; polishing by a separate polisher. The order "tamahagane, heat, fold, shape, clay, quench" is fine (shaping happens before the clay). The word "togishi" for the polisher is correct [memory] but the pages I read only say "separate polisher". A game note: tamahagane is smelted by other specialists, not the smith. https://www.mlit.go.jp/tagengo-db/common/001653910.pdf (search summary) ; https://www.metmuseum.org/essays/the-japanese-blade-technology-and-manufacture (not read, 429)
+
+13. Mirrors. TRUE WITH NUANCE. Bronze mirrors were made by dedicated mirror makers (kagami-shi), e.g. Kyoto workshops like the Nakajima Izumi-no-kami family (17th c.), not by sword smiths. I found no source on a separate "kagami-togi" trade; metal mirrors needed repolishing (a polisher trade is plausible [memory]). Mirrors as goshintai: TRUE, mirrors are among the most common man-made shintai. https://knmdb.kyohaku.go.jp/eng/8194.html ; https://en.wikipedia.org/wiki/Shintai
+
+14. Shipwrecked foreigners. PARTLY VERIFIED. Confirmed: the Liefde reached Bungo in April 1600, locals seized it, Ieyasu questioned the crew, Adams and Joosten entered his service. Dutch at Dejima in Nagasaki; the 1825 Order to Drive Away Foreign Ships (Ikokusen uchiharai-rei) is outside this period and was eased in 1842 (so TRUE it is outside 1600-1650). Repatriation of castaways via Nagasaki: Dutch ships took castaways judged not to be missionaries to Java, but my source describes the 1840s. Hirado 1609-1641 and Dejima from 1641 are [memory], not read on a page. I found no source for villagers being legally required to report or for private sheltering being a specific crime in 1600-1650. Safe framing for the game: in 1600-1650 any foreigner was suspected of being a missionary; the local official reports upward, Nagasaki decides. Make the "shelter vs report" choice about risk to the village, not a legal fact. https://en.wikipedia.org/wiki/William_Adams_(samurai) (snippet) ; https://www.americanheritage.com/castaways-forbidden-shores ; https://en.wikipedia.org/wiki/Sakoku
+
+15. Koku. TRUE. About 180 litres (180.39), about 150 kg of rice; rule of thumb one person for a year (a merchant code said about 1.8 koku needed). Kokudaka = domain yield. 10,000 koku is the daimyo minimum. https://en.wikipedia.org/wiki/Koku
+
+16. Nijiriguchi. TRUE WITH NUANCE. Size: sources say roughly 60-70 cm each side (Taian's is 78.8 x 71.5 cm), so "about 66 cm" is fine as approximate; do not give an exact number. Rikyu inspiration: said to be a fisherman's boat door at Hirakata; credited to Rikyu, but similar doors predate him. Swords left outside / katanakake: I found no source (usually repeated in popular accounts), UNVERIFIED. https://projects.mcah.columbia.edu/jaanus/record/nijiriguchi ; https://en.wikipedia.org/wiki/Chashitsu
+
+17. Hanami. TRUE. Court origin (Emperor Saga, Heian), spread to samurai then commoners in Edo; Yoshimune planted cherry groves. Impermanence yes; "mono no aware" is not in the Wikipedia page, so it is a fair gloss, not a source quote. https://en.wikipedia.org/wiki/Hanami
+
+18. Itsukushima. TRUE WITH NUANCE. The three Munakata goddesses (Takiribime/Tagorihime, Ichikishimahime, Tagitsuhime) were born when Amaterasu chewed Susanoo's broken sword (ukei). Itsukushima honours Ichikishimahime among them, and in the Itsukushima tradition all three are enshrined. They are sea kami. Do not say "born from Amaterasu's sword" (one Wikipedia summary line has that wrong). https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9150 ; https://en.wikipedia.org/wiki/Munakata_Taisha
+
+19. Tomyodai and fuel. TRUE WITH NUANCE. Harbour stone lanterns acting as lighthouses exist (e.g. Tomo-no-ura, usually called joyato; the age/Edo date I did not confirm). Fuel: rapeseed oil was the standard good lamp oil; fish/sardine oil was the cheap, smelly alternative; candles cost more. https://en.wikipedia.org/wiki/Traditional_lighting_equipment_of_Japan ; https://www.lonelyplanet.com/points-of-interest/joyato/1232008
+
+20. Daisho. TRUE WITH NUANCE. Daisho became common late Muromachi; 1629 rules required it on official duty; from 1683 limited to samurai. Early Edo (1600-1650) is before that restriction, so avoid implying a strict law. https://en.wikipedia.org/wiki/Daish%C5%8D
+
+21. Shinbutsu-shugo. TRUE. Main organised religion until Meiji; shrine-temples (jingu-ji) common; split by the 1868 separation order. Exceptions such as Ise. https://en.wikipedia.org/wiki/Shinbutsu_bunri (search summary)
+
+22. Taketori Monogatari. TRUE WITH NUANCE. Old bamboo cutter finds a tiny glowing infant in a stalk, Kaguya-hime. It is considered the oldest surviving monogatari (late 9th/early 10th c.), not "among the oldest prose narratives" in an absolute sense. https://en.wikipedia.org/wiki/The_Tale_of_the_Bamboo_Cutter
+
+23. Matcha. TRUE WITH NUANCE. Powdered shade-grown steamed green tea, whisked; the bamboo whisk (chasen) is standard in chanoyu [memory], not named in the page I read. https://en.wikipedia.org/wiki/Matcha
+
+## Script changes recommended
+- Cave scene: the mirror is not "Yata no Kagami" in the myth itself; call it "a great mirror" and say tradition identifies it later. Jewels on top, mirror in the middle, white and blue cloth on the bottom is correct.
+- Uzume's possession and the "a deity greater than you" line are the real trigger; the mirror is shown by Koyane and Futotama; Tajikarao pulls her out; Futotama holds the rope. Do not credit all of it to one god.
+- Sword in the Orochi story is Kusanagi-no-tachi in the Kojiki; use "Ama-no-Murakumo" only as the Nihon Shoki name.
+- "First waka" should read "traditionally the first waka".
+- Itsukushima: the goddesses came from Susanoo's sword, chewed by Amaterasu.
+- Shipwreck choice: do not state a specific 1600-1650 law about villagers reporting castaways; frame it as fear of the authorities' suspicion of missionaries. 1825 order is outside the period.
+- Remove or soften "samurai left swords on a rack outside the nijiriguchi" and "exactly 66 cm".
+- Zeami origin: confirm against a translation before quoting; mention the Hata no Kawakatsu story as the other origin.
+- Temizu: drop the second left-hand rinse as an official step.

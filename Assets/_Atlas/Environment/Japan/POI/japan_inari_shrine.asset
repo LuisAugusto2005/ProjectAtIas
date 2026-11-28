@@ -26,3 +26,4 @@ MonoBehaviour:
   fallbackText: "Bem-vindo ao santu\xE1rio Inari! O torii marca a entrada do espa\xE7o
     sagrado, e as raposas s\xE3o as mensageiras de Inari, o kami do arroz."
   onlyOnce: 1
+  requiresNode: 

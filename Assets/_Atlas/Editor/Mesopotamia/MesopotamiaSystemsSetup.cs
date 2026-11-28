@@ -82,6 +82,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 Eanna + new Vector3(-5f, 0f, 3.9f) + Vector3.up * GroundY(new Vector2(EannaX - 5f, EannaSouthZ + 3.9f)),
                 0f, "Aperte E / X para completar o mosaico", false));
             Count(SetupPortal(root));
+            QuestTrailSetup.AddTo(scene);
 
             EditorSceneManager.MarkSceneDirty(scene);
             foreach (Transform t in root) Debug.Log($"[Systems] {t.name} at {t.position}");

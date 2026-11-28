@@ -59,6 +59,14 @@ namespace Atlas.EditorTools.Japan
             ("40_north_woods", new Vector3(20f, G + 4f, 190f), new Vector3(60f, G + 4f, 230f)),
             ("37_tea_pond", new Vector3(84f, G + 2.5f, 31f), new Vector3(95f, G, 44f)),
             ("36_valley_from_shrine", new Vector3(121f, G + 19f, 170f), new Vector3(-20f, G + 2f, 40f)),
+            // Narrative pieces from JapanNarrativeSetup (props are placeholder cubes; hidden NPCs are shown for the capture).
+            ("n1_jizo_luggage", new Vector3(-2f, G + 2.4f, -6f), new Vector3(-12f, G + 0.8f, 5f)),
+            ("n2_forge_charcoal", new Vector3(22f, G + 3f, 50f), new Vector3(12f, G + 1f, 68f)),
+            ("n3_harbor_oil_lantern", new Vector3(118f, G + 4f, -48f), new Vector3(134f, G + 1f, -70f)),
+            ("n4_castaway", new Vector3(112f, G + 2.2f, -38f), new Vector3(105.5f, G + 1f, -44.5f)),
+            ("n5_chozuya", new Vector3(110f, G + 18f, 134f), new Vector3(119f, G + 16.5f, 139f)),
+            ("n6_torii_bridge_gate", new Vector3(56f, G + 3f, -186f), new Vector3(72f, G + 1.5f, -194f)),
+            ("n7_sacred_rock_susanoo", new Vector3(152f, G + 29f, -184f), new Vector3(178f, G + 26.5f, -191f)),
         };
 
         public static void CaptureBatch()
@@ -76,6 +84,11 @@ namespace Atlas.EditorTools.Japan
         {
             Directory.CreateDirectory(dir);
             // Particles do not run in edit mode: advance each system a few seconds so petals, smoke and the storm show.
+            // NPCs hidden until a quest node (the castaway, Susanoo on the stage) are switched on for the picture;
+            // the scene is not saved.
+            foreach (var name in new[] { "Náufrago", "Susanoo (Palco)" })
+                foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                    if (t.name == name) t.gameObject.SetActive(true);
             foreach (var ps in Object.FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None))
                 ps.Simulate(Mathf.Min(ps.main.duration, 12f), true, true);
             var go = new GameObject("Capture Camera");

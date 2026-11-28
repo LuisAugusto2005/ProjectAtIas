@@ -65,7 +65,8 @@ namespace Atlas.EditorTools.Mesopotamia
                 "hub",
                 "Este é o mercado, o coração de Uruk. Há três caminhos para os pedaços: a escrita a leste, a " +
                 "cevada a nordeste e o céu a oeste, em qualquer ordem.\n\n" +
-                "O que a gente está fazendo agora aparece no canto da tela. Se travar, abra o menu e me pergunte."
+                "O que a gente está fazendo agora aparece no canto da tela. Perdeu o rumo? Aperte V e eu desenho o caminho " +
+                "no chão por alguns segundos. Se travar, abra o menu e me pergunte."
             },
             {
                 "line_a.puzzle",

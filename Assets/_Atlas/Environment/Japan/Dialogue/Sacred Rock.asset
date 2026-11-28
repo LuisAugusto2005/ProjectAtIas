@@ -1,0 +1,576 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Sacred Rock
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Rocha sagrada
+  nodes:
+  - text: "Uma grande rocha cercada por uma shimenawa. \xC0 frente dela, o ch\xE3o
+      est\xE1 nu."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A rocha sagrada, presa numa shimenawa, a corda tran\xE7ada de palha de
+      arroz que marca o sagrado. Para recriar a cena do mito, faltam o grande espelho,
+      a joia magatama e o ramo de sakaki."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A rocha sagrada, presa numa shimenawa, a corda tran\xE7ada de palha de
+      arroz que marca o sagrado. Para recriar a cena, faltam o grande espelho e a
+      joia magatama."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A rocha sagrada, presa numa shimenawa, a corda tran\xE7ada de palha de
+      arroz que marca o sagrado. Para recriar a cena, faltam o grande espelho e o
+      ramo de sakaki."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A rocha sagrada, presa numa shimenawa, a corda tran\xE7ada de palha de
+      arroz que marca o sagrado. Para recriar a cena, faltam a joia magatama e o
+      ramo de sakaki."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A rocha sagrada, presa numa shimenawa, a corda tran\xE7ada de palha de
+      arroz que marca o sagrado. Para recriar a cena, falta o grande espelho."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A rocha sagrada, presa numa shimenawa, a corda tran\xE7ada de palha de
+      arroz que marca o sagrado. Para recriar a cena, falta a joia magatama."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A rocha sagrada, presa numa shimenawa, a corda tran\xE7ada de palha de
+      arroz que marca o sagrado. Para recriar a cena, falta o ramo de sakaki."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA tem os tr\xEAs objetos, mas a cena do mito s\xF3 se recria no
+      alto da ilha, diante da rocha."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os tr\xEAs objetos est\xE3o com voc\xEA: o ramo no ch\xE3o, a joia nos
+      galhos de cima, o espelho nos do meio, como os deuses fizeram diante da caverna."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A cena est\xE1 pronta: o ramo, a joia e o espelho brilham diante da rocha.
+      A arena se fechou em volta, e Susanoo espera."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sol brilha sobre a rocha. O ramo e o espelho refletem a luz, e a shimenawa
+      balan\xE7a calma."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA carrega outra coisa, mas a rocha pede o espelho, a joia e o ramo:
+      nada al\xE9m."
+    againText: 
+    choices:
+    - text: Recriar a cena do mito.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - final_puzzle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes:
+    - summit
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - '!fragment_c'
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - '!fragment_b'
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - '!fragment_a'
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - '!fragment_b'
+    - '!fragment_c'
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - '!fragment_a'
+    - fragment_b
+    - '!fragment_c'
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - '!fragment_a'
+    - '!fragment_b'
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

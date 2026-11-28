@@ -14,42 +14,504 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Samurai
   nodes:
+  - text: "Pois n\xE3o?"
+    againText: 
+    choices:
+    - text: "O que \xE9 um daimy\u014D?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daimyo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que duas espadas?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daisho
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Me fale do castelo.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Alto l\xE1, viajante! Este \xE9 o castelo do nosso senhor, o daimy\u014D.
       Veio admirar a Gar\xE7a Branca?"
+    againText: 
     choices:
     - text: "O que \xE9 um daimy\u014D?"
-      nextNode: 1
-    - text: "Por que as paredes s\xE3o brancas?"
-      nextNode: 2
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "O daimy\u014D \xE9 um senhor feudal. Ele governa um dom\xEDnio e deve
-      lealdade ao xogum, que governa o pa\xEDs a partir de Edo. A riqueza de cada
-      dom\xEDnio \xE9 medida em koku de arroz."
-    choices:
-    - text: "E voc\xEA, o que faz aqui?"
-      nextNode: 3
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daimyo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que duas espadas?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daisho
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: Me fale do castelo.
-      nextNode: 2
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "As paredes s\xE3o cobertas de gesso branco, que tamb\xE9m ajuda a proteger
-      a madeira do fogo. A base de pedra, o ishigaki, \xE9 inclinada e dif\xEDcil
-      de escalar. E os peixes dourados l\xE1 no alto, os shachihoko, dizem que protegem
-      o castelo contra inc\xEAndios."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ouvi dizer que a ponte do mar se abriu. Aquela ilha pertence \xE0s tempestades,
+      viajante: pense bem antes de atravessar."
+    againText: 
     choices:
-    - text: "E voc\xEA, o que faz aqui?"
-      nextNode: 3
     - text: "O que \xE9 um daimy\u014D?"
-      nextNode: 1
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daimyo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que duas espadas?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daisho
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Me fale do castelo.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Sou um samurai a servi\xE7o do daimy\u014D. Desde que os Tokugawa trouxeram
-      a paz ao pa\xEDs, muitos samurais trabalham como guardas e funcion\xE1rios.
-      Repare nas minhas duas espadas: a longa \xE9 a katana e a curta, a wakizashi.
-      Esse par se chama daish\u014D."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u clareou! N\xE3o sei o que voc\xEA fez, mas at\xE9 os guardas
+      do castelo pararam para olhar o sol. Reconhe\xE7o um duelo bem vencido quando
+      o vejo."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "O que \xE9 um daimy\u014D?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daimyo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que duas espadas?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daisho
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Me fale do castelo.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA carrega n\xE3o \xE9 assunto do castelo. Diga o que quer,
+      e seja breve."
+    againText: 
+    choices:
+    - text: "O que \xE9 um daimy\u014D?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daimyo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que duas espadas?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daisho
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Me fale do castelo.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Pedi a l\xE2mina para hoje, e o ferreiro a mandou ao polidor. Fiquei com
+      raiva, confesso. Mas ela chegou com o fio limpo, a linha brilhando. Quem tem
+      pressa \xE0s vezes n\xE3o sabe o que est\xE1 pedindo."
+    againText: 
+    choices:
+    - text: "O que \xE9 um daimy\u014D?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daimyo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que duas espadas?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daisho
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Me fale do castelo.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Recebi a l\xE2mina hoje, como pedi. Est\xE1 crua, sem polimento: corta,
+      mas falta o brilho. Fui eu que apressei, e ningu\xE9m me impediu. Ao menos
+      o ferreiro foi honesto comigo."
+    againText: 
+    choices:
+    - text: "O que \xE9 um daimy\u014D?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daimyo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que duas espadas?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.daisho
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Me fale do castelo.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O daimy\u014D governa um dom\xEDnio e deve lealdade ao xogum, que governa
+      o pa\xEDs a partir de Edo. A riqueza de cada dom\xEDnio \xE9 medida em koku
+      de arroz."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Samurais usavam um par de espadas, o daish\u014D: a katana, longa, e a
+      wakizashi, curta. Repare nas minhas duas."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "As paredes s\xE3o de gesso branco, que ajuda a proteger a madeira do fogo.
+      A base de pedra inclinada, o ishigaki, \xE9 dif\xEDcil de escalar. E os peixes
+      dourados no alto, os shachihoko, dizem que protegem o castelo contra inc\xEAndios."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - forja_paciente
+    requiresNodes:
+    - line_a.complete
+    - '!echo.samurai.a'
+    reachesNodes:
+    - echo.samurai.a
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - forja_paciente=false
+    requiresNodes:
+    - line_a.complete
+    - '!echo.samurai.a'
+    reachesNodes:
+    - echo.samurai.a
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - sea_torii_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

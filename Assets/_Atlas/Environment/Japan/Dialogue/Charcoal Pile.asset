@@ -1,0 +1,375 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Charcoal Pile
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Pilha de carv\xE3o"
+  nodes:
+  - text: "Uma pilha de carv\xE3o de pinho, preto e leve, ao lado de um barril."
+    againText: 
+    choices:
+    - text: "Pegar o carv\xE3o de pinho."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.charcoal
+      removesItems: []
+      requiresItems:
+      - '!item.charcoal'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Devolver o carv\xE3o."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.charcoal
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Uma pilha de carv\xE3o de pinho, preto e leve, com cheiro de resina. Algu\xE9m
+      deve estar precisando dele."
+    againText: 
+    choices:
+    - text: "Pegar o carv\xE3o de pinho."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.charcoal
+      removesItems: []
+      requiresItems:
+      - '!item.charcoal'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Devolver o carv\xE3o."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.charcoal
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Carv\xE3o de pinho, a poucos passos da forja. O Ferreiro est\xE1 sem fogo
+      desde a tempestade e precisa dele."
+    againText: 
+    choices:
+    - text: "Pegar o carv\xE3o de pinho."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.charcoal
+      removesItems: []
+      requiresItems:
+      - '!item.charcoal'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Devolver o carv\xE3o."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.charcoal
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva o carv\xE3o. O Ferreiro espera na forja."
+    againText: 
+    choices:
+    - text: "Pegar o carv\xE3o de pinho."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.charcoal
+      removesItems: []
+      requiresItems:
+      - '!item.charcoal'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Devolver o carv\xE3o."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.charcoal
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva outra coisa, mas o carv\xE3o cabe junto."
+    againText: 
+    choices:
+    - text: "Pegar o carv\xE3o de pinho."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.charcoal
+      removesItems: []
+      requiresItems:
+      - '!item.charcoal'
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Devolver o carv\xE3o."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.charcoal
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A pilha continua ali, menor. O carv\xE3o que voc\xEA levou j\xE1 acendeu
+      a forja."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sol bate na pilha de carv\xE3o, e na forja ao lado o martelo trabalha
+      de novo."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA enche os bra\xE7os de carv\xE3o de pinho. \xC9 leve, e deixa os
+      dedos pretos."
+    againText: 
+    choices:
+    - text: Levar ao Ferreiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA devolve o carv\xE3o \xE0 pilha."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.charcoal
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.charcoal'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.charcoal'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

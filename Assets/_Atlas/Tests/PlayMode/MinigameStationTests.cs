@@ -135,10 +135,43 @@ public sealed class MinigameStationTests
         Assert.IsNotNull(station.Balance, "abrir a estação de equilíbrio cria a viga");
 
         var beam = station.Balance;
+        // The band the player sees is the band that counts: on the beam's scale (tilt 1 = half the track). It was
+        // drawn twice as wide, and a beam visibly inside it filled nothing.
+        RectTransform track = null, band = null;
+        foreach (var rt in Object.FindObjectsByType<RectTransform>(FindObjectsSortMode.None))
+        {
+            if (rt.name == "Track") track = rt;
+            if (rt.name == "Level") band = rt;
+        }
+        Assert.IsNotNull(track, "the balance board has no track");
+        Assert.IsNotNull(band, "the balance board has no level band");
+        Assert.AreEqual(track.rect.width * 0.5f * beam.Tolerance, band.rect.width * 0.5f, 0.5f,
+            "the level band is drawn wider or narrower than the tilt that actually counts as level");
+
         Assert.IsFalse(session.State.HasReached("line_b.water"),
             "abrir não resolve: a água só sobe enquanto alguém segura a viga");
         for (float t = 0f; t < 4f && !beam.IsSolved; t += 1f / 60f) Correct(beam);
         Assert.IsTrue(beam.IsSolved);
+        yield return WaitClosed();
+
+        Assert.IsTrue(session.State.HasReached("line_b.water"));
+    }
+
+    [UnityTest]
+    public IEnumerator TheSequence_SolvesItsNodeOnceTheStepsAreInOrder()
+    {
+        station.kind = MinigameKind.Sequence;
+        station.solvesNode = "line_b.water";
+        station.sequenceTitle = "Ordem";
+        station.sequenceSteps = new[] { "Primeiro", "Segundo", "Terceiro" };
+        session.ReachNode("line_b.contact");
+        station.Open();
+        Assert.IsNotNull(station.Sequence, "abrir a estação de sequência cria o quebra-cabeça");
+
+        var sequence = station.Sequence;
+        for (int step = 0; step < 3; step++)
+            sequence.Choose(System.Array.IndexOf(sequence.DisplayOrder, step));
+        Assert.IsTrue(sequence.Solved);
         yield return WaitClosed();
 
         Assert.IsTrue(session.State.HasReached("line_b.water"));

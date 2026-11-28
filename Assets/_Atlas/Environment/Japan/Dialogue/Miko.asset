@@ -14,63 +14,1143 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Miko
   nodes:
-  - text: "Seja bem-vindo ao santu\xE1rio de Inari! Eu sou uma miko e ajudo nos rituais
-      do santu\xE1rio. J\xE1 se purificou no ch\u014Dzuya?"
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
-    - text: "Como se faz a purifica\xE7\xE3o?"
-      nextNode: 1
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "Quem \xE9 Inari?"
-      nextNode: 2
-    - text: "Conhece hist\xF3rias dos kami?"
-      nextNode: 3
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "Com a concha de madeira, lave a m\xE3o esquerda e depois a direita. Despeje
-      um pouco de \xE1gua na m\xE3o e enx\xE1gue a boca, sem encostar a boca na concha.
-      Assim voc\xEA chega puro diante do kami."
-    choices:
-    - text: "Quem \xE9 Inari?"
-      nextNode: 2
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que h\xE1 tantos torii?"
-      nextNode: 4
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Inari \xE9 o kami do arroz e da prosperidade. As raposas de pedra s\xE3o
-      suas mensageiras. Muitas delas seguram uma chave na boca: a chave do celeiro
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Bem-vindo ao santu\xE1rio de Inari. Eu sou miko e ajudo nos rituais. Mas
+      hoje os kami est\xE3o calados, e isso pesa em mim."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inari?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O ch\u014Dzuya fica na entrada do santu\xE1rio, sob o telhadinho. Purifique
+      as m\xE3os e a boca antes de me procurar de novo: com as m\xE3os sujas, os
+      kami n\xE3o escutam."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inari?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA se purificou: d\xE1 para sentir. Agora posso dizer o que me aflige.
+      Quem, afinal, acalma uma tempestade?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inari?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA ouviu o Monge e voltou para me contar. Visto de perto, os dois
+      caminhos ficam mais claros. Os kami agradecem a quem escuta."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inari?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Seguimos o caminho dos kami, s\xF3 ele. Espero que seja o bastante para
+      a tempestade. O sakaki est\xE1 em boas m\xE3os."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inari?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Dizem que a ponte do mar se abriu. Se for atravessar, leve respeito: aquela
+      ilha \xE9 de Susanoo, e ele se zanga f\xE1cil."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inari?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sol voltou, e os kami voltaram a responder \xE0s minhas preces. Obrigada,
+      viajante."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inari?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA carrega n\xE3o \xE9 oferenda aos kami. Se tiver algo a dizer
+      a eles, diga com as m\xE3os livres."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como me purifico mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.purified'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "J\xE1 me purifiquei. E os kami?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Quem \xE9 Inari?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 tantos torii?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Conhece a hist\xF3ria da caverna?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cave
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Desde a tempestade, os kami n\xE3o respondem \xE0s minhas preces. Antes
+      de qualquer pedido \xE9 preciso chegar puro: lave-se no ch\u014Dzuya, na entrada
+      do santu\xE1rio. Depois conversamos de novo."
+    againText: 
+    choices:
+    - text: Vou me purificar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Na entrada do santu\xE1rio fica o ch\u014Dzuya: a bacia de pedra com as
+      conchas. Fa\xE7a a purifica\xE7\xE3o com calma, passo a passo."
+    againText: 
+    choices:
+    - text: "Vou l\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Inari \xE9 o kami do arroz e da prosperidade. As raposas de pedra, as
+      kitsune, s\xE3o suas mensageiras: muitas seguram uma chave na boca, a do celeiro
       de arroz."
+    againText: 
     choices:
-    - text: "Por que h\xE1 tantos torii?"
-      nextNode: 4
-    - text: "Conhece hist\xF3rias dos kami?"
-      nextNode: 3
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "A mais famosa \xE9 a de Susanoo, o kami das tempestades. Ele aprontou
-      tanto no c\xE9u que sua irm\xE3 Amaterasu, a deusa do sol, se escondeu numa
-      caverna, e o mundo ficou escuro. Os deuses fizeram uma festa na entrada, ela
-      espiou, curiosa, e foi puxada para fora. Susanoo foi expulso do c\xE9u... Dizem
-      que as tempestades daquela ilha no mar s\xE3o obra dele."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Cada torii vermelho foi doado por algu\xE9m, em agradecimento ou pedido.
+      No grande santu\xE1rio Fushimi Inari, em Quioto, s\xE3o milhares, formando
+      t\xFAneis pela montanha."
+    againText: 
     choices:
-    - text: O que aconteceu com Susanoo depois?
-      nextNode: 5
-    - text: Tenho outra pergunta.
-      nextNode: 0
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Cada torii vermelho foi doado por algu\xE9m, como agradecimento ou pedido
-      de prosperidade. No grande santu\xE1rio de Fushimi Inari, em Quioto, s\xE3o
-      milhares, formando t\xFAneis pela montanha."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A hist\xF3ria \xE9 do Kojiki. Susanoo aprontou tanto no c\xE9u que a irm\xE3,
+      Amaterasu, se escondeu numa caverna, e o mundo escureceu. Os deuses fizeram
+      uma festa: Uzume dan\xE7ou, e todos riram."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: E depois?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Na terra de Izumo, ele protegeu a jovem Kushinada de Yamata no Orochi,
-      uma serpente de oito cabe\xE7as. Mandou cercar o lugar com oito port\xF5es
-      e deixar uma tina de saqu\xEA bem forte em cada um. A serpente bebeu tudo,
-      adormeceu, e Susanoo a venceu. Dentro da cauda dela, encontrou a espada Kusanagi."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Curiosa, Amaterasu espiou. Dois deuses lhe mostraram um grande espelho,
+      e Tajikarao a puxou para fora. Atr\xE1s dela esticaram uma corda de palha,
+      para que n\xE3o voltasse. Cada um fez um peda\xE7o."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: E o que houve com Susanoo?
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.orochi
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Expulso do c\xE9u, Susanoo enfrentou em Izumo Yamata no Orochi, a serpente
+      de oito cabe\xE7as. Oito port\xF5es, uma tina de saqu\xEA forte em cada um:
+      a serpente bebeu, dormiu e foi vencida. Dentro da cauda dela, a espada Kusanagi."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "S\xF3 os kami acalmam a tempestade: rezar a eles, do jeito deste santu\xE1rio,
+      \xE9 o \xFAnico caminho. Voc\xEA concorda comigo?"
+    againText: 
+    choices:
+    - text: "S\xF3 os kami acalmam a tempestade."
+      nextNode: 17
+      setsFlags:
+      - dois_caminhos=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      reachesNodes:
+      - decision.c.miko
+      - line_c.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ouvi tamb\xE9m o Monge."
+      nextNode: 18
+      setsFlags:
+      - dois_caminhos
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.purified
+      - '!line_c.complete'
+      - line_c.monk
+      reachesNodes:
+      - decision.c.both
+      - line_c.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o o caminho \xE9 um s\xF3, e os kami o conhecem. Leve este ramo
+      de sakaki, a \xE1rvore sagrada que oferecemos a eles. Que ele lembre a voc\xEA
+      por que viemos."
+    againText: 
+    choices:
+    - text: Obrigado, Miko.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O Monge disse que santu\xE1rio e templo convivem? \xC9 verdade, e muitos
+      santu\xE1rios t\xEAm templo ao lado. H\xE1 mais de um caminho. Leve este ramo
+      de sakaki, a \xE1rvore sagrada, e use-o bem."
+    againText: 
+    choices:
+    - text: Obrigado, Miko.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - sea_torii_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - dois_caminhos
+    requiresNodes:
+    - line_c.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.purified
+    - '!line_c.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes:
+    - '!line_c.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes:
+    - '!line_c.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes:
+    - '!line_c.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

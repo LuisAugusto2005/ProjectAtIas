@@ -4,6 +4,7 @@ using UnityEngine;
 public class PointOfInterestTrigger : MonoBehaviour
 {
     [SerializeField] private PointOfInterestData data;
+    public PointOfInterestData Data => data;
     [SerializeField] private string playerTag = "Player";
 
     private void Reset() => GetComponent<Collider>().isTrigger = true;

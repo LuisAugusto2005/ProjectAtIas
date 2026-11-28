@@ -119,6 +119,10 @@ namespace Atlas.Core
         public RecapLine[] recapLines = Array.Empty<RecapLine>();
         public string levelSelectScene = "SampleScene";
         public string[] quickQuestions = { "O que faço agora?", "O que está faltando?", "O que já aprendi?" };
+        [Tooltip("What the objective items are called, singular and masculine (PT-BR), e.g. \"objeto\". Empty: \"fragmento\".")]
+        public string objectiveItemNoun;
+        [Tooltip("Heading of the objective items in the Itens tab (PT-BR). Empty: \"Fragmentos da tábua\".")]
+        public string objectiveItemsTitle;
 
         /// <summary>The recap lines whose conditions hold for this state, in order.</summary>
         public System.Collections.Generic.List<string> RecapFor(QuestState state)

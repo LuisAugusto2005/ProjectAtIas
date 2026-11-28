@@ -23,3 +23,4 @@ MonoBehaviour:
   fallbackText: "Estes s\xE3o os arrozais. No Jap\xE3o feudal, a riqueza era medida
     em koku de arroz: mais ou menos o que uma pessoa comia em um ano!"
   onlyOnce: 1
+  requiresNode: 

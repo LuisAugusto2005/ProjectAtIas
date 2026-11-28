@@ -14,41 +14,451 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: "Mestre do Ch\xE1"
   nodes:
-  - text: "Seja bem-vindo \xE0 minha casa de ch\xE1. Aceita uma tigela de matcha?"
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
+    - text: Aceito uma tigela de matcha.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.tea'
+      reachesNodes:
+      - side.tea
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "O que \xE9 matcha?"
-      nextNode: 1
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.matcha
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que a porta \xE9 t\xE3o pequena?"
-      nextNode: 2
-    - text: "Quem criou essa cerim\xF4nia?"
-      nextNode: 3
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nijiriguchi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem aperfei\xE7oou a cerim\xF4nia?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "\xC9 ch\xE1 verde mo\xEDdo at\xE9 virar p\xF3. Ponho o p\xF3 na tigela,
-      despejo \xE1gua quente e bato com um batedor de bambu, o chasen, at\xE9 fazer
-      espuma."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Seja bem-vindo \xE0 minha casa de ch\xE1. Sente-se, a tigela n\xE3o tem
+      pressa. Aceita matcha?"
+    againText: 
     choices:
+    - text: Aceito uma tigela de matcha.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.tea'
+      reachesNodes:
+      - side.tea
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 matcha?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.matcha
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que a porta \xE9 t\xE3o pequena?"
-      nextNode: 2
-    - text: "Quem criou essa cerim\xF4nia?"
-      nextNode: 3
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nijiriguchi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem aperfei\xE7oou a cerim\xF4nia?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "\xC9 a nijiriguchi. Para entrar, todos precisam se abaixar: o mercador
-      e tamb\xE9m o samurai, que deixa as espadas do lado de fora. Aqui dentro, todos
-      s\xE3o iguais diante de uma tigela de ch\xE1."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Gostou do matcha? O p\xF3 que deixei com voc\xEA \xE9 para quando a cabe\xE7a
+      estiver agitada: um pouco, e a calma volta."
+    againText: 
     choices:
-    - text: "Quem criou essa cerim\xF4nia?"
-      nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: Aceito uma tigela de matcha.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.tea'
+      reachesNodes:
+      - side.tea
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 matcha?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.matcha
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que a porta \xE9 t\xE3o pequena?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nijiriguchi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem aperfei\xE7oou a cerim\xF4nia?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "O ch\xE1 veio da China h\xE1 muitos s\xE9culos, mas foi o mestre Sen no
-      Riky\u016B, no s\xE9culo XVI, quem aperfei\xE7oou o estilo wabi: simples e
-      tranquilo, que encontra beleza nas coisas modestas."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O ch\xE1 tem outro sabor com sol: mais claro, mais leve. Volte sempre,
+      viajante."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: Aceito uma tigela de matcha.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.tea'
+      reachesNodes:
+      - side.tea
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 matcha?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.matcha
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que a porta \xE9 t\xE3o pequena?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nijiriguchi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem aperfei\xE7oou a cerim\xF4nia?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA carrega n\xE3o cabe numa cerim\xF4nia de ch\xE1, mas a casa
+      \xE9 sua. Em que posso ajudar?"
+    againText: 
+    choices:
+    - text: Aceito uma tigela de matcha.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.tea'
+      reachesNodes:
+      - side.tea
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 matcha?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.matcha
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que a porta \xE9 t\xE3o pequena?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nijiriguchi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem aperfei\xE7oou a cerim\xF4nia?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Sente-se. A \xE1gua quente, o p\xF3 verde, o batedor de bambu... assim.
+      Beba devagar. E leve um pouco do p\xF3 numa caixinha, para quando lhe faltar
+      calma."
+    againText: 
+    choices:
+    - text: Obrigado, mestre.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Matcha \xE9 ch\xE1 verde em p\xF3. Ponho o p\xF3 na tigela, despejo \xE1gua
+      quente e bato com o chasen, o batedor de bambu, at\xE9 fazer espuma."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Esta porta se chama nijiriguchi, e tem uns 60 a 70 cm de lado. Todos precisam
+      se abaixar para entrar, o mercador e tamb\xE9m o samurai. Aqui dentro, somos
+      iguais diante de uma tigela."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O mestre Sen no Riky\u016B, no s\xE9culo XVI, aperfei\xE7oou o estilo
+      wabi-cha, que valoriza a simplicidade e acha beleza nas coisas modestas."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.tea
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace Atlas.Core
 {
-    public enum BossMoveVisual { Strike, Wall, Lament, Flood }
+    // Serialized as an int: only ever append.
+    public enum BossMoveVisual { Strike, Wall, Lament, Flood, Storm, Gale, Serpent }
     public enum BattleItemEffect { Heal, Shield, Boost }
     public enum MemoryBonus { None, ExtraPower, Heal, Assist }
 
@@ -141,6 +142,12 @@ namespace Atlas.Core
         [TextArea(1, 3)] public string firstAttackNavigatorLine;
         [Tooltip("Navin, when the player tries the duel again after a defeat; replaces the opening explanation.")]
         [TextArea(1, 3)] public string retryNavigatorLine;
+        [Tooltip("Navin, opening the first attempt: what the bars mean and how to win (PT-BR).")]
+        [TextArea(1, 3)] public string tutorialNavigatorLine = "A barra lá em cima é o Medo dele. Atacar tira pouco; lembrar o que você viveu em Uruk tira muito. E quando ele fraquejar, vai te testar com perguntas.";
+        [Tooltip("Shown under Lembrar while the player owns no memory (PT-BR).")]
+        [TextArea(1, 2)] public string noMemoriesHint = "Recupere os fragmentos nas quests de Uruk.";
+        [Tooltip("Navin, after a wrong answer lets the boss recover part of its bar (PT-BR).")]
+        [TextArea(1, 2)] public string bossRecoveredNavigatorLine = "Ele se recuperou um pouco. Continue lembrando de Uruk, você está perto!";
 
         [Header("Content")]
         public BossPhase[] phases = Array.Empty<BossPhase>();

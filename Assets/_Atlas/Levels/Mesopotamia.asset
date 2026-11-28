@@ -232,7 +232,8 @@ MonoBehaviour:
     navigatorLine: "Este \xE9 o mercado, o cora\xE7\xE3o de Uruk. H\xE1 tr\xEAs caminhos
       para os peda\xE7os: a escrita a leste, a cevada a nordeste e o c\xE9u a oeste,
       em qualquer ordem.\n\nO que a gente est\xE1 fazendo agora aparece no canto
-      da tela. Se travar, abra o menu e me pergunte."
+      da tela. Perdeu o rumo? Aperte V e eu desenho o caminho no ch\xE3o por alguns
+      segundos. Se travar, abra o menu e me pergunte."
   - id: line_a.contact
     title: Caminho da escrita
     lineId: line_a
@@ -1297,3 +1298,5 @@ MonoBehaviour:
   - "O que fa\xE7o agora?"
   - "O que est\xE1 faltando?"
   - "O que j\xE1 aprendi?"
+  objectiveItemNoun: 
+  objectiveItemsTitle: 

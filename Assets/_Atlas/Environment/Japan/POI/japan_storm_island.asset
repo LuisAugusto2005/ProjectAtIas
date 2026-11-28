@@ -22,11 +22,12 @@ MonoBehaviour:
     mundo ficou escuro. Os deuses a convenceram a sair, e Susanoo foi expulso do
     c\xE9u.\nEm Izumo, Susanoo enfrentou Yamata no Orochi, uma serpente de oito cabe\xE7as:
     mandou fazer uma cerca com oito port\xF5es e p\xF4r uma tina de saqu\xEA forte
-    em cada um. A serpente bebeu, adormeceu e foi vencida.\nDentro da cauda da serpente,
-    Susanoo encontrou a espada Kusanagi, que depois deu a Amaterasu. Ela \xE9 um
-    dos tr\xEAs tesouros sagrados do imperador do Jap\xE3o.\nSegundo a tradi\xE7\xE3o,
-    Susanoo comp\xF4s em Izumo o primeiro poema waka, sobre nuvens e cercas de oito
-    camadas."
+    em cada um. A serpente bebeu, adormeceu e foi vencida.\nSegundo o Kojiki, a l\xE2mina
+    dele se lascou na cauda da serpente e, l\xE1 dentro, havia uma espada: a Kusanagi,
+    que ele ofereceu a Amaterasu. Ela \xE9 um dos tr\xEAs tesouros sagrados do imperador
+    do Jap\xE3o.\nEm Izumo, Susanoo fez um poema sobre nuvens e cercas de oito camadas,
+    que a tradi\xE7\xE3o conta como o primeiro waka."
   fallbackText: "Esta ilha \xE9 de Susanoo, o kami das tempestades e do mar. As oito
     tinas de saqu\xEA lembram a lenda da serpente de oito cabe\xE7as."
   onlyOnce: 1
+  requiresNode: 

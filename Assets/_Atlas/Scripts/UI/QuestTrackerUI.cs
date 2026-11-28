@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Atlas.Core;
 using TMPro;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace Atlas.UI
     {
         public Color holoColor = HoloStyle.Accent;
         [Tooltip("Largura do painel, em pixels de referência do Canvas.")]
-        public float width = 320f;
+        public float width = 300f;
         [Tooltip("Quanto tempo o painel leva para subir ao cheio depois de mudar de objetivo.")]
         [Min(0f)] public float flashSeconds = 0.35f;
         [Tooltip("Velocidade das scanlines, em uv por segundo. Devagar: isto fica na tela sempre.")]
@@ -38,6 +39,13 @@ namespace Atlas.UI
         private RectTransform panelRoot;
         private float flashUntil = -1f;
         private TextMeshProUGUI toastLabel;
+        private CanvasGroup toastGroup;
+        private RectTransform toastBox;
+        private Vector2 toastHome;
+        private float toastShownAt = -1f;
+        private PlayerController player;
+        private float dim = 1f, distanceIn;
+        private string body = string.Empty, footer = string.Empty;
         private readonly System.Collections.Generic.Queue<QuestToast> toasts = new System.Collections.Generic.Queue<QuestToast>();
         private float toastUntil = -1f;
         public const float ToastSeconds = 3f;
@@ -97,7 +105,15 @@ namespace Atlas.UI
         private void UpdateToast()
         {
             if (toastLabel == null) return;
-            if (toastLabel.gameObject.activeSelf && Time.unscaledTime > toastUntil) toastLabel.gameObject.SetActive(false);
+            if (toastLabel.gameObject.activeSelf)
+            {
+                // In over a quarter second rising 10 px, out over the last 0.4 s: a toast arrives, it does not pop.
+                float age = Time.unscaledTime - toastShownAt, left = toastUntil - Time.unscaledTime;
+                float t = Mathf.Clamp01(age / 0.25f);
+                toastGroup.alpha = Mathf.Min(t * t * (3f - 2f * t), Mathf.Clamp01(left / 0.4f));
+                toastBox.anchoredPosition = toastHome + new Vector2(0f, -10f * (1f - t * (2f - t)));
+                if (left <= 0f) toastLabel.gameObject.SetActive(false);
+            }
             if (toastLabel.gameObject.activeSelf || toasts.Count == 0) return;
             var toast = toasts.Dequeue();
             string head = toast.Kind == ToastKind.NewQuest ? "Nova missão: "
@@ -105,7 +121,9 @@ namespace Atlas.UI
             string color = toast.Kind == ToastKind.Completed ? "#9FFFB0" : HoloStyle.AccentHex;
             toastLabel.text = $"<color={color}><b>{head}</b></color>{toast.Text}";
             toastLabel.gameObject.SetActive(true);
-            toastUntil = Time.unscaledTime + ToastSeconds;
+            toastShownAt = Time.unscaledTime;
+            toastUntil = toastShownAt + ToastSeconds;
+            toastGroup.alpha = 0f;
         }
 
         private void Update()
@@ -114,7 +132,18 @@ namespace Atlas.UI
             if (group == null) return;
             // unscaled: o menu de pausa para o tempo, e o tracker continua atrás dele.
             float left = flashUntil - Time.unscaledTime;
-            group.alpha = left > 0f ? Mathf.Lerp(1f, 0.45f, left / flashSeconds) : 1f;
+            // Talking or solving a puzzle, the tracker steps back so it does not compete with the panel in front.
+            if (player == null) player = FindFirstObjectByType<PlayerController>();
+            bool busy = MinigameStatus.OwnsInput || (player != null && player.IsDialogueActive);
+            dim = Mathf.MoveTowards(dim, busy ? 0.3f : 1f, Time.unscaledDeltaTime * 3f);
+            group.alpha = (left > 0f ? Mathf.Lerp(1f, 0.45f, left / flashSeconds) : 1f) * dim;
+
+            distanceIn -= Time.unscaledDeltaTime;
+            if (distanceIn <= 0f)
+            {
+                distanceIn = 0.5f;
+                UpdateFooter();
+            }
 
             if (scanlines != null)
                 scanlines.uvRect = new Rect(0f, Time.unscaledTime * -scanlineSpeed, 1f, 24f);
@@ -135,14 +164,56 @@ namespace Atlas.UI
             }
             panelRoot.gameObject.SetActive(true);
 
-            string header = view.Total > 1 ? $"{view.Quest.title} ({view.Done}/{view.Total})" : view.Quest.title;
-            string body;
+            string kind = view.Quest.sideQuest ? "MISSÃO SECUNDÁRIA" : "MISSÃO PRINCIPAL";
+            string count = view.Total > 1 ? $"  <color={HoloStyle.DimHex}>{view.Done}/{view.Total}</color>" : "";
+            var text = new System.Text.StringBuilder();
+            text.Append($"<size=11><color={HoloStyle.DimHex}><cspace=1.5>{kind}</cspace></color></size>\n");
+            text.Append($"<size=15><color={HoloStyle.AccentHex}><b>{view.Quest.title}</b></color>{count}</size>\n");
             if (view.Choices != null)
-                body = "Escolha um caminho:\n" + string.Join("\n", view.Choices.ConvertAll(c => "• " + c.title));
+            {
+                text.Append($"<size=4>\n</size><size=14><color={HoloStyle.DimHex}>Escolha um caminho:</color></size>");
+                foreach (var c in view.Choices) text.Append($"\n<size=15>  <color={HoloStyle.AccentHex}>›</color> {c.title}</size>");
+            }
             else
-                body = $"<b>{view.Child.title}</b>" + (view.Step != null ? $"\n{view.Step.objectiveText}" : "");
-            label.text = $"<color={HoloStyle.AccentHex}><b>{header}</b></color>\n" +
-                         $"<color={HoloStyle.DimHex}><size=15>{body}</size></color>";
+            {
+                text.Append($"<size=4>\n</size><size=16><b>{view.Child.title}</b></size>");
+                if (view.Step != null) text.Append($"\n<size=14><color={HoloStyle.DimHex}>{view.Step.objectiveText}</color></size>");
+            }
+            body = text.ToString();
+            distanceIn = 0f; // the footer catches up on the next frame
+            Compose();
+        }
+
+        /// <summary>
+        /// The last line: how far the step is and that V draws the way there. Only when there is somewhere to go;
+        /// "choose a path" and the duel have no single place.
+        /// </summary>
+        private void UpdateFooter()
+        {
+            string next = string.Empty;
+            var trail = QuestTrail.Instance;
+            if (panelRoot != null && panelRoot.gameObject.activeSelf && trail != null && player != null &&
+                trail.TryGetDestination(out var destination))
+            {
+                var flat = destination - player.transform.position;
+                flat.y = 0f;
+                float metres = flat.magnitude;
+                string where = metres < 8f ? "aqui perto" : $"a {Mathf.RoundToInt(metres / 5f) * 5} m";
+                next = $"\n<size=12><color={HoloStyle.AccentHex}>›</color> <color={HoloStyle.DimHex}>{where}   " +
+                       $"<color={HoloStyle.AccentHex}><b>V</b></color> guiar</color></size>";
+            }
+            if (next == footer) return;
+            footer = next;
+            Compose();
+        }
+
+        private static readonly Regex Colors = new Regex("</?color[^>]*>", RegexOptions.Compiled);
+
+        private void Compose()
+        {
+            label.text = body + footer;
+            // The chromatic ghost carries the same words with no colour, or it would draw opaque over the text.
+            if (ghost != null) ghost.text = Colors.Replace(label.text, string.Empty);
         }
 
         private void BuildUi()
@@ -171,7 +242,7 @@ namespace Atlas.UI
 
             var frame = HoloStyle.Holo(panel, holoColor, HoloEdge.Right, out scanlines);
             // O fantasma fica fora do layout, esticado no mesmo retângulo que o layout dá ao texto.
-            ghost = HoloStyle.Ghost(panel, 16f, TextAlignmentOptions.TopRight,
+            ghost = HoloStyle.Ghost(panel, 16f, TextAlignmentOptions.TopLeft,
                 new Vector2(PadX, PadY), new Vector2(-PadX, -PadY), holoColor);
             Ignore(ghost.rectTransform);
 
@@ -184,12 +255,21 @@ namespace Atlas.UI
             // A lavagem acompanha o painel em vez de entrar no layout vertical.
             Ignore(frame).SetAsFirstSibling();
 
-            label = HoloStyle.Label(panel, string.Empty, 16f, TextAlignmentOptions.TopRight,
+            label = HoloStyle.Label(panel, string.Empty, 16f, TextAlignmentOptions.TopLeft,
                 Vector2.zero, Vector2.zero);
+            label.lineSpacing = -4f;
+            // A faint dark rim: the dim objective line has to read over bright sand and sky, not only over the glass.
+            label.outlineWidth = 0.18f;
+            label.outlineColor = new Color32(6, 14, 18, 150);
+            ghost.lineSpacing = -4f;
 
             // Toasts: top centre, never blocks input; unscaled so they still fade while paused.
             var toast = HoloStyle.Box(go.transform, "Toast", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(-250f, -130f), new Vector2(250f, -78f), Color.clear); // below the fragment slots, clear of the tracker panel
+            toastBox = toast;
+            toastHome = toast.anchoredPosition;
+            toastGroup = toast.gameObject.AddComponent<CanvasGroup>();
+            toastGroup.alpha = 0f;
             toastLabel = HoloStyle.Label(toast, string.Empty, 20f, TextAlignmentOptions.Center, Vector2.zero, Vector2.zero);
             toastLabel.gameObject.SetActive(false);
         }

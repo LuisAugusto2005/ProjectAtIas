@@ -490,3 +490,160 @@ vezes, uma vermelha e uma verde, confirmando que era intermitente e não desta m
 - Check Content limpo: 20 diálogos, 0 erros. Cena salva, com os quatro portões trancados de novo,
   as duas missões no `Mesopotamia.asset` e os onze falantes alcançando `uruk.news`.
 - **Não jogado.** Falta ver na tela as duas missões e o portão abrindo pela resposta do guarda.
+
+## Japão: a narrativa da Mesopotâmia replicada (2026-11-26, branch `feature/japan_narrative`)
+
+Contrato: [JAPAN_NARRATIVE_SPEC.md](JAPAN_NARRATIVE_SPEC.md) (adapta `design/JAPAN.md` à estrutura v2 de Uruk).
+Fatos: [JAPAN_FACTCHECK.md](JAPAN_FACTCHECK.md), checagem na web dos 23 pontos do roteiro; o roteiro passou com
+correções (espelho "um grande espelho", ferreiro não pole espelho, temizu em 3 passos, nijiriguchi 60 a 70 cm,
+náufrago sem lei inventada, crédito da cena da caverna dividido, "segundo a tradição, o primeiro waka").
+
+- Estrutura de Uruk: `discovery` (um passo, `vale.news`, qualquer NPC) e `treasures`; Jizō opcional sem tranca;
+  três linhas rota + minijogo; o Torii do Mar abre a ponte com 1 objeto, a cena do sakaki e o duelo pedem os 3
+  (decisão do usuário).
+- Sistemas novos e genéricos: `MinigameKind.Sequence` (`SequencePuzzle`, `SequenceBoard`; forja, temizu, sakaki);
+  Balance com título/dica configuráveis (a chama do cais); textos de Uruk saíram do `BattleController` para o
+  `BattleDefinition`; golpes `Storm`, `Gale`, `Serpent`; `BattleSetup` por nível (`SetupJapanScene`);
+  `LevelDefinition.objectiveItemNoun` / `objectiveItemsTitle`; `Editor/Content/DialogueAuthoring.cs` com o `Talk`
+  compartilhado pelos dois níveis (Uruk regenera idêntico).
+- Conteúdo: `Editor/Japan/JapanNarrative.*.cs` (71 nós, 5 quests, 9 itens, 19 diálogos em matriz de estado,
+  diário, falas do Navin, recap), `JapanItemSetup` (**Atlas > Japan > Update All Content**), `JapanContentCheck`
+  (**Atlas > Japan > Check Content**: 132 linhas, 0 erros), `JapanBattleContent` (Susanoo, Fúria x Serenidade).
+- Cena: `JapanNarrativeSetup` (**Atlas > Japan > Setup Narrative In Scene**), chamado no fim do
+  **Build Japan Scene**: 27 peças (props-cubo, 4 estações, Náufrago, Susanoo no palco, portão da ponte, portal,
+  fim da tempestade, katana escondida até a linha A), moradores mudos com `Cloth Plain`.
+
+### Verificado
+- Compila. EditMode **106/106**, PlayMode **14/14** (inclui `JapanSceneWiringTests`, 7 casos, e os casos novos de
+  Sequence). Check Content do Japão e da Mesopotâmia limpos.
+- **Não jogado.** Falta andar a fase: posições dos props, o bloqueio da ponte, a pedra sagrada no palco, o tom de
+  cinza do Susanoo provisório, os três golpes novos e o painel Sequence na tela.
+
+### Em aberto
+- [ ] Revisão humana do PT-BR (falas, perguntas do duelo).
+- [ ] Ícones dos itens do Japão (hoje sem ícone: disco ciano no lugar).
+- [ ] Falas que reaproveitam o diálogo antigo e não estão nos POIs: 108 desejos do sino, gesso que protege a
+      madeira do fogo. Conferir ou cortar.
+- [ ] Modelos reais: Susanoo, espelho, magatama, ramo de sakaki.
+- [ ] `BattleController`: textos de status de Escudo/Reforço ainda dizem "Tijolo"/"Selo" (o Japão só usa Cura).
+
+## Trilha da missão rastreada (2026-11-26, branch `feature/japan_narrative`)
+
+- `Atlas.UI.QuestTrail` (no objeto `Level Session`): depois de 7 s parado (5 a 10, no Inspector) aparece uma
+  trilha fina e tracejada, no ciano do Navin e quase transparente, do jogador até o destino do passo rastreado.
+  Fica enquanto ele anda e some ao chegar (4 m), ao mudar o passo, em diálogo, minijogo, pausa, duelo ou após 25 s.
+- Destino (`QuestTrailTargets.Find`, testado em `QuestTrailTests`): quem entrega o item de missão que falta → a
+  estação do minijogo que resolve o nó → quem alcança o nó numa fala (ou pelo `QuestNpcTrigger`, para "fale com
+  alguém") → o POI que dispara o nó. Sem destino (passo "escolha um caminho", duelo), sem trilha.
+- Caminho por NavMesh, assada pelo setup (`QuestTrailSetup.AddTo`, menu **Atlas > Quest Trail > Add To Current
+  Scene (bake NavMesh)**), chamado no fim de `JapanNarrativeSetup.Setup` e de `MesopotamiaSystemsSetup.Setup`. Os
+  bloqueios dos `QuestGate` saem do bake: a trilha leva até o portão fechado. `CulturalScenes/<Cena>_NavMesh.asset`.
+- Verificado: compila, EditMode 106/106, PlayMode 15/15. **Não visto na tela**: o tracejado, a largura e o alfa
+  podem precisar de ajuste. O material usa `Sprites/Default` (o `Particles/Unlit` configurado em runtime não
+  aparecia na tela).
+- Pegadinha: rodar **Setup Systems** sozinho recria o Gilgamesh sem `uruk.news`; rode **Setup Content In Scene**
+  depois (a ordem de sempre), ou `MesopotamiaSceneWiringTests` falha.
+
+## Validação visual do Japão e ícones (2026-11-26)
+
+- Ícones dos 9 itens do Japão desenhados por código (`Editor/Japan/JapanItemIcons.cs`, reaproveita o rasterizador
+  de `MesopotamiaItemIcons`), gerados por **Update All Content** em `Environment/Japan/Textures/Items`.
+- Visto no Editor em Play (via `unity command eval` + `capture_game_view --source screen`): a trilha (depois de
+  trocar o material para `Sprites/Default` e engrossar para 0,14 m), o minijogo da forja, a lanterna do cais
+  (título, dica e agora também as linhas de estado próprias: `MinigameStation.balanceReadouts`), a faixa dos três
+  objetos com os ícones, a bolsa com o jarro de óleo, a katana que só aparece depois da linha A, o rastreador no
+  topo da ilha e a abertura do duelo contra Susanoo (placeholder do Gilgamesh tingido).
+- Capturas em batch dos pontos narrativos: `Atlas > Japan > Capture Views To Logs` agora inclui `n1`..`n7`.
+- Pegadinha: com o Editor minimizado ou em segundo plano o Play não renderiza, e `capture_game_view` devolve o
+  último quadro. Trazer a janela para frente antes de capturar.
+- Testes: EditMode 106/106, PlayMode 15/15.
+- Não visto: o painel Sequence resolvido (só aberto), o fim do duelo, Susanoo no palco depois da vitória, o portal.
+
+## Trilha sob demanda, fluxo revisto e detalhes de HUD (2026-11-27)
+
+Pedido do usuário depois de jogar: a trilha estática e sem graça, a lanterna do cais impossível de acender, a
+trilha que nunca aparecia na missão da trouxa, e um rastreador desorganizado.
+
+### Dois defeitos de jogo, com a causa
+- **A lanterna do cais não acendia.** O interactor media a distância até o *pivô* do alvo (2,8 m) e exigia linha de
+  visada até ele. A caixa de interação estava dentro da lanterna de pedra (≈ 4 m de largura): ninguém chegava perto
+  o bastante, e a própria pedra bloqueava a visada. Agora `PlayerDialogueInteractor.DistanceTo` /
+  `HasLineOfSight` medem até o ponto mais próximo dos colliders do alvo, e `JapanNarrativeSetup.Fixture(...,
+  encloses:)` faz a caixa envolver a malha visível (a lanterna usa `Lanterna do Porto (Tōmyōdai)`).
+- **A trilha não aparecia na trouxa do Viajante.** O rastreador e a trilha só mostram um passo com `objectiveText`,
+  e o passo `access_quest.found` não tinha (em Uruk os passos das secundárias têm). Agora tem.
+- De quebra: o Náufrago só dizia "Até logo" depois da decisão do Pescador, e a fala que alcança `line_b.castaway`
+  sumia; todas as saudações dele reusam o menu. E três cópias da `Margem de Argila` (do commit `b3f0899`) estavam
+  dentro do canal de Uruk, inalcançáveis, e a trilha apontaria para a mais próxima: removidas da cena.
+
+### O teste que pega isso daqui em diante
+`Tests/SceneEditMode/LevelPlaythroughTests.cs`, para Japão e Mesopotâmia:
+1. **Joga a fase inteira como dados**, uma vez por combinação de decisões (2³): fala com todo mundo pelos assets de
+   diálogo de verdade (openers, opções visíveis, efeitos), resolve os minijogos pedidos, entra nos POIs, vence o
+   duelo. Exige `ending`, todas as missões concluídas, todo nó alcançado em alguma partida e um destino para a
+   trilha em todo passo rastreado.
+2. **Todo passo rastreado tem objetivo** (exceto o primeiro de uma secundária).
+3. **Todo E é alcançável a pé**: há chão da NavMesh, ligado ao spawn, de onde o interactor ofereceria o alvo pelas
+   regras dele mesmo (distância e visada). Foi este que achou a lanterna e o palco.
+
+### A trilha (`Atlas.UI.QuestTrail`)
+- **V** (ou D-pad para cima) mostra o caminho por ~5 s, para qualquer passo rastreado, secundárias inclusive. Não
+  fica ligada: aparece, orienta e some.
+- Um ponto claro corre do pé do jogador até o destino (ease-out), revelando uma linha de traços suaves que fluem para
+  o destino, afinada no começo; no fim, um farol: anel de sonar no chão (como o ping do globo), um losango girando e
+  respirando e um feixe fino de luz. Para sair, a cauda se recolhe em direção ao destino enquanto tudo esmaece. Fecha
+  antes ao chegar, ao mudar o passo, ou com diálogo, minijogo, pausa e duelo.
+- NavMesh: o bake ignora os bloqueios dos `QuestGate` e as paredes do duelo (`BossArena.fightBlockers`), que ficam
+  na cena mas só ligam na luta; e o agente tem raio 0,25 m (`QuestTrailSetup.TrailAgentRadius`, gravado em
+  `ProjectSettings/NavMeshAreas.asset`): com 0,5 m, o raio do jogador, a erosão fechava a fresta entre o poste e a
+  tina de saquê no portão do palco, por onde a cápsula do jogador passa deslizando.
+- O setup troca o componente inteiro (valores antigos serializados na cena sobreviveriam a um padrão novo).
+
+### Rastreador e HUD
+- Rastreador em níveis, alinhado à esquerda dentro do painel: rótulo "MISSÃO PRINCIPAL / SECUNDÁRIA", título e
+  progresso, passo em negrito, objetivo em tom suave, e uma linha viva "› a 45 m   V guiar" (só quando há destino).
+  Contorno escuro discreto no texto para ler sobre areia e céu; o fantasma cromático agora tem texto (estava vazio).
+- Toasts entram em fade com um leve deslize e saem em fade, em vez de piscar.
+- O rastreador recua (30%) durante diálogo e minijogo.
+- Menu de pausa: legenda de controles (Esc, V, E, Shift). Navin ensina o V ao chegar no mercado / cruzamento.
+- Japão: o erro "Particle Velocity curves must all be in the same mode" (a cada 5 s no console) vinha das nuvens da
+  tempestade; corrigido no builder e na cena.
+
+### Verificado
+- EditMode **112/112**, PlayMode **15/15**.
+- Em Play no Editor: V desenha a trilha pelo cais até o jarro de óleo, com o anel e o feixe no destino; some depois
+  de ~5 s. Rastreador novo e legenda da pausa vistos na tela.
+- **Não visto**: a trilha no gamepad (D-pad), a cena da lanterna acesa jogando de verdade (o teste de alcance e o
+  playthrough cobrem a lógica), o duelo até o fim.
+
+## Lanterna do cais: câmera e minijogo (2026-11-27)
+
+- **Câmera dentro da lanterna.** A câmera de diálogo enquadrava o ponto médio entre o jogador e o *pivô* do alvo; o
+  da lanterna (a caixa que envolve a pedra) fica na base, no nível do mar, dentro da pedra, e o spherecast que a
+  afastaria não acerta superfície vista de dentro. Agora `ThirdPersonCameraController.BeginDialogueShot(npc, focus)`
+  recebe o lado do alvo voltado para o jogador (`PlayerDialogueInteractor.FocusPoint`). Os pontos de fala e de
+  balão de um fixture que envolve malha vão para a altura do chão do jogador (o "Aperte E" ficava sob o cais).
+- **A barra não enchia dentro da faixa.** `BalanceBoard` desenhava a faixa com o dobro da largura real (a viga anda
+  `Tilt × metade do trilho`, a faixa usava o trilho inteiro). Metade da faixa visível não contava. Vale para o
+  shaduf de Uruk também. `MinigameStationTests` agora confere que a faixa desenhada é a que conta.
+- **Mais fácil, só a lanterna:** faixa 0,28 (era 0,22), deriva 0,45 (era 0,55), 5 s de chama (eram 6). O shaduf
+  mantém os valores dele.
+- Verificado em Play: diálogo com a câmera de lado, fora da pedra; o painel abre, e com a viga na faixa desenhada a
+  barra enche ("Na faixa. A chama está crescendo."). Não terminei o minijogo à mão (latência da automação).
+  EditMode 112/112, PlayMode 15/15.
+
+## Topo da ilha: a rocha de verdade, o "Aperte E" e o portal (2026-11-28)
+
+- **A rocha sagrada é a iwakura do mapa** (a pedra com a corda de palha no fundo do palco), não mais um cubo cinza
+  na borda oeste que ninguém sabia para que servia. `JapanNarrativeSetup` põe uma caixa invisível em volta dela
+  (`SacredRock`), tira a malha do cubo antigo, e o objetivo de `final_puzzle` diz o que fazer: "Aperte E na rocha
+  sagrada, a pedra com a corda de palha no fundo do palco, e monte o ramo de sakaki...".
+- A iwakura fica na borda da arena: quem resolve o ramo já está dentro quando ela arma. `BossArena` ganhou
+  `startIfAlreadyInside` (só no Japão; Uruk continua começando ao entrar): a luta começa assim que o painel e a
+  conversa fecham.
+- **O "Aperte E / X" sumia perto de coisas altas.** O balão escondia sempre que o ponto de ancoragem saía da tela, e
+  com a câmera baixa e perto de uma pedra alta ele ficava acima da borda. Agora, se o ponto está à frente da câmera,
+  o balão fica preso dentro da tela (abaixo do rastreador). Vale para tudo nos dois níveis.
+- **Portal**: no chão do palco, logo à frente da rocha (estava em cima dela).
+- Verificado em Play: "Aperte E / X para a rocha sagrada" aparece junto da rocha; depois do fim, a tempestade some,
+  o Fuji aparece e o portal está de pé no palco. EditMode 112/112, PlayMode 15/15.

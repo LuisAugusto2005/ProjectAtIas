@@ -14,42 +14,614 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Agricultora
   nodes:
-  - text: "Bom dia! O arroz est\xE1 crescendo bem nestes campos alagados. J\xE1 viu
-      um arrozal de perto?"
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
+    - text: Aceito o bolinho de arroz.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.farmer'
+      reachesNodes:
+      - side.farmer
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: Por que o campo fica alagado?
-      nextNode: 1
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rice
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: Para que tanto arroz?
-      nextNode: 2
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.koku
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que h\xE1 um torii pequeno na vila?"
-      nextNode: 3
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "O arroz gosta de \xE1gua. Alagamos os campos e plantamos as mudas uma
-      a uma, em fileiras. Os canais trazem \xE1gua do rio, e a roda d'\xE1gua ajuda
-      a levar a \xE1gua para os campos."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Bom dia! O arroz aguenta a tempestade, mas eu n\xE3o aguento mais tanta
+      chuva. J\xE1 viu um arrozal de perto?"
+    againText: 
     choices:
+    - text: Aceito o bolinho de arroz.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.farmer'
+      reachesNodes:
+      - side.farmer
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que o campo fica alagado?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rice
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: Para que tanto arroz?
-      nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.koku
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii pequeno na vila?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O bolinho caiu bem? Guarde o que sobrou: arroz d\xE1 for\xE7a, e o vale
+      ainda tem ch\xE3o pela frente."
+    againText: 
+    choices:
+    - text: Aceito o bolinho de arroz.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.farmer'
+      reachesNodes:
+      - side.farmer
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que o campo fica alagado?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rice
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que tanto arroz?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.koku
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii pequeno na vila?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que voc\xEA abrigou o estrangeiro dos barcos antes de lev\xE1-lo
+      ao magistrado. Aqui na vila h\xE1 quem ache perigoso e quem tenha levado arroz
+      para ele, escondido. Gente \xE9 gente."
+    againText: 
+    choices:
+    - text: Aceito o bolinho de arroz.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.farmer'
+      reachesNodes:
+      - side.farmer
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que o campo fica alagado?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rice
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que tanto arroz?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.koku
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii pequeno na vila?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que o estrangeiro foi entregue ao magistrado logo. Triste. Mas a
+      gente aqui conhece o medo: ningu\xE9m quer problema com as autoridades. Eu
+      n\xE3o o julgo."
+    againText: 
+    choices:
+    - text: Aceito o bolinho de arroz.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.farmer'
+      reachesNodes:
+      - side.farmer
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que o campo fica alagado?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rice
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que tanto arroz?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.koku
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii pequeno na vila?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sol! O arroz vai crescer bonito. Olhe como a \xE1gua do campo brilha."
+    againText: 
+    choices:
+    - text: Aceito o bolinho de arroz.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.farmer'
+      reachesNodes:
+      - side.farmer
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que o campo fica alagado?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rice
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que tanto arroz?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.koku
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii pequeno na vila?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Nossa, o que voc\xEA leva a\xED? Eu s\xF3 entendo de arroz. Mas fique
+      \xE0 vontade."
+    againText: 
+    choices:
+    - text: Aceito o bolinho de arroz.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.farmer'
+      reachesNodes:
+      - side.farmer
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que o campo fica alagado?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rice
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que tanto arroz?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.koku
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que h\xE1 um torii pequeno na vila?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inari
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tome este bolinho de arroz, ainda morno, que amassei agora h\xE1 pouco.
+      Quem anda pelo vale precisa de comida de verdade."
+    againText: 
+    choices:
+    - text: Obrigado!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O arroz gosta de \xE1gua. Alagamos o campo e plantamos as mudas uma a
+      uma, em fileiras. Os canais trazem a \xE1gua do rio."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Arroz \xE9 comida, mas tamb\xE9m \xE9 imposto e riqueza! Uma parte da
-      colheita vai para o senhor do dom\xEDnio. A riqueza dos dom\xEDnios \xE9 medida
-      em koku: um koku \xE9 mais ou menos o arroz que uma pessoa come em um ano."
+      colheita vai para o senhor do dom\xEDnio. A riqueza \xE9 medida em koku: um
+      koku \xE9 mais ou menos o arroz que uma pessoa come em um ano."
+    againText: 
     choices:
-    - text: "Por que h\xE1 um torii pequeno na vila?"
-      nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "\xC9 o nosso pequeno santu\xE1rio de Inari, o kami do arroz. Pedimos uma
-      boa colheita e agradecemos quando ela vem. E aquele boneco no campo \xE9 o
-      kakashi, o espantalho, que espanta os p\xE1ssaros."
+      boa colheita e agradecemos quando ela vem."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - acolheu_estrangeiro
+    requiresNodes:
+    - line_b.complete
+    - '!echo.farmer.b'
+    reachesNodes:
+    - echo.farmer.b
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - acolheu_estrangeiro=false
+    requiresNodes:
+    - line_b.complete
+    - '!echo.farmer.b'
+    reachesNodes:
+    - echo.farmer.b
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.farmer
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

@@ -119,7 +119,7 @@ namespace Atlas.Core
                 if (best != null) return WhereIs(level, state, best);
             }
 
-            if (q.Contains("falt") || q.Contains("fragment") || q.Contains("pedaco")) return WhatsMissing(level, state);
+            if (q.Contains("falt") || q.Contains("fragment") || q.Contains("objeto") || q.Contains("tesouro") || q.Contains("pedaco")) return WhatsMissing(level, state);
             if (q.Contains("aprend") || q.Contains("diari") || q.Contains("descobr") || q.Contains("visit") || q.Contains("conhec"))
                 return WhatLearned(level, state);
             if (q.Contains("fazer") || q.Contains("faco") || q.Contains("agora") || q.Contains("proxim") || q.Contains("objetivo") || q.Contains("devo") || wantsPlace)

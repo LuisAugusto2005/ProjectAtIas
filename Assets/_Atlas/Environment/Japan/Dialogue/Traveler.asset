@@ -1,0 +1,760 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Traveler
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Viajante
+  nodes:
+  - text: "Pois n\xE3o?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde ficou a trouxa mesmo?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Achei a sua trouxa.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest.found
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que tanta gente vem ver as flores?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.hanami
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A placa de Jiz\u014D faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Boa viagem! Vim ver as cerejeiras e, de tanto olhar para cima, deixei
+      o vento levar a minha trouxa. Que cabe\xE7a a minha!"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde ficou a trouxa mesmo?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Achei a sua trouxa.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest.found
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que tanta gente vem ver as flores?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.hanami
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A placa de Jiz\u014D faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ainda por aqui? A trouxa ficou entre as cerejeiras, uns passos adiante.
+      Se a encontrar, eu agrade\xE7o de verdade."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde ficou a trouxa mesmo?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Achei a sua trouxa.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest.found
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que tanta gente vem ver as flores?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.hanami
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A placa de Jiz\u014D faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: 'Com a trouxa de volta, posso olhar as flores em paz. Pergunte o que quiser:
+      agora eu tenho tempo.'
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde ficou a trouxa mesmo?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Achei a sua trouxa.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest.found
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que tanta gente vem ver as flores?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.hanami
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A placa de Jiz\u014D faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que a ponte do mar se abriu. Eu fico por aqui: j\xE1 viajei demais
+      para um ano s\xF3."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde ficou a trouxa mesmo?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Achei a sua trouxa.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest.found
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que tanta gente vem ver as flores?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.hanami
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A placa de Jiz\u014D faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Que c\xE9u! Em toda a minha viagem nunca vi cerejeiras t\xE3o bonitas
+      como sob este sol. Valeu esperar a tempestade."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde ficou a trouxa mesmo?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Achei a sua trouxa.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest.found
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que tanta gente vem ver as flores?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.hanami
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A placa de Jiz\u014D faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que voc\xEA carrega n\xE3o \xE9 a minha trouxa, \xE9? A minha \xE9
+      de pano grosso, com um n\xF3 firme. Mas fale."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde ficou a trouxa mesmo?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Achei a sua trouxa.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest.found
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Por que tanta gente vem ver as flores?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.hanami
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A placa de Jiz\u014D faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ai, a minha trouxa! O vento a levou por entre as cerejeiras enquanto eu
+      olhava as flores. Deve estar presa num galho ou ca\xEDda no capim, uns passos
+      adiante. Se achar, traga, por favor."
+    againText: 
+    choices:
+    - text: Vou procurar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Entre as cerejeiras, uns passos adiante: pano grosso, n\xF3 firme. Se
+      achar, traga."
+    againText: 
+    choices:
+    - text: Vou procurar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Minha trouxa! Tudo o que eu tenho est\xE1 a\xED dentro, e eu j\xE1 a dava
+      por perdida. Obrigado! Agora pergunte das flores, que eu falo."
+    againText: 
+    choices:
+    - text: Que bom.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Hanami quer dizer ver as flores: a gente se junta sob as cerejeiras para
+      comer, conversar e apreciar. No come\xE7o era coisa da corte; depois o povo
+      todo aderiu."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A pergunta da est\xE1tua? As flores florescem e caem em poucos dias, e
+      por isso lembram que a vida \xE9 passageira. Diga isso a ela."
+    againText: 
+    choices:
+    - text: Obrigado.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - sea_torii_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.found'
+    reachesNodes:
+    - access_quest.found
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes:
+    - '!access_quest.found'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes:
+    - '!access_quest.found'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest.found
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

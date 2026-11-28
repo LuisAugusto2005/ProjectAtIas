@@ -1,0 +1,281 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e99006bf483c5f4db2516a3994de557, type: 3}
+  m_Name: JapanBattle
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.BattleDefinition
+  bossName: Susanoo
+  bossTitle: Kami das tempestades e do mar
+  bossBarLabel: "F\xFAria"
+  bossMax: 240
+  playerBarLabel: Serenidade
+  playerMax: 100
+  attackName: Atacar
+  attackDescription: "Um golpe de katana. Est\xE1 sempre \xE0 m\xE3o, mas a F\xFAria
+    de Susanoo quase n\xE3o cede \xE0 for\xE7a."
+  attackMin: 14
+  attackMax: 18
+  memoryCommandName: Lembrar
+  memoryCommandDescription: "Use um dos objetos do mito: o espelho, a joia e o ramo
+    de sakaki. Cada um \xE9 lembrado uma vez por duelo e acalma muito a F\xFAria."
+  itemCommandName: Itens
+  itemCommandDescription: "Use o que o povo do Jap\xE3o te deu pelo caminho. Cada
+    item serve uma vez."
+  correctAnswerDamage: 30
+  correctAnswerHeal: 10
+  finalQuestion: 1
+  wrongFinalRecovery: 0.15
+  finalQuestionLine: "Uma \xFAltima pergunta. Se voc\xEA lembrar, eu deixo o sol
+    voltar."
+  correctLine: "Voc\xEA lembra... At\xE9 a minha tempestade se aquieta um pouco quando
+    algu\xE9m lembra."
+  wrongLine: "Est\xE1 vendo? At\xE9 voc\xEA esquece. Melhor deixar o c\xE9u escuro."
+  introLine: "Voc\xEA trouxe o espelho, a joia e o ramo. Mas a tempestade fica: foi
+    por minha causa que o sol se escondeu, e por isso me expulsaram do c\xE9u."
+  victoryLine: "A tempestade... passou. Fui eu que escureci o mundo, e foi o riso
+    que trouxe a luz de volta. Eu tamb\xE9m sentia falta dela."
+  navigatorVictoryLine: "Conseguimos! O sol voltou. O mito conta que um espelho,
+    joias e uma dan\xE7a trouxeram Amaterasu de volta, e voc\xEA acalmou Susanoo
+    do mesmo jeito: lembrando."
+  defeatLine: "Est\xE1 vendo? A tempestade n\xE3o passa. O c\xE9u fica escuro."
+  navigatorDefeatLine: "Respira. Voc\xEA n\xE3o perdeu: a tempestade s\xF3 mostrou
+    que ainda falta lembrar algo. Pense no que o Jap\xE3o te contou e tente de novo."
+  firstAttackNavigatorLine: "Viu? For\xE7a quase n\xE3o acalma a F\xFAria dele. Mem\xF3ria
+    vence for\xE7a: use Lembrar com os objetos do mito."
+  retryNavigatorLine: "De novo! Agora voc\xEA j\xE1 conhece Susanoo, ent\xE3o vou
+    pular a explica\xE7\xE3o. Lembre do que as pessoas te contaram."
+  tutorialNavigatorLine: "A barra l\xE1 em cima \xE9 a F\xFAria dele. Atacar tira
+    pouco; lembrar o que voc\xEA viveu no Jap\xE3o acalma muito. E quando ele fraquejar,
+    vai te testar com perguntas."
+  noMemoriesHint: "Recupere os objetos do mito nas quests do Jap\xE3o."
+  bossRecoveredNavigatorLine: "A F\xFAria dele subiu um pouco. Continue lembrando
+    do Jap\xE3o, voc\xEA est\xE1 perto!"
+  phases:
+  - name: A tempestade
+    startsAt: 1
+    questionCount: 0
+    quizLine: 
+    openingLine: 
+    auraColor: {r: 0.62, g: 0.72, b: 1, a: 1}
+    moves:
+    - name: Tempestade sem fim
+      line: Chove desde o dia em que o sol se escondeu. E vai chover para sempre!
+      minDamage: 10
+      maxDamage: 14
+      guardPercent: 0
+      visual: 4
+      weight: 1.4
+    - name: Investida
+      line: 
+      minDamage: 9
+      maxDamage: 13
+      guardPercent: 0
+      visual: 0
+      weight: 1
+  - name: "A expuls\xE3o"
+    startsAt: 0.66
+    questionCount: 2
+    quizLine: "Voc\xEA diz que conhece o meu mundo? Ent\xE3o responda, viajante."
+    openingLine: "Minhas bagun\xE7as apagaram o sol, e me mandaram embora do c\xE9u.
+      Por isso o vento n\xE3o para!"
+    auraColor: {r: 0.82, g: 0.86, b: 0.9, a: 1}
+    moves:
+    - name: "Expuls\xE3o do c\xE9u"
+      line: "Me expulsaram do c\xE9u! Agora o vento vai expulsar voc\xEA!"
+      minDamage: 11
+      maxDamage: 15
+      guardPercent: 0
+      visual: 5
+      weight: 1.4
+    - name: Tempestade sem fim
+      line: Chove desde o dia em que o sol se escondeu. E vai chover para sempre!
+      minDamage: 10
+      maxDamage: 14
+      guardPercent: 0
+      visual: 4
+      weight: 1.4
+  - name: "As oito cabe\xE7as"
+    startsAt: 0.33
+    questionCount: 2
+    quizLine: "Ainda de p\xE9? Vamos ver o quanto voc\xEA lembra do Jap\xE3o."
+    openingLine: "Em Izumo eu venci a serpente de oito cabe\xE7as. Vou vencer voc\xEA
+      tamb\xE9m!"
+    auraColor: {r: 0.85, g: 0.2, b: 0.25, a: 1}
+    moves:
+    - name: "Oito cabe\xE7as"
+      line: "Oito cabe\xE7as, oito bocas! Quem me impede?"
+      minDamage: 12
+      maxDamage: 16
+      guardPercent: 0
+      visual: 6
+      weight: 1.5
+    - name: "Expuls\xE3o do c\xE9u"
+      line: "Me expulsaram do c\xE9u! Agora o vento vai expulsar voc\xEA!"
+      minDamage: 11
+      maxDamage: 15
+      guardPercent: 0
+      visual: 5
+      weight: 1.4
+  memories:
+  - itemId: fragment_a
+    displayName: Espelho de bronze
+    description: "No mito, os deuses penduram um espelho numa \xE1rvore sakaki para
+      chamar Amaterasu para fora da caverna. Lembrar dele abala Susanoo."
+    power: 45
+    flag: forja_paciente
+    bonusIfFlagTrue: 1
+    bonusAmount: 15
+    bonusLine: "Voc\xEA poliu o espelho com paci\xEAncia, e ele devolve o rosto do
+      pr\xF3prio Susanoo, como o de Amaterasu na caverna. Isso pesa mais!"
+    powerIfFlagFalse: 20
+    counterDamageIfFlagFalse: 10
+    counterLine: "Esse espelho est\xE1 fosco, feito com pressa. N\xE3o reflete nada!"
+  - itemId: fragment_b
+    displayName: Joia magatama
+    description: "No mito, os deuses penduram joias na \xE1rvore sakaki. Lembrar
+      delas acalma a F\xFAria de Susanoo."
+    power: 40
+    flag: acolheu_estrangeiro
+    bonusIfFlagTrue: 3
+    bonusAmount: 20
+    bonusLine: "Voc\xEA acolheu o n\xE1ufrago, e ele entra na luta e distrai Susanoo!"
+    powerIfFlagFalse: 40
+    counterDamageIfFlagFalse: 0
+    counterLine: 
+  - itemId: fragment_c
+    displayName: Ramo de sakaki
+    description: "A \xE1rvore sakaki sustentou as joias e o espelho no mito. Lembrar
+      dela traz a calma de volta."
+    power: 40
+    flag: dois_caminhos
+    bonusIfFlagTrue: 2
+    bonusAmount: 25
+    bonusLine: "Voc\xEA ouviu os dois caminhos: a Miko e o Monge restauram a sua
+      serenidade!"
+    powerIfFlagFalse: 40
+    counterDamageIfFlagFalse: 0
+    counterLine: 
+  items:
+  - itemId: item.matcha
+    displayName: Matcha
+    description: "Ch\xE1 verde em p\xF3, batido pelo mestre do ch\xE1. Devolve 30
+      de Serenidade."
+    effect: 0
+    amount: 30
+  - itemId: item.onigiri
+    displayName: Bolinho de arroz
+    description: Um onigiri feito pela agricultora. Devolve 25 de Serenidade.
+    effect: 0
+    amount: 25
+  questions:
+  - question: "Com que a\xE7o era feita a katana?"
+    answers:
+    - Tamahagane, feito de areia de ferro
+    - Bronze fundido em moldes
+    - Ferro tirado de navios
+    - Prata batida
+    correctIndex: 0
+    explanation: "A katana era feita com tamahagane, um a\xE7o obtido de areia de
+      ferro num forno de barro chamado tatara."
+    poiId: japan_forge
+    teachingNode: explore.forge
+  - question: "O que \xE9 o hamon, na l\xE2mina da katana?"
+    answers:
+    - "A linha entre o fio duro e as costas flex\xEDveis"
+    - "O cabo tran\xE7ado da espada"
+    - A bainha de madeira
+    - O nome do ferreiro gravado
+    correctIndex: 0
+    explanation: "O ferreiro cobria a l\xE2mina com argila, mais grossa nas costas
+      que no fio. O fio ficava duro e as costas flex\xEDveis; a linha que aparece
+      entre os dois se chama hamon."
+    poiId: japan_forge
+    teachingNode: explore.forge
+  - question: "Por que o Castelo de Himeji \xE9 chamado de Castelo da Gar\xE7a Branca?"
+    answers:
+    - Por causa das paredes brancas de gesso
+    - "Porque gar\xE7as moravam no fosso"
+    - "Porque o telhado tem forma de gar\xE7a"
+    - "Porque fica \xE0 beira-mar"
+    correctIndex: 0
+    explanation: "Himeji \xE9 chamado de Castelo da Gar\xE7a Branca por causa das
+      paredes brancas de gesso."
+    poiId: japan_castle
+    teachingNode: explore.castle
+  - question: Em que ano Tokugawa Ieyasu se tornou xogum?
+    answers:
+    - 1603
+    - 1600
+    - 1868
+    - 1993
+    correctIndex: 0
+    explanation: "Depois da batalha de Sekigahara, em 1600, Tokugawa Ieyasu se tornou
+      xogum em 1603. Come\xE7ou o per\xEDodo Edo, com uma longa \xE9poca de paz."
+    poiId: japan_castle
+    teachingNode: explore.castle
+  - question: "Por que at\xE9 os samurais precisavam se abaixar para entrar na casa
+      de ch\xE1?"
+    answers:
+    - A porta, a nijiriguchi, era bem pequena (uns 66 cm)
+    - O teto era muito baixo
+    - Era uma regra do xogum
+    - "Para n\xE3o pisar no jardim"
+    correctIndex: 0
+    explanation: "Muitas casas de ch\xE1 t\xEAm uma porta bem pequena, a nijiriguchi,
+      com uns 66 cm de lado. Todos, at\xE9 os samurais, precisavam se abaixar."
+    poiId: japan_tea_house
+    teachingNode: explore.tea_house
+  - question: Quanto era, mais ou menos, um koku de arroz?
+    answers:
+    - Cerca de 180 litros, o que uma pessoa comia em um ano
+    - Um saco de 5 quilos
+    - "Uma tina de saqu\xEA"
+    - O arroz de um dia de mercado
+    correctIndex: 0
+    explanation: "No Jap\xE3o feudal, a riqueza era medida em koku de arroz. Um koku
+      tinha cerca de 180 litros, mais ou menos o que uma pessoa comia em um ano."
+    poiId: japan_rice
+    teachingNode: explore.rice
+  - question: "No jardim de pedras do Ry\u014Dan-ji, quantas das 15 pedras aparecem
+      ao mesmo tempo, de qualquer ponto da varanda?"
+    answers:
+    - "No m\xE1ximo 14"
+    - Todas as 15
+    - Apenas 5
+    - Apenas 8
+    correctIndex: 0
+    explanation: "O jardim do Ry\u014Dan-ji tem 15 pedras. De qualquer ponto da varanda,
+      no m\xE1ximo 14 aparecem ao mesmo tempo."
+    poiId: japan_zen_garden
+    teachingNode: explore.zen_garden
+  - question: Como Susanoo venceu a serpente Yamata no Orochi?
+    answers:
+    - "Com uma cerca de oito port\xF5es e uma tina de saqu\xEA em cada um"
+    - "Com um ex\xE9rcito de samurais"
+    - Chamando uma enchente sobre ela
+    - Com um espelho que a cegou
+    correctIndex: 0
+    explanation: "Em Izumo, Susanoo mandou fazer uma cerca com oito port\xF5es e
+      p\xF4r uma tina de saqu\xEA forte em cada um. A serpente bebeu, adormeceu e
+      foi vencida."
+    poiId: japan_storm_island
+    teachingNode: explore.storm_island
+  - question: Onde Susanoo encontrou a espada Kusanagi?
+    answers:
+    - Dentro da cauda da serpente
+    - No fundo do mar
+    - "Numa caverna do c\xE9u"
+    - Na forja de Izumo
+    correctIndex: 0
+    explanation: Dentro da cauda da serpente, Susanoo encontrou a espada Kusanagi,
+      que depois deu a Amaterasu.
+    poiId: japan_storm_island
+    teachingNode: explore.storm_island

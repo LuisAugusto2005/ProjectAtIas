@@ -58,10 +58,23 @@ public class BossArena : MonoBehaviour
     /// <summary>Liga a arena (o duelo está liberado). BattleController.onUnlocked chama isto.</summary>
     public void Arm() => armed = true;
 
+    [Tooltip("Começa a luta também se o jogador já estiver dentro quando a arena é armada (Japão: a rocha sagrada " +
+             "fica na borda do palco, e quem resolve o ramo de sakaki já está lá dentro). Desligado: só ao entrar.")]
+    public bool startIfAlreadyInside;
+
     private void OnTriggerEnter(Collider other)
     {
         if (!armed || FightActive || (onlyOnce && Cleared)) return;
         if (!other.CompareTag(playerTag) && other.GetComponentInParent<PlayerController>() == null) return;
+        StartFight();
+    }
+
+    // Armed while the player stands inside: wait until the puzzle panel and any talk are closed, then begin.
+    private void OnTriggerStay(Collider other)
+    {
+        if (!startIfAlreadyInside || !armed || FightActive || (onlyOnce && Cleared)) return;
+        var player = other.GetComponentInParent<PlayerController>();
+        if (player == null || player.ScriptedControl || player.IsDialogueActive || Atlas.UI.MinigameStatus.IsOpen) return;
         StartFight();
     }
 

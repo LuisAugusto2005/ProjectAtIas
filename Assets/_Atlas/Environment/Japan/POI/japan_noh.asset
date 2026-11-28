@@ -23,3 +23,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 um palco de N\xF4, um teatro com m\xE1scaras criado no
     s\xE9culo XIV. Repare no pinheiro pintado no fundo do palco!"
   onlyOnce: 1
+  requiresNode: 

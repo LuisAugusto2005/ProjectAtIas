@@ -23,3 +23,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 um jardim seco, o karesansui. As pedras e o cascalho rastelado
     representam montanhas e \xE1gua, sem uma gota de \xE1gua de verdade."
   onlyOnce: 1
+  requiresNode: 

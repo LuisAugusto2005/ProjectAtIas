@@ -234,7 +234,7 @@ namespace Atlas.Battle
             yield return Wait(0.6f);
             // After a defeat the explanation is not repeated: Navin acknowledges the retry instead.
             if (attempts > 1 && !string.IsNullOrWhiteSpace(Def.retryNavigatorLine)) yield return NavinSays(Def.retryNavigatorLine);
-            else yield return NavinSays("A barra lá em cima é o Medo dele. Atacar tira pouco; lembrar o que você viveu em Uruk tira muito. E quando ele fraquejar, vai te testar com perguntas.");
+            else yield return NavinSays(Def.tutorialNavigatorLine);
             hud.HideLine();
 
             while (Model.Outcome == BattleOutcome.Ongoing)
@@ -265,7 +265,7 @@ namespace Atlas.Battle
                     new BattleOption { label = Def.itemCommandName, title = Def.itemCommandName, description = Def.itemCommandDescription,
                         enabled = Model.CanUseItem, detail = Count(Model.OwnedItems().FindAll(i => !Model.IsUsed(i)).Count) },
                 };
-                if (!Model.CanRemember) commands[1].description += "\n<color=#C9BFAE><i>Recupere os fragmentos nas quests de Uruk.</i></color>";
+                if (!Model.CanRemember) commands[1].description += $"\n<color=#C9BFAE><i>{Def.noMemoriesHint}</i></color>";
                 yield return hud.Choose(commands, false, true, i => choice = i);
 
                 if (choice == 0)
@@ -463,6 +463,34 @@ namespace Atlas.Battle
                 case BossMoveVisual.Flood:
                     yield return boss.Cast(0.6f, () => StartCoroutine(vfx.Flood(bossFront, playerGround + forward * 0.5f, new Color(0.3f, 0.8f, 1f), 0.65f)));
                     break;
+                case BossMoveVisual.Storm: // Susanoo: bolts falling on the player
+                    yield return boss.Cast(0.6f, () =>
+                    {
+                        Color bolt = BattleVfx.Hdr(new Color(0.75f, 0.85f, 1f), 3f);
+                        for (int i = 0; i < 5; i++)
+                        {
+                            Vector3 target = Chest(duelSpot) + right * Random.Range(-1.2f, 1.2f);
+                            vfx.Stream(target + Vector3.up * (5f + i) + right * Random.Range(-0.5f, 0.5f), target, bolt, 14, 0.15f);
+                        }
+                        vfx.Ring(duelSpot, bolt, 3f, 0.5f);
+                    });
+                    break;
+                case BossMoveVisual.Gale: // Susanoo: a grey-white wind sweeping across the player
+                    yield return boss.Cast(0.5f, () =>
+                    {
+                        Color wind = BattleVfx.Hdr(new Color(0.82f, 0.88f, 0.92f), 1.8f);
+                        for (int i = 0; i < 6; i++)
+                            vfx.Stream(duelSpot - right * 8f + Vector3.up * (0.3f + i * 0.3f), duelSpot + right * 8f + Vector3.up * (0.3f + i * 0.3f), wind, 22, 0.55f);
+                    });
+                    break;
+                case BossMoveVisual.Serpent: // Susanoo: eight heads of Yamata no Orochi
+                    yield return boss.Cast(0.5f, () =>
+                    {
+                        Color red = BattleVfx.Hdr(new Color(0.55f, 0.05f, 0.08f), 2.2f);
+                        for (int i = 0; i < 8; i++)
+                            vfx.Stream(boss.Head + right * (i - 3.5f) * 0.45f, Chest(duelSpot), red, 16, 0.3f + i * 0.04f);
+                    });
+                    break;
                 default:
                     hurt = true; // the hit lands at the end of the dash
                     yield return boss.Lunge(duelSpot, duelDistance * 0.45f, () => StartCoroutine(HurtPlayer(turn.damage, turn.shielded)));
@@ -556,7 +584,7 @@ namespace Atlas.Battle
                         {
                             hud.SetBoss(Model.Boss, Model.BossMax);
                             boss.SetAura(Model.Phase != null ? Model.Phase.auraColor : Color.white, 1.8f);
-                            yield return NavinSays("Ele se recuperou um pouco. Continue lembrando de Uruk, você está perto!");
+                            yield return NavinSays(Def.bossRecoveredNavigatorLine);
                         }
                     }
                     hud.HideLine();

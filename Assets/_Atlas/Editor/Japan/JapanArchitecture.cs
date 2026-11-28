@@ -9,7 +9,9 @@ namespace Atlas.EditorTools.Japan
     {
         public const int Plaster = 0, DarkWood = 1, Wood = 2, Vermilion = 3, Tile = 4, Thatch = 5, Stone = 6, StoneDark = 7,
             Paper = 8, Gold = 9, Bronze = 10, Black = 11, Gravel = 12, ClothRed = 13, ClothIndigo = 14, ClothWhite = 15,
-            ClothBrown = 16, Bamboo = 17, Moss = 18, Clay = 19, Straw = 20, Copper = 21, Lantern = 22, Water = 23, Count = 24;
+            ClothBrown = 16, Bamboo = 17, Moss = 18, Clay = 19, Straw = 20, Copper = 21, Lantern = 22, Water = 23,
+            // Talker robes beyond the four shared cloths, and the undyed linen of everyone who does not speak.
+            ClothPlain = 24, ClothOchre = 25, ClothTeal = 26, ClothStorm = 27, Count = 28;
     }
 
     /// <summary>

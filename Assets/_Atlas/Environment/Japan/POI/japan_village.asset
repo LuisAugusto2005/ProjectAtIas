@@ -23,3 +23,4 @@ MonoBehaviour:
   fallbackText: "Esta \xE9 a vila dos agricultores. Repare nos telhados grossos de
     palha, bem inclinados para a chuva escorrer."
   onlyOnce: 1
+  requiresNode: 

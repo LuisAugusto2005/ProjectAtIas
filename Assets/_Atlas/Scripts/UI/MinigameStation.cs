@@ -13,7 +13,8 @@ namespace Atlas.UI
     {
         Receipt,
         Mosaic,
-        Balance
+        Balance,
+        Sequence // appended: the kind is serialized as an int in scenes
     }
 
     /// <summary>
@@ -45,6 +46,19 @@ namespace Atlas.UI
         [Range(0.05f, 0.9f)] public float balanceTolerance = 0.22f;
         [Tooltip("Equilíbrio: quanto a viga cai por segundo para o lado pesado.")]
         [Min(0.05f)] public float balanceDrift = 0.55f;
+        [Tooltip("Equilíbrio: título do painel. Vazio: o texto do shaduf.")]
+        public string balanceTitle = "";
+        [Tooltip("Equilíbrio: instrução do painel, em PT-BR. Vazio: o texto do shaduf.")]
+        [TextArea(2, 4)] public string balanceHint = "";
+        [Tooltip("Equilíbrio: linha de estado, em PT-BR: resolvido, na faixa, caindo ({0} = esquerda/direita). " +
+                 "Vazio: o texto do shaduf.")]
+        public string[] balanceReadouts = new string[0];
+        [Tooltip("Sequência: título do painel, em PT-BR.")]
+        public string sequenceTitle = "";
+        [Tooltip("Sequência: instrução do painel, em PT-BR.")]
+        [TextArea(2, 4)] public string sequenceHint = "";
+        [Tooltip("Sequência: os passos na ordem CERTA, em PT-BR. O painel os embaralha.")]
+        public string[] sequenceSteps = new string[0];
         [Tooltip("Dono do objeto: o minijogo liga e desliga o InteractableTarget conforme pode ser " +
                  "resolvido. Desmarque quando a estação mora numa PESSOA — desligar o alvo dela " +
                  "calaria o NPC inteiro.")]
@@ -61,6 +75,7 @@ namespace Atlas.UI
         public ReceiptPuzzle Receipt { get; private set; }
         public ConeMosaicPuzzle Mosaic { get; private set; }
         public WaterBalancePuzzle Balance { get; private set; }
+        public SequencePuzzle Sequence { get; private set; }
 
         private InteractableTarget target;
         private LevelSession session;
@@ -175,7 +190,19 @@ namespace Atlas.UI
                     if (Balance == null)
                         Balance = new WaterBalancePuzzle(balanceSeconds, balanceTolerance, balanceDrift,
                             name.GetHashCode());
-                    board = new BalanceBoard(Balance, holoColor);
+                    board = new BalanceBoard(Balance, holoColor, balanceTitle, balanceHint, balanceReadouts);
+                    break;
+                case MinigameKind.Sequence:
+                    if (Sequence == null)
+                    {
+                        if (sequenceSteps == null || sequenceSteps.Length < 2)
+                        {
+                            Debug.LogWarning($"[Minigame] '{name}' needs at least two sequence steps.", this);
+                            return;
+                        }
+                        Sequence = new SequencePuzzle(sequenceSteps, name.GetHashCode());
+                    }
+                    board = new SequenceBoard(Sequence, holoColor, sequenceTitle, sequenceHint);
                     break;
                 default:
                     if (Mosaic == null)
@@ -216,6 +243,7 @@ namespace Atlas.UI
                 Receipt = null;
                 Mosaic = null;
                 Balance = null;
+                Sequence = null;
                 session?.ReachNode(solvesNode);
                 return;
             }

@@ -14,42 +14,1396 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Ferreiro
   nodes:
-  - text: "Bem-vindo \xE0 minha forja! Ouviu o martelo? Estou dobrando o a\xE7o de
-      uma nova katana."
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
-    - text: Como se faz uma katana?
-      nextNode: 1
-    - text: "O que \xE9 aquela linha na l\xE2mina?"
-      nextNode: 2
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Existe alguma espada lend\xE1ria?"
-      nextNode: 3
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Tudo come\xE7a com o tamahagane, um a\xE7o feito de areia de ferro num
-      grande forno de barro, o tatara. Eu aque\xE7o, martelo e dobro o a\xE7o muitas
-      vezes para tirar as impurezas. Depois dou forma \xE0 l\xE2mina."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: 'Hm. Visita. Cuidado com as cinzas: o fogo foi embora com a tempestade,
+      e eu fiquei com um martelo sem nada para bater.'
+    againText: 
     choices:
-    - text: "O que \xE9 aquela linha na l\xE2mina?"
-      nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "\xC9 o hamon! Antes de mergulhar a l\xE2mina quente na \xE1gua, eu a cubro
-      com argila, grossa nas costas e fina no fio. O fio fica duro e afiado, as costas
-      ficam flex\xEDveis, e entre os dois aparece essa linha."
-    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Existe alguma espada lend\xE1ria?"
-      nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "A mais famosa \xE9 a Kusanagi! Conta o Kojiki que Susanoo a encontrou
-      dentro da cauda da serpente de oito cabe\xE7as. Ela \xE9 um dos tr\xEAs tesouros
-      sagrados do imperador, junto com um espelho e uma joia."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Sem carv\xE3o ainda? A pilha fica a poucos passos, aqui perto, na rua.
+      Forja fria n\xE3o esquenta com conversa."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O fogo j\xE1 pegou, olhe a cor. Falta s\xF3 o a\xE7o e a vontade. Diga
+      quando quiser forjar."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Saiu uma l\xE2mina bonita. Olhe a linha que apareceu no fio quando a \xE1gua
+      a tocou. Agora tenho de falar de uma coisa s\xE9ria com voc\xEA."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A l\xE2mina do samurai est\xE1 com o polidor, e ele que espere. J\xE1
+      a sua, como vai? Corta limpo?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A do samurai foi crua, como ele quis. Deixa para l\xE1: a sua, essa sim,
+      est\xE1 inteira. Cuide dela."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sol entrou pela porta da forja, e o carv\xE3o agora brilha sozinho.
+      Pela primeira vez em dias, o martelo canta."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA leva a\xED n\xE3o \xE9 para a minha forja. Se for carv\xE3o
+      de pinho, a\xED \xE9 outra conversa."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: O que falta mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Trouxe o carv\xE3o de pinho."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.charcoal
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.charcoal'
+      reachesNodes:
+      - line_a.charcoal
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Vamos forjar?
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.charcoal
+      - '!line_a.forged'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "A l\xE2mina est\xE1 pronta. E agora?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde vem esse a\xE7o?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tamahagane
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a linha na l\xE2mina?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.hamon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Existe alguma espada lend\xE1ria?"
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kusanagi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A tempestade matou o fogo da forja, e a\xE7o n\xE3o se trabalha com fogo
+      morto. Preciso de carv\xE3o de pinho. Tem uma pilha a poucos passos daqui,
+      na rua. Traga, e eu acordo a forja."
+    againText: 
+    choices:
+    - text: "Vou buscar o carv\xE3o."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Carv\xE3o de pinho, da pilha aqui perto, a poucos passos. Eu espero junto
+      da forja."
+    againText: 
+    choices:
+    - text: Vou buscar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Carv\xE3o de pinho, seco e leve. Assim sim! Agora a forja acorda. Quando
+      voc\xEA quiser, a gente forja: eu vigio o fogo, voc\xEA bate o a\xE7o."
+    againText: 
+    choices:
+    - text: Obrigado, ferreiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Vamos. Uma l\xE2mina tem cinco etapas, cada uma na sua hora: a\xE7o n\xE3o
+      perdoa quem pula uma. Eu cuido do fogo, e voc\xEA bate no ritmo."
+    againText: 
+    choices:
+    - text: "Vamos l\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O samurai do castelo mandou avisar que quer a l\xE2mina hoje, custe o
+      que custar. Mas l\xE2mina que acabou de sair da forja ainda n\xE3o est\xE1
+      pronta: vai ao polidor, que n\xE3o tem pressa. O que eu fa\xE7o?"
+    againText: 
+    choices:
+    - text: Mande para o polidor, com calma.
+      nextNode: 14
+      setsFlags:
+      - forja_paciente
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes:
+      - decision.a.calm
+      - line_a.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entregue hoje, como ele pediu.
+      nextNode: 15
+      setsFlags:
+      - forja_paciente=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.forged
+      - '!line_a.complete'
+      reachesNodes:
+      - decision.a.haste
+      - line_a.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o vai ao polidor, e o samurai espera o tempo do a\xE7o. Esta outra
+      l\xE2mina saiu do mesmo fogo: \xE9 sua, uma katana. Leve."
+    againText: 
+    choices:
+    - text: Obrigado, ferreiro.
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Hoje, ent\xE3o. A do samurai vai crua, sem polimento: corta, mas fica
+      sem o brilho que o a\xE7o merecia. A pressa \xE9 dele, n\xE3o minha. Esta outra,
+      do mesmo fogo, \xE9 sua: uma katana. Leve."
+    againText: 
+    choices:
+    - text: Obrigado, ferreiro.
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "E isto. O mestre espelheiro da rua dos artes\xE3os deixou este grande
+      espelho de bronze comigo, para livrar da chuva da tempestade. Se \xE9 para
+      o sol voltar, ele n\xE3o ia se importar que voc\xEA o levasse."
+    againText: 
+    choices:
+    - text: Obrigado.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O tamahagane eu n\xE3o fa\xE7o. Especialistas fundem areia de ferro com
+      carv\xE3o num forno de barro, o tatara. Eu recebo o a\xE7o, aque\xE7o, martelo
+      e dobro muitas vezes, para tirar as impurezas."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A linha \xE9 o hamon. Antes de temperar a l\xE2mina eu a cubro de argila,
+      grossa nas costas e fina no fio. Na \xE1gua, o fio endurece, as costas ficam
+      flex\xEDveis, e entre os dois aparece a linha."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Kusanagi! Conta o Kojiki que Susanoo a achou dentro da cauda da serpente
+      de oito cabe\xE7as. \xC9 um dos tr\xEAs tesouros do imperador, junto com um
+      espelho e uma joia."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - forja_paciente
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.forged
+    - '!line_a.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.charcoal
+    - '!line_a.forged'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.charcoal'
+    reachesNodes:
+    - line_a.charcoal
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes:
+    - '!line_a.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes:
+    - '!line_a.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

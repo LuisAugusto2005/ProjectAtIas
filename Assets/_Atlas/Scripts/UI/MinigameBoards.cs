@@ -281,10 +281,28 @@ namespace Atlas.UI
         private RectTransform beam, fill;
         private TextMeshProUGUI readout;
 
-        public BalanceBoard(WaterBalancePuzzle puzzle, Color accent)
+        private readonly string title, hint;
+        private readonly string[] readouts;
+
+        /// <param name="title">Empty keeps the shaduf's title.</param>
+        /// <param name="hint">Empty keeps the shaduf's instruction.</param>
+        public BalanceBoard(WaterBalancePuzzle puzzle, Color accent, string title = null, string hint = null,
+            string[] readouts = null)
         {
             this.puzzle = puzzle;
             this.accent = accent;
+            this.title = string.IsNullOrWhiteSpace(title) ? "O shaduf" : title;
+            this.hint = string.IsNullOrWhiteSpace(hint)
+                ? "Segure ESQUERDA e DIREITA (A / D) para manter a viga no fio. Enquanto ela ficar na faixa, " +
+                  "a água sobe do canal para o sulco; fora dela, o balde entorna e você recomeça."
+                : hint;
+            // Solved, level, falling ({0} = the side). Fewer than three keeps the shaduf's lines.
+            this.readouts = readouts != null && readouts.Length >= 3 ? readouts : new[]
+            {
+                "O sulco encheu: a água corre para a cevada.",
+                "No fio. A água está subindo.",
+                "A viga está caindo para a {0}. Empurre para o outro lado."
+            };
         }
 
         public bool IsSolved => puzzle.IsSolved;
@@ -292,9 +310,7 @@ namespace Atlas.UI
         public Selectable Build(RectTransform frame)
         {
             HoloStyle.Label(frame,
-                $"<b>O shaduf</b>\n<size=15><color={HoloStyle.DimHex}>Segure ESQUERDA e DIREITA (A / D) para manter a " +
-                "viga no fio. Enquanto ela ficar na faixa, a água sobe do canal para o sulco; " +
-                "fora dela, o balde entorna e você recomeça.</color></size>",
+                $"<b>{title}</b>\n<size=15><color={HoloStyle.DimHex}>{hint}</color></size>",
                 22f, TextAlignmentOptions.TopLeft, new Vector2(20f, -108f), new Vector2(-20f, -16f));
 
             // O trilho, e a faixa do fio desenhada sobre ele na largura da tolerância.
@@ -303,7 +319,9 @@ namespace Atlas.UI
                 HoloStyle.Tint(accent, 0.18f));
             HoloStyle.Border(track, 1f, HoloStyle.Tint(accent, 0.45f));
 
-            float band = TrackWidth * puzzle.Tolerance;
+            // Same scale as the beam (Tilt 1 = half the track). It used to be drawn at twice the real width, so a beam
+            // the player saw inside the band could be outside it, and the bar did not fill.
+            float band = TrackWidth * 0.5f * puzzle.Tolerance;
             var level = HoloStyle.Box(frame, "Level", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(-band, -26f), new Vector2(band, 26f), HoloStyle.Tint(accent, 0.14f));
             HoloStyle.Border(level, 1f, HoloStyle.Tint(accent, 0.5f));
@@ -367,12 +385,107 @@ namespace Atlas.UI
             }
             if (readout == null) return;
             if (puzzle.IsSolved)
-                readout.text = $"<color={HoloStyle.AccentHex}>O sulco encheu: a água corre para a cevada.</color>";
+                readout.text = $"<color={HoloStyle.AccentHex}>{readouts[0]}</color>";
             else if (puzzle.IsLevel)
-                readout.text = $"<color={HoloStyle.AccentHex}>No fio. A água está subindo.</color>";
+                readout.text = $"<color={HoloStyle.AccentHex}>{readouts[1]}</color>";
             else
-                readout.text = $"<color={HoloStyle.DimHex}>A viga está caindo para a " +
-                               (puzzle.Tilt < 0f ? "esquerda" : "direita") + ". Empurre para o outro lado.</color>";
+                readout.text = $"<color={HoloStyle.DimHex}>" +
+                               string.Format(readouts[2], puzzle.Tilt < 0f ? "esquerda" : "direita") + "</color>";
+        }
+    }
+
+    /// <summary>
+    /// Put the steps in order: the shuffled steps are buttons on the right, the ones already placed pile up
+    /// numbered on the left. A wrong pick empties the left column. Up / down + submit (or the d-pad and A) come
+    /// from the EventSystem's navigation, the mouse clicks; nothing here reads the keyboard.
+    /// </summary>
+    internal sealed class SequenceBoard : IMinigameBoard
+    {
+        private const string WrongHex = "#FF8A6B";
+
+        private readonly SequencePuzzle puzzle;
+        private readonly Color accent;
+        private readonly string title, hint;
+        private readonly List<Button> buttons = new List<Button>();
+        private TextMeshProUGUI placed, feedback;
+
+        public SequenceBoard(SequencePuzzle puzzle, Color accent, string title, string hint)
+        {
+            this.puzzle = puzzle;
+            this.accent = accent;
+            this.title = title;
+            this.hint = hint;
+        }
+
+        public bool IsSolved => puzzle.Solved;
+
+        public Selectable Build(RectTransform frame)
+        {
+            HoloStyle.Label(frame,
+                $"<b>{title}</b>\n<size=15><color={HoloStyle.DimHex}>{hint}</color></size>",
+                22f, TextAlignmentOptions.TopLeft, new Vector2(20f, -108f), new Vector2(-20f, -16f));
+
+            var left = HoloStyle.Box(frame, "Placed", Vector2.zero, new Vector2(0.5f, 1f),
+                new Vector2(20f, 60f), new Vector2(-10f, -120f), Color.clear);
+            placed = HoloStyle.Label(left, string.Empty, 17f, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+
+            int count = puzzle.DisplayOrder.Length;
+            float height = Mathf.Min(40f, 280f / count - 6f);
+            var steps = puzzle.Steps;
+            var order = puzzle.DisplayOrder;
+            for (int d = 0; d < count; d++)
+            {
+                int display = d;
+                float top = 120f + d * (height + 6f);
+                buttons.Add(HoloStyle.Button(frame, steps[order[d]], 15f, new Vector2(0.5f, 1f), Vector2.one,
+                    new Vector2(10f, -top - height), new Vector2(-20f, -top), accent, () => Pick(display)));
+            }
+
+            var fb = HoloStyle.Box(frame, "Feedback", Vector2.zero, new Vector2(1f, 0f),
+                new Vector2(20f, 30f), new Vector2(-20f, 58f), Color.clear);
+            feedback = HoloStyle.Label(fb, string.Empty, 16f, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+
+            Redraw(null);
+            return FirstOpen();
+        }
+
+        public void Tick() { }
+
+        private void Pick(int display)
+        {
+            var result = puzzle.Choose(display);
+            if (result == SequenceResult.Ignored) return;
+            string answer = result == SequenceResult.Wrong
+                ? $"<color={WrongHex}>Essa não vem agora. Recomece do primeiro passo.</color>"
+                : result == SequenceResult.Solved
+                    ? $"<color={HoloStyle.AccentHex}>Na ordem certa.</color>"
+                    : string.Empty;
+            Redraw(answer);
+            // A disabled button drops the selection; hand it to the next open one so the keys keep working.
+            var next = FirstOpen();
+            if (next != null && UnityEngine.EventSystems.EventSystem.current != null)
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(next.gameObject);
+        }
+
+        private Selectable FirstOpen()
+        {
+            foreach (var button in buttons)
+                if (button.interactable) return button;
+            return null;
+        }
+
+        private void Redraw(string answer)
+        {
+            var steps = puzzle.Steps;
+            var sb = new StringBuilder();
+            for (int i = 0; i < puzzle.Progress; i++) sb.Append($"<b>{i + 1}.</b> {steps[i]}\n");
+            placed.text = sb.ToString();
+
+            for (int d = 0; d < buttons.Count; d++)
+                buttons[d].interactable = !puzzle.IsPlaced(d);
+
+            if (answer != null) feedback.text = answer;
+            else feedback.text = $"<color={HoloStyle.DimHex}>Passo {Mathf.Min(puzzle.Progress + 1, steps.Length)} de {steps.Length}.</color>";
         }
     }
 }

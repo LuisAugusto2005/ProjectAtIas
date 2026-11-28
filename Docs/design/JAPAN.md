@@ -1,5 +1,7 @@
 # Árvore de Quests do Japão Feudal
 
+> **Implementado (2026-11-26).** A implementação segue [../JAPAN_NARRATIVE_SPEC.md](../JAPAN_NARRATIVE_SPEC.md), que adapta este roteiro à estrutura atual da Mesopotâmia e aplica a checagem de fatos [../JAPAN_FACTCHECK.md](../JAPAN_FACTCHECK.md). Onde divergirem, vale a spec. As coordenadas da tabela abaixo são antigas: valem as de `Docs/JAPAN.md`.
+
 > Fluxo da fase do Japão montado sobre a cena `Japan.unity` da main. Cada nó da árvore é um tipo de etapa amarrado a uma zona real do mapa, e o roteiro preenche esses nós com o mito de Susanoo e do sol escondido.
 
 Versão visual: [artefato em modo escuro](https://claude.ai/artifact/5fk3MZLqucUjoJmi2vzoKQ) e imagens em `Docs/img/japao-*.png`. O GDD geral está em [README.md](README.md).

@@ -14,6 +14,10 @@ Short version of the plan, in order:
 3. Line puzzles (writing, barley, sky) and the final cone mosaic. **(built: routes + the receipt, shaduf and mosaic minigames)**
 4. Turn-based "memory duel" battle against Gilgamesh **(built: `Atlas.Battle` + `Levels/MesopotamiaBattle.asset`, see PROGRESS checkpoint 7)**, then the ziggurat ending **(built: Gilgamesh and the Boatman on the ziggurat top, exit portal)**.
 
+## Japan level
+
+Built on `feature/japan_narrative` with the same systems; contract in [Docs/JAPAN_NARRATIVE_SPEC.md](Docs/JAPAN_NARRATIVE_SPEC.md), facts in [Docs/JAPAN_FACTCHECK.md](Docs/JAPAN_FACTCHECK.md). Content has one source, `Editor/Japan/JapanNarrative.*.cs` (**Atlas > Japan > Update All Content**, **Check Content**). `Japan.unity` is regenerated whole by **Build Japan Scene**, which ends by calling `JapanNarrativeSetup.Setup()`: narrative wiring lives there, never in hand edits. Dialogue authoring helpers (`Talk`, `C`, `Info`, `Bye`) are shared in `Editor/Content/DialogueAuthoring.cs`; the Uruk rules above (state matrix, option order, mission items, echoes) apply to Japan unchanged, except that the sakaki scene and the duel need all three objects (user decision).
+
 ## Rules for this repo
 
 - Code, comments, identifiers and commits in English. Player-facing text in Brazilian Portuguese.
@@ -31,6 +35,10 @@ Short version of the plan, in order:
   `MesopotamiaMapBuilder.BuildStandaloneNpc` for the pattern), and
   `MesopotamiaSceneWiringTests.TheSceneHasNoGeneratedDuplicateOfItself` fails if it happens anyway.
 - Anything that must run while paused uses `Time.unscaledDeltaTime` / `WaitForSecondsRealtime`.
+- **Reach is measured to a target's colliders, not its pivot** (`PlayerDialogueInteractor.DistanceTo` / `HasLineOfSight`). A fixture's interaction box must wrap the visible mesh (`JapanNarrativeSetup.Fixture(..., encloses:)`): the harbour lantern's box sat inside a 4 m stone lantern and the line could not be finished. `LevelPlaythroughTests.EveryInteractable_CanBeReachedOnFoot` fails if any E is out of reach.
+- **Every quest step past a side quest's first needs `objectiveText`**: the tracker and the trail show nothing without it. `LevelPlaythroughTests` plays both levels in every combination of decisions and fails on a dead end, an unreached node or a step the trail cannot point at. When you change content, run it.
+- The quest trail (`Atlas.UI.QuestTrail`, V / D-pad up) walks a NavMesh baked by `QuestTrailSetup.AddTo` (called by both levels' setup menus). The bake ignores `QuestGate` blockers and the duel's `fightBlockers`, and uses a 0.25 m agent, thinner than the player, so every gap the player slides through stays connected. Re-run the setup after moving anything walkable.
+- With the Editor minimized or in the background, Play mode does not tick and `unity command capture_game_view` returns a stale frame. Bring the window to the front before capturing.
 - Changing a serialized field's default in code does not update scenes that already have the component; edit the scene object too.
 - To freeze the player from a script use `PlayerController.ScriptedControl`, not `enabled = false` (the intro's `EndIntro` event re-enables the component).
 - Systems that must stand aside during a boss fight read `Atlas.Core.BattleStatus.InBattle` (pause menu, quest tracker, POI triggers).
@@ -69,7 +77,7 @@ Short version of the plan, in order:
 
 ## The test suite
 
-Deliberately small: ~42 game tests plus the Gemini client's own. The rule is that a test earns its
+Deliberately small: ~50 game tests plus the Gemini client's own. The rule is that a test earns its
 place by catching a failure that actually happens, not by covering a line.
 `MesopotamiaSceneWiringTests` is the one to keep whole — it exists because a dialogue once reached a
 node that did not exist, in silence, and the level simply never opened. Everything else is a handful

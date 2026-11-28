@@ -16,9 +16,10 @@ MonoBehaviour:
   displayName: Bambuzal
   facts: "O bambu est\xE1 entre as plantas que crescem mais r\xE1pido no mundo.\nNo
     Jap\xE3o, o bambu era usado em cercas, cestos, utens\xEDlios e no batedor da
-    cerim\xF4nia do ch\xE1, o chasen.\nNo \"Conto do Cortador de Bambu\", uma das
-    narrativas mais antigas do Jap\xE3o, um velho encontra uma menina pequenina dentro
-    de um bambu brilhante: a princesa Kaguya."
+    cerim\xF4nia do ch\xE1, o chasen.\nNo \"Conto do Cortador de Bambu\", considerado
+    a mais antiga narrativa em prosa (monogatari) que chegou at\xE9 n\xF3s, um velho
+    encontra uma menina pequenina dentro de um bambu brilhante: a princesa Kaguya."
   fallbackText: "Que bambuzal! O bambu cresce muito r\xE1pido e era usado em quase
     tudo: cercas, cestos e at\xE9 no batedor do ch\xE1."
   onlyOnce: 1
+  requiresNode: 

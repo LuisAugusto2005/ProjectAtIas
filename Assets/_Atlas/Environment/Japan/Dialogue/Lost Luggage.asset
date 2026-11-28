@@ -1,0 +1,374 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Lost Luggage
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Trouxa do Viajante
+  nodes:
+  - text: "Uma trouxa de pano, com um n\xF3 firme, ca\xEDda sob uma cerejeira."
+    againText: 
+    choices:
+    - text: Pegar a trouxa.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.luggage
+      removesItems: []
+      requiresItems:
+      - '!item.luggage'
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a trouxa onde estava.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.luggage
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Uma trouxa de pano, com um n\xF3 firme, presa entre as ra\xEDzes de uma
+      cerejeira. N\xE3o \xE9 sua, e \xE9 melhor deix\xE1-la onde est\xE1 at\xE9 saber
+      de quem \xE9."
+    againText: 
+    choices:
+    - text: Pegar a trouxa.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.luggage
+      removesItems: []
+      requiresItems:
+      - '!item.luggage'
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a trouxa onde estava.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.luggage
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A trouxa que o vento levou: pano grosso, n\xF3 firme, ainda com cheiro
+      de estrada. O Viajante deve estar procurando por ela."
+    againText: 
+    choices:
+    - text: Pegar a trouxa.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.luggage
+      removesItems: []
+      requiresItems:
+      - '!item.luggage'
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a trouxa onde estava.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.luggage
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva a trouxa. O Viajante espera entre as cerejeiras."
+    againText: 
+    choices:
+    - text: Pegar a trouxa.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.luggage
+      removesItems: []
+      requiresItems:
+      - '!item.luggage'
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a trouxa onde estava.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.luggage
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva outra coisa, mas a trouxa \xE9 leve e cabe junto."
+    againText: 
+    choices:
+    - text: Pegar a trouxa.
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.luggage
+      removesItems: []
+      requiresItems:
+      - '!item.luggage'
+      requiresFlags: []
+      requiresNodes:
+      - access_quest
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a trouxa onde estava.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.luggage
+      requiresItems:
+      - item.luggage
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "S\xF3 o capim amassado marca onde a trouxa ficou. Ela j\xE1 voltou ao
+      dono."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Sob o sol, o capim onde a trouxa ficou j\xE1 secou."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA levanta a trouxa. \xC9 leve, e o pano est\xE1 \xFAmido de orvalho."
+    againText: 
+    choices:
+    - text: Levar ao Viajante.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA deixa a trouxa onde estava, sob a cerejeira."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest.found
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.found'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    - '!access_quest.found'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

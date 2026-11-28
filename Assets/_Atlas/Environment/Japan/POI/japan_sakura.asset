@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Olha as cerejeiras floridas! No Jap\xE3o existe o hanami: o costume
     de se reunir embaixo delas para apreciar as flores, que duram poucos dias."
   onlyOnce: 1
+  requiresNode: 

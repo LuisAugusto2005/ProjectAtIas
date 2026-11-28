@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Chegamos ao templo budista. O budismo chegou ao Jap\xE3o no s\xE9culo
     VI, e o pagode de cinco andares \xE9 um s\xEDmbolo dos templos."
   onlyOnce: 1
+  requiresNode: 

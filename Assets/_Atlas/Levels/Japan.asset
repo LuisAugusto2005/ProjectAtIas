@@ -20,17 +20,19 @@ MonoBehaviour:
     lugares que na realidade ficavam longe uns dos outros: uma cidade-castelo, um
     santu\xE1rio xinto\xEDsta, um templo budista, uma casa de ch\xE1, uma vila de
     arrozais, uma vila de pescadores e, ao longe, o Monte Fuji.\nObjetivo atual:
-    explorar a regi\xE3o, conhecer seus lugares e conversar com as pessoas para aprender
-    sobre a cultura do Jap\xE3o feudal.\nMapa: um vale cercado de montanhas a oeste,
-    ao norte e a leste, que se abre para o mar ao sul. O jogador chega numa plataforma
-    de pedra num cruzamento de estradas, entre cerejeiras floridas, com uma pequena
-    est\xE1tua de Jiz\u014D. Ao longo das estradas h\xE1 lanternas de pedra, est\xE1tuas
-    de Jiz\u014D e pequenos santu\xE1rios. Ao norte fica a cidade-castelo: a rua
-    principal com as casas de mercadores, o mercado, a torre de vigia de inc\xEAndio,
-    a forja de espadas e, no alto da colina cercada por um fosso, o castelo de paredes
-    brancas (a subida \xE9 pela escadaria do lado leste). A nordeste, saindo da cidade,
-    um caminho de torii vermelhos sobe a colina at\xE9 o santu\xE1rio Inari, que
-    tem um palco de N\xF4; do mirante do santu\xE1rio se v\xEA o Monte Fuji, ao longe,
+    reunir tr\xEAs objetos do mito (um espelho, uma joia e um ramo de sakaki, como
+    os que trouxeram o sol de volta a Amaterasu) para acalmar Susanoo, cuja tempestade
+    sem fim cobre a ilha ao sul, e aprender sobre o Jap\xE3o feudal conversando com
+    as pessoas do vale.\nMapa: um vale cercado de montanhas a oeste, ao norte e a
+    leste, que se abre para o mar ao sul. O jogador chega numa plataforma de pedra
+    num cruzamento de estradas, entre cerejeiras floridas, com uma pequena est\xE1tua
+    de Jiz\u014D. Ao longo das estradas h\xE1 lanternas de pedra, est\xE1tuas de
+    Jiz\u014D e pequenos santu\xE1rios. Ao norte fica a cidade-castelo: a rua principal
+    com as casas de mercadores, o mercado, a torre de vigia de inc\xEAndio, a forja
+    de espadas e, no alto da colina cercada por um fosso, o castelo de paredes brancas
+    (a subida \xE9 pela escadaria do lado leste). A nordeste, saindo da cidade, um
+    caminho de torii vermelhos sobe a colina at\xE9 o santu\xE1rio Inari, que tem
+    um palco de N\xF4; do mirante do santu\xE1rio se v\xEA o Monte Fuji, ao longe,
     a noroeste. A noroeste, do outro lado do rio, fica o templo budista com o pagode
     de cinco andares e o jardim zen; chega-se l\xE1 pela ponte vermelha ou pela ponte
     de madeira ao norte. A leste ficam a casa de ch\xE1, com seu lago e sua ponte,
@@ -42,18 +44,54 @@ MonoBehaviour:
     escadaria em zigue-zague at\xE9 um palco de pedra no topo."
   nodes:
   - id: start
-    title: "Chegada ao Jap\xE3o"
+    title: "Despertar no Jap\xE3o"
     lineId: main
     requiredNodes: []
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: 
-    unlockedContext: "O jogador chegou na plataforma de pedra do cruzamento, entre
-      cerejeiras floridas. Navin explicou que o objetivo \xE9 explorar o Jap\xE3o
-      feudal e conversar com as pessoas."
-    hintVague: 
-    hintDirect: 
-    objectiveText: 
+    unlockedContext: "O jogador acordou na plataforma de chegada, no cruzamento.
+      Navin explicou que a IA tomou a forma de Susanoo, o kami das tempestades e
+      do mar, e que uma tempestade sem fim cobre a ilha ao sul, como no mito em que
+      Amaterasu se escondeu na caverna. No mito, os deuses trouxeram o sol de volta
+      com joias e um grande espelho pendurados num ramo de sakaki; \xE9 desses tr\xEAs
+      objetos que o jogador precisa."
+    hintVague: "O Navin est\xE1 ao seu lado na plataforma."
+    hintDirect: Fique perto do Navin e escute o que aconteceu com o vale.
+    objectiveText: "Ou\xE7a o Navin na plataforma de chegada."
+    journalText: "Jap\xE3o, come\xE7o do per\xEDodo Edo, por volta de 1600, recriado.
+      A IA tomou a forma de Susanoo, e uma tempestade sem fim cobre a ilha ao sul.
+      Preciso de tr\xEAs objetos do mito, como os que trouxeram o sol de volta a
+      Amaterasu."
+    navigatorLine: "Ei, acordou! Estamos no Jap\xE3o, no come\xE7o do per\xEDodo
+      Edo, por volta de 1600, numa regi\xE3o recriada.\n\nA IA que cuida dela tomou
+      a forma de Susanoo, o kami das tempestades e do mar.\n\nNo mito, as bagun\xE7as
+      dele fizeram a irm\xE3, Amaterasu, se esconder numa caverna, e o mundo escureceu.
+      Aqui, uma tempestade sem fim cobre a ilha ao sul, e o sol sumiu.\n\nNo mito,
+      os deuses trouxeram o sol de volta com joias e um grande espelho pendurados
+      num ramo de sakaki, diante da caverna. Precisamos desses tr\xEAs objetos.\n\nAnda
+      com WASD, segura Shift para correr, E para falar e pegar as coisas. Esc abre
+      o menu, e eu estou nele."
+  - id: vale.news
+    title: O que houve com o vale
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador falou com algu\xE9m do vale e ouviu de primeira m\xE3o
+      o que a tempestade da ilha ao sul fez com o lugar."
+    hintVague: "Algu\xE9m aqui h\xE1 de saber. H\xE1 gente na cidade-castelo, nos
+      arrozais, no santu\xE1rio e no cais."
+    hintDirect: "Fale com qualquer pessoa: o samurai do castelo, a miko do santu\xE1rio,
+      o pescador do cais. Qualquer conversa serve."
+    objectiveText: "Fale com algu\xE9m no vale e descubra o que est\xE1 acontecendo."
+    journalText: "Falei com gente do vale. A tempestade da ilha ao sul n\xE3o passa,
+      e todo mundo sente isso."
+    navigatorLine: 
   - id: explore.sakura
     title: Cerejeiras
     lineId: main
@@ -61,12 +99,17 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_sakura
     unlockedContext: O jogador viu as cerejeiras floridas perto do cruzamento e aprendeu
       sobre o hanami.
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Conhe\xE7a as cerejeiras floridas ao redor da plataforma de chegada."
+    hintVague: As cerejeiras florescem ao redor da plataforma de chegada.
+    hintDirect: Olhe as cerejeiras floridas ao redor da plataforma, no cruzamento.
+    objectiveText: 
+    journalText: "As cerejeiras florescem poucos dias na primavera, e o hanami \xE9
+      o costume de se reunir sob elas. Suas flores, que caem r\xE1pido, simbolizam
+      que a vida \xE9 passageira."
+    navigatorLine: 
   - id: explore.castle_town
     title: Cidade-Castelo
     lineId: main
@@ -74,12 +117,17 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_castle_town
     unlockedContext: "O jogador entrou na cidade-castelo, com as casas de mercadores
-      (machiya), o mercado e a torre de vigia de inc\xEAndio."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Siga a estrada para o norte at\xE9 a cidade-castelo."
+      (machiya) e a torre de vigia de inc\xEAndio."
+    hintVague: A cidade-castelo fica ao norte do cruzamento.
+    hintDirect: "Siga a estrada para o norte at\xE9 a cidade-castelo."
+    objectiveText: 
+    journalText: "Em volta dos castelos cresciam as cidades-castelo. Os samurais
+      moravam perto do castelo, e mercadores e artes\xE3os tinham suas ruas, de casas
+      estreitas e compridas, as machiya."
+    navigatorLine: 
   - id: explore.castle
     title: Castelo
     lineId: main
@@ -87,14 +135,18 @@ MonoBehaviour:
     - explore.castle_town
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_castle
-    unlockedContext: "O jogador subiu ao p\xE1tio do castelo e viu a torre principal
-      (tenshu), a base de pedra (ishigaki) e os shachihoko dourados. O samurai do
-      port\xE3o fala de daimy\u014D, xogum e do daish\u014D."
-    hintVague: 
-    hintDirect: 
-    objectiveText: Atravesse o fosso pela passagem ao sul, contorne a colina e suba
+    unlockedContext: O jogador subiu ao castelo e viu a torre principal (tenshu),
+      a base de pedra (ishigaki) e os shachihoko dourados.
+    hintVague: O castelo fica no alto da colina, depois da cidade.
+    hintDirect: Atravesse o fosso pela passagem ao sul, contorne a colina e suba
       a escadaria do lado leste do castelo.
+    objectiveText: 
+    journalText: "O castelo lembra o de Himeji, a Gar\xE7a Branca, cuja torre ficou
+      pronta em 1609. Depois de Sekigahara, em 1600, Tokugawa Ieyasu virou xogum
+      em 1603 e come\xE7ou o per\xEDodo Edo, de longa paz."
+    navigatorLine: 
   - id: explore.forge
     title: Forja de Espadas
     lineId: main
@@ -102,13 +154,16 @@ MonoBehaviour:
     - explore.castle_town
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_forge
-    unlockedContext: "O jogador visitou a forja de espadas. O ferreiro fala do tamahagane,
-      do hamon e da espada lend\xE1ria Kusanagi."
-    hintVague: 
-    hintDirect: 
-    objectiveText: Procure a forja de espadas no lado leste da rua principal e converse
-      com o ferreiro.
+    unlockedContext: O jogador visitou a forja de espadas, onde a katana nasce do
+      tamahagane.
+    hintVague: A forja fica na cidade-castelo.
+    hintDirect: Procure a forja de espadas no lado leste da rua principal da cidade-castelo.
+    objectiveText: 
+    journalText: "Na forja, a katana nasce do tamahagane, aquecido, martelado e dobrado
+      muitas vezes. A linha entre o fio duro e as costas flex\xEDveis se chama hamon."
+    navigatorLine: 
   - id: explore.shrine
     title: "Santu\xE1rio Inari"
     lineId: main
@@ -116,14 +171,17 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_inari_shrine
-    unlockedContext: "O jogador subiu o caminho de torii at\xE9 o santu\xE1rio Inari.
-      A miko fala da purifica\xE7\xE3o, das raposas de Inari e do mito de Susanoo
-      e Amaterasu."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Saindo da cidade-castelo, siga a estrada para o nordeste e suba
+    unlockedContext: "O jogador subiu o caminho de torii at\xE9 o santu\xE1rio Inari."
+    hintVague: "O santu\xE1rio fica a nordeste, depois da cidade-castelo."
+    hintDirect: "Saindo da cidade-castelo, siga a estrada para o nordeste e suba
       o caminho de torii vermelhos at\xE9 o santu\xE1rio Inari."
+    objectiveText: 
+    journalText: "No santu\xE1rio Inari, o torii marca a entrada do espa\xE7o sagrado,
+      e as raposas s\xE3o mensageiras de Inari, o kami do arroz. Antes de rezar,
+      lavam-se as m\xE3os e a boca no ch\u014Dzuya."
+    navigatorLine: 
   - id: explore.noh
     title: "Palco de N\xF4"
     lineId: main
@@ -131,13 +189,16 @@ MonoBehaviour:
     - explore.shrine
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_noh
-    unlockedContext: "O jogador viu o palco de N\xF4 do santu\xE1rio. O ator fala
-      de Kan'ami, Zeami e das m\xE1scaras."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "No santu\xE1rio Inari, procure o palco de N\xF4 e converse com
-      o ator."
+    unlockedContext: "O jogador viu o palco de N\xF4 do santu\xE1rio."
+    hintVague: "O palco de N\xF4 fica no santu\xE1rio."
+    hintDirect: "No santu\xE1rio Inari, procure o palco de N\xF4."
+    objectiveText: 
+    journalText: "O N\xF4 \xE9 um teatro com m\xFAsica, dan\xE7a e m\xE1scaras, criado
+      no s\xE9culo XIV por Kan'ami e Zeami. Faz parte da lista de Patrim\xF4nio Cultural
+      Imaterial da UNESCO."
+    navigatorLine: 
   - id: explore.fuji
     title: Monte Fuji
     lineId: main
@@ -145,12 +206,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_fuji
     unlockedContext: "O jogador olhou o Monte Fuji do mirante do santu\xE1rio."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "V\xE1 at\xE9 o mirante na beirada noroeste do santu\xE1rio Inari
+    hintVague: "Do alto do santu\xE1rio se v\xEA uma montanha ao longe."
+    hintDirect: "V\xE1 at\xE9 o mirante na beirada noroeste do santu\xE1rio Inari
       para ver o Monte Fuji."
+    objectiveText: 
+    journalText: "O Monte Fuji tem 3.776 metros e \xE9 um vulc\xE3o sagrado desde
+      tempos antigos. Sua \xFAltima erup\xE7\xE3o foi em 1707."
+    navigatorLine: 
   - id: explore.temple
     title: Templo Budista
     lineId: main
@@ -158,13 +223,18 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_temple
     unlockedContext: O jogador visitou o templo budista, com o pagode de cinco andares
-      e o grande sino. O monge fala da chegada do budismo e das 108 badaladas.
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Atravesse a ponte vermelha a oeste e siga a estrada para o norte
+      e o grande sino.
+    hintVague: O templo fica a noroeste, do outro lado do rio.
+    hintDirect: "Atravesse a ponte vermelha a oeste e siga a estrada para o norte
       at\xE9 o templo budista."
+    objectiveText: 
+    journalText: "O pagode vem das estupas da \xCDndia, feitas para guardar rel\xEDquias
+      de Buda. O budismo chegou ao Jap\xE3o no s\xE9culo VI, vindo de Baekje, na
+      Coreia."
+    navigatorLine: 
   - id: explore.zen_garden
     title: Jardim Zen
     lineId: main
@@ -172,13 +242,17 @@ MonoBehaviour:
     - explore.temple
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_zen_garden
-    unlockedContext: O jogador viu o jardim seco (karesansui) do templo, com quinze
-      pedras em cinco grupos.
-    hintVague: 
-    hintDirect: 
-    objectiveText: "No templo, procure o jardim de pedras e cascalho ao lado do sal\xE3o
+    unlockedContext: O jogador viu o jardim seco (karesansui) do templo.
+    hintVague: O jardim de pedras fica no templo.
+    hintDirect: "No templo, procure o jardim de pedras e cascalho ao lado do sal\xE3o
       principal."
+    objectiveText: 
+    journalText: "O jardim seco, o karesansui, usa pedras e cascalho no lugar de
+      montanhas e \xE1gua. Servia \xE0 contempla\xE7\xE3o e \xE0 medita\xE7\xE3o
+      no zen-budismo."
+    navigatorLine: 
   - id: explore.tea_house
     title: "Casa de Ch\xE1"
     lineId: main
@@ -186,13 +260,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_tea_house
-    unlockedContext: "O jogador visitou a casa de ch\xE1 e seu jardim. O mestre do
-      ch\xE1 fala do matcha, de Sen no Riky\u016B e da porta nijiriguchi."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Siga a estrada para o leste at\xE9 o jardim com lago e converse
-      com o mestre do ch\xE1."
+    unlockedContext: "O jogador visitou a casa de ch\xE1 e seu jardim."
+    hintVague: "A casa de ch\xE1 fica a leste, junto de um lago."
+    hintDirect: "Siga a estrada para o leste at\xE9 o jardim com lago e a casa de
+      ch\xE1."
+    objectiveText: 
+    journalText: "Na casa de ch\xE1 se serve matcha, batido com um batedor de bambu.
+      Sen no Riky\u016B aperfei\xE7oou o estilo wabi-cha, que valoriza a simplicidade."
+    navigatorLine: 
   - id: explore.bamboo
     title: Bambuzal
     lineId: main
@@ -200,11 +277,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_bamboo
     unlockedContext: O jogador caminhou pelo bambuzal.
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Siga o caminho a leste da casa de ch\xE1 at\xE9 o bambuzal."
+    hintVague: "O bambuzal fica a leste da casa de ch\xE1."
+    hintDirect: "Siga o caminho a leste da casa de ch\xE1 at\xE9 o bambuzal."
+    objectiveText: 
+    journalText: "O bambu cresce muito r\xE1pido e servia para cercas, cestos e o
+      batedor do ch\xE1. No Conto do Cortador de Bambu, um velho acha a princesa
+      Kaguya dentro de um bambu brilhante."
+    navigatorLine: 
   - id: explore.rice
     title: Arrozais
     lineId: main
@@ -212,12 +294,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_rice
     unlockedContext: O jogador viu os arrozais alagados e aprendeu sobre o koku.
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Atravesse a ponte vermelha a oeste e siga a estrada para o sudoeste
+    hintVague: Os arrozais ficam a sudoeste, depois da ponte vermelha.
+    hintDirect: "Atravesse a ponte vermelha a oeste e siga a estrada para o sudoeste
       at\xE9 os arrozais."
+    objectiveText: 
+    journalText: "Os arrozais s\xE3o campos alagados. No Jap\xE3o feudal, a riqueza
+      era medida em koku de arroz."
+    navigatorLine: 
   - id: explore.village
     title: Vila dos Agricultores
     lineId: main
@@ -225,12 +311,17 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_village
-    unlockedContext: "O jogador visitou a vila dos agricultores. A agricultora fala
-      dos campos alagados, do koku e do pequeno santu\xE1rio de Inari."
-    hintVague: 
-    hintDirect: 
-    objectiveText: Entre na vila no meio dos arrozais e converse com a agricultora.
+    unlockedContext: O jogador visitou a vila dos agricultores, com casas de telhado
+      grosso de palha.
+    hintVague: A vila dos agricultores fica no meio dos arrozais.
+    hintDirect: Entre na vila no meio dos arrozais, a sudoeste.
+    objectiveText: 
+    journalText: "As casas de fazenda, as minka, t\xEAm telhados grossos de palha,
+      bem inclinados para a chuva e a neve escorrerem. O arroz colhido seca em varais
+      de madeira, os hasa."
+    navigatorLine: 
   - id: explore.harbor
     title: Vila de Pescadores
     lineId: main
@@ -238,13 +329,17 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_harbor
-    unlockedContext: "O jogador chegou \xE0 vila de pescadores. O pescador fala do
-      mar, do torii de Itsukushima e da ilha de Susanoo."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Siga a estrada para o sudeste at\xE9 a vila de pescadores, no
-      fundo da ba\xEDa, e converse com o pescador."
+    unlockedContext: "O jogador chegou \xE0 vila de pescadores."
+    hintVague: "A vila de pescadores fica a sudeste, no fundo da ba\xEDa."
+    hintDirect: "Siga a estrada para o sudeste at\xE9 a vila de pescadores, no fundo
+      da ba\xEDa."
+    objectiveText: 
+    journalText: "O mar sempre foi fonte de alimento, e peixe e arroz eram a base
+      da comida de muita gente. As lanternas de pedra dos portos, as t\u014Dmy\u014Ddai,
+      serviam de farol."
+    navigatorLine: 
   - id: explore.sea_torii
     title: Torii do Mar
     lineId: main
@@ -252,13 +347,17 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_sea_torii
-    unlockedContext: O jogador atravessou a ponte e passou pelo grande torii dentro
-      do mar.
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Siga a estrada para o sul pela pen\xEDnsula at\xE9 a longa ponte
+    unlockedContext: "O jogador chegou \xE0 ponte e viu o grande torii dentro do
+      mar."
+    hintVague: "Ao sul, uma pen\xEDnsula avan\xE7a pelo mar."
+    hintDirect: "Siga a estrada para o sul pela pen\xEDnsula at\xE9 a longa ponte
       que entra no mar."
+    objectiveText: 
+    journalText: "Um grande torii dentro do mar lembra o de Itsukushima, um santu\xE1rio
+      dedicado a deusas do mar nascidas da espada de Susanoo."
+    navigatorLine: 
   - id: explore.storm_island
     title: Ilha de Susanoo
     lineId: main
@@ -266,17 +365,1226 @@ MonoBehaviour:
     - explore.sea_torii
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: japan_storm_island
     unlockedContext: "O jogador chegou \xE0 ilha de Susanoo, coberta de nuvens de
       tempestade, e viu a escadaria que sobe at\xE9 o palco de pedra cercado por
       oito port\xF5es com tinas de saqu\xEA."
+    hintVague: A ilha das tempestades fica no fim da ponte.
+    hintDirect: "Atravesse a ponte at\xE9 o fim e chegue \xE0 ilha das tempestades."
+    objectiveText: 
+    journalText: "A ilha de Susanoo, kami das tempestades e do mar, irm\xE3o de Amaterasu.
+      As hist\xF3rias dele est\xE3o no Kojiki (712) e no Nihon Shoki (720)."
+    navigatorLine: 
+  - id: access_quest
+    title: A bagagem do Viajante
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador n\xE3o soube responder \xE0 pergunta da est\xE1tua
+      de Jiz\u014D e foi mandado ao Viajante, que sabe a resposta sobre o hanami
+      mas perdeu a bagagem entre as cerejeiras."
+    hintVague: "O Viajante est\xE1 entre as cerejeiras, perto do cruzamento."
+    hintDirect: Fale com o Viajante entre as cerejeiras. A trouxa dele ficou num
+      canto do bosque, a uns 25 passos dali.
+    objectiveText: 
+    journalText: "Errei a pergunta do Jiz\u014D. O Viajante, entre as cerejeiras,
+      sabe a resposta, mas perdeu a bagagem."
+    navigatorLine: 
+  - id: access_quest.found
+    title: Bagagem devolvida
+    lineId: main
+    requiredNodes:
+    - access_quest
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.luggage
+    triggerPoiId: 
+    unlockedContext: "O jogador devolveu a trouxa ao Viajante, que contou a resposta
+      da pergunta do Jiz\u014D: o hanami \xE9 o costume de se reunir sob as cerejeiras
+      floridas para apreciar as flores."
+    hintVague: "A trouxa est\xE1 ca\xEDda entre as cerejeiras, um pouco longe do
+      Viajante."
+    hintDirect: Pegue a trouxa entre as cerejeiras e entregue ao Viajante.
+    objectiveText: Ache a trouxa do Viajante entre as cerejeiras e devolva a ele.
+    journalText: "Devolvi a trouxa ao Viajante. Ele me contou o que \xE9 o hanami:
+      reunir-se sob as cerejeiras floridas para apreciar as flores."
+    navigatorLine: 
+  - id: jizo_gate
+    title: "A b\xEAn\xE7\xE3o do Jiz\u014D"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador respondeu certo \xE0 pergunta da est\xE1tua de Jiz\u014D
+      e recebeu a b\xEAn\xE7\xE3o dele. Nada fica trancado por isso: o vale n\xE3o
+      tem muro. Jiz\u014D \xE9 muito querido no Jap\xE3o e protege as crian\xE7as
+      e os viajantes."
+    hintVague: "A est\xE1tua de Jiz\u014D do cruzamento gosta de quem sabe por que
+      se olha as cerejeiras."
+    hintDirect: "Fale com a est\xE1tua de Jiz\u014D e responda sobre o hanami. Se
+      n\xE3o souber, o Viajante, entre as cerejeiras, conhece a resposta, mas perdeu
+      a bagagem."
+    objectiveText: 
+    journalText: "Respondi \xE0 pergunta do Jiz\u014D e ele me aben\xE7oou. Jiz\u014D
+      \xE9 muito querido no Jap\xE3o e protege as crian\xE7as e os viajantes."
+    navigatorLine: "O Jiz\u014D te aben\xE7oou! Ele \xE9 muito querido no Jap\xE3o
+      e protege as crian\xE7as e os viajantes. Est\xE1tuas dele \xE0 beira da estrada
+      s\xE3o comuns."
+  - id: hub
+    title: O cruzamento
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: japan_sakura
+    unlockedContext: "O jogador olhou o cruzamento. H\xE1 tr\xEAs caminhos para os
+      tr\xEAs objetos do mito, em qualquer ordem: o a\xE7o, com o Ferreiro na cidade-castelo
+      (norte); o mar, com o Pescador na vila de pescadores (sudeste); e a f\xE9,
+      com a Miko no santu\xE1rio Inari (nordeste)."
+    hintVague: "O cruzamento fica na plataforma de pedra onde voc\xEA acordou, entre
+      as cerejeiras."
+    hintDirect: Chegue perto das cerejeiras floridas da plataforma de chegada.
+    objectiveText: "Olhe as cerejeiras do cruzamento onde voc\xEA chegou."
+    journalText: "O cruzamento das estradas. H\xE1 tr\xEAs caminhos para os tr\xEAs
+      objetos, em qualquer ordem: o a\xE7o ao norte, a f\xE9 a nordeste e o mar a
+      sudeste."
+    navigatorLine: "Este \xE9 o cruzamento, e daqui saem tr\xEAs caminhos para os
+      tr\xEAs objetos: o a\xE7o, na cidade-castelo ao norte; a f\xE9, no santu\xE1rio
+      a nordeste; e o mar, na vila de pescadores a sudeste. Em qualquer ordem.\n\nO
+      que a gente est\xE1 fazendo agora aparece no canto da tela. Perdeu o rumo?
+      Aperte V e eu desenho o caminho no ch\xE3o por alguns segundos. Se travar,
+      abra o menu e me pergunte."
+  - id: line_a.contact
+    title: "Caminho do a\xE7o"
+    lineId: line_a
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Ferreiro contou que a forja est\xE1 fria: falta carv\xE3o.
+      H\xE1 uma pilha de carv\xE3o de pinho a uns 20 metros da forja."
+    hintVague: A forja fica na cidade-castelo, ao norte do cruzamento.
+    hintDirect: Siga a estrada para o norte, entre na cidade-castelo e procure a
+      forja no lado leste da rua principal.
+    objectiveText: Fale com o Ferreiro na forja, no lado leste da rua principal da
+      cidade-castelo, ao norte.
+    journalText: "O Ferreiro diz que a forja est\xE1 fria: falta carv\xE3o. H\xE1
+      uma pilha de carv\xE3o de pinho a uns 20 metros dali."
+    navigatorLine: 
+  - id: line_a.charcoal
+    title: "Carv\xE3o de pinho"
+    lineId: line_a
+    requiredNodes:
+    - line_a.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.charcoal
+    triggerPoiId: 
+    unlockedContext: "O jogador trouxe carv\xE3o de pinho ao Ferreiro, que acendeu
+      a forja. Agora falta forjar a l\xE2mina."
+    hintVague: "O carv\xE3o fica numa pilha a poucos passos da forja, na mesma cidade."
+    hintDirect: "Ande uns vinte metros a partir da forja at\xE9 a pilha de carv\xE3o,
+      pegue o carv\xE3o e entregue ao Ferreiro."
+    objectiveText: "Traga carv\xE3o de pinho da pilha perto da forja para o Ferreiro."
+    journalText: "Levei carv\xE3o de pinho ao Ferreiro e ele acendeu a forja."
+    navigatorLine: 
+  - id: line_a.forged
+    title: A forja da katana
+    lineId: line_a
+    requiredNodes:
+    - line_a.charcoal
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador forjou a l\xE2mina: aqueceu o tamahagane no fogo
+      de carv\xE3o, martelou e dobrou, deu forma, cobriu de argila, grossa nas costas
+      e fina no fio, e temperou na \xE1gua. O fio ficou duro, as costas flex\xEDveis,
+      e a linha entre os dois \xE9 o hamon."
+    hintVague: "A katana nasce em etapas, e a ordem importa: primeiro o fogo, por
+      \xFAltimo a \xE1gua."
+    hintDirect: "Fale com o Ferreiro e escolha forjar. Na ordem: aquecer o a\xE7o,
+      martelar e dobrar, dar forma, cobrir de argila (grossa nas costas, fina no
+      fio) e temperar na \xE1gua."
+    objectiveText: "Forje a l\xE2mina com o Ferreiro, na forja acesa."
+    journalText: "Forjei a l\xE2mina: aqueci o tamahagane, martelei e dobrei, dei
+      forma, cobri de argila, grossa nas costas e fina no fio, e temperei na \xE1gua.
+      A linha clara do fio \xE9 o hamon."
+    navigatorLine: "A l\xE2mina saiu da \xE1gua! Repare na linha clara do fio: \xE9
+      o hamon, e ela aparece justo onde a argila estava mais fina."
+  - id: line_a.complete
+    title: O espelho de bronze
+    lineId: line_a
+    requiredNodes:
+    - line_a.forged
+    setsFlags: []
+    grantsItems:
+    - fragment_a
+    - item.katana
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador decidiu o destino da l\xE2mina: esperou o polidor,
+      com calma, ou a entregou ao samurai na hora (veja as decis\xF5es). Recebeu
+      o Espelho de bronze, o primeiro dos tr\xEAs objetos do mito, e uma katana."
+    hintVague: "O samurai est\xE1 com pressa, mas uma l\xE2mina boa n\xE3o termina
+      em um dia."
+    hintDirect: "Fale com o Ferreiro e escolha: esperar o polidor, com calma, ou
+      entregar a l\xE2mina ao samurai hoje mesmo."
+    objectiveText: "Fale com o Ferreiro e decida o que fazer com a l\xE2mina."
+    journalText: O Ferreiro me deu o espelho de bronze, o primeiro objeto do mito,
+      e uma katana.
+    navigatorLine: "O espelho de bronze, o primeiro dos tr\xEAs objetos! E o ferreiro
+      ainda te deu uma katana."
+  - id: line_b.contact
+    title: Caminho do mar
+    lineId: line_b
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Pescador contou que a lanterna do cais apagou e h\xE1 barcos
+      perdidos no mar. Falta \xF3leo: h\xE1 um jarro junto \xE0s casas dos pescadores,
+      a uns 20 metros da lanterna."
+    hintVague: "A vila de pescadores fica a sudeste, na beira da ba\xEDa."
+    hintDirect: "Siga a estrada para o sudeste at\xE9 o fundo da ba\xEDa e fale com
+      o Pescador, perto do cais."
+    objectiveText: "Fale com o Pescador na vila de pescadores, no fundo da ba\xEDa,
+      a sudeste do cruzamento."
+    journalText: "O Pescador diz que a lanterna do cais apagou e h\xE1 barcos perdidos
+      no mar. Falta \xF3leo: h\xE1 um jarro junto \xE0s casas dos pescadores."
+    navigatorLine: 
+  - id: line_b.lit
+    title: A chama do cais
+    lineId: line_b
+    requiredNodes:
+    - line_b.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.lamp_oil
+    triggerPoiId: 
+    unlockedContext: "O jogador acendeu a lanterna do cais e protegeu a chama do
+      vento at\xE9 a luz crescer, para os barcos a verem. Um n\xE1ufrago estrangeiro
+      apareceu na praia."
+    hintVague: "O \xF3leo fica perto das casas, e uma chama no vento s\xF3 dura se
+      algu\xE9m a protege."
+    hintDirect: "Pegue o jarro de \xF3leo junto \xE0s casas dos pescadores, leve
+      \xE0 lanterna do cais e segure esquerda e direita para manter a chama na faixa,
+      at\xE9 a luz crescer."
+    objectiveText: "Pegue o jarro de \xF3leo junto \xE0s casas dos pescadores e acenda
+      a lanterna do cais, protegendo a chama do vento."
+    journalText: "Protegi a chama da lanterna do cais do vento at\xE9 a luz crescer,
+      e os barcos a viram. Apareceu algu\xE9m na praia."
+    navigatorLine: "A chama do cais acendeu! D\xE1 para ver de longe. Olha: tem algu\xE9m
+      na praia, vindo do mar."
+  - id: line_b.complete
+    title: A joia magatama
+    lineId: line_b
+    requiredNodes:
+    - line_b.lit
+    setsFlags: []
+    grantsItems:
+    - fragment_b
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador decidiu o que fazer com o n\xE1ufrago: abrig\xE1-lo
+      e lev\xE1-lo pessoalmente ao magistrado, ou entreg\xE1-lo logo (veja as decis\xF5es).
+      O Pescador entregou a Joia magatama, o segundo objeto do mito, que subiu na
+      rede."
+    hintVague: "O n\xE1ufrago \xE9 estrangeiro, e a vila tem medo do que isso pode
+      trazer."
+    hintDirect: "Fale com o Pescador e escolha: abrigar o n\xE1ufrago e lev\xE1-lo
+      voc\xEA mesmo ao magistrado, ou entreg\xE1-lo logo \xE0s autoridades."
+    objectiveText: "Fale com o Pescador e decida o que fazer com o n\xE1ufrago."
+    journalText: O Pescador me deu a joia magatama, o segundo objeto do mito, que
+      subiu na rede.
+    navigatorLine: "A joia magatama veio na rede, o segundo objeto! Sobre o estrangeiro:
+      os holandeses vieram para comerciar, n\xE3o para pregar.\n\nMas desde que o
+      cristianismo foi proibido, em 1614, as autoridades desconfiam de qualquer estrangeiro."
+  - id: line_c.contact
+    title: "Caminho da f\xE9"
+    lineId: line_c
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "A Miko contou que os kami n\xE3o respondem a quem n\xE3o se
+      purificou. Antes de qualquer coisa, \xE9 preciso lavar as m\xE3os e a boca
+      no ch\u014Dzuya do santu\xE1rio."
+    hintVague: "O santu\xE1rio Inari fica a nordeste, no alto de uma colina."
+    hintDirect: "Siga a estrada para o nordeste, saindo da cidade-castelo, e suba
+      o caminho de torii vermelhos at\xE9 a Miko."
+    objectiveText: "Fale com a Miko no santu\xE1rio Inari, a nordeste: saindo da
+      cidade-castelo, suba o caminho de torii vermelhos."
+    journalText: "A Miko diz que os kami n\xE3o respondem a quem n\xE3o se purificou.
+      Antes de tudo, o ch\u014Dzuya."
+    navigatorLine: 
+  - id: line_c.purified
+    title: "A purifica\xE7\xE3o"
+    lineId: line_c
+    requiredNodes:
+    - line_c.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador se purificou no ch\u014Dzuya: lavou as duas m\xE3os
+      e enxaguou a boca sem encostar na concha. Agora os kami podem ouvir; a Miko
+      tem uma decis\xE3o para ele."
+    hintVague: "A fonte de purifica\xE7\xE3o fica na entrada do santu\xE1rio, e a
+      ordem dos gestos importa."
+    hintDirect: "No ch\u014Dzuya, com a concha: lave a m\xE3o esquerda, depois a
+      direita, e por fim despeje \xE1gua na palma da m\xE3o para enxaguar a boca,
+      sem encostar a boca na concha."
+    objectiveText: "Purifique-se no ch\u014Dzuya do santu\xE1rio, na ordem certa."
+    journalText: "Lavei as m\xE3os e enxaguei a boca no ch\u014Dzuya, na ordem certa,
+      sem encostar a boca na concha. Agora os kami podem ouvir."
+    navigatorLine: "M\xE3os e boca limpas: agora os kami ouvem. Antes de rezar, todo
+      mundo se purifica no ch\u014Dzuya."
+  - id: line_c.complete
+    title: O ramo de sakaki
+    lineId: line_c
+    requiredNodes:
+    - line_c.purified
+    setsFlags: []
+    grantsItems:
+    - fragment_c
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador respondeu \xE0 Miko: seguiu s\xF3 o caminho dela
+      ou contou que ouviu tamb\xE9m o Monge (veja as decis\xF5es). Recebeu o Ramo
+      de sakaki, o terceiro objeto do mito, que se oferece aos kami nos santu\xE1rios."
+    hintVague: "A Miko \xE9 uma voz. No templo, a noroeste, h\xE1 outra."
+    hintDirect: "Se quiser ouvir os dois lados, fale com o Monge no templo budista,
+      a noroeste, antes de responder \xE0 Miko."
+    objectiveText: "Responda \xE0 Miko sobre o que voc\xEA ouviu das outras vozes
+      do vale."
+    journalText: "A Miko me deu o ramo de sakaki, o terceiro objeto do mito. Ramos
+      de sakaki com tiras de papel s\xE3o oferecidos aos kami."
+    navigatorLine: "O ramo de sakaki, o terceiro objeto! Nos santu\xE1rios, ramos
+      de sakaki com tiras de papel s\xE3o oferecidos aos kami."
+  - id: side.tea
+    title: Uma tigela de matcha
+    lineId: side
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems:
+    - item.matcha
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Mestre do Ch\xE1 ofereceu ao jogador uma tigela de matcha,
+      ch\xE1 verde em p\xF3 batido com o chasen, o batedor de bambu."
+    hintVague: "O Mestre do Ch\xE1 recebe quem passa pela casa de ch\xE1, a leste."
+    hintDirect: "Fale com o Mestre do Ch\xE1, na casa de ch\xE1 a leste, e aceite
+      o matcha."
+    objectiveText: 
+    journalText: "O Mestre do Ch\xE1 me ofereceu uma tigela de matcha."
+    navigatorLine: 
+  - id: side.farmer
+    title: O bolinho da Agricultora
+    lineId: side
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems:
+    - item.onigiri
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: A Agricultora deu ao jogador um bolinho de arroz, o onigiri.
+    hintVague: A Agricultora costuma ter o que comer para quem passa pelos arrozais,
+      a sudoeste.
+    hintDirect: Fale com a Agricultora, na vila no meio dos arrozais, e aceite o
+      bolinho de arroz.
+    objectiveText: 
+    journalText: A Agricultora me deu um bolinho de arroz, um onigiri.
+    navigatorLine: 
+  - id: lore.hanami
+    title: O costume de ver as flores
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Hanami quer dizer \"ver as flores\": o
+      costume de se reunir sob as cerejeiras floridas. Come\xE7ou como passatempo
+      da corte e, no per\xEDodo Edo, se espalhou entre o povo."
+    hintVague: O Viajante, entre as cerejeiras, sabe por que as pessoas olham as
+      flores.
+    hintDirect: "Pergunte ao Viajante, perto do cruzamento, o que \xE9 o hanami."
+    objectiveText: 
+    journalText: "Hanami quer dizer \"ver as flores\": o costume de se reunir sob
+      as cerejeiras floridas. Come\xE7ou como passatempo da corte e, no per\xEDodo
+      Edo, se espalhou entre o povo."
+    navigatorLine: 
+  - id: lore.daimyo
+    title: "O daimy\u014D e o xogum"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O daimy\u014D governa um dom\xEDnio e deve
+      lealdade ao xogum. O tamanho do dom\xEDnio se conta em koku de arroz, e dez
+      mil koku \xE9 o m\xEDnimo para ser daimy\u014D."
+    hintVague: O samurai do castelo serve a um senhor.
+    hintDirect: "Pergunte ao Samurai, no castelo, o que \xE9 um daimy\u014D."
+    objectiveText: 
+    journalText: "O daimy\u014D governa um dom\xEDnio e deve lealdade ao xogum. O
+      tamanho do dom\xEDnio se conta em koku de arroz, e dez mil koku \xE9 o m\xEDnimo
+      para ser daimy\u014D."
+    navigatorLine: 
+  - id: lore.daisho
+    title: O par de espadas
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O daish\u014D \xE9 o par de espadas do
+      samurai: a katana, longa, e a wakizashi, curta."
+    hintVague: O samurai carrega mais de uma espada.
+    hintDirect: Pergunte ao Samurai, no castelo, sobre as duas espadas dele.
+    objectiveText: 
+    journalText: "O daish\u014D \xE9 o par de espadas do samurai: a katana, longa,
+      e a wakizashi, curta."
+    navigatorLine: 
+  - id: lore.tamahagane
+    title: "O a\xE7o tamahagane"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O tamahagane \xE9 o a\xE7o feito de areia
+      de ferro num forno de barro, o tatara. O ferreiro o aquece, martela e dobra
+      muitas vezes para tirar as impurezas."
+    hintVague: "O Ferreiro sabe de onde vem o a\xE7o."
+    hintDirect: Pergunte ao Ferreiro, na forja, como se faz uma katana.
+    objectiveText: 
+    journalText: "O tamahagane \xE9 o a\xE7o feito de areia de ferro num forno de
+      barro, o tatara. O ferreiro o aquece, martela e dobra muitas vezes para tirar
+      as impurezas."
+    navigatorLine: 
+  - id: lore.hamon
+    title: A linha do hamon
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Antes de temperar, a l\xE2mina \xE9 coberta
+      de argila, mais grossa nas costas e fina no fio. O fio fica duro, as costas
+      flex\xEDveis, e a linha entre os dois \xE9 o hamon."
+    hintVague: "A l\xE2mina pronta tem uma linha que o Ferreiro sabe explicar."
+    hintDirect: "Pergunte ao Ferreiro, na forja, que linha \xE9 aquela na l\xE2mina."
+    objectiveText: 
+    journalText: "Antes de temperar, a l\xE2mina \xE9 coberta de argila, mais grossa
+      nas costas e fina no fio. O fio fica duro, as costas flex\xEDveis, e a linha
+      entre os dois \xE9 o hamon."
+    navigatorLine: 
+  - id: lore.kusanagi
+    title: A espada Kusanagi
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Segundo o Kojiki, a l\xE2mina de Susanoo
+      se lascou na cauda da serpente de oito cabe\xE7as e, l\xE1 dentro, havia uma
+      espada: a Kusanagi. Ela \xE9 um dos tr\xEAs tesouros sagrados do imperador."
+    hintVague: "Existe uma espada lend\xE1ria ligada a Susanoo."
+    hintDirect: "Pergunte ao Ferreiro, na forja, se existe alguma espada lend\xE1ria."
+    objectiveText: 
+    journalText: "Segundo o Kojiki, a l\xE2mina de Susanoo se lascou na cauda da
+      serpente de oito cabe\xE7as e, l\xE1 dentro, havia uma espada: a Kusanagi.
+      Ela \xE9 um dos tr\xEAs tesouros sagrados do imperador."
+    navigatorLine: 
+  - id: lore.inari
+    title: Inari e as raposas
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Inari \xE9 o kami do arroz e da prosperidade.
+      Cada torii vermelho foi doado por uma pessoa ou empresa; em Fushimi Inari,
+      em Quioto, s\xE3o milhares."
+    hintVague: "A Miko conhece o kami do santu\xE1rio."
+    hintDirect: "Pergunte \xE0 Miko, no santu\xE1rio, quem \xE9 Inari."
+    objectiveText: 
+    journalText: "Inari \xE9 o kami do arroz e da prosperidade. Cada torii vermelho
+      foi doado por uma pessoa ou empresa; em Fushimi Inari, em Quioto, s\xE3o milhares."
+    navigatorLine: 
+  - id: lore.cave
+    title: A caverna de Amaterasu
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Por causa das bagun\xE7as de Susanoo, Amaterasu
+      se escondeu numa caverna e o mundo escureceu. Os deuses penduraram joias e
+      um grande espelho num ramo de sakaki, Uzume dan\xE7ou, os deuses riram, e Tajikarao
+      puxou a deusa para fora."
+    hintVague: "A Miko conhece uma hist\xF3ria de kami que explica a tempestade."
+    hintDirect: "Pergunte \xE0 Miko, no santu\xE1rio, se conhece hist\xF3rias dos
+      kami."
+    objectiveText: 
+    journalText: "Por causa das bagun\xE7as de Susanoo, Amaterasu se escondeu numa
+      caverna e o mundo escureceu. Os deuses penduraram joias e um grande espelho
+      num ramo de sakaki, Uzume dan\xE7ou, os deuses riram, e Tajikarao puxou a deusa
+      para fora."
+    navigatorLine: 
+  - id: lore.orochi
+    title: "A serpente de oito cabe\xE7as"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Em Izumo, Susanoo enfrentou Yamata no Orochi:
+      p\xF4s uma tina de saqu\xEA forte em cada um dos oito port\xF5es de uma cerca.
+      A serpente bebeu, adormeceu e foi vencida."
+    hintVague: "Susanoo tamb\xE9m \xE9 her\xF3i de uma luta famosa."
+    hintDirect: "Pergunte \xE0 Miko, no santu\xE1rio, o que aconteceu com Susanoo
+      depois da caverna."
+    objectiveText: 
+    journalText: "Em Izumo, Susanoo enfrentou Yamata no Orochi: p\xF4s uma tina de
+      saqu\xEA forte em cada um dos oito port\xF5es de uma cerca. A serpente bebeu,
+      adormeceu e foi vencida."
+    navigatorLine: 
+  - id: lore.noh
+    title: "O teatro de N\xF4"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O N\xF4 usa m\xE1scaras de madeira, cerca
+      de 250 tipos, e quase n\xE3o tem cen\xE1rio. O Ator lembra que o mito da caverna
+      tem uma festa com dan\xE7a, e que o N\xF4 tamb\xE9m \xE9 dan\xE7a."
+    hintVague: "O Ator de N\xF4 pode explicar o teatro dele."
+    hintDirect: "Pergunte ao Ator de N\xF4, no palco do santu\xE1rio, o que \xE9
+      o N\xF4."
+    objectiveText: 
+    journalText: "O N\xF4 usa m\xE1scaras de madeira, cerca de 250 tipos, e quase
+      n\xE3o tem cen\xE1rio. O Ator lembra que o mito da caverna tem uma festa com
+      dan\xE7a, e que o N\xF4 tamb\xE9m \xE9 dan\xE7a."
+    navigatorLine: 
+  - id: lore.buddhism
+    title: "O budismo chega ao Jap\xE3o"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O budismo chegou ao Jap\xE3o no s\xE9culo
+      VI, vindo do reino de Baekje. No Jap\xE3o, xinto\xEDsmo e budismo convivem:
+      muita gente visita santu\xE1rios e templos."
+    hintVague: O Monge sabe de onde veio o templo.
+    hintDirect: "Pergunte ao Monge, no templo, como o budismo chegou ao Jap\xE3o."
+    objectiveText: 
+    journalText: "O budismo chegou ao Jap\xE3o no s\xE9culo VI, vindo do reino de
+      Baekje. No Jap\xE3o, xinto\xEDsmo e budismo convivem: muita gente visita santu\xE1rios
+      e templos."
+    navigatorLine: 
+  - id: lore.bell
+    title: O grande sino
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O grande sino do templo soa 108 vezes na
+      \xFAltima noite do ano, o joya no kane."
+    hintVague: O grande sino do templo toca numa noite especial.
+    hintDirect: Pergunte ao Monge, no templo, sobre o sino enorme.
+    objectiveText: 
+    journalText: "O grande sino do templo soa 108 vezes na \xFAltima noite do ano,
+      o joya no kane."
+    navigatorLine: 
+  - id: lore.zen
+    title: O jardim seco
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: No karesansui, o cascalho \xE9 rastelado
+      em linhas que lembram ondas. O jardim de Ry\u014Dan-ji, em Quioto, tem 15 pedras,
+      e de qualquer ponto da varanda aparecem no m\xE1ximo 14."
+    hintVague: "O jardim do templo tem pedras e nenhuma gota d'\xE1gua."
+    hintDirect: Pergunte ao Monge, no templo, sobre o jardim de pedras.
+    objectiveText: 
+    journalText: "No karesansui, o cascalho \xE9 rastelado em linhas que lembram
+      ondas. O jardim de Ry\u014Dan-ji, em Quioto, tem 15 pedras, e de qualquer ponto
+      da varanda aparecem no m\xE1ximo 14."
+    navigatorLine: 
+  - id: lore.matcha
+    title: O matcha
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Matcha \xE9 ch\xE1 verde em p\xF3, batido
+      com um batedor de bambu, o chasen. \xC9 o centro da cerim\xF4nia do ch\xE1,
+      o chanoyu."
+    hintVague: "O Mestre do Ch\xE1 prepara algo verde e espumoso."
+    hintDirect: "Pergunte ao Mestre do Ch\xE1, na casa de ch\xE1, o que \xE9 matcha."
+    objectiveText: 
+    journalText: "Matcha \xE9 ch\xE1 verde em p\xF3, batido com um batedor de bambu,
+      o chasen. \xC9 o centro da cerim\xF4nia do ch\xE1, o chanoyu."
+    navigatorLine: 
+  - id: lore.nijiriguchi
+    title: A porta pequena
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A porta da casa de ch\xE1, a nijiriguchi,
+      tem uns 60 a 70 cm de lado. Todos precisam se abaixar para entrar, at\xE9 os
+      samurais."
+    hintVague: "A porta da casa de ch\xE1 \xE9 estranhamente pequena."
+    hintDirect: "Pergunte ao Mestre do Ch\xE1, na casa de ch\xE1, por que a porta
+      \xE9 t\xE3o pequena."
+    objectiveText: 
+    journalText: "A porta da casa de ch\xE1, a nijiriguchi, tem uns 60 a 70 cm de
+      lado. Todos precisam se abaixar para entrar, at\xE9 os samurais."
+    navigatorLine: 
+  - id: lore.koku
+    title: O koku de arroz
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Um koku tem cerca de 180 litros de arroz,
+      mais ou menos o que uma pessoa comia em um ano. Os impostos eram cobrados sobre
+      essa produ\xE7\xE3o."
+    hintVague: "No campo, a riqueza se conta de um jeito pr\xF3prio."
+    hintDirect: "Pergunte \xE0 Agricultora, nos arrozais, para que tanto arroz."
+    objectiveText: 
+    journalText: "Um koku tem cerca de 180 litros de arroz, mais ou menos o que uma
+      pessoa comia em um ano. Os impostos eram cobrados sobre essa produ\xE7\xE3o."
+    navigatorLine: 
+  - id: lore.rice
+    title: Os campos alagados
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O arroz \xE9 plantado em campos alagados.
+      Inari, o kami do arroz, \xE9 honrado em pequenos santu\xE1rios nas vilas."
+    hintVague: A Agricultora sabe por que o campo fica alagado.
+    hintDirect: "Pergunte \xE0 Agricultora, nos arrozais, por que o campo fica alagado."
+    objectiveText: 
+    journalText: "O arroz \xE9 plantado em campos alagados. Inari, o kami do arroz,
+      \xE9 honrado em pequenos santu\xE1rios nas vilas."
+    navigatorLine: 
+  - id: lore.itsukushima
+    title: O torii de Itsukushima
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: No santu\xE1rio de Itsukushima, na ilha
+      de Miyajima, um grande torii fica dentro do mar. Segundo o Kojiki, as deusas
+      dele nasceram da espada de Susanoo, mastigada por Amaterasu."
+    hintVague: "H\xE1 um torii dentro do mar em outro lugar do Jap\xE3o."
+    hintDirect: "Pergunte ao Pescador, no cais, por que h\xE1 um torii dentro do
+      mar."
+    objectiveText: 
+    journalText: "No santu\xE1rio de Itsukushima, na ilha de Miyajima, um grande
+      torii fica dentro do mar. Segundo o Kojiki, as deusas dele nasceram da espada
+      de Susanoo, mastigada por Amaterasu."
+    navigatorLine: 
+  - id: lore.dejima
+    title: Dejima
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: No per\xEDodo Edo o com\xE9rcio com estrangeiros
+      era muito limitado: os holandeses s\xF3 podiam negociar na pequena ilha artificial
+      de Dejima, em Nagasaki."
+    hintVague: "Os estrangeiros s\xF3 negociavam em um lugar."
+    hintDirect: "Pergunte ao Pescador, no cais, sobre os estrangeiros e o com\xE9rcio."
+    objectiveText: 
+    journalText: "No per\xEDodo Edo o com\xE9rcio com estrangeiros era muito limitado:
+      os holandeses s\xF3 podiam negociar na pequena ilha artificial de Dejima, em
+      Nagasaki."
+    navigatorLine: 
+  - id: line_b.castaway
+    title: "O n\xE1ufrago"
+    lineId: main
+    requiredNodes:
+    - line_b.lit
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Um n\xE1ufrago estrangeiro chegou \xE0
+      vila. Desde que o cristianismo foi proibido, em 1614, as autoridades desconfiam
+      de qualquer estrangeiro, e uma vila que esconde um est\xE1 em risco."
+    hintVague: "O estrangeiro da praia tem uma hist\xF3ria."
+    hintDirect: "Fale com o N\xE1ufrago, na praia da vila de pescadores, depois de
+      acender a lanterna."
+    objectiveText: 
+    journalText: "Um n\xE1ufrago estrangeiro chegou \xE0 vila. Desde que o cristianismo
+      foi proibido, em 1614, as autoridades desconfiam de qualquer estrangeiro, e
+      uma vila que esconde um est\xE1 em risco."
+    navigatorLine: 
+  - id: line_c.monk
+    title: A resposta do Monge
+    lineId: main
+    requiredNodes:
+    - line_c.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O Monge falou das duas f\xE9s: no Jap\xE3o,
+      xinto\xEDsmo e budismo convivem. Santu\xE1rios com templos dentro, os jing\u016B-ji,
+      eram comuns at\xE9 a separa\xE7\xE3o ordenada em 1868."
+    hintVague: "O Monge tem uma resposta sobre as duas f\xE9s."
+    hintDirect: Fale com o Monge, no templo budista, a noroeste, depois de falar
+      com a Miko.
+    objectiveText: 
+    journalText: "O Monge falou das duas f\xE9s: no Jap\xE3o, xinto\xEDsmo e budismo
+      convivem. Santu\xE1rios com templos dentro, os jing\u016B-ji, eram comuns at\xE9
+      a separa\xE7\xE3o ordenada em 1868."
+    navigatorLine: 
+  - id: echo.samurai.a
+    title: "Eco do Samurai (a\xE7o)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
     hintVague: 
     hintDirect: 
-    objectiveText: "Atravesse a ponte at\xE9 o fim e chegue \xE0 ilha das tempestades."
-  keyItems: []
-  quests: []
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.farmer.b
+    title: Eco da Agricultora (mar)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.castaway.b
+    title: "Eco do N\xE1ufrago (mar)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.monk.c
+    title: "Eco do Monge (f\xE9)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.noh.c
+    title: "Eco do Ator de N\xF4 (f\xE9)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: decision.a.calm
+    title: "A l\xE2mina vai ao polidor"
+    lineId: main
+    requiredNodes:
+    - line_a.forged
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Deixei a l\xE2mina seguir para o polidor,
+      sem pressa, em vez de entreg\xE1-la ao samurai."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Deixei a l\xE2mina seguir para o polidor, sem pressa, em vez de
+      entreg\xE1-la ao samurai."
+    navigatorLine: 
+  - id: decision.a.haste
+    title: "A l\xE2mina vai ao samurai"
+    lineId: main
+    requiredNodes:
+    - line_a.forged
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Entreguei a l\xE2mina ao samurai na hora,
+      sem esperar o polidor."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Entreguei a l\xE2mina ao samurai na hora, sem esperar o polidor."
+    navigatorLine: 
+  - id: decision.b.shelter
+    title: "O n\xE1ufrago \xE9 abrigado"
+    lineId: main
+    requiredNodes:
+    - line_b.lit
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Abriguei o n\xE1ufrago, dei-lhe comida
+      e o levei eu mesmo ao magistrado."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Abriguei o n\xE1ufrago, dei-lhe comida e o levei eu mesmo ao magistrado."
+    navigatorLine: 
+  - id: decision.b.hand
+    title: "O n\xE1ufrago \xE9 entregue"
+    lineId: main
+    requiredNodes:
+    - line_b.lit
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Entreguei o n\xE1ufrago logo \xE0s autoridades,
+      como manda a prud\xEAncia."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Entreguei o n\xE1ufrago logo \xE0s autoridades, como manda a prud\xEAncia."
+    navigatorLine: 
+  - id: decision.c.both
+    title: Dois caminhos
+    lineId: main
+    requiredNodes:
+    - line_c.purified
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Contei \xE0 Miko que tamb\xE9m ouvi o Monge.
+      Um caminho s\xF3 talvez n\xE3o conte tudo."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Contei \xE0 Miko que tamb\xE9m ouvi o Monge. Um caminho s\xF3 talvez
+      n\xE3o conte tudo."
+    navigatorLine: 
+  - id: decision.c.miko
+    title: O caminho da Miko
+    lineId: main
+    requiredNodes:
+    - line_c.purified
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Fiquei com o caminho da Miko, o dos kami.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: Fiquei com o caminho da Miko, o dos kami.
+    navigatorLine: 
+  - id: sea_torii_gate
+    title: O Torii do Mar
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Torii do Mar reconheceu um dos objetos do mito e a ponte
+      para a ilha se abriu. Um objeto basta para atravessar; a cena do mito na rocha
+      sagrada pede os tr\xEAs."
+    hintVague: "O Torii do Mar abre a ponte para quem traz um objeto do mito. Um
+      s\xF3 j\xE1 basta."
+    hintDirect: "Termine uma das tr\xEAs linhas e leve o objeto ao Torii do Mar,
+      ao sul da vila de pescadores, onde come\xE7a a longa ponte."
+    objectiveText: "Mostre um dos objetos ao Torii do Mar, na ponta da pen\xEDnsula
+      ao sul."
+    journalText: Mostrei um dos objetos ao Torii do Mar e a ponte para a ilha se
+      abriu. Um objeto basta para atravessar.
+    navigatorLine: "A ponte se abriu! Um objeto bastou para atravessar.\n\nMas para
+      a cena do mito vamos precisar dos tr\xEAs: o ramo de sakaki \xE9 onde se penduram
+      os outros dois."
+  - id: summit
+    title: A rocha sagrada
+    lineId: main
+    requiredNodes:
+    - sea_torii_gate
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: japan_storm_island
+    unlockedContext: "O jogador chegou ao palco de pedra, no topo da ilha de Susanoo,
+      cercado por oito port\xF5es com tinas de saqu\xEA. No meio h\xE1 uma rocha
+      sagrada."
+    hintVague: A ilha das tempestades fica no fim da ponte, e o palco de pedra, no
+      alto.
+    hintDirect: "Atravesse a longa ponte at\xE9 a ilha e suba a escadaria em zigue-zague
+      at\xE9 o palco, cercado por oito port\xF5es com tinas de saqu\xEA."
+    objectiveText: "Atravesse a ponte e suba a escadaria em zigue-zague at\xE9 o
+      palco de pedra, no topo da ilha."
+    journalText: "No topo da ilha de Susanoo h\xE1 um palco de pedra, cercado por
+      oito port\xF5es com tinas de saqu\xEA, e uma rocha sagrada no meio."
+    navigatorLine: 
+  - id: final_puzzle
+    title: O ramo de sakaki na rocha
+    lineId: main
+    requiredNodes:
+    - summit
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador montou o ramo de sakaki diante da rocha: a joia nos
+      galhos de cima e o grande espelho nos do meio, como os deuses fizeram diante
+      da caverna. A arena se fechou no palco das oito tinas, e Susanoo espera. No
+      duelo, o que o jogador lembra do vale pesa mais que a espada.'
+    hintVague: "A rocha sagrada \xE9 a grande pedra envolta na corda de palha (shimenawa),
+      no fundo do palco."
+    hintDirect: "Re\xFAna o espelho, a joia e o ramo, v\xE1 at\xE9 a rocha sagrada
+      e monte o ramo: finc\xE1-lo, pendurar a joia nos ramos de cima e o grande espelho
+      nos do meio."
+    objectiveText: Aperte E na rocha sagrada, a pedra com a corda de palha no fundo
+      do palco, e monte o ramo de sakaki como os deuses fizeram diante da caverna.
+    journalText: Fincei o ramo de sakaki diante da rocha, pendurei a joia nos galhos
+      de cima e o grande espelho nos do meio, como os deuses fizeram diante da caverna.
+      Susanoo me espera.
+    navigatorLine: "Como os deuses fizeram diante da caverna! O ramo de p\xE9, a
+      joia no alto, o espelho no meio.\n\nA arena fechou no palco das oito tinas,
+      e Susanoo espera. V\xE1 com o que aprendeu, e eu vou com voc\xEA."
+  - id: battle
+    title: O duelo contra Susanoo
+    lineId: main
+    requiredNodes:
+    - final_puzzle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: O jogador venceu o duelo contra Susanoo. A tempestade parou
+      e ele apareceu no palco.
+    hintVague: "Susanoo \xE9 f\xFAria de tempestade; o que voc\xEA aprendeu no vale
+      \xE9 a sua calma."
+    hintDirect: "Use Lembrar com os tr\xEAs objetos e as decis\xF5es que voc\xEA
+      tomou, e Atacar com a katana."
+    objectiveText: Enfrente Susanoo no palco de pedra.
+    journalText: "Venci o duelo: o que o vale me ensinou pesou mais que a f\xFAria
+      da tempestade. A tempestade parou."
+    navigatorLine: 
+  - id: ending
+    title: O sol volta
+    lineId: main
+    requiredNodes:
+    - battle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "Susanoo ofereceu ao jogador a espada Kusanagi (uma fala, sem
+      item). A tempestade passou, o sol voltou e o Monte Fuji apareceu. Espelho,
+      joia e espada s\xE3o os tr\xEAs tesouros sagrados do imperador; a tradi\xE7\xE3o,
+      bem depois, identificou o espelho e as joias da caverna com dois deles. O portal
+      no palco se abriu."
+    hintVague: Susanoo espera no palco, onde o duelo terminou.
+    hintDirect: Fale com Susanoo no palco de pedra, no topo da ilha.
+    objectiveText: Fale com Susanoo no palco de pedra.
+    journalText: "Susanoo me ofereceu a espada Kusanagi, e o sol voltou. Espelho,
+      joia e espada s\xE3o os tr\xEAs tesouros sagrados do imperador, e o portal
+      no palco est\xE1 aberto."
+    navigatorLine: "A tempestade passou, o sol voltou e at\xE9 o Monte Fuji apareceu!\n\nEspelho,
+      joia e espada s\xE3o os tr\xEAs tesouros sagrados do imperador. A tradi\xE7\xE3o,
+      bem depois, identificou o espelho e as joias da caverna com dois deles.\n\nSusanoo
+      tamb\xE9m \xE9 o her\xF3i que venceu Yamata no Orochi. Segundo a tradi\xE7\xE3o,
+      em Izumo ele fez o primeiro waka.\n\nO portal no palco est\xE1 aberto."
+  keyItems:
+  - id: fragment_a
+    displayName: Espelho de bronze
+    description: Um grande espelho de bronze, como o que os deuses mostraram a Amaterasu
+      diante da caverna.
+    icon: {fileID: 21300000, guid: dbca9ae13b047df4a93b9f217c19c843, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: fragment_b
+    displayName: Joia magatama
+    description: Uma joia curva de pedra, que subiu presa na rede do Pescador. No
+      mito, as joias ficaram nos ramos de cima.
+    icon: {fileID: 21300000, guid: 4c914e6bc842bf345b4650397c2a6a16, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: fragment_c
+    displayName: Ramo de sakaki
+    description: "Um ramo da \xE1rvore sagrada, que se oferece aos kami. No mito,
+      nele se penduraram a joia e o espelho."
+    icon: {fileID: 21300000, guid: 86d618507b2c20c4f89f3d49e7801e4f, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.charcoal
+    displayName: "Carv\xE3o de pinho"
+    description: "Carv\xE3o da pilha perto da forja. \xC9 o fogo dele que aquece
+      o a\xE7o."
+    icon: {fileID: 21300000, guid: e06f289820bca1b469890daa2ca4f5a6, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.lamp_oil
+    displayName: "Jarro de \xF3leo"
+    description: "\xD3leo de colza, o bom \xF3leo de lamparina, do jarro junto \xE0s
+      casas dos pescadores."
+    icon: {fileID: 21300000, guid: 00485e2539c577a41af614d730645cd2, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.luggage
+    displayName: Trouxa do Viajante
+    description: "Uma trouxa de pano amarrada, esquecida entre as cerejeiras. \xC9
+      do Viajante."
+    icon: {fileID: 21300000, guid: 7576d9ff3bf98f746aab2e72448a7085, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.katana
+    displayName: Katana
+    description: "Uma katana nova, de l\xE2mina longa e levemente curva, com o hamon
+      \xE0 vista."
+    icon: {fileID: 21300000, guid: c592bea72d1f63f42b0b3d060669daec, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.matcha
+    displayName: Matcha
+    description: "Ch\xE1 verde em p\xF3, batido com o chasen at\xE9 fazer espuma.
+      Uma tigela do Mestre do Ch\xE1."
+    icon: {fileID: 21300000, guid: 98b1c33925645454faeb7a1563c9fc51, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.onigiri
+    displayName: Bolinho de arroz
+    description: "Um bolinho de arroz que a Agricultora fez para voc\xEA."
+    icon: {fileID: 21300000, guid: 7f7550b3986f25d4e8a2a99909682c33, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  quests:
+  - id: discovery
+    title: "Descubra o que est\xE1 acontecendo no vale"
+    sideQuest: 0
+    subQuests:
+    - id: ask
+      title: "Falar com algu\xE9m do vale"
+      nodeIds:
+      - vale.news
+  - id: treasures
+    title: "Re\xFAna os 3 objetos do mito e acalme Susanoo"
+    sideQuest: 0
+    subQuests:
+    - id: crossroads
+      title: O cruzamento
+      nodeIds:
+      - hub
+    - id: line_a
+      title: "Caminho do a\xE7o"
+      nodeIds:
+      - line_a.contact
+      - line_a.charcoal
+      - line_a.forged
+      - line_a.complete
+    - id: line_b
+      title: Caminho do mar
+      nodeIds:
+      - line_b.contact
+      - line_b.lit
+      - line_b.complete
+    - id: line_c
+      title: "Caminho da f\xE9"
+      nodeIds:
+      - line_c.contact
+      - line_c.purified
+      - line_c.complete
+    - id: torii
+      title: O Torii do Mar
+      nodeIds:
+      - sea_torii_gate
+    - id: summit
+      title: A rocha sagrada
+      nodeIds:
+      - summit
+      - final_puzzle
+    - id: duel
+      title: O duelo
+      nodeIds:
+      - battle
+    - id: ending
+      title: O sol volta
+      nodeIds:
+      - ending
+  - id: traveler
+    title: A bagagem do Viajante
+    sideQuest: 1
+    subQuests:
+    - id: luggage
+      title: Achar a trouxa do Viajante
+      nodeIds:
+      - access_quest
+      - access_quest.found
+  - id: tea
+    title: Uma tigela de matcha
+    sideQuest: 1
+    subQuests:
+    - id: matcha
+      title: Aceitar o matcha
+      nodeIds:
+      - side.tea
+  - id: farmer
+    title: O bolinho da Agricultora
+    sideQuest: 1
+    subQuests:
+    - id: onigiri
+      title: Aceitar o bolinho de arroz
+      nodeIds:
+      - side.farmer
+  recapTitle: "O que o vale guarda de voc\xEA"
+  recapLines:
+  - requiresFlags:
+    - forja_paciente
+    text: "Na forja, a l\xE2mina esperou o polidor, com calma."
+  - requiresFlags:
+    - forja_paciente=false
+    text: "Na forja, a l\xE2mina foi entregue ao samurai na hora, sem esperar o polidor."
+  - requiresFlags:
+    - acolheu_estrangeiro
+    text: "Na vila de pescadores, voc\xEA abrigou o n\xE1ufrago e o levou ao magistrado."
+  - requiresFlags:
+    - acolheu_estrangeiro=false
+    text: "Na vila de pescadores, voc\xEA entregou o n\xE1ufrago logo \xE0s autoridades."
+  - requiresFlags:
+    - dois_caminhos
+    text: "No santu\xE1rio, voc\xEA ouviu a Miko e tamb\xE9m o Monge."
+  - requiresFlags:
+    - dois_caminhos=false
+    text: "No santu\xE1rio, voc\xEA ficou s\xF3 com o caminho da Miko."
   levelSelectScene: SampleScene
   quickQuestions:
   - "O que fa\xE7o agora?"
   - "O que est\xE1 faltando?"
   - "O que j\xE1 aprendi?"
+  objectiveItemNoun: objeto
+  objectiveItemsTitle: Objetos do mito

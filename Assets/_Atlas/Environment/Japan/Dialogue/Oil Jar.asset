@@ -1,0 +1,374 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Oil Jar
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Jarro de \xF3leo"
+  nodes:
+  - text: "Um jarro de barro com \xF3leo de colza, o bom \xF3leo de lamparina."
+    againText: 
+    choices:
+    - text: "Levar o jarro de \xF3leo."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.lamp_oil
+      removesItems: []
+      requiresItems:
+      - '!item.lamp_oil'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o jarro.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.lamp_oil
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Um jarro de barro com \xF3leo de colza, o bom \xF3leo de lamparina: o
+      de peixe \xE9 mais barato, mas fede. Est\xE1 junto das casas dos pescadores."
+    againText: 
+    choices:
+    - text: "Levar o jarro de \xF3leo."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.lamp_oil
+      removesItems: []
+      requiresItems:
+      - '!item.lamp_oil'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o jarro.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.lamp_oil
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O jarro de \xF3leo de colza de que o Pescador falou. A lanterna do cais,
+      a poucos passos, est\xE1 apagada e precisa dele."
+    againText: 
+    choices:
+    - text: "Levar o jarro de \xF3leo."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.lamp_oil
+      removesItems: []
+      requiresItems:
+      - '!item.lamp_oil'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o jarro.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.lamp_oil
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva o jarro de \xF3leo. A lanterna do cais espera."
+    againText: 
+    choices:
+    - text: "Levar o jarro de \xF3leo."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.lamp_oil
+      removesItems: []
+      requiresItems:
+      - '!item.lamp_oil'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o jarro.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.lamp_oil
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva outra coisa, mas o jarro cabe junto."
+    againText: 
+    choices:
+    - text: "Levar o jarro de \xF3leo."
+      nextNode: 7
+      setsFlags: []
+      grantsItems:
+      - item.lamp_oil
+      removesItems: []
+      requiresItems:
+      - '!item.lamp_oil'
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.lit'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver o jarro.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.lamp_oil
+      requiresItems:
+      - item.lamp_oil
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O jarro est\xE1 vazio: o \xF3leo foi para a lanterna, e a chama aguenta
+      o vento."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O jarro vazio seca ao sol, encostado na parede. Hoje a lanterna n\xE3o
+      precisa dele."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA ergue o jarro. \xC9 pesado, e o \xF3leo balan\xE7a l\xE1 dentro."
+    againText: 
+    choices:
+    - text: "Levar \xE0 lanterna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA p\xF5e o jarro de volta junto da parede da casa."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.lit
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.lit'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

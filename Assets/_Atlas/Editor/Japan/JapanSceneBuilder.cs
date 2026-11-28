@@ -308,18 +308,14 @@ namespace Atlas.EditorTools.Japan
 
                 Progress("Level data", 0.85f);
                 var pois = CreatePois();
-                var dialogues = new Dictionary<string, DialogueAsset>
-                {
-                    ["Samurai"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Samurai.asset", d => JapanContent.Samurai(d)),
-                    ["Miko"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Miko.asset", d => JapanContent.Miko(d)),
-                    ["Monk"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Monk.asset", d => JapanContent.Monk(d)),
-                    ["TeaMaster"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Tea Master.asset", d => JapanContent.TeaMaster(d)),
-                    ["Farmer"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Farmer.asset", d => JapanContent.Farmer(d)),
-                    ["Fisherman"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Fisherman.asset", d => JapanContent.Fisherman(d)),
-                    ["Swordsmith"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Swordsmith.asset", d => JapanContent.Swordsmith(d)),
-                    ["NohActor"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Noh Actor.asset", d => JapanContent.NohActor(d)),
-                };
                 var level = LoadOrCreate<LevelDefinition>(LevelPath, FillLevel);
+                JapanItemSetup.SetupItems(); // items, nodes, quests and recap come from code, like Mesopotamia's
+                // The level asset is only created when missing, so a rebuild keeps its content; the dialogue assets
+                // are (re)written from code every time, which also makes a from-scratch build work.
+                JapanNarrative.WriteDialogues();
+                var dialogues = new Dictionary<string, DialogueAsset>();
+                foreach (var file in new[] { "Samurai", "Miko", "Monk", "Tea Master", "Farmer", "Fisherman", "Swordsmith", "Noh Actor", "Traveler" })
+                    dialogues[file] = AssetDatabase.LoadAssetAtPath<DialogueAsset>($"{DialogueFolder}/{file}.asset");
 
                 Progress("Player, Navigator and NPCs", 0.9f);
                 SetupPlayerAndSystems(level);
@@ -327,6 +323,8 @@ namespace Atlas.EditorTools.Japan
                 BuildNpcs(world, dialogues);
                 // The Japanese outfit with its own humanoid Animator (see PlayerCharacterVisual).
                 PlayerVisualSetup.UseJapanModel();
+                // Last, because it finds the player's katana, the terrain colliders and the arena the steps above made.
+                JapanNarrativeSetup.Setup();
 
                 Progress("Saving", 0.97f);
                 RemoveStaleMeshes();
@@ -1257,8 +1255,6 @@ namespace Atlas.EditorTools.Japan
             level.levelId = "japan";
             level.displayName = "Japão Feudal: Período Edo";
             level.baseContext = JapanContent.BaseContext; // the Navigator persona lives only in Atlas.Core.NavigatorPersona
-            level.nodes = JapanContent.Nodes();
-            level.keyItems = Array.Empty<KeyItem>();
             level.levelSelectScene = "SampleScene";
         }
 
@@ -1329,6 +1325,10 @@ namespace Atlas.EditorTools.Japan
             result[JSlot.Copper] = Lit("Copper Roof", new Color(0.36f, 0.6f, 0.52f), 0.3f, 0.2f);
             result[JSlot.Lantern] = Lit("Lantern Paper", new Color(1f, 0.93f, 0.78f), 0.1f);
             result[JSlot.Water] = Lit("Basin Water", new Color(0.16f, 0.3f, 0.3f), 0.9f);
+            result[JSlot.ClothPlain] = Lit("Cloth Plain", new Color(0.66f, 0.62f, 0.55f), 0.05f); // undyed linen: nobody who wears it speaks
+            result[JSlot.ClothOchre] = Lit("Cloth Ochre", new Color(0.8f, 0.58f, 0.18f), 0.1f);    // the Viajante
+            result[JSlot.ClothTeal] = Lit("Cloth Teal", new Color(0.1f, 0.5f, 0.5f), 0.1f);        // the Náufrago
+            result[JSlot.ClothStorm] = Lit("Cloth Storm", new Color(0.36f, 0.4f, 0.7f), 0.1f);     // Susanoo after the duel
             return result;
         }
 

@@ -214,13 +214,17 @@ namespace Atlas.Dialogue
             var worldCamera = promptCamera.GetComponent<Camera>();
             Vector3 head = promptNpc.SpeechPoint;
             Vector3 viewport = worldCamera.WorldToViewportPoint(head);
-            bool visible = viewport.z > 0f && viewport.x >= 0f && viewport.x <= 1f && viewport.y >= 0f && viewport.y <= 1f;
+            // In front of the camera is enough: an anchor above the frame (a tall rock, a low camera close to it) keeps
+            // the prompt pinned inside the edge instead of hiding it. Hidden, the E worked but nothing said so.
+            bool visible = viewport.z > 0f;
+            viewport.x = Mathf.Clamp(viewport.x, 0.08f, 0.92f);
+            viewport.y = Mathf.Clamp(viewport.y, 0.12f, 0.72f); // under the tracker and the objects strip
             if (visible && !promptBubble.gameObject.activeSelf)
                 ResetEntrance(promptBubble, promptGroup, ref promptReveal);
             promptBubble.gameObject.SetActive(visible);
             if (visible)
             {
-                PositionBubble(promptBubble, promptGraphic, worldCamera.WorldToScreenPoint(head));
+                PositionBubble(promptBubble, promptGraphic, worldCamera.ViewportToScreenPoint(viewport));
                 AnimateEntrance(promptBubble, promptGroup, ref promptReveal, true);
             }
         }

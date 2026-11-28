@@ -1,0 +1,353 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Jizo Statue
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Est\xE1tua de Jiz\u014D"
+  nodes:
+  - text: "Uma est\xE1tua de Jiz\u014D, de pedra, com um pano vermelho no pesco\xE7o.
+      Aos p\xE9s dela, uma placa de madeira com uma pergunta."
+    againText: 
+    choices:
+    - text: Ler a placa.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!jizo_gate'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Uma est\xE1tua de Jiz\u014D \xE0 beira da estrada: ele protege crian\xE7as
+      e viajantes. Aos p\xE9s dela, uma placa com uma pergunta escrita."
+    againText: 
+    choices:
+    - text: Ler a placa.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!jizo_gate'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: A placa espera a sua resposta. O Viajante que anda entre as cerejeiras
+      deve saber.
+    againText: 
+    choices:
+    - text: Ler a placa.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!jizo_gate'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA carrega algo, e Jiz\u014D olha as suas m\xE3os, mas \xE9 uma resposta
+      que ele quer."
+    againText: 
+    choices:
+    - text: Ler a placa.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!jizo_gate'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Jiz\u014D sorri na pedra e no pano vermelho. Ele protege viajantes, e
+      a sua estrada, agora, est\xE1 um pouco mais segura."
+    againText: 
+    choices:
+    - text: "Obrigado, Jiz\u014D."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sol bate no rosto de pedra de Jiz\u014D. Algu\xE9m deixou uma flor de
+      cerejeira aos p\xE9s dele."
+    againText: 
+    choices:
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: 'A placa pergunta: por que as flores de cerejeira lembram que a vida passa?'
+    againText: 
+    choices:
+    - text: "Porque d\xE3o frutos doces."
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Porque florescem e caem em poucos dias.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.found'
+      reachesNodes:
+      - jizo_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: 'O Viajante me contou: florescem e caem em poucos dias.'
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - jizo_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "N\xE3o sei."
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Volto depois.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A pedra parece mais quente ao toque. Jiz\u014D aceita a resposta: tudo
+      o que floresce passa depressa, e por isso se olha com aten\xE7\xE3o."
+    againText: 
+    choices:
+    - text: "Obrigado, Jiz\u014D."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Jiz\u014D aceita a resposta que um viajante deu a outro. A pedra parece
+      mais quente ao toque: a estrada ser\xE1 mais leve para voc\xEA."
+    againText: 
+    choices:
+    - text: "Obrigado, Jiz\u014D."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A placa n\xE3o muda, e a est\xE1tua guarda sil\xEAncio. Talvez algu\xE9m
+      que passa o dia sob estas cerejeiras saiba a resposta: um viajante anda por
+      aqui, olhando as flores."
+    againText: 
+    choices:
+    - text: Vou procurar o Viajante.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - jizo_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes:
+    - '!jizo_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes:
+    - '!jizo_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes:
+    - '!jizo_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

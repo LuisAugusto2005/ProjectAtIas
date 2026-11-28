@@ -14,59 +14,642 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Monge
   nodes:
-  - text: "Paz, viajante. Este \xE9 um templo budista. Quer saber mais sobre ele?"
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
+    - text: "A Miko est\xE1 preocupada com a tempestade."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.monk
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Como o budismo chegou ao Jap\xE3o?"
-      nextNode: 1
-    - text: Para que serve o pagode?
-      nextNode: 2
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.buddhism
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: E esse sino enorme?
-      nextNode: 3
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.bell
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 o jardim de pedras?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.zen
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Bom dia, viajante. O sino j\xE1 soou, mas o c\xE9u continua escuro. Sente-se
+      um pouco, se quiser."
+    againText: 
+    choices:
+    - text: "A Miko est\xE1 preocupada com a tempestade."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.monk
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como o budismo chegou ao Jap\xE3o?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.buddhism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E esse sino enorme?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.bell
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 o jardim de pedras?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.zen
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A Miko me contou que voc\xEA ouviu os dois, ela e eu. Ouvir \xE9 o come\xE7o:
+      a tempestade n\xE3o discute doutrina, mas quem ouve se acalma."
+    againText: 
+    choices:
+    - text: "A Miko est\xE1 preocupada com a tempestade."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.monk
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como o budismo chegou ao Jap\xE3o?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.buddhism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E esse sino enorme?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.bell
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 o jardim de pedras?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.zen
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que voc\xEA ficou s\xF3 com o caminho dos kami. \xC9 um bom caminho,
+      e eu o respeito. A porta do templo continua aberta, s\xF3 isso."
+    againText: 
+    choices:
+    - text: "A Miko est\xE1 preocupada com a tempestade."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.monk
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como o budismo chegou ao Jap\xE3o?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.buddhism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E esse sino enorme?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.bell
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 o jardim de pedras?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.zen
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: 'O pescador disse que a ponte do mar se abriu. Atravesse com a mente calma:
+      aquela ilha ouve quem respira devagar.'
+    againText: 
+    choices:
+    - text: "A Miko est\xE1 preocupada com a tempestade."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.monk
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como o budismo chegou ao Jap\xE3o?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.buddhism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E esse sino enorme?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.bell
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 o jardim de pedras?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.zen
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sino soou sob o sol, e foi bom ouvi-lo sem pressa. Obrigado, viajante:
+      o c\xE9u agradece."
+    againText: 
+    choices:
+    - text: "A Miko est\xE1 preocupada com a tempestade."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.monk
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como o budismo chegou ao Jap\xE3o?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.buddhism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E esse sino enorme?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.bell
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 o jardim de pedras?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.zen
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA carrega pesa nas m\xE3os, n\xE3o na alma. Mas diga: em que
+      posso ajudar?"
+    againText: 
+    choices:
+    - text: "A Miko est\xE1 preocupada com a tempestade."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.monk
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como o budismo chegou ao Jap\xE3o?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.buddhism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E esse sino enorme?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.bell
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 o jardim de pedras?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.zen
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A tempestade preocupa a Miko, que reza aos kami. Eu medito e toco o sino.
+      Aqui, xinto\xEDsmo e budismo vivem lado a lado, e muitos santu\xE1rios t\xEAm
+      templo ao lado. Ouvir um n\xE3o impede de ouvir o outro."
+    againText: 
+    choices:
+    - text: Obrigado, Monge.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Ele veio do continente. No s\xE9culo VI, o reino de Baekje, na Coreia,
-      enviou \xE0 corte japonesa imagens de Buda e textos sagrados. Desde ent\xE3o,
-      o budismo convive com os kami do xinto\xEDsmo."
+      enviou \xE0 corte japonesa imagens de Buda e textos sagrados. Desde ent\xE3o
+      o budismo convive com os kami."
+    againText: 
     choices:
-    - text: Para que serve o pagode?
-      nextNode: 2
-    - text: E o jardim de pedras?
-      nextNode: 4
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "O pagode tem origem nas estupas da \xCDndia, feitas para guardar rel\xEDquias
-      de Buda. Seus andares de madeira s\xE3o encaixados com muita t\xE9cnica. O
-      pagode do templo H\u014Dry\u016B-ji est\xE1 entre os pr\xE9dios de madeira
-      mais antigos do mundo."
-    choices:
-    - text: E esse sino enorme?
-      nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "\xC9 o bonsh\u014D, o grande sino do templo. Ele n\xE3o tem badalo por
-      dentro: n\xF3s o tocamos com aquele tronco pendurado. Na \xFAltima noite do
-      ano, ele soa 108 vezes."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "\xC9 o bonsh\u014D, o grande sino do templo. N\xE3o tem badalo por dentro:
+      tocamos com aquele tronco pendurado. Na \xFAltima noite do ano ele soa 108
+      vezes."
+    againText: 
     choices:
     - text: Por que 108?
-      nextNode: 5
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "\xC9 um karesansui, um jardim seco. As pedras s\xE3o montanhas ou ilhas,
-      e o cascalho rastelado \xE9 a \xE1gua. Contemplar o jardim ajuda a acalmar
-      a mente, como na medita\xE7\xE3o zen."
-    choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "Segundo a tradi\xE7\xE3o budista, s\xE3o 108 os desejos e as paix\xF5es
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Diz a tradi\xE7\xE3o budista que s\xE3o 108 os desejos e as paix\xF5es
       que perturbam as pessoas. Cada badalada ajuda a deixar um deles para tr\xE1s."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "\xC9 um karesansui, um jardim seco: as pedras s\xE3o montanhas, o cascalho
+      rastelado \xE9 a \xE1gua, sem uma gota de verdade. Serve para contemplar e
+      meditar, como no zen."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - dois_caminhos
+    requiresNodes:
+    - line_c.complete
+    - '!echo.monk.c'
+    reachesNodes:
+    - echo.monk.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - dois_caminhos=false
+    requiresNodes:
+    - line_c.complete
+    - '!echo.monk.c'
+    reachesNodes:
+    - echo.monk.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - sea_torii_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.charcoal
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.lamp_oil
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.luggage
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

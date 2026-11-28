@@ -88,7 +88,7 @@ namespace Atlas.EditorTools.Mesopotamia
             return made;
         }
 
-        private static void Write(string path, Shape shape)
+        internal static void Write(string path, Shape shape)
         {
             var texture = new Texture2D(Size, Size, TextureFormat.RGBA32, false);
             var pixels = new Color[Size * Size];
@@ -173,17 +173,17 @@ namespace Atlas.EditorTools.Mesopotamia
 
         // ------------------------------------------------------------ primitivas
 
-        private static Vector2 Rot(Vector2 p, float degrees)
+        internal static Vector2 Rot(Vector2 p, float degrees)
         {
             float r = degrees * Mathf.Deg2Rad, c = Mathf.Cos(r), s = Mathf.Sin(r);
             return new Vector2(p.x * c - p.y * s, p.x * s + p.y * c);
         }
 
-        private static Func<Vector2, float> Disc(Vector2 center, float radius) =>
+        internal static Func<Vector2, float> Disc(Vector2 center, float radius) =>
             p => (p - center).magnitude - radius;
 
         /// <summary>Retângulo arredondado, opcionalmente girado.</summary>
-        private static Func<Vector2, float> Box(Vector2 center, Vector2 half, float round = 0f, float angle = 0f) =>
+        internal static Func<Vector2, float> Box(Vector2 center, Vector2 half, float round = 0f, float angle = 0f) =>
             p =>
             {
                 Vector2 q = Rot(p - center, -angle);
@@ -193,7 +193,7 @@ namespace Atlas.EditorTools.Mesopotamia
             };
 
         /// <summary>Cápsula: um segmento de a até b com espessura.</summary>
-        private static Func<Vector2, float> Segment(Vector2 a, Vector2 b, float radius) =>
+        internal static Func<Vector2, float> Segment(Vector2 a, Vector2 b, float radius) =>
             p =>
             {
                 Vector2 pa = p - a, ba = b - a;
@@ -201,7 +201,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 return (pa - ba * h).magnitude - radius;
             };
 
-        private static Func<Vector2, float> Triangle(Vector2 a, Vector2 b, Vector2 c) =>
+        internal static Func<Vector2, float> Triangle(Vector2 a, Vector2 b, Vector2 c) =>
             p =>
             {
                 float d = Mathf.Min(Mathf.Min(Edge(p, a, b), Edge(p, b, c)), Edge(p, c, a));
@@ -222,7 +222,7 @@ namespace Atlas.EditorTools.Mesopotamia
             (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x) >= 0f;
 
         /// <summary>Anel aberto: um arco de alça.</summary>
-        private static Func<Vector2, float> Arc(Vector2 center, float radius, float thickness) =>
+        internal static Func<Vector2, float> Arc(Vector2 center, float radius, float thickness) =>
             p =>
             {
                 Vector2 q = p - center;
@@ -231,14 +231,14 @@ namespace Atlas.EditorTools.Mesopotamia
             };
 
         /// <summary>Half-plane: inside on the side opposite to <paramref name="outward"/> of the line a-b.</summary>
-        private static Func<Vector2, float> HalfPlane(Vector2 a, Vector2 b, Vector2 outward)
+        internal static Func<Vector2, float> HalfPlane(Vector2 a, Vector2 b, Vector2 outward)
         {
             Vector2 n = new Vector2(b.y - a.y, a.x - b.x).normalized;
             if (Vector2.Dot(n, outward) < 0f) n = -n;
             return p => Vector2.Dot(p - a, n);
         }
 
-        private static Func<Vector2, float> Intersect(params Func<Vector2, float>[] parts) =>
+        internal static Func<Vector2, float> Intersect(params Func<Vector2, float>[] parts) =>
             p =>
             {
                 float d = float.MinValue;
@@ -246,7 +246,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 return d;
             };
 
-        private static Func<Vector2, float> Union(params Func<Vector2, float>[] parts) =>
+        internal static Func<Vector2, float> Union(params Func<Vector2, float>[] parts) =>
             p =>
             {
                 float d = float.MaxValue;

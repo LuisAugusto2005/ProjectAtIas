@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Esta \xE9 a forja. A katana era feita de tamahagane, um a\xE7o especial
     que o ferreiro dobrava e martelava muitas vezes."
   onlyOnce: 1
+  requiresNode: 

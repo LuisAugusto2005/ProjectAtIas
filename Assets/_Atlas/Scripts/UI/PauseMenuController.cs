@@ -446,7 +446,7 @@ namespace Atlas.UI
                 15, TextAlignmentOptions.BottomLeft, Vector2.zero, new Vector2(-190f, -ItemDetailTop));
 
             float y = 0f;
-            if (objective.Count > 0) y = ItemSection("Fragmentos da tábua", objective, state, true, y);
+            if (objective.Count > 0) y = ItemSection(string.IsNullOrWhiteSpace(level.objectiveItemsTitle) ? "Fragmentos da tábua" : level.objectiveItemsTitle, objective, state, true, y);
             if (owned.Count > 0) ItemSection("Com você", owned, state, false, y);
 
             // "Largar aqui" appears when a carried tile is selected; mission items only.
@@ -456,6 +456,10 @@ namespace Atlas.UI
 
             Select(continueButton);
         }
+
+        private string Noun() =>
+            Session != null && Session.Definition != null && !string.IsNullOrWhiteSpace(Session.Definition.objectiveItemNoun)
+                ? Session.Definition.objectiveItemNoun : "fragmento";
 
         /// <summary>Desenha um título e sua grade de ícones. Devolve o topo da próxima seção.</summary>
         private float ItemSection(string title, List<KeyItem> items, QuestState state, bool showMissing, float y)
@@ -494,7 +498,7 @@ namespace Atlas.UI
                 string name = has ? item.displayName : "???";
                 string detail = has
                     ? $"<b>{item.displayName}</b>\n<color=#9FB8C0>{item.description}</color>"
-                    : "<color=#9FB8C0>Você ainda não encontrou este fragmento.</color>";
+                    : $"<color=#9FB8C0>Você ainda não encontrou este {Noun()}.</color>";
                 var button = tile.gameObject.AddComponent<Button>();
                 tile.GetComponent<Image>().raycastTarget = true;
                 var colors = button.colors;
@@ -637,7 +641,8 @@ namespace Atlas.UI
 
             homePage = Page(frame, "Home");
             objectiveText = Label(homePage.transform, "", 20, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
-            Label(homePage.transform, "<color=#9FB8C0>Esc para voltar ao jogo</color>", 14, TextAlignmentOptions.BottomLeft, Vector2.zero, Vector2.zero);
+            Label(homePage.transform, "<color=#9FB8C0><color=#9FEFFF>Esc</color> voltar ao jogo     <color=#9FEFFF>V</color> mostrar o caminho     " +
+                "<color=#9FEFFF>E</color> falar / usar     <color=#9FEFFF>Shift</color> correr</color>", 14, TextAlignmentOptions.BottomLeft, Vector2.zero, Vector2.zero);
 
             questsPage = Page(frame, "Quests");
             itemsPage = Page(frame, "Items");
