@@ -29,6 +29,8 @@ Coordenadas reais da cena gerada pelo `BrazilSceneBuilder` (norte = +Z, metros, 
 
 ## 2. Árvore de decisão
 
+![Árvore da fase](../img/brasil-arvore.png)
+
 ```mermaid
 %%{init: {'theme':'dark','themeVariables':{'fontFamily':'trebuchet ms, verdana, arial, sans-serif','fontSize':'14px','lineColor':'#a39b8e','primaryTextColor':'#ebe6dc','clusterBkg':'#201e1a','clusterBorder':'#4a453d','edgeLabelBackground':'#23211d'}}}%%
 flowchart TD
@@ -94,7 +96,7 @@ flowchart TD
   B2 -.->|flag| BT
   C4 -.->|flag| BT
   BT -->|derrota| RS["Volta ao pé da rampa<br/>ResetArena · nada se perde"]:::dlg
-  RS --> H
+  RS --> E1
   BT -->|vitória| Z["O trovão se afasta<br/>a noite da cratera amanhece"]:::rew
   Z --> END(["Portal no monte<br/>volta ao planeta"]):::hub
   classDef hub fill:#3a3020,stroke:#d6b04f,color:#f3e6c4
@@ -194,6 +196,8 @@ Nenhuma flag muda o final. Elas mudam a força dos objetos no duelo e algumas fa
 ## 5. Duelo contra Tupã
 
 Barras: **Trovão** (chefe) e **Coragem** (jogador).
+
+![Duelo](../img/brasil-duelo.png)
 
 ```mermaid
 %%{init: {'theme':'dark','themeVariables':{'fontFamily':'trebuchet ms, verdana, arial, sans-serif','fontSize':'14px','lineColor':'#a39b8e','primaryTextColor':'#ebe6dc','clusterBkg':'#201e1a','clusterBorder':'#4a453d','edgeLabelBackground':'#23211d'}}}%%

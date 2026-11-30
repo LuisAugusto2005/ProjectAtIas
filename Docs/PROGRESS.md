@@ -960,18 +960,23 @@ jogador pode alcançar quando quiser, ou nunca.
   falou → ESCOLHA entre Caminho da terra / da água / do fogo · as três linhas prontas → "Enfrentar Tupã | Desça a
   rampa da cratera, ao sudeste, e enfrente Tupã no fundo".
 
+- **EditMode: 131 passaram, 0 falharam** (o Editor estava aberto, então pelo `Tools/unity-tests.sh editmode`; com
+  ele aberto o batch sai com código 1 sem rodar nada, porque o lockfile do projeto o barra). Entraram
+  `TheDuel_IsOpenFromTheStart_AndTheQuestsOnlyMakeItEasier` e `TheTrovaoQuest_IsOfferedOnlyWhenEveryLineIsDone`,
+  e o teste do portão virou `TheWholeLevelIsOpen_IncludingTheCrater`. O Brasil fecha em todas as 16 combinações
+  de decisão, todo nó é alcançado e todo E é alcançável a pé — com a rampa agora livre da caixa de interação.
+- **A falha do Japão em `vale.news` não apareceu nesta rodada**, o que confirma que ela é intermitente. Continua
+  sem causa fechada, e continua não sendo do Brasil.
+- **A cena foi regenerada em batch** (20/20 peças, NavMesh de 25.782 triângulos) e conferida no arquivo: zero
+  `QuestGate`, só a laje da própria arena, 4 estações todas com `ownsTarget: 0`, `startIfAlreadyInside: 0`.
+
 ### Não verificado
 
-- **A cena não foi regenerada.** `Brazil.unity` no disco ainda tem a laje `Portão de Cristal da Mata`, a `Voz do
-  Cristal` e o `Monte de Musgo` com a estação do ritual; o código já não os cria. Até rodar **Atlas > Brazil >
-  Build Brazil Scene**, os testes de cena do Brasil falham de propósito — é isso que o novo
-  `TheWholeLevelIsOpen_IncludingTheCrater` cobra.
-- EditMode não rodado nesta rodada. Três testes de cena mudaram: o do portão virou o da fase aberta, e entraram
-  `TheDuel_IsOpenFromTheStart_AndTheQuestsOnlyMakeItEasier` e
-  `TheTrovaoQuest_IsOfferedOnlyWhenEveryLineIsDone`.
+- **Não jogado.** A fase nunca passou pela tela nesta rodada: as caixas de interação estão alcançáveis a pé
+  (o teste cobra isso), mas não que estejam centradas no objeto certo.
 - **Balanceamento do duelo sem fragmento nenhum não foi jogado.** No papel, quem desce vazio perde; se a intenção é
   que seja possível vencer com perícia, o `bossMax` de 240 é o número a mexer.
-- Nada commitado.
+- O código desta rodada e da anterior entrou junto em `f6b3c9c` ("brazil quest v1").
 
 ## Checkpoint: o Brasil ganha quests, minijogos e o duelo de Tupã (2026-11-30)
 
