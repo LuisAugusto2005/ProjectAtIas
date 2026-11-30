@@ -14,51 +14,1063 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Morubixaba
   nodes:
+  - text: "Pois n\xE3o, viajante."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Seja bem-vindo \xE0 nossa aldeia, viajante! Eu sou o morubixaba daqui.
       O que quer saber?"
+    againText: 
     choices:
-    - text: "O que \xE9 um morubixaba?"
-      nextNode: 1
-    - text: "Como s\xE3o essas casas?"
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: Para que serve a cerca de troncos?
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
       nextNode: 3
-    - text: "O que acontece na pra\xE7a?"
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
       nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA chegou em hora ruim, viajante. O c\xE9u ronca a sudeste sem uma
+      nuvem, e n\xE3o para. Desde que come\xE7ou, o cauim azedou nas iga\xE7abas
+      e a fogueira da pra\xE7a n\xE3o pega. Fale com o paj\xE9: ele \xE9 quem entende
+      de trov\xE3o."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Morubixaba \xE9 como chamamos o chefe. Para ser ouvido nas reuni\xF5es,
       um chefe precisa ser respeitado por todos e saber falar bem."
+    againText: 
     choices:
-    - text: "Como s\xE3o essas casas?"
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "S\xE3o as malocas. Cada uma \xE9 comprida e coberta de folhas de palmeira,
       e nela moram muitas fam\xEDlias juntas. \xC0 noite, todo mundo dorme em redes."
+    againText: 
     choices:
-    - text: Para que serve a cerca de troncos?
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
       nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "\xC9 a pali\xE7ada: troncos fincados no ch\xE3o, um do lado do outro,
       em volta da aldeia. Ela protege quem mora aqui."
+    againText: 
     choices:
-    - text: "O que acontece na pra\xE7a?"
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
       nextNode: 4
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Na pra\xE7a fazemos as reuni\xF5es e as festas. Nas festas se bebe o cauim,
       uma bebida fermentada que as mulheres preparam e guardam nas grandes iga\xE7abas
       de barro."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o voc\xEA foi ver o buraco com os seus olhos. Ningu\xE9m daqui
+      desce mais at\xE9 l\xE1, e quem desceu voltou calado. Fale com o paj\xE9: ele
+      \xE9 quem sabe dos cantos e dos trov\xF5es."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A agricultora me contou que voc\xEA preferiu a terra velha e esperou.
+      N\xE3o \xE9 o caminho r\xE1pido, mas \xE9 o que a mata aguenta."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A agricultora me contou que voc\xEA mandou queimar um trecho novo. A farinha
+      veio r\xE1pido. Aquele peda\xE7o de mata vai levar tempo para voltar."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O trov\xE3o parou. Dormi a noite inteira pela primeira vez em muitas luas,
+      viajante."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA est\xE1 carregando coisa da aldeia nas m\xE3os. Leve a quem pediu."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que \xE9 um morubixaba?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.morubixaba
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Como s\xE3o essas casas?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maloca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve a cerca de troncos?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.palicada
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que acontece na pra\xE7a?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.cauim
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - mata_poupada
+    requiresNodes:
+    - line_a.complete
+    - '!echo.chief.a'
+    reachesNodes:
+    - echo.chief.a
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - mata_poupada=false
+    requiresNodes:
+    - line_a.complete
+    - '!echo.chief.a'
+    reachesNodes:
+    - echo.chief.a
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.raizes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.cabaca
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.barro
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.sementes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.toras
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.folhas
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - explore.cratera
+    - '!paje.ritual'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: "V\xE1 com cuidado. A aldeia fica aqui."

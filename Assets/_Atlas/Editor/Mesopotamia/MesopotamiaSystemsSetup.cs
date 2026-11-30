@@ -69,6 +69,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Count(SetupBattle());
             Count(SetupCityGates(root));
             Count(SetupEannaGate(root));
+            Count(SetupWorldSpeech(root));
             Count(Relocate("Sacerdotisa", "eanna_gate", Marker(root, "Alvo: Sacerdotisa no pátio", Eanna + new Vector3(-7f, 0f, 6f), 180f), false));
             var gilgamesh = SetupGilgamesh(root);
             Count(gilgamesh != null);
@@ -174,17 +175,38 @@ namespace Atlas.EditorTools.Mesopotamia
             }
         }
 
-        /// <summary>The 6 x 6 m opening between the Eanna gate towers, closed on its outer face.</summary>
+        /// <summary>
+        /// The 6 x 6 m opening between the Eanna gate towers. It stands open until the player walks into
+        /// the forecourt (<c>gilgamesh.door</c>), slams there, and opens again on <c>eanna_gate</c>.
+        /// </summary>
         private static bool SetupEannaGate(Transform root)
         {
             float floor = GroundY(new Vector2(EannaX, EannaSouthZ - 7f));
             Gate(root, "Portão do Eanna", "eanna_gate", new Vector3(EannaX, floor, EannaSouthZ - 5.8f), 0f,
-                new Vector3(6f, 6f, 0.5f), new Vector3(6.2f, 7f, 1.2f));
+                new Vector3(6f, 6f, 0.5f), new Vector3(6.2f, 7f, 1.2f), closesOn: "gilgamesh.door");
+            return true;
+        }
+
+        /// <summary>
+        /// The bubble the city speaks through: one canvas, re-aimed at whoever is talking, so an NPC can
+        /// say something without the player pressing anything (<c>NpcRemark</c> decides who and when).
+        /// </summary>
+        private static bool SetupWorldSpeech(Transform root)
+        {
+            var go = Child(root, "Fala do Mundo");
+            if (!go.TryGetComponent(out WorldSpeech speech)) speech = go.AddComponent<WorldSpeech>();
+            var bubble = NavigatorBubbleSetup.BuildSceneBubble(go.transform, "Bolha do Mundo", BubbleLook.Npc);
+
+            var so = new SerializedObject(speech);
+            so.FindProperty("bubble").objectReferenceValue = bubble;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(go);
             return true;
         }
 
         /// <summary>A door (placeholder cube that sinks into the ground) and an invisible blocker over the opening.</summary>
-        private static void Gate(Transform root, string name, string node, Vector3 foot, float yaw, Vector3 doorSize, Vector3 blockSize)
+        private static void Gate(Transform root, string name, string node, Vector3 foot, float yaw, Vector3 doorSize,
+            Vector3 blockSize, string closesOn = "")
         {
             var go = Child(root, name);
             go.transform.SetPositionAndRotation(foot, Quaternion.Euler(0f, yaw, 0f));
@@ -203,6 +225,7 @@ namespace Atlas.EditorTools.Mesopotamia
 
             if (!go.TryGetComponent(out QuestGate gate)) gate = go.AddComponent<QuestGate>();
             gate.opensOnNode = node;
+            gate.closesOnNode = closesOn;
             gate.blockers = new Collider[] { block };
             gate.door = door.transform;
             gate.openOffset = new Vector3(0f, -(doorSize.y + 0.2f), 0f);
@@ -336,8 +359,9 @@ namespace Atlas.EditorTools.Mesopotamia
             station.ownsTarget = false;
             station.opensOnChoice = "line_b";
             station.balanceSeconds = 6f;
-            station.balanceTolerance = 0.22f;
+            station.balanceTolerance = 0.3f;
             station.balanceDrift = 0.55f;
+            station.balanceSpill = 0.8f;
             EditorUtility.SetDirty(shaduf);
             return true;
         }

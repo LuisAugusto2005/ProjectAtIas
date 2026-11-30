@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Bem-vindo \xE0 Mata Atl\xE2ntica! Esta floresta cobria boa parte
     do litoral do Brasil em 1500. Hoje resta s\xF3 uma pequena parte dela."
   onlyOnce: 1
+  requiresNode: 

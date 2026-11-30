@@ -62,7 +62,7 @@ Every node gets `title`, `objectiveText`, `hintVague`, `hintDirect` and `unlocke
 
 ## 4. Story beats per line (content owner writes the PT-BR text)
 
-- **Navin intro (`start`).** Where and when (Uruk, around 2700 a.C., the city recreated), the king took Gilgamesh's form, lost Enkidu, fears death, froze the city. Ask for the 3 pieces of the lapis lazuli tablet. One short paragraph, not a lecture.
+- **Navin intro (`start`).** Where and when (Uruk, around 2700 a.C., the city recreated), the king took Gilgamesh's form, lost Enkidu, fears death, froze the city. The city's story is on a lapis lazuli tablet he cannot read from outside; go in and find out, the king's house is north. He does NOT ask for the 3 pieces: the Porteiro's refusal is what sets that goal. One short paragraph, not a lecture.
 - **Gate Guard (`city_gate`).** Asks what the wall is made of and who, by tradition, built it. Three answer choices, one right (sun-dried mud brick; Gilgamesh by tradition; baked-brick facing is `TODO(facts)`, not confirmed for the Uruk wall) and one "Não sei". Wrong or unknown sends to the Boatman.
 - **Boatman (`access_quest`).** His reed boat leaks: fetch the bitumen pot from the harbor (placeholder prop, mission item `item.bitumen`), he seals the boat and tells the answer. Mentions he once ferried "um rei triste até o fim do mundo, e de volta" (Urshanabi echo, no name).
 - **Merchant (`hub`, `side.merchant`).** Lapis lazuli from far mountains, copper from abroad; trades a cylinder seal (decide what for; nothing that breaks another quest).

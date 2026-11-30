@@ -178,7 +178,11 @@ namespace Atlas.EditorTools.Brazil
             b.Box((lo + hi) * 0.5f - inward * (thickness * 0.5f - 0.15f), new Vector3(width, thickness, (hi - lo).magnitude + 0.4f), Quaternion.LookRotation(along, inward), slot);
         }
 
-        /// <summary>BossArena wiring like the other levels: trigger, a crystal gate that rises across the ramp, fight blockers, spawn points. Disarmed.</summary>
+        /// <summary>
+        /// BossArena wiring like the other levels: trigger, the arena's own slab that rises across the ramp when
+        /// the fight starts, fight blockers, spawn points. There is no QUEST gate here: the crater is open from the
+        /// first minute and the duel can be attempted at any time (BrazilNarrative, node `battle`).
+        /// </summary>
         private static void BuildCraterFight(Transform group, float floorY)
         {
             float gateAngle = RampStart - GateCw, gateY = GroundY + RampHeight(GateCw);

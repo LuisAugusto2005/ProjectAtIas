@@ -367,7 +367,18 @@ namespace Atlas.EditorTools.Brazil
             }
         }
 
-        private static void Character(Transform parent, string name, Vector2 p, float yaw, int cloth, DialogueAsset dialogue, Vector3? exact = null, float scale = 1f)
+        /// <summary>
+        /// A character for code outside the build: it makes sure the palette exists first, because the build is
+        /// what normally fills it. Pass <paramref name="exact"/> — the terrain reference is a build-time field too.
+        /// </summary>
+        internal static GameObject NewCharacter(Transform parent, string name, Vector3 at, float yaw, int cloth,
+            DialogueAsset dialogue)
+        {
+            if (palette == null) palette = CreatePalette();
+            return Character(parent, name, new Vector2(at.x, at.z), yaw, cloth, dialogue, at);
+        }
+
+        private static GameObject Character(Transform parent, string name, Vector2 p, float yaw, int cloth, DialogueAsset dialogue, Vector3? exact = null, float scale = 1f)
         {
             var root = new GameObject(name);
             root.transform.SetParent(parent, false);
@@ -380,7 +391,7 @@ namespace Atlas.EditorTools.Brazil
             capsule.radius = 0.4f;
 
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterModelPath);
-            if (model == null) return;
+            if (model == null) return root;
             var visual = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform);
             visual.name = "Animated Model";
             visual.transform.localPosition = Vector3.zero;
@@ -404,6 +415,7 @@ namespace Atlas.EditorTools.Brazil
                 PrefabUtility.RecordPrefabInstancePropertyModifications(t);
             }
             PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
+            return root;
         }
     }
 }

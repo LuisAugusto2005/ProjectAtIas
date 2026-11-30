@@ -14,42 +14,1452 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Agricultora
   nodes:
+  - text: "Pois n\xE3o? Hoje \xE9 dia de fazer farinha."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Ol\xE1! Esta \xE9 a nossa ro\xE7a, e hoje \xE9 dia de fazer farinha. Quer
       ver como se faz?"
+    againText: 
     choices:
-    - text: "Como voc\xEAs abriram esta ro\xE7a?"
-      nextNode: 1
-    - text: Essa mandioca se come crua?
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: "O que \xE9 esse cesto comprido?"
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A ro\xE7a n\xE3o rende e o cauim azedou todo. \xC9 desde que o c\xE9u
+      come\xE7ou a roncar a sudeste, com tempo bom. Ningu\xE9m aqui viu coisa igual."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O cauim azedou nas iga\xE7abas da pra\xE7a, todo ele. Para fazer cauim
+      novo eu preciso de massa de mandioca, e para isso preciso de raiz: arranque
+      na coivara, ali ao lado, e traga ao tipiti."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Os homens derrubaram as \xE1rvores, e depois queimamos tudo. O que n\xE3o
       queimou foi amontoado e queimado de novo: \xE9 a coivara. A\xED plantamos peda\xE7os
-      da rama da mandioca na terra."
+      da rama na terra."
+    againText: 
     choices:
-    - text: Essa mandioca se come crua?
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Nunca! Esta \xE9 a mandioca-brava. Crua, ela tem veneno. Primeiro a gente
       rala a raiz, depois espreme a massa no tipiti para tirar o caldo venenoso e,
       no fim, torra no forno at\xE9 virar farinha."
+    againText: 
     choices:
-    - text: "O que \xE9 esse cesto comprido?"
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
       nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "\xC9 o tipiti, tran\xE7ado de palha. A gente enche de massa de mandioca,
-      pendura e puxa a ponta de baixo: ele fica comprido e fino e espreme o caldo
-      para fora."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "\xC9 o tipiti, tran\xE7ado de palha. A gente enche de massa, pendura e
+      puxa a ponta de baixo: ele fica comprido e fino e espreme o caldo para fora."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A massa n\xE3o se faz sozinha. Raiz na coivara, massa no tipiti."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Farinha boa. O cauim novo vai estar pronto antes da lua virar, e a iga\xE7aba
+      \xE9 sua.\nMas me diga uma coisa, que voc\xEA andou por a\xED: para a pr\xF3xima
+      ro\xE7a, eu queimo um trecho novo de mata, que d\xE1 raiz grande e r\xE1pido,
+      ou volto \xE0 ro\xE7a velha e espero a capoeira crescer?"
+    againText: 
+    choices:
+    - text: "Volte \xE0 ro\xE7a velha e espere."
+      nextNode: 9
+      setsFlags:
+      - mata_poupada
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes:
+      - decision.a.velha
+      - line_a.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Queime um trecho novo.
+      nextNode: 10
+      setsFlags:
+      - mata_poupada=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes:
+      - decision.a.nova
+      - line_a.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixa eu pensar nisso.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o espero. D\xE1 mais trabalho e demora, mas a terra velha ainda
+      tem o que dar."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o queimamos. Vai render, e aquele peda\xE7o de mata n\xE3o volta
+      no mesmo ano."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Estamos limpando a ro\xE7a velha. J\xE1 apareceu rama brotando sozinha."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A ro\xE7a nova j\xE1 est\xE1 de p\xE9. Deu raiz grande, como eu disse."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Trov\xE3o nenhum. A ro\xE7a pega outra cara quando o sol volta."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso n\xE3o \xE9 da ro\xE7a. Leve a quem pediu."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A farinha est\xE1 pronta."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.farinha
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs abriram esta ro\xE7a?"
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.coivara
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Essa mandioca se come crua?
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.mandioca_brava
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 esse cesto comprido?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tipiti
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - mata_poupada
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - mata_poupada=false
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.cabaca
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.barro
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.sementes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.toras
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.folhas
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.farinha'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: "V\xE1. A ro\xE7a n\xE3o anda sozinha."

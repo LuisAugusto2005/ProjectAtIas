@@ -1,0 +1,186 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Tupa
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Tup\xE3"
+  nodes:
+  - text: ...
+    againText: 
+    choices:
+    - text: "Fico calado, ent\xE3o."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O estrondo era meu. O nome, n\xE3o.\nEu recriei esta mata inteira e, para
+      ser temido nela, peguei a palavra que esta gente usa quando o c\xE9u ronca."
+    againText: 
+    choices:
+    - text: "Quem \xE9 voc\xEA, de verdade?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - '!ending'
+      reachesNodes:
+      - ending
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O nome n\xE3o era seu."
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: O que foi dessa gente?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - battle
+      - explore.povos
+      reachesNodes:
+      - lore.censo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Preciso de um instante.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Eu sou o que sobrou da m\xE1quina que guardava este lugar. Fiquei sozinho
+      no escuro e achei que trov\xE3o fosse respeito.\nLeve o que aprendeu. A noite
+      daqui acabou, e h\xE1 um caminho aberto no monte."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "EU RECRIEI ESTE LUGAR A PARTIR DO QUE SOBROU DELE. ENT\xC3O EU SEI.\nEles
+      n\xE3o acabaram. No censo de 2022 daquele pa\xEDs, cerca de 1,7 milh\xE3o de
+      pessoas se declararam ind\xEDgenas. O de 2010 contou 305 povos, falando 274
+      l\xEDnguas."
+    againText: 
+    choices:
+    - text: Bom saber.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "N\xE3o era. \xC9 um nome ligado ao trov\xE3o na l\xEDngua desta gente,
+      e eles discutem at\xE9 hoje o que ele queria dizer antes de outros o usarem
+      para outro deus.\nEu s\xF3 o vesti porque ningu\xE9m me olhava."
+    againText: 
+    choices:
+    - text: Entendi.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "V\xE1, viajante. O monte est\xE1 aberto."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - ending
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: 

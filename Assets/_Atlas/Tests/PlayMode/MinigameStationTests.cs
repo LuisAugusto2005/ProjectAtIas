@@ -137,16 +137,21 @@ public sealed class MinigameStationTests
         var beam = station.Balance;
         // The band the player sees is the band that counts: on the beam's scale (tilt 1 = half the track). It was
         // drawn twice as wide, and a beam visibly inside it filled nothing.
-        RectTransform track = null, band = null;
+        RectTransform track = null, band = null, mark = null;
         foreach (var rt in Object.FindObjectsByType<RectTransform>(FindObjectsSortMode.None))
         {
             if (rt.name == "Track") track = rt;
             if (rt.name == "Level") band = rt;
+            if (rt.name == "Beam") mark = rt;
         }
         Assert.IsNotNull(track, "the balance board has no track");
         Assert.IsNotNull(band, "the balance board has no level band");
-        Assert.AreEqual(track.rect.width * 0.5f * beam.Tolerance, band.rect.width * 0.5f, 0.5f,
-            "the level band is drawn wider or narrower than the tilt that actually counts as level");
+        Assert.IsNotNull(mark, "the balance board has no beam");
+        // Half the beam is added so that the beam's rectangle sits flush inside the band exactly when its
+        // centre — the tilt that counts — touches the edge. Without it the beam looks half out while it
+        // still counts as level.
+        Assert.AreEqual(track.rect.width * 0.5f * beam.Tolerance + mark.rect.width * 0.5f, band.rect.width * 0.5f,
+            0.5f, "the level band is drawn wider or narrower than the tilt that actually counts as level");
 
         Assert.IsFalse(session.State.HasReached("line_b.water"),
             "abrir não resolve: a água só sobe enquanto alguém segura a viga");

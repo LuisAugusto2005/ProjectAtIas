@@ -14,39 +14,1453 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Pescador
   nodes:
-  - text: "Ei, devagar, n\xE3o espante os peixes! Quer saber como se pesca por aqui?"
+  - text: "Devagar, n\xE3o espante os peixes. O que voc\xEA quer?"
+    againText: 
     choices:
-    - text: "Como voc\xEAs pescam?"
-      nextNode: 1
-    - text: Como se faz uma canoa?
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ei, devagar, n\xE3o espante os peixes! Quer saber como se pesca por aqui?"
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O remanso da lagoa parou de correr e o peixe sumiu. Come\xE7ou junto com
+      aquele trov\xE3o do sudeste, que n\xE3o vem de nuvem nenhuma."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O remanso da lagoa parou de correr desde que o trov\xE3o come\xE7ou, e
+      o peixe sumiu. \xC1gua de ritual n\xE3o se tira de \xE1gua parada: tem que
+      vir da nascente, l\xE1 onde o rio desce da serra.\nLeve esta caba\xE7a. A p\xE9
+      voc\xEA n\xE3o sobe o rio: pegue a canoa no porto, a oeste da aldeia."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A caba\xE7a ainda est\xE1 vazia. De canoa, rio acima, at\xE9 a cachoeira."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Com arco e flecha, em p\xE9 na canoa ou na beira da \xE1gua, e com armadilhas
       de cestaria. O peixe que sobra a gente assa devagar no moqu\xE9m, sobre o fogo
       baixo, e assim ele dura mais."
+    againText: 
     choices:
-    - text: Como se faz uma canoa?
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Algumas canoas s\xE3o feitas de uma grande casca de \xE1rvore; outras,
       de um tronco inteiro escavado. Com elas a gente sobe e desce o rio."
+    againText: 
     choices:
-    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
       nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "\xC9 a rede! A gente dorme nela, descansa, se balan\xE7a... \xC9 feita
       de fios de algod\xE3o. Dentro das malocas, cada fam\xEDlia tem as suas."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Cheia da \xE1gua da serra. Pode levar, e leve tamb\xE9m este arco.\nAntes,
+      me ajude a decidir: o remanso parou e o peixe que ficou est\xE1 todo junto
+      ali, f\xE1cil. Armo as cestarias e tiro o que ainda h\xE1, ou deixo em paz
+      e subimos o rio para pescar longe?"
+    againText: 
+    choices:
+    - text: Deixe o remanso em paz.
+      nextNode: 9
+      setsFlags:
+      - remanso_poupado
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes:
+      - decision.b.poupa
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Tire o que ainda h\xE1 ali."
+      nextNode: 10
+      setsFlags:
+      - remanso_poupado=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes:
+      - decision.b.pesca
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Preciso pensar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o remamos. D\xE1 mais trabalho, mas o remanso volta a correr, e
+      com ele o peixe."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o armo as cestarias hoje mesmo. Ningu\xE9m dorme com fome, e amanh\xE3
+      a gente v\xEA."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Estamos pescando longe, rio acima. Cansa, mas o remanso j\xE1 faz barulho
+      de novo."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Secamos o remanso de peixe. Tem moqu\xE9m cheio no acampamento, olha."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O trov\xE3o parou e a \xE1gua voltou a correr. A lagoa inteira mudou de
+      cor."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso n\xE3o \xE9 da pesca. Leve a quem pediu."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - remanso_poupado
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - remanso_poupado=false
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.raizes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.barro
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.sementes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.toras
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.folhas
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.nascente'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: "V\xE1 devagar, n\xE3o espante os peixes."

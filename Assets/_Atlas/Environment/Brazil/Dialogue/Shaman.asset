@@ -14,41 +14,2374 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: "Paj\xE9"
   nodes:
+  - text: "O c\xE9u est\xE1 inquieto hoje. O que voc\xEA procura?"
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "O c\xE9u est\xE1 inquieto hoje... Eu sou o paj\xE9 desta aldeia. O que
       voc\xEA procura?"
+    againText: 
     choices:
-    - text: "O que faz um paj\xE9?"
-      nextNode: 1
-    - text: "O que \xE9 isso na sua m\xE3o?"
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: "Que barulho \xE9 esse no c\xE9u?"
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
       nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que est\xE1 acontecendo \xE9 que o trov\xE3o ficou. L\xE1 no sudeste,
+      no meio da mata, h\xE1 um buraco na terra onde ele ressoa com o c\xE9u limpo
+      e onde \xE9 sempre noite. V\xE1 ver com os seus olhos, se tiver coragem."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Aquilo tomou o nome do trov\xE3o e n\xE3o devolve a noite. Para cantar
+      diante dele eu preciso de tr\xEAs coisas: o que a terra d\xE1, o que a \xE1gua
+      traz e o que o fogo acaba.\nA ro\xE7a \xE9 a leste, a \xE1gua \xE9 a oeste,
+      e o fogo \xE9 aqui mesmo, na pra\xE7a."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Falta trazer o que eu pedi. Em qualquer ordem: a terra, a \xE1gua, o fogo."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "O paj\xE9 cuida da sa\xFAde das pessoas com plantas e com cantos. Conhe\xE7o
       as plantas da mata: as que curam e as que fazem mal."
+    againText: 
     choices:
-    - text: "O que \xE9 isso na sua m\xE3o?"
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "\xC9 o marac\xE1: uma caba\xE7a com sementes dentro, presa num cabo e
       enfeitada com penas. O paj\xE9 o balan\xE7a nos cantos e nas cerim\xF4nias."
+    againText: 
     choices:
-    - text: "Que barulho \xE9 esse no c\xE9u?"
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
       nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Quando o c\xE9u ronca assim, dizemos que \xE9 Tup\xE3, o trov\xE3o. L\xE1
-      no sudeste, no meio da mata, h\xE1 um buraco enorme na terra onde o trov\xE3o
-      ressoa mesmo com o c\xE9u limpo e onde \xE9 sempre noite. Poucos t\xEAm coragem
-      de descer at\xE9 l\xE1."
+      no sudeste, no meio da mata, o trov\xE3o ressoa mesmo com o c\xE9u limpo, e
+      \xE9 sempre noite."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Preciso, sim. H\xE1 folhas que s\xF3 nascem na pedra alta, a oeste, acima
+      da copa das \xE1rvores. Eu j\xE1 n\xE3o subo aquela rampa."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "S\xE3o essas mesmo. Guarde um pouco com voc\xEA: pode precisar mais do
+      que eu."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "As sementes entram na caba\xE7a e o marac\xE1 est\xE1 pronto. Agora decida
+      comigo uma coisa: eu canto sozinho diante daquele buraco, como sempre foi,
+      ou a aldeia inteira vai junto, com cauim e festa na pra\xE7a antes?"
+    againText: 
+    choices:
+    - text: "Que a aldeia inteira v\xE1."
+      nextNode: 11
+      setsFlags:
+      - festa_da_aldeia
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes:
+      - decision.c.festa
+      - line_c.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "V\xE1 sozinho, como sempre foi."
+      nextNode: 12
+      setsFlags:
+      - festa_da_aldeia=false
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes:
+      - decision.c.sozinho
+      - line_c.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o a pra\xE7a vai ferver antes. Ningu\xE9m devia descer ali sozinho,
+      nem eu."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Como sempre foi, ent\xE3o. Eu canto, e a aldeia espera."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A aldeia foi junto. Nunca cantei com tanta gente atr\xE1s de mim."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: Cantei sozinho, como meu pai cantou. Deu certo.
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O pescador me contou do remanso. Voc\xEA deixou a \xE1gua descansar. Ela
+      volta."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O pescador me contou do remanso. Voc\xEA tirou o que ainda havia. Comeram
+      todos hoje; amanh\xE3 se v\xEA."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O trov\xE3o se foi e a noite daquele buraco acabou. Eu n\xE3o sei o que
+      voc\xEA fez l\xE1 embaixo, viajante, mas o c\xE9u est\xE1 limpo."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que est\xE1 nas suas m\xE3os n\xE3o \xE9 meu. Leve a quem pediu."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que esse trov\xE3o quer?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - aldeia.news
+      - '!paje.ritual'
+      reachesNodes:
+      - paje.ritual
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as sementes secas.
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.sementes
+      requiresFlags: []
+      requiresNodes:
+      - line_c.pintura
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Precisa de alguma planta da mata?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.ervas.ask'
+      reachesNodes:
+      - side.ervas.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe as folhas da pedra alta.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.folhas
+      requiresFlags: []
+      requiresNodes:
+      - side.ervas.found
+      - '!side.ervas.done'
+      reachesNodes:
+      - side.ervas.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O que faz um paj\xE9?"
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 isso na sua m\xE3o?"
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.maraca
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que barulho \xE9 esse no c\xE9u?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.cratera
+      reachesNodes:
+      - lore.tupa_nome
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 15
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - remanso_poupado
+    requiresNodes:
+    - line_b.complete
+    - '!echo.shaman.b'
+    reachesNodes:
+    - echo.shaman.b
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 16
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - remanso_poupado=false
+    requiresNodes:
+    - line_b.complete
+    - '!echo.shaman.b'
+    reachesNodes:
+    - echo.shaman.b
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 17
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - festa_da_aldeia
+    requiresNodes:
+    - line_c.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - festa_da_aldeia=false
+    requiresNodes:
+    - line_c.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 18
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.raizes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 18
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.cabaca
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 18
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.barro
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 18
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.toras
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - paje.ritual
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: "V\xE1. O c\xE9u ainda est\xE1 inquieto."

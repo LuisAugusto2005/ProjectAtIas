@@ -1108,7 +1108,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Npc(group, "Guarda do Portão", OnGround(SouthGate + new Vector2(4.5f, -5f)), 180f, brown, idle, Dialogue("Gate Guard"));
             Npc(group, "Mercador", merchantSpot, merchantYaw, madder, idle, Dialogue("Merchant"));
             Npc(group, "Escriba", scribeSpot, scribeYaw, linen, idle, Dialogue("Scribe"));
-            Npc(group, "Guarda do Eanna", OnGround(new Vector2(EannaX + 5.5f, EannaSouthZ - 9f)), 180f, ochre, idle, Dialogue("Temple Guard"));
+            Npc(group, "Porteiro do Eanna", OnGround(new Vector2(EannaX + 5.5f, EannaSouthZ - 9f)), 180f, ochre, idle, Dialogue("Temple Guard"));
             Npc(group, "Sacerdotisa", OnGround(new Vector2(EannaX - 5.5f, EannaSouthZ - 9f)), 180f, white, idle, Dialogue("Priestess"));
             Npc(group, "Sacerdote de Anu", priestSpot, priestYaw, white, idle, Dialogue("Priest of Anu"));
             Npc(group, "Agricultor", farmerSpot, farmerYaw, brown, idle, Dialogue("Farmer"));

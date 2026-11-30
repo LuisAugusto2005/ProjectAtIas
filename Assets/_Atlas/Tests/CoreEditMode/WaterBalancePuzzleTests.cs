@@ -47,18 +47,30 @@ public class WaterBalancePuzzleTests
     }
 
     [Test]
-    public void LeavingTheBand_SpillsEverythingBanked()
+    public void LeavingTheBand_PoursTheWaterOut_ARateAtATime()
     {
-        var puzzle = new WaterBalancePuzzle(holdSeconds: 10f, seed: 3);
-        HoldLevel(puzzle, 1f);
-        Assert.Greater(puzzle.Held, 0f, "Um segundo no fio tem de contar.");
+        var puzzle = new WaterBalancePuzzle(holdSeconds: 10f, spillSpeed: 0.8f, seed: 3);
+        HoldLevel(puzzle, 3f);
+        float banked = puzzle.Held;
+        Assert.Greater(banked, 1f, "Três segundos no fio têm de contar.");
 
-        // Agora o jogador empurra junto com a queda, e a viga sai da faixa.
-        for (int i = 0; i < 120; i++) puzzle.Tick(Step, puzzle.Tilt >= 0f ? 1 : -1);
+        // Meio segundo de descuido, e o jogador pega a viga de volta.
+        Fall(puzzle, 0.5f);
+        Assert.Greater(puzzle.Held, banked - 0.8f,
+            "Um escorregão curto entorna um pouco, não o balde inteiro: é por isso que não zera.");
+        Assert.Less(puzzle.Held, banked, "Mas entorna: fora do fio a água desce.");
+        Assert.AreEqual(1, puzzle.Spills, "Um escorregão, um derramamento — não um por quadro.");
 
-        Assert.IsFalse(puzzle.IsLevel);
-        Assert.AreEqual(0f, puzzle.Held, "Sair do fio entorna o balde: a conta recomeça do zero.");
-        Assert.GreaterOrEqual(puzzle.Spills, 1);
+        // Agora ele larga de vez, por tempo mais que suficiente para esvaziar o que tinha.
+        Fall(puzzle, 10f);
+        Assert.AreEqual(0f, puzzle.Held, "Uma viga largada esvazia o balde até o fim.");
+        Assert.IsFalse(puzzle.IsSolved);
     }
 
+    /// <summary>Empurra junto com a queda, que é o que tira a viga da faixa e a mantém fora.</summary>
+    private static void Fall(WaterBalancePuzzle puzzle, float seconds)
+    {
+        for (float t = 0f; t < seconds; t += Step)
+            puzzle.Tick(Step, puzzle.Tilt >= 0f ? 1 : -1);
+    }
 }

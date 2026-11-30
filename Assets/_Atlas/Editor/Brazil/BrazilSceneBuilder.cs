@@ -193,16 +193,14 @@ namespace Atlas.EditorTools.Brazil
 
                 Progress("Level data", 0.85f);
                 var pois = CreatePois();
-                var dialogues = new Dictionary<string, DialogueAsset>
-                {
-                    ["Chief"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Chief.asset", d => BrazilContent.Chief(d)),
-                    ["Shaman"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Shaman.asset", d => BrazilContent.Shaman(d)),
-                    ["Farmer"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Farmer.asset", d => BrazilContent.Farmer(d)),
-                    ["Fisherman"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Fisherman.asset", d => BrazilContent.Fisherman(d)),
-                    ["Artisan"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Artisan.asset", d => BrazilContent.Artisan(d)),
-                    ["Elder"] = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Elder.asset", d => BrazilContent.Elder(d)),
-                };
                 var level = LoadOrCreate<LevelDefinition>(LevelPath, FillLevel);
+                // Content has one source: BrazilNarrative. SetupItems writes the items, nodes, quests, recap and
+                // base context onto the level asset; WriteDialogues writes every dialogue, the new ones included.
+                BrazilItemSetup.SetupItems();
+                BrazilNarrative.WriteDialogues();
+                var dialogues = new Dictionary<string, DialogueAsset>();
+                foreach (var d in BrazilNarrative.Dialogues)
+                    dialogues[d.file] = AssetDatabase.LoadAssetAtPath<DialogueAsset>($"{DialogueFolder}/{d.file}.asset");
 
                 Progress("Player, Navigator and NPCs", 0.9f);
                 SetupPlayerAndSystems(level);
@@ -212,6 +210,10 @@ namespace Atlas.EditorTools.Brazil
                 PlayerVisualSetup.UseBrazilModel();
 
                 Progress("Saving", 0.97f);
+                Progress("Narrative", 0.95f);
+                // Narrative wiring lives in the setup, never in hand edits: this scene is regenerated whole.
+                BrazilNarrativeSetup.Setup();
+
                 RemoveStaleAssets();
                 EditorSceneManager.SaveScene(scene, ScenePath);
                 AddToBuildSettings();
@@ -868,9 +870,9 @@ namespace Atlas.EditorTools.Brazil
         {
             level.levelId = "brazil";
             level.displayName = "Brasil: a Mata Atlântica e os povos tupi";
+            // baseContext, nodes, keyItems, quests and the recap come from BrazilItemSetup.SetupItems(), called
+            // right after this. Only what the builder alone knows stays here.
             level.baseContext = BrazilContent.BaseContext; // the Navigator persona lives only in Atlas.Core.NavigatorPersona
-            level.nodes = BrazilContent.Nodes();
-            level.keyItems = Array.Empty<KeyItem>();
             level.levelSelectScene = "SampleScene";
         }
 

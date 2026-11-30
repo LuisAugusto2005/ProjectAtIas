@@ -55,8 +55,9 @@ with buttress roots and lianas, canopy trees, juçara palms, tree ferns, embaúb
 bromeliads, heliconias and grass are merged meshes ("Sub-bosque"). The terrain trees log "must use the Nature/Soft
 Occlusion shader" warnings: harmless (billboards are off, `treeBillboardDistance` 2000), but noisy.
 
-Fight wiring (disarmed `BossArena`, like the other levels): `Gatilho da Luta` on the floor, `Portão de Cristal` (a
-crystal slab that rises 4.2 m across the ramp near its foot), `Barreiras da Luta` (ring on the floor edge),
+Fight wiring (`BossArena`, armed by the `BattleController` at load since `battle` requires only `start`):
+`Gatilho da Luta` on the floor, `Portão de Cristal` (the arena's **own** slab, which rises 4.2 m across the ramp
+near its foot when the fight starts, to hold the player in — it is not a quest gate and never refuses entry), `Barreiras da Luta` (ring on the floor edge),
 `Ponto do Chefe` on the mound, `Ponto do Jogador` facing it.
 
 ## Open items
@@ -65,5 +66,10 @@ crystal slab that rises 4.2 m across the ramp near its foot), `Barreiras da Luta
   barriers, the waterfall pool, NPCs standing in canoes.
 - The crater floor is dark; tune `Brazil Crater Night Post Processing` and the `Luar` / pool lights by eye.
 - The NPCs are the shared placeholder ("cube guy") tinted with the palette, like the other levels.
-- Write `Docs/design/BRAZIL.md` (quest tree like the other levels) when the story for this level is decided.
+- The narrative is **implemented** (2026-11-30): quests, items, the four minigames, the four decisions and the
+  Tupã duel. The quest tree is [design/BRAZIL.md](design/BRAZIL.md); the implementation contract — node ids, item
+  ids, minigame settings, file ownership — is [BRAZIL_NARRATIVE_SPEC.md](BRAZIL_NARRATIVE_SPEC.md), and it wins
+  wherever it and the design doc disagree. **There is no quest gate on the crater**: the ramp runs to the floor
+  from the first minute and the duel can be attempted unprepared; the quests buy advantage in the fight, not entry
+  (see the Brazil section of the root `CLAUDE.md`).
 - Review the facts (POIs and dialogues) with the team, as for the other levels.

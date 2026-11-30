@@ -275,6 +275,7 @@ namespace Atlas.UI
     internal sealed class BalanceBoard : IMinigameBoard
     {
         private const float TrackWidth = 620f;
+        private const float BeamHalf = 7f;
 
         private readonly WaterBalancePuzzle puzzle;
         private readonly Color accent;
@@ -294,14 +295,17 @@ namespace Atlas.UI
             this.title = string.IsNullOrWhiteSpace(title) ? "O shaduf" : title;
             this.hint = string.IsNullOrWhiteSpace(hint)
                 ? "Segure ESQUERDA e DIREITA (A / D) para manter a viga no fio. Enquanto ela ficar na faixa, " +
-                  "a água sobe do canal para o sulco; fora dela, o balde entorna e você recomeça."
+                  "a água sobe do canal para o sulco; fora dela, o balde vai entornando — pegue a viga de volta " +
+                  "antes de esvaziar."
                 : hint;
-            // Solved, level, falling ({0} = the side). Fewer than three keeps the shaduf's lines.
+            // Solved, level, falling ({0} = the side), and optionally spilling (what has been banked is
+            // draining). Fewer than three keeps the shaduf's lines; a fourth is optional.
             this.readouts = readouts != null && readouts.Length >= 3 ? readouts : new[]
             {
                 "O sulco encheu: a água corre para a cevada.",
                 "No fio. A água está subindo.",
-                "A viga está caindo para a {0}. Empurre para o outro lado."
+                "A viga está caindo para a {0}. Empurre para o outro lado.",
+                "Entornando para a {0}. Empurre para o outro lado."
             };
         }
 
@@ -313,21 +317,25 @@ namespace Atlas.UI
                 $"<b>{title}</b>\n<size=15><color={HoloStyle.DimHex}>{hint}</color></size>",
                 22f, TextAlignmentOptions.TopLeft, new Vector2(20f, -108f), new Vector2(-20f, -16f));
 
-            // O trilho, e a faixa do fio desenhada sobre ele na largura da tolerância.
+            // O trilho, e a faixa do fio sobre ele. Tilt vai de -1 a 1 ao longo de meio trilho, então
+            // a tolerância vale meia largura — desenhá-la sobre a largura inteira pintava uma faixa do
+            // dobro do tamanho da que conta, e a viga parecia no fio fora dela. O meio marcador entra
+            // na conta para que o retângulo caiba exatamente na faixa quando o centro dele a toca.
             var track = HoloStyle.Box(frame, "Track", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(-TrackWidth * 0.5f, -4f), new Vector2(TrackWidth * 0.5f, 4f),
                 HoloStyle.Tint(accent, 0.18f));
             HoloStyle.Border(track, 1f, HoloStyle.Tint(accent, 0.45f));
 
             // Same scale as the beam (Tilt 1 = half the track). It used to be drawn at twice the real width, so a beam
-            // the player saw inside the band could be outside it, and the bar did not fill.
-            float band = TrackWidth * 0.5f * puzzle.Tolerance;
+            // the player saw inside the band could be outside it, and the bar did not fill. Half the beam is added so
+            // the rectangle sits exactly inside the band when its centre touches the edge.
+            float band = TrackWidth * 0.5f * puzzle.Tolerance + BeamHalf;
             var level = HoloStyle.Box(frame, "Level", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(-band, -26f), new Vector2(band, 26f), HoloStyle.Tint(accent, 0.14f));
             HoloStyle.Border(level, 1f, HoloStyle.Tint(accent, 0.5f));
 
             beam = HoloStyle.Box(frame, "Beam", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(-7f, -34f), new Vector2(7f, 34f), HoloStyle.Tint(accent, 0.95f));
+                new Vector2(-BeamHalf, -34f), new Vector2(BeamHalf, 34f), HoloStyle.Tint(accent, 0.95f));
 
             // A barra do que já subiu. É um tempo acabando, que informa: a única coisa que cresce aqui.
             var bar = HoloStyle.Box(frame, "Bar", new Vector2(0f, 0f), new Vector2(1f, 0f),
@@ -388,6 +396,11 @@ namespace Atlas.UI
                 readout.text = $"<color={HoloStyle.AccentHex}>{readouts[0]}</color>";
             else if (puzzle.IsLevel)
                 readout.text = $"<color={HoloStyle.AccentHex}>{readouts[1]}</color>";
+            else if (puzzle.Held > 0f)
+                // What was banked is draining away, which reads differently from never having started.
+                readout.text = $"<color={HoloStyle.DimHex}>" +
+                               string.Format(readouts.Length > 3 ? readouts[3] : readouts[2],
+                                   puzzle.Tilt < 0f ? "esquerda" : "direita") + "</color>";
             else
                 readout.text = $"<color={HoloStyle.DimHex}>" +
                                string.Format(readouts[2], puzzle.Tilt < 0f ? "esquerda" : "direita") + "</color>";

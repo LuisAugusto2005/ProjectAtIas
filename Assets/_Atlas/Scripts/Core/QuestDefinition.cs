@@ -22,6 +22,9 @@ namespace Atlas.Core
         // Keep "main" on the false side: quests saved before this field existed load as main quests.
         [Tooltip("Missao secundaria: so aparece no log depois de comecar. Desmarcado = principal.")]
         public bool sideQuest;
+        [Tooltip("Nos que precisam estar alcancados para esta missao ser LISTADA enquanto ela so esta " +
+                 "disponivel. Uma missao ja em andamento aparece de qualquer forma. Vazio = sem restricao.")]
+        public string[] showWhenNodes = Array.Empty<string>();
         public SubQuestDefinition[] subQuests = Array.Empty<SubQuestDefinition>();
     }
 

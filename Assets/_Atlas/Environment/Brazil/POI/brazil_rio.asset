@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "Canoas de casca e de tronco, peixe no moqu\xE9m: o rio \xE9 caminho
     e comida para a aldeia."
   onlyOnce: 1
+  requiresNode: 

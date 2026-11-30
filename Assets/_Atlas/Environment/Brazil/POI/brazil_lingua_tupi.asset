@@ -23,3 +23,4 @@ MonoBehaviour:
   fallbackText: "Abacaxi, mandioca, capivara, jacar\xE9, tatu: todas essas palavras
     v\xEAm do tupi!"
   onlyOnce: 1
+  requiresNode: 

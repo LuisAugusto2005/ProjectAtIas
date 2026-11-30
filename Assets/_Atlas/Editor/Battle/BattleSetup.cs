@@ -59,6 +59,18 @@ namespace Atlas.EditorTools
             questGated = true,
         };
 
+        private static readonly LevelConfig BrazilConfig = new LevelConfig
+        {
+            definitionPath = "Assets/_Atlas/Levels/BrazilBattle.asset",
+            bossPrefabPath = "Assets/_Atlas/Prefabs/Bosses/Tupa (Placeholder).prefab",
+            bossRootName = "Tupã (placeholder)",
+            objectName = "Duelo do Trovão",
+            bossScale = 2.2f,
+            bossTint = new Color(0.58f, 0.46f, 0.88f), // o roxo dos cristais da cratera; o modelo real substitui isto
+            fill = BrazilBattleContent.Fill,
+            questGated = true,
+        };
+
         [MenuItem("Atlas/Battle/Setup Mesopotamia Battle (open scene)")]
         public static void SetupOpenScene() => SetupScene(SceneManager.GetActiveScene(), MesoConfig);
 
@@ -67,6 +79,12 @@ namespace Atlas.EditorTools
 
         /// <summary>The Susanoo duel in <paramref name="scene"/>. Does not save: the Japan scene builder calls it at the end of its build.</summary>
         public static void SetupJapanScene(Scene scene) => SetupScene(scene, JapanConfig);
+
+        [MenuItem("Atlas/Battle/Setup Brazil Battle (open scene)")]
+        public static void SetupBrazilOpenScene() => SetupBrazilScene(SceneManager.GetActiveScene());
+
+        /// <summary>The Tupã duel in <paramref name="scene"/>. Does not save: the Brazil narrative setup calls it.</summary>
+        public static void SetupBrazilScene(Scene scene) => SetupScene(scene, BrazilConfig);
 
         // Batch mode: -executeMethod Atlas.EditorTools.BattleSetup.SetupMesopotamia
         public static void SetupMesopotamia()

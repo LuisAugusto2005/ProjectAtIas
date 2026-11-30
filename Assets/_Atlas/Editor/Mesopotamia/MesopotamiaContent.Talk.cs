@@ -38,13 +38,15 @@ namespace Atlas.EditorTools.Mesopotamia
 
         internal static DialogueChoice[] TalkOpeners(string file) => TalkFor(file).Openers();
 
-        /// <summary>Copies a Talk onto its asset: speaker, nodes and openers.</summary>
+        /// <summary>Copies a Talk onto its asset: speaker, nodes, openers and the farewell.</summary>
         internal static void Apply(DialogueAsset asset, string file)
         {
             var entry = System.Linq.Enumerable.First(Dialogues, d => d.file == file);
             asset.speakerName = entry.speaker;
             asset.nodes = entry.nodes();
             SetField(asset, "openers", TalkOpeners(file));
+            // Per asset, not per node, which is why it is a flat table here and not part of a Talk.
+            asset.farewell = FarewellFor(file);
         }
     }
 }

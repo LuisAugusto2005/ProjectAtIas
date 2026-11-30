@@ -11,16 +11,17 @@ namespace Atlas.EditorTools.Mesopotamia
         /// </summary>
         private static readonly Dictionary<string, string> Journal = new Dictionary<string, string>
         {
-            { "start", "Uruk, por volta de 2700 a.C., recriada. A IA da cidade tomou a forma de Gilgamesh, perdeu Enkidu, teme a morte e congelou tudo. Preciso dos três pedaços da tábua de lápis-lazúli." },
+            { "start", "Uruk, por volta de 2700 a.C., recriada. A IA da cidade tomou a forma de Gilgamesh, perdeu Enkidu, teme a morte e congelou tudo. A história da cidade está numa tábua de lápis-lazúli, e ela está apagada." },
             { "explore.harbor", "No porto, barcos de junco vedados com betume levavam grãos, tecidos, cerâmica, tijolos e gente. Hoje as ruínas de Uruk ficam no deserto, porque o Eufrates mudou de curso." },
             { "explore.walls", "A muralha de Uruk tinha cerca de 9 km e era de tijolos de barro secos ao sol. A epopeia a atribui ao rei Gilgamesh." },
             { "explore.brickworks", "Na olaria, tijolos de barro secam ao sol. Havia pouca pedra e pouca madeira, então se construía com barro." },
             { "explore.date_palms", "As tamareiras davam tâmaras, doces e fáceis de guardar, e folhas para cestos, esteiras e cordas." },
             { "access_quest", "Errei a pergunta do guarda. O Barqueiro, no porto, sabe a resposta, mas o barco dele está vazando." },
             { "access_quest.sealed", "Levei o betume ao Barqueiro e ele vedou o barco. Contou que a muralha é de tijolos de barro secos ao sol e que, pela tradição, foi Gilgamesh quem a ergueu." },
-            { "uruk.news", "Falei com gente de Uruk. O tempo aqui está parado por ordem do rei, e ninguém sabe dizer desde quando." },
+            { "gilgamesh.door", "Cheguei ao adro do Eanna, a casa do rei, e o portão desceu na minha frente. O porteiro não me deixa passar." },
+            { "gilgamesh.porter", "O Porteiro do Eanna foi claro: ali não entra quem nada sabe de Uruk. Para aprender há três lugares, em qualquer ordem: o Escriba, a leste; os campos de cevada, a nordeste; o Templo Branco, a oeste. Um pedaço da tábua já basta para ele abrir." },
             { "city_gate", "O Guarda do Portão me deixou entrar: a muralha é de barro seco ao sol, e a tradição diz que foi Gilgamesh quem a ergueu." },
-            { "hub", "O mercado, no centro de Uruk. Há três caminhos para os fragmentos, em qualquer ordem: a escrita a leste, a cevada a nordeste e o céu a oeste." },
+            { "hub", "O mercado, no centro de Uruk. A via principal segue dele para o norte, até o santuário do Eanna, onde o rei se trancou." },
 
             { "line_a.contact", "O Escriba conta que as tábuas estão ficando lisas, como se a cidade esquecesse. Para refazer um recibo ele precisa de argila fresca da margem do canal." },
             { "line_a.clay", "Pus argila fresca na mesa do Escriba. Falta refazer o recibo de rações." },
@@ -60,7 +61,7 @@ namespace Atlas.EditorTools.Mesopotamia
             { "decision.c.both", "Contei ao Sacerdote de Anu que também ouvi a Sacerdotisa. Um templo sozinho talvez não conte tudo." },
             { "decision.c.priest", "Aceitei a versão do Sacerdote de Anu: a culpa do fogo apagado é do santuário de Inanna." },
 
-            { "eanna_gate", "Mostrei lápis-lazúli do santuário ao Guarda do Eanna e ele abriu o portão. A tábua ainda não está inteira, e a escrita dela continua apagada." },
+            { "eanna_gate", "Mostrei lápis-lazúli do santuário ao Porteiro do Eanna e ele abriu o portão. A tábua ainda não está inteira, e a escrita dela continua apagada." },
             { "courtyard", "A Sacerdotisa contou que, depois de perder Enkidu, Gilgamesh procurou Utnapishtim, o sobrevivente do dilúvio, para escapar da morte, e voltou sem o que foi buscar." },
             { "final_puzzle", "Completei o mosaico de cones do pátio e a escrita da tábua acendeu. Gilgamesh me espera na arena." },
             { "battle", "Venci o duelo de memória: o que Uruk lembra pesou mais que o medo do rei." },
@@ -80,7 +81,7 @@ namespace Atlas.EditorTools.Mesopotamia
             { "lore.barley_canals", ("O Agricultor sabe por que os campos precisam dos canais.", "Pergunte ao Agricultor, nos campos de cevada, por que precisam dos canais.") },
             { "lore.enkidu_bread", ("O Agricultor conhece uma história de Enkidu ligada à cevada.", "Volte ao Agricultor depois que a água voltar e peça para ele contar a história de Enkidu.") },
             { "lore.white_temple", ("O Sacerdote de Anu cuida de um templo que se vê de longe.", "Pergunte ao Sacerdote de Anu por que o templo é branco.") },
-            { "lore.inanna", ("O Guarda do Eanna conhece a deusa a quem o santuário pertence.", "Pergunte ao Guarda do Eanna quem é Inanna.") },
+            { "lore.inanna", ("O Porteiro do Eanna conhece a deusa a quem o santuário pertence.", "Pergunte ao Porteiro do Eanna quem é Inanna.") },
             { "lore.ziggurat", ("A Sacerdotisa pode explicar o que é um zigurate.", "Pergunte à Sacerdotisa o que é um zigurate.") },
             { "line_c.priestess", ("Há outra versão da história do Touro do Céu.", "Conte à Sacerdotisa, diante do portão do Eanna, o que o Sacerdote de Anu disse.") }
         };

@@ -37,6 +37,17 @@ namespace Atlas.EditorTools.Mesopotamia
             "Lama das Comportas (Ativador)", "Água nas Comportas (Ativador)"
         };
 
+        /// <summary>
+        /// Generated objects the content now calls something else. The Porteiro do Eanna used to be the
+        /// "Guarda do Eanna", which read as a second copy of the Guarda do Portão — and the two guard
+        /// very different things: one asks you a question about the wall, the other refuses you the
+        /// king's house. The scene object is found by name everywhere, so the rename has to land here.
+        /// </summary>
+        private static readonly (string from, string to)[] Renamed =
+        {
+            ("Guarda do Eanna", "Porteiro do Eanna")
+        };
+
         [MenuItem("Atlas/Mesopotamia/Place Quest Props")]
         public static void Place()
         {
@@ -49,11 +60,13 @@ namespace Atlas.EditorTools.Mesopotamia
             Physics.SyncTransforms();
 
             int removed = Retire();
+            int renamed = Rename();
             int meshes = RewriteMeshes();
             int moved = MakeRoomAtTheDesk();
 
             EditorSceneManager.MarkSceneDirty(scene);
-            Debug.Log($"[Posições] {removed} objetos aposentados, {meshes} malhas regravadas, {moved} objetos afastados.");
+            Debug.Log($"[Posições] {removed} objetos aposentados, {renamed} renomeados, " +
+                      $"{meshes} malhas regravadas, {moved} objetos afastados.");
         }
 
         /// <summary>Deletes everyone the content no longer speaks for, however many copies exist.</summary>
@@ -67,6 +80,24 @@ namespace Atlas.EditorTools.Mesopotamia
                 removed++;
             }
             return removed;
+        }
+
+        /// <summary>
+        /// Renames whoever the content renamed, however many copies exist. Public because the content
+        /// setup has to run it BEFORE wiring NPCs by name, or the first pass after a rename warns that
+        /// the person is not in the scene.
+        /// </summary>
+        internal static int Rename()
+        {
+            int renamed = 0;
+            foreach (var (from, to) in Renamed)
+            foreach (var go in All(from))
+            {
+                go.name = to;
+                EditorUtility.SetDirty(go);
+                renamed++;
+            }
+            return renamed;
         }
 
         /// <summary>

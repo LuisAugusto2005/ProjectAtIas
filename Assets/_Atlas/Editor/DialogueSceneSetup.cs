@@ -16,7 +16,12 @@ namespace Atlas.EditorTools
     {
         public const string ScenePath = "Assets/Scenes/New Scene.unity";
         private const string DataFolder = "Assets/_Atlas/Dialogue";
-        private static readonly Color Ink = new Color(0.035f, 0.04f, 0.05f, 0.83f);
+        /// <summary>
+        /// The box's fill. Internal because the NPC speech bubble wears the same clothes
+        /// (<c>NavigatorBubbleSetup</c>, <see cref="BubbleLook.Npc"/>) and a second copy of this colour
+        /// would drift away from it.
+        /// </summary>
+        internal static readonly Color Ink = new Color(0.035f, 0.04f, 0.05f, 0.83f);
         private static readonly Color Accent = new Color(0.32f, 0.87f, 0.74f);
 
         [MenuItem("Atlas/Dialogue/Set Up Exploration Scene")]
@@ -148,19 +153,25 @@ namespace Atlas.EditorTools
             visual.localScale = Vector3.one;
         }
 
+        /// <summary>
+        /// Rebuilds the talk bubble in the scene that is open. It used to open <see cref="ScenePath"/>,
+        /// a scene from before the cultural levels existed, which meant the three real scenes could never
+        /// be upgraded by it at all.
+        /// </summary>
         [MenuItem("Atlas/Dialogue/Upgrade Speech Bubble UI")]
         public static void UpgradeSpeechBubble()
         {
-            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            var scene = EditorSceneManager.OpenScene(ScenePath);
+            var scene = EditorSceneManager.GetActiveScene();
             var interactor = Object.FindFirstObjectByType<PlayerDialogueInteractor>();
-            if (interactor == null) throw new InvalidOperationException("Set up the exploration dialogue first.");
+            if (interactor == null) throw new InvalidOperationException(
+                $"'{scene.name}' has no PlayerDialogueInteractor. Open the level scene first.");
             if (interactor.view != null) Object.DestroyImmediate(interactor.view.gameObject);
             interactor.view = CreateView();
+            EditorUtility.SetDirty(interactor);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            Debug.Log("Speech bubble UI saved. NPC placement and dialogue content preserved.");
+            Debug.Log($"[Dialogue] Talk bubble rebuilt in '{scene.name}'. NPCs and dialogue content preserved.");
         }
 
         // Internal so other scene builders (Greece) reuse the same speech bubble UI.

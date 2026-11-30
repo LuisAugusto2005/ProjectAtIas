@@ -51,22 +51,33 @@ namespace Atlas.EditorTools.Mesopotamia
                 "A IA que cuida dela tomou a forma do rei Gilgamesh. Como na epopeia, ele perdeu o amigo Enkidu e " +
                 "passou a ter medo da morte.\n\n" +
                 "Então congelou tudo: os canais pararam, as tábuas se apagam e o Templo Branco ficou mudo.\n\n" +
-                "Precisamos dos três pedaços da tábua de lápis-lazúli onde a história da cidade está escrita. O " +
-                "portão fica logo ao norte.\n\n" +
+                "A história desta cidade está escrita numa tábua de lápis-lazúli, e daqui eu não consigo ler " +
+                "nada dela. Vamos entrar e descobrir o que aconteceu: o portão fica logo ao norte, e a casa do " +
+                "rei é no fim da via.\n\n" +
                 "Anda com WASD, segura Shift para correr, E para falar e pegar as coisas. Esc abre o menu, e eu " +
                 "estou nele."
             },
             {
                 "city_gate",
-                "Boa! O guarda abriu o portão. Agora só falta achar os pedaços da tábua, e a cidade inteira está " +
-                "à nossa frente."
+                "Boa! O guarda abriu o portão. A cidade inteira está à nossa frente, e a casa do rei fica lá no " +
+                "fim da via, ao norte."
             },
             {
                 "hub",
-                "Este é o mercado, o coração de Uruk. Há três caminhos para os pedaços: a escrita a leste, a " +
-                "cevada a nordeste e o céu a oeste, em qualquer ordem.\n\n" +
+                "Este é o mercado, o coração de Uruk. A via segue para o norte, até o santuário do Eanna — é lá " +
+                "que o rei se trancou.\n\n" +
                 "O que a gente está fazendo agora aparece no canto da tela. Perdeu o rumo? Aperte V e eu desenho o caminho " +
                 "no chão por alguns segundos. Se travar, abra o menu e me pergunte."
+            },
+            // Nada em gilgamesh.door de propósito: é a fala do Porteiro que ocupa aquele momento, e o
+            // Navin só comenta depois (WorldSpeech tem a vez; ver NavigatorBrain.WorldTalking).
+            {
+                "gilgamesh.porter",
+                "Fechou o portão na nossa cara, e com a gente olhando.\n\n" +
+                "Mas ele disse como se entra: a porta não abre para quem não sabe nada daqui. Aprender é " +
+                "o nosso jeito de entrar.\n\n" +
+                "Três lugares, em qualquer ordem: a escrita a leste, a cevada a nordeste e o céu a oeste. Um " +
+                "pedaço da tábua já faz o porteiro abrir, mas eu não voltaria com um só."
             },
             {
                 "line_a.puzzle",
@@ -126,21 +137,36 @@ namespace Atlas.EditorTools.Mesopotamia
                 hintDirect = "Fique perto do Navin e escute o que aconteceu com a cidade.",
                 unlockedContext = "O jogador acordou na plataforma de chegada, fora das muralhas. Navin explicou " +
                                   "que a IA da cidade tomou a forma do rei Gilgamesh, perdeu Enkidu, tem medo da " +
-                                  "morte e congelou Uruk, e pediu os 3 fragmentos da tábua de lápis-lazúli."
+                                  "morte e congelou Uruk. A história da cidade está escrita numa tábua de lápis-lazúli " +
+                                  "que Navin não consegue ler, e a casa do rei fica ao norte, no fim da via."
             },
-            // A primeira quest inteira: falar com qualquer pessoa de Uruk. Todo NPC com fala alcança
-            // este nó ao começar a conversa (o campo reaches da tabela de NPCs em
-            // MesopotamiaPuzzleSetup), então não há ninguém "certo" para encontrar.
+            // A primeira missão em dois nós. O primeiro é a cena: o jogador entra no adro do Eanna, o
+            // portão desce na frente dele (QuestGate.closesOnNode) e o Porteiro fala sozinho, sem E
+            // (NpcRemark + WorldSpeech). Nó de cena, sem objetivo, como os explore.*.
             new QuestNodeDefinition
             {
-                id = "uruk.news", title = "O que houve com Uruk",
+                id = "gilgamesh.door", title = "A porta do rei", triggerPoiId = "uruk_eanna",
                 requiredNodes = new[] { "start" },
-                objectiveText = "Fale com alguém em Uruk e descubra o que aconteceu com a cidade.",
-                hintVague = "Alguém aqui há de saber. Há gente no portão, no porto e dentro das muralhas.",
-                hintDirect = "Fale com qualquer pessoa: o Guarda do Portão, o Barqueiro no porto, ou " +
-                             "qualquer um lá dentro. Qualquer conversa serve.",
-                unlockedContext = "O jogador falou com alguém de Uruk e ouviu de primeira mão o que a " +
-                                  "cidade virou: o tempo parado, o rei que não deixa nada mudar."
+                unlockedContext = "O jogador chegou ao adro do Eanna, a casa do rei, e o portão se fechou " +
+                                  "na frente dele. O Porteiro do Eanna disse que ali não entra quem nada " +
+                                  "sabe de Uruk."
+            },
+            // O que a fala do Porteiro alcança quando termina; o diálogo dele também alcança, para quem
+            // chega por fora do adro e aperta E antes de o portão fechar.
+            new QuestNodeDefinition
+            {
+                id = "gilgamesh.porter", title = "O Porteiro do Eanna",
+                requiredNodes = new[] { "start" },
+                objectiveText = "Atravesse o portão da cidade e vá até a casa de Gilgamesh, ao norte.",
+                hintVague = "A casa do rei é o Eanna, o santuário ao norte do mercado. É para lá que a " +
+                            "via principal vai.",
+                hintDirect = "Entre pelo portão da cidade, siga a via para o norte, passe o mercado e vá " +
+                             "até o portão do Eanna. Alguém guarda aquela porta.",
+                unlockedContext = "O Porteiro do Eanna explicou por que o portão se fechou: a casa é do " +
+                                  "rei, e ali só entra quem sabe de Uruk. Há três lugares onde se aprende: " +
+                                  "a escrita, com o Escriba na Casa das Tábuas (leste); a cevada, com o " +
+                                  "Agricultor nos campos (nordeste); e o céu, com o Sacerdote de Anu no " +
+                                  "Templo Branco (oeste). Um só já basta para o Porteiro abrir."
             },
             Explore("explore.harbor", "Porto", "uruk_harbor",
                 "O porto fica ao sul da plataforma de chegada.",
@@ -202,9 +228,11 @@ namespace Atlas.EditorTools.Mesopotamia
             },
             new QuestNodeDefinition
             {
+                // Sem objetivo de propósito: o mercado é um lugar por onde se passa a caminho da casa
+                // do rei, não um passo de missão. O nó continua existindo para o POI, o diário e as
+                // perguntas do duelo.
                 id = "hub", title = "Mercado", triggerPoiId = "mesopotamia_market",
                 requiredNodes = new[] { "start" },
-                objectiveText = "Atravesse o portão e chegue ao mercado, no centro da cidade.",
                 hintVague = "O mercado fica logo depois do portão da cidade.",
                 hintDirect = "Passe pelo portão da cidade, ao norte da plataforma, e siga em frente até o " +
                              "poço do mercado.",
@@ -219,7 +247,7 @@ namespace Atlas.EditorTools.Mesopotamia
             new QuestNodeDefinition
             {
                 id = "line_a.contact", title = "Caminho da escrita", lineId = "line_a",
-                requiredNodes = new[] { "hub" },
+                requiredNodes = new[] { "gilgamesh.porter" },
                 objectiveText = "Fale com o Escriba na Casa das Tábuas, a leste do mercado.",
                 hintVague = "O Escriba trabalha na Casa das Tábuas, a leste do mercado.",
                 hintDirect = "Siga para leste a partir do mercado, perto dos canais da cidade, e procure a " +
@@ -274,7 +302,7 @@ namespace Atlas.EditorTools.Mesopotamia
             new QuestNodeDefinition
             {
                 id = "line_b.contact", title = "Caminho da cevada", lineId = "line_b",
-                requiredNodes = new[] { "hub" },
+                requiredNodes = new[] { "gilgamesh.porter" },
                 objectiveText = "Fale com o Agricultor nos campos de cevada, a nordeste.",
                 hintVague = "Os campos de cevada ficam a nordeste, depois dos canais.",
                 hintDirect = "Saia do mercado para nordeste, passe pelo portão leste e siga a estrada até os " +
@@ -321,14 +349,14 @@ namespace Atlas.EditorTools.Mesopotamia
             new QuestNodeDefinition
             {
                 id = "line_c.contact", title = "Caminho do céu", lineId = "line_c",
-                requiredNodes = new[] { "hub" },
+                requiredNodes = new[] { "gilgamesh.porter" },
                 objectiveText = "Fale com o Sacerdote de Anu no terraço do Templo Branco, a oeste.",
                 hintVague = "O Templo Branco fica no alto do Distrito de Anu, a oeste.",
                 hintDirect = "Vá para oeste, passe pela aldeia de junco e suba o terraço do Distrito de Anu.",
                 unlockedContext = "O Sacerdote de Anu contou que o fogo do Templo Branco apagou. Ele contou, " +
                                   "sem luta, que Anu enviou o Touro do Céu contra Gilgamesh a pedido de Inanna, " +
                                   "e culpa o santuário de Inanna. O único fogo vivo da cidade queima no " +
-                                  "braseiro diante do portão do Eanna, ao lado do Guarda do Eanna."
+                                  "braseiro diante do portão do Eanna, ao lado do Porteiro do Eanna."
             },
             new QuestNodeDefinition
             {
@@ -339,7 +367,7 @@ namespace Atlas.EditorTools.Mesopotamia
                 objectiveText = "Leve brasas do braseiro diante do portão do Eanna até o altar do Templo " +
                                 "Branco, sem correr.",
                 hintVague = "O único fogo vivo da cidade queima diante do portão do Eanna.",
-                hintDirect = "Encha o pote no braseiro ao lado do Guarda do Eanna, volte andando ao terraço e " +
+                hintDirect = "Encha o pote no braseiro ao lado do Porteiro do Eanna, volte andando ao terraço e " +
                              "despeje as brasas no altar de Anu.",
                 unlockedContext = "O jogador reacendeu o altar de Anu com brasas do braseiro do Eanna, e o " +
                                   "Templo Branco voltou a brilhar. Agora o Sacerdote espera que o jogador " +
@@ -439,13 +467,12 @@ namespace Atlas.EditorTools.Mesopotamia
             new QuestNodeDefinition
             {
                 id = "eanna_gate", title = "Portão do Eanna",
-                requiredNodes = new[] { "hub" },
-                objectiveText = "Mostre um pedaço da tábua ao Guarda do Eanna, ao norte do mercado.",
-                hintVague = "O Eanna, ao norte do mercado, abre para quem traz lápis-lazúli do santuário — " +
-                            "um pedaço já basta.",
-                hintDirect = "Termine uma das três linhas, pegue o fragmento e mostre ao Guarda do Eanna, " +
+                requiredNodes = new[] { "gilgamesh.porter" },
+                objectiveText = "Volte ao Porteiro do Eanna e mostre o que você aprendeu.",
+                hintVague = "O Porteiro abre para quem traz um pedaço da tábua do santuário — um só basta.",
+                hintDirect = "Termine uma das três linhas, pegue o fragmento e mostre ao Porteiro do Eanna, " +
                              "diante do portão do santuário.",
-                unlockedContext = "O Guarda do Eanna reconheceu o lápis-lazúli do santuário e abriu o portão. " +
+                unlockedContext = "O Porteiro do Eanna reconheceu o lápis-lazúli do santuário e abriu o portão. " +
                                   "A tábua ainda não está inteira: o jogador entrou com o que tinha, e os " +
                                   "pedaços que faltam continuam lá fora. A Sacerdotisa entrou no pátio."
             },
@@ -534,29 +561,39 @@ namespace Atlas.EditorTools.Mesopotamia
 
         private static QuestDefinition[] QuestList() => new[]
         {
-            // Duas missões principais. A primeira é uma pergunta e se fecha com uma conversa, qualquer
-            // uma; a segunda é a fase inteira. O portão da cidade saiu do rastreador junto com a trava:
-            // ele fica aberto, e responder ao guarda é opcional.
+            // Três missões principais, em ordem de história: uma pergunta, uma recusa, um duelo.
+            // 1. Descobrir termina na porta do rei, que se fecha na cara do jogador.
+            // 2. O conhecimento são as três linhas, e nenhuma delas existe antes dessa porta bater.
+            // 3. O duelo fica escondido (showWhenNodes) até os três conhecimentos — ou até o jogador
+            //    estar dentro, porque o Porteiro abre com um só e aí a missão já está em andamento.
+            // O portão da cidade continua fora do rastreador: ele é uma porta no mundo.
             new QuestDefinition
             {
                 id = "discovery", title = "Descubra o que está acontecendo em Uruk",
                 subQuests = new[]
                 {
-                    Sub("ask", "Falar com alguém de Uruk", "uruk.news")
+                    Sub("porter", "A casa do rei", "gilgamesh.porter")
                 }
             },
             new QuestDefinition
             {
-                id = "tablet", title = "Pegue os 3 fragmentos e derrote Gilgamesh",
+                id = "knowledge", title = "Adquirir conhecimento",
                 subQuests = new[]
                 {
-                    Sub("market", "O mercado", "hub"),
-                    Sub("line_a", "Caminho da escrita", "line_a.contact", "line_a.clay", "line_a.puzzle", "line_a.complete"),
-                    Sub("line_b", "Caminho da cevada", "line_b.contact", "line_b.water", "line_b.complete"),
-                    Sub("line_c", "Caminho do céu", "line_c.contact", "line_c.lit", "line_c.complete"),
-                    Sub("eanna", "O portão do Eanna", "eanna_gate"),
+                    Sub("line_a", "O Escriba", "line_a.contact", "line_a.clay", "line_a.puzzle", "line_a.complete"),
+                    Sub("line_b", "O canal", "line_b.contact", "line_b.water", "line_b.complete"),
+                    Sub("line_c", "O Templo Branco", "line_c.contact", "line_c.lit", "line_c.complete")
+                }
+            },
+            new QuestDefinition
+            {
+                id = "duel", title = "Enfrentar Gilgamesh",
+                showWhenNodes = new[] { "line_a.complete", "line_b.complete", "line_c.complete" },
+                subQuests = new[]
+                {
+                    Sub("entry", "Entrar na casa de Gilgamesh", "eanna_gate"),
                     Sub("courtyard", "O pátio do Eanna", "courtyard", "final_puzzle"),
-                    Sub("duel", "O duelo", "battle"),
+                    Sub("fight", "O duelo", "battle"),
                     Sub("invitation", "O convite do rei", "ending")
                 }
             },

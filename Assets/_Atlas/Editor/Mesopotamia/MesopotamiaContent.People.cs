@@ -20,7 +20,7 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Farmer", "Agricultor", () => Farmer().Nodes()),
             ("Priest of Anu", "Sacerdote de Anu", () => AnuPriest().Nodes()),
             ("Priestess", "Sacerdotisa", () => Priestess().Nodes()),
-            ("Temple Guard", "Guarda do Eanna", () => TempleGuard().Nodes()),
+            ("Temple Guard", "Porteiro do Eanna", () => TempleGuard().Nodes()),
             ("Gilgamesh", "Gilgamesh", () => Gilgamesh().Nodes()),
             // Coisas, não pessoas: o jogador aperta E nelas igual. Ver PropInteractable.
             ("Bitumen Pot", "Pote de betume", () => BitumenPot().Nodes()),
@@ -35,6 +35,37 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Receipt Station", "Tábua do recibo", () => ReceiptStation().Nodes()),
             ("Cone Mosaic", "Mosaico de cones", () => ConeMosaic().Nodes())
         };
+
+        /// <summary>
+        /// What each person says over their own head when the conversation closes, by the goodbye option
+        /// or by Esc. One line per person, kept short because it is read in a bubble and not in the box,
+        /// and written to hold in every state — there is only one, so it cannot speak of a quest step.
+        /// <para>
+        /// People only: a pot does not say goodbye, and Gilgamesh ends his conversation in a duel, where
+        /// nothing is said over anyone's head. The nine names here are the ones
+        /// <c>MesopotamiaPuzzleSetup.GiveAsides</c> gives a mouth to.
+        /// </para>
+        /// </summary>
+        internal static readonly (string file, string line)[] Farewells =
+        {
+            ("Gate Guard", "Siga em frente. Eu fico no portão."),
+            ("Boatman", "Boa viagem. E cuidado onde pisa."),
+            ("Merchant", "Volte sempre, viajante! Volte sempre."),
+            ("Resident", "Volte quando quiser. Sempre tem tâmaras."),
+            ("Scribe", "Vá. Os sinais não se escrevem sozinhos."),
+            ("Farmer", "Vá. O campo não anda sozinho."),
+            ("Priest of Anu", "Que o céu de Anu te acompanhe."),
+            ("Priestess", "Fale baixo ao sair. Inanna escuta."),
+            ("Temple Guard", "Vá, viajante. O Eanna não vai a lugar nenhum.")
+        };
+
+        /// <summary>The person's farewell, or empty for anyone who has none.</summary>
+        internal static string FarewellFor(string file)
+        {
+            foreach (var (name, line) in Farewells)
+                if (name == file) return line;
+            return string.Empty;
+        }
 
         private static Talk TalkFor(string file)
         {

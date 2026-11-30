@@ -35,7 +35,18 @@ namespace Atlas.Dialogue
         /// <summary>O que a bolha de aviso diz quando o jogador chega perto.</summary>
         public virtual string PromptText => "Aperte E / X para conversar";
 
-        public virtual bool CanTalk => isActiveAndEnabled && dialogue != null && dialogue.IsValid(out _);
+        /// <summary>
+        /// Silences the E prompt without silencing the person. Set by <c>NpcAside</c> while this one's
+        /// dialogue has nothing to decide: he says his line as a bubble when the player comes near, and a
+        /// box with a single "Até logo." in it would be a dead end anyway.
+        /// </summary>
+        public bool Muted { get; set; }
+
+        /// <summary>True while the player is in this conversation. Nothing may change the rules mid-talk.</summary>
+        public bool IsInConversation => IsTalking;
+
+        public virtual bool CanTalk =>
+            !Muted && isActiveAndEnabled && dialogue != null && dialogue.IsValid(out _);
 
         protected bool IsTalking { get; private set; }
 

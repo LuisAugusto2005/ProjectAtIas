@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Esta \xE9 a ro\xE7a de mandioca. A mandioca-brava \xE9 venenosa
     crua: \xE9 ralada, espremida no tipiti e torrada at\xE9 virar farinha."
   onlyOnce: 1
+  requiresNode: 

@@ -41,10 +41,28 @@ public class NavigatorBrain : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Navin gives way to the people of the level: when the porter stops the player at the gate, two
+    /// bubbles at once would be two voices over each other, and his is the one that can wait. The wait
+    /// is one-way on purpose — <c>WorldSpeech</c> never waits for Navin, so neither can block the other.
+    /// </summary>
+    private static bool WorldTalking => WorldSpeech.Instance != null && WorldSpeech.Instance.IsSpeaking;
+
     private void Awake()
     {
         Instance = this;
         GeminiService.EnsureInstance();
+    }
+
+    /// <summary>
+    /// Talking to someone cuts Navin off at once. He already waits before starting a line, but a line
+    /// already in the air used to run on over the dialogue box — two voices, one of them nobody asked
+    /// for. Hiding the bubble is enough to stop it: the running Say gives up as soon as the bubble is
+    /// on its way out, and the queue picks up again when the player is free.
+    /// </summary>
+    private void Update()
+    {
+        if (PlayerBusy && bubble != null && bubble.IsShowing) bubble.Hide();
     }
 
     /// <summary>
@@ -105,10 +123,14 @@ public class NavigatorBrain : MonoBehaviour
             if (lines.Count > 0)
             {
                 // Fixed lines wait while a dialogue or minigame owns the player (ScriptedControl covers both).
-                yield return new WaitUntil(() => !PlayerBusy);
+                yield return new WaitUntil(() => !PlayerBusy && !WorldTalking);
                 yield return bubble.Say(lines.Dequeue());
                 continue;
             }
+            // POI narration used to wait only on WorldTalking, and so could start over an open dialogue
+            // box. Now that a box cuts Navin off, starting there would not be rude, it would simply
+            // lose the line: wait for the player to be free, the same as a fixed line does.
+            yield return new WaitUntil(() => !WorldTalking && !PlayerBusy);
             PointOfInterestData poi = queue.Dequeue();
             string text = null;
 

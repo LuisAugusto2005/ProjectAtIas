@@ -44,13 +44,23 @@ MonoBehaviour:
     requiredNodes: []
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: 
-    unlockedContext: "O jogador chegou na plataforma de pedra da clareira, no cruzamento
-      das trilhas. Navin explicou que o objetivo \xE9 explorar a floresta e a aldeia
-      e conversar com as pessoas."
+    unlockedContext: 
     hintVague: 
     hintDirect: 
     objectiveText: 
+    journalText: 
+    navigatorLine: "Ei, acordou! Estamos no litoral do Brasil, na Mata Atl\xE2ntica,
+      por volta de 1500 \u2014 quando chegaram os primeiros europeus.\n\nA aldeia
+      aqui perto \xE9 inspirada, de forma simplificada, nos povos de l\xEDngua tupi
+      da costa. Ela n\xE3o \xE9 um povo espec\xEDfico, e eles n\xE3o ficaram no passado:
+      hoje s\xE3o mais de trezentos povos no Brasil.\n\nE escuta: trov\xE3o, com
+      o c\xE9u limpo. Vem do sudeste e n\xE3o para. Eu n\xE3o sei o que \xE9 isso
+      ainda, e isso me incomoda.\n\nTem uma aldeia logo ao norte, na dire\xE7\xE3o
+      em que voc\xEA est\xE1 olhando. Come\xE7a por l\xE1: pergunta \xE0s pessoas
+      o que est\xE1 acontecendo.\n\nAnda com WASD, segura Shift para correr, E para
+      falar e pegar as coisas. Esc abre o menu, e eu estou nele."
   - id: explore.mata
     title: "Mata Atl\xE2ntica"
     lineId: main
@@ -58,12 +68,18 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_mata_atlantica
-    unlockedContext: "O jogador entrou na Mata Atl\xE2ntica e aprendeu sobre a floresta
-      e o quanto dela resta hoje."
+    unlockedContext: "O jogador aprendeu: A Mata Atl\xE2ntica cobria boa parte do
+      litoral do Brasil em 1500 e \xE9 uma das florestas com mais variedade de plantas
+      e animais do planeta. Hoje resta cerca de 12% dela."
     hintVague: 
     hintDirect: 
-    objectiveText: Siga uma das trilhas que saem da clareira e entre na floresta.
+    objectiveText: 
+    journalText: "A Mata Atl\xE2ntica cobria boa parte do litoral do Brasil em 1500
+      e \xE9 uma das florestas com mais variedade de plantas e animais do planeta.
+      Hoje resta cerca de 12% dela."
+    navigatorLine: 
   - id: explore.povos
     title: Povos Tupi
     lineId: main
@@ -71,12 +87,18 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_povos_tupi
-    unlockedContext: "O jogador chegou \xE0 entrada da aldeia e aprendeu sobre os
-      povos tupi do litoral e sobre os povos ind\xEDgenas de hoje."
+    unlockedContext: "O jogador aprendeu: Em 1500, boa parte do litoral era ocupada
+      por povos de l\xEDnguas tupi-guarani, como os tupinamb\xE1s. Muito do que se
+      sabe vem de relatos europeus e da arqueologia."
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga a trilha para o norte at\xE9 a entrada da aldeia."
+    objectiveText: 
+    journalText: "Em 1500, boa parte do litoral era ocupada por povos de l\xEDnguas
+      tupi-guarani, como os tupinamb\xE1s. Muito do que se sabe vem de relatos europeus
+      e da arqueologia."
+    navigatorLine: 
   - id: explore.aldeia
     title: Aldeia e Malocas
     lineId: main
@@ -84,15 +106,18 @@ MonoBehaviour:
     - explore.povos
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_aldeia
-    unlockedContext: "O jogador chegou \xE0 pra\xE7a da aldeia, cercada pelas malocas.
-      O morubixaba fala das malocas, da pali\xE7ada e das festas na pra\xE7a; o paj\xE9,
-      diante da maloca do norte, fala do marac\xE1 e dos trov\xF5es, que ele chama
-      de Tup\xE3."
+    unlockedContext: "O jogador aprendeu: A aldeia \xE9 um punhado de malocas em
+      volta de uma pra\xE7a, \xE0s vezes cercada por uma pali\xE7ada. A pra\xE7a
+      \xE9 o lugar das reuni\xF5es e das cerim\xF4nias."
     hintVague: 
     hintDirect: 
-    objectiveText: "Entre na aldeia e v\xE1 at\xE9 a pra\xE7a, no meio das malocas.
-      Converse com o morubixaba e com o paj\xE9."
+    objectiveText: 
+    journalText: "A aldeia \xE9 um punhado de malocas em volta de uma pra\xE7a, \xE0s
+      vezes cercada por uma pali\xE7ada. A pra\xE7a \xE9 o lugar das reuni\xF5es
+      e das cerim\xF4nias."
+    navigatorLine: 
   - id: explore.pintura
     title: "Pintura e Cer\xE2mica"
     lineId: main
@@ -100,12 +125,17 @@ MonoBehaviour:
     - explore.aldeia
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_pintura
-    unlockedContext: "O jogador visitou a artes\xE3, que fala do urucum, do jenipapo
-      e dos potes de barro."
+    unlockedContext: 'O jogador aprendeu: O vermelho da pintura vem das sementes
+      do urucum e o preto, do fruto do jenipapo. Os desenhos e seus significados
+      variam de povo para povo.'
     hintVague: 
     hintDirect: 
-    objectiveText: "No lado oeste da pra\xE7a, converse com a artes\xE3."
+    objectiveText: 
+    journalText: O vermelho da pintura vem das sementes do urucum e o preto, do fruto
+      do jenipapo. Os desenhos e seus significados variam de povo para povo.
+    navigatorLine: 
   - id: explore.lingua
     title: "L\xEDngua Tupi"
     lineId: main
@@ -113,13 +143,17 @@ MonoBehaviour:
     - explore.aldeia
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_lingua_tupi
-    unlockedContext: "O jogador ouviu o anci\xE3o contar os nomes dos bichos e das
-      plantas, palavras tupi que hoje est\xE3o no portugu\xEAs."
+    unlockedContext: "O jogador aprendeu: Abacaxi, mandioca, capivara, jacar\xE9,
+      tatu, arara e tucano s\xE3o palavras que o portugu\xEAs do Brasil pegou do
+      tupi."
     hintVague: 
     hintDirect: 
-    objectiveText: "No lado leste da pra\xE7a, sente-se na roda de bancos e ou\xE7a
-      o anci\xE3o."
+    objectiveText: 
+    journalText: "Abacaxi, mandioca, capivara, jacar\xE9, tatu, arara e tucano s\xE3o
+      palavras que o portugu\xEAs do Brasil pegou do tupi."
+    navigatorLine: 
   - id: explore.roca
     title: "Ro\xE7a de Mandioca"
     lineId: main
@@ -127,13 +161,18 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_roca
-    unlockedContext: "O jogador visitou a ro\xE7a de mandioca e a casa de farinha.
-      A agricultora fala da coivara, da mandioca-brava e do tipiti."
+    unlockedContext: "O jogador aprendeu: Para abrir a ro\xE7a, derrubava-se um peda\xE7o
+      de mata e queimava-se a vegeta\xE7\xE3o; o que n\xE3o queimava era amontoado
+      e queimado de novo, a coivara. Depois vinha o plantio."
     hintVague: 
     hintDirect: 
-    objectiveText: "Saia da aldeia pelo port\xE3o leste, ou siga a trilha para o
-      nordeste, at\xE9 a ro\xE7a, e converse com a agricultora."
+    objectiveText: 
+    journalText: "Para abrir a ro\xE7a, derrubava-se um peda\xE7o de mata e queimava-se
+      a vegeta\xE7\xE3o; o que n\xE3o queimava era amontoado e queimado de novo,
+      a coivara. Depois vinha o plantio."
+    navigatorLine: 
   - id: explore.rio
     title: Rio e Canoas
     lineId: main
@@ -141,12 +180,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_rio
-    unlockedContext: O jogador chegou ao porto de canoas no rio, a oeste da aldeia.
+    unlockedContext: "O jogador aprendeu: As canoas, de casca de \xE1rvore ou de
+      tronco escavado, eram o caminho para pescar e viajar pelos rios e pelo mar."
     hintVague: 
     hintDirect: 
-    objectiveText: "Saia da aldeia pelo port\xE3o oeste e des\xE7a at\xE9 o porto
-      de canoas."
+    objectiveText: 
+    journalText: "As canoas, de casca de \xE1rvore ou de tronco escavado, eram o
+      caminho para pescar e viajar pelos rios e pelo mar."
+    navigatorLine: 
   - id: explore.rede
     title: Rede de Dormir
     lineId: main
@@ -154,13 +197,17 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_rede
-    unlockedContext: "O jogador visitou o acampamento de pesca na lagoa. O pescador
-      fala da pesca, das canoas, do moqu\xE9m e da rede de dormir."
+    unlockedContext: "O jogador aprendeu: A rede de dormir foi criada pelos povos
+      ind\xEDgenas das Am\xE9ricas. Os portugueses a descreveram j\xE1 em 1500, na
+      carta de Pero Vaz de Caminha."
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga a trilha para o sudoeste at\xE9 a lagoa e converse com o
-      pescador."
+    objectiveText: 
+    journalText: "A rede de dormir foi criada pelos povos ind\xEDgenas das Am\xE9ricas.
+      Os portugueses a descreveram j\xE1 em 1500, na carta de Pero Vaz de Caminha."
+    navigatorLine: 
   - id: explore.pau_brasil
     title: Pau-Brasil
     lineId: main
@@ -168,12 +215,18 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_pau_brasil
-    unlockedContext: "O jogador conheceu o pau-brasil, a \xE1rvore que, segundo a
-      explica\xE7\xE3o mais aceita, deu nome ao Brasil."
+    unlockedContext: "O jogador aprendeu: O pau-brasil \xE9 nativo da Mata Atl\xE2ntica;
+      os tupis o chamavam de ibirapitanga, algo como \"\xE1rvore vermelha\". Do tronco
+      se tirava uma tinta muito valorizada na Europa."
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga a trilha para o sudeste at\xE9 o bosque de pau-brasil."
+    objectiveText: 
+    journalText: "O pau-brasil \xE9 nativo da Mata Atl\xE2ntica; os tupis o chamavam
+      de ibirapitanga, algo como \"\xE1rvore vermelha\". Do tronco se tirava uma
+      tinta muito valorizada na Europa."
+    navigatorLine: 
   - id: explore.cachoeira
     title: Cachoeira
     lineId: main
@@ -181,12 +234,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_cachoeira
-    unlockedContext: "O jogador chegou \xE0 cachoeira que desce da serra, no norte."
+    unlockedContext: "O jogador aprendeu: Na Mata Atl\xE2ntica, muitos rios descem
+      das serras perto do litoral. A floresta protege as nascentes e as margens."
     hintVague: 
     hintDirect: 
-    objectiveText: "Do porto de canoas, siga a trilha para o norte pela margem do
-      rio at\xE9 a cachoeira."
+    objectiveText: 
+    journalText: "Na Mata Atl\xE2ntica, muitos rios descem das serras perto do litoral.
+      A floresta protege as nascentes e as margens."
+    navigatorLine: 
   - id: explore.cratera
     title: "Cratera de Tup\xE3"
     lineId: main
@@ -194,18 +251,1291 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: brazil_tupa
-    unlockedContext: "O jogador chegou \xE0 beira da cratera de Tup\xE3, onde \xE9
-      sempre noite e trov\xF5es ressoam, e viu a rampa em espiral que desce at\xE9
-      o fundo."
+    unlockedContext: "O jogador aprendeu: A cratera \xE9 funda, de paredes de cristal,
+      e ali \xE9 sempre noite: o trov\xE3o ressoa mesmo com o c\xE9u limpo. \xC9
+      o lugar que a aldeia chama de Tup\xE3."
     hintVague: 
     hintDirect: 
-    objectiveText: "Siga a trilha para o sudeste, passe pelo bosque de pau-brasil
-      e chegue \xE0 beira da cratera."
-  keyItems: []
-  quests: []
+    objectiveText: 
+    journalText: "A cratera \xE9 funda, de paredes de cristal, e ali \xE9 sempre
+      noite: o trov\xE3o ressoa mesmo com o c\xE9u limpo. \xC9 o lugar que a aldeia
+      chama de Tup\xE3."
+    navigatorLine: 
+  - id: aldeia.news
+    title: "O que est\xE1 acontecendo"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A aldeia contou: o c\xE9u ronca a sudeste
+      sem uma nuvem e n\xE3o para. Desde que come\xE7ou, o cauim azedou nas iga\xE7abas,
+      a fogueira da pra\xE7a n\xE3o pega e o remanso da lagoa parou."
+    hintVague: "Quem mora aqui h\xE1 de saber o que mudou."
+    hintDirect: "Siga a trilha para o norte at\xE9 a aldeia e aperte E em qualquer
+      pessoa: o morubixaba na pra\xE7a, o paj\xE9 diante da maloca do norte, a artes\xE3
+      a oeste ou o anci\xE3o na roda de bancos. Escolha \"O que est\xE1 acontecendo
+      aqui?\"."
+    objectiveText: "V\xE1 \xE0 aldeia, ao norte, e pergunte a algu\xE9m o que est\xE1
+      acontecendo."
+    journalText: "A aldeia contou: o c\xE9u ronca a sudeste sem uma nuvem e n\xE3o
+      para. Desde que come\xE7ou, o cauim azedou nas iga\xE7abas, a fogueira da pra\xE7a
+      n\xE3o pega e o remanso da lagoa parou."
+    navigatorLine: "Agora a gente sabe o tamanho da coisa: n\xE3o \xE9 chuva, \xE9
+      um trov\xE3o que ficou. E todos apontaram o mesmo lado, o sudeste.\n\nE todos
+      apontaram a mesma pessoa tamb\xE9m: o paj\xE9, aqui na aldeia, diante da maloca
+      do norte. Pergunta a ele o que aquilo quer."
+  - id: paje.ritual
+    title: O que o ritual pede
+    lineId: main
+    requiredNodes:
+    - aldeia.news
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O paj\xE9 disse o que o ritual pede: o
+      que a terra d\xE1, o que a \xE1gua traz e o que o fogo acaba. Tr\xEAs caminhos,
+      em qualquer ordem."
+    hintVague: "Quem fala de Tup\xE3 na aldeia \xE9 quem cuida dos cantos."
+    hintDirect: "O paj\xE9 fica diante da maloca do norte, na pra\xE7a da aldeia."
+    objectiveText: "Na aldeia, ao norte, pergunte ao paj\xE9 o que aquele trov\xE3o
+      quer."
+    journalText: "O paj\xE9 disse o que o ritual pede: o que a terra d\xE1, o que
+      a \xE1gua traz e o que o fogo acaba. Tr\xEAs caminhos, em qualquer ordem."
+    navigatorLine: "Ent\xE3o \xE9 isso que aquele trov\xE3o quer. Tr\xEAs coisas:
+      o que a terra d\xE1, o que a \xE1gua traz e o que o fogo acaba. Em qualquer
+      ordem.\n\nA ro\xE7a fica a leste, o rio e a lagoa a oeste, e o fogo \xE9 aqui
+      mesmo, na pra\xE7a. O que a gente est\xE1 fazendo aparece no canto da tela;
+      se perder o rumo, aperte V e eu desenho o caminho no ch\xE3o.\n\nE uma coisa:
+      ningu\xE9m tranca aquela cratera. A rampa desce at\xE9 o fundo e voc\xEA pode
+      ir agora, se quiser. S\xF3 que descer de m\xE3os vazias \xE9 descer para perder
+      \u2014 cada uma dessas tr\xEAs coisas \xE9 uma lembran\xE7a que voc\xEA leva
+      para dentro da luta."
+  - id: line_a.contact
+    title: O cauim azedou
+    lineId: main
+    requiredNodes:
+    - paje.ritual
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O cauim azedou nas iga\xE7abas da pra\xE7a
+      e a ro\xE7a n\xE3o rende. A agricultora precisa de massa de mandioca nova."
+    hintVague: O cauim azedou, e cauim se faz de mandioca.
+    hintDirect: "A agricultora est\xE1 na casa de farinha, a leste da aldeia, perto
+      da ro\xE7a."
+    objectiveText: Fale com a agricultora, na casa de farinha a leste da aldeia.
+    journalText: "O cauim azedou nas iga\xE7abas da pra\xE7a e a ro\xE7a n\xE3o rende.
+      A agricultora precisa de massa de mandioca nova."
+    navigatorLine: 
+  - id: line_a.farinha
+    title: A farinha
+    lineId: main
+    requiredNodes:
+    - line_a.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.raizes
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A mandioca-brava tem veneno e n\xE3o se
+      come crua: a raiz \xE9 ralada, a massa \xE9 espremida no tipiti para sair o
+      caldo e depois torrada no forno at\xE9 virar farinha."
+    hintVague: A massa precisa de raiz, e raiz se arranca onde a terra foi queimada.
+    hintDirect: "Pegue ra\xEDzes na coivara, ao lado da ro\xE7a, e aperte E no tipiti
+      da casa de farinha."
+    objectiveText: "Arranque ra\xEDzes de mandioca na coivara, ao lado da ro\xE7a,
+      e fa\xE7a a farinha no tipiti."
+    journalText: "A mandioca-brava tem veneno e n\xE3o se come crua: a raiz \xE9
+      ralada, a massa \xE9 espremida no tipiti para sair o caldo e depois torrada
+      no forno at\xE9 virar farinha."
+    navigatorLine: 
+  - id: line_a.complete
+    title: O caminho da terra
+    lineId: main
+    requiredNodes:
+    - line_a.farinha
+    setsFlags: []
+    grantsItems:
+    - fragment_a
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A farinha virou cauim novo, e a iga\xE7aba
+      \xE9 nossa: o que a terra d\xE1."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Leve a farinha \xE0 agricultora e ou\xE7a o que ela decide sobre
+      a ro\xE7a."
+    journalText: "A farinha virou cauim novo, e a iga\xE7aba \xE9 nossa: o que a
+      terra d\xE1."
+    navigatorLine: "Cauim novo na iga\xE7aba. Reparou que a mandioca-brava \xE9 venenosa
+      crua? Ralar, espremer no tipiti e torrar n\xE3o \xE9 enfeite: \xE9 o que tira
+      o veneno."
+  - id: line_b.contact
+    title: O remanso parado
+    lineId: main
+    requiredNodes:
+    - paje.ritual
+    setsFlags: []
+    grantsItems:
+    - item.cabaca
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O remanso da lagoa parou e o peixe sumiu.
+      \xC1gua de ritual n\xE3o se tira de \xE1gua parada: tem que vir da nascente,
+      serra acima."
+    hintVague: "\xC1gua de ritual n\xE3o se tira de remanso parado."
+    hintDirect: "O pescador est\xE1 no acampamento da lagoa, a sudoeste da clareira."
+    objectiveText: Fale com o pescador, no acampamento da lagoa a sudoeste.
+    journalText: "O remanso da lagoa parou e o peixe sumiu. \xC1gua de ritual n\xE3o
+      se tira de \xE1gua parada: tem que vir da nascente, serra acima."
+    navigatorLine: 
+  - id: line_b.canoa
+    title: Rio acima
+    lineId: main
+    requiredNodes:
+    - line_b.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A p\xE9 n\xE3o se sobe o rio. De canoa,
+      contra a correnteza, sim \u2014 e \xE9 com elas que se pesca e se viaja por
+      aqui."
+    hintVague: "A p\xE9 n\xE3o se sobe o rio."
+    hintDirect: "V\xE1 ao porto de canoas, a oeste da aldeia, e aperte E na canoa
+      de casca."
+    objectiveText: "V\xE1 ao porto de canoas, a oeste da aldeia, e suba o rio de
+      canoa."
+    journalText: "A p\xE9 n\xE3o se sobe o rio. De canoa, contra a correnteza, sim
+      \u2014 e \xE9 com elas que se pesca e se viaja por aqui."
+    navigatorLine: 
+  - id: line_b.nascente
+    title: "A \xE1gua da nascente"
+    lineId: main
+    requiredNodes:
+    - line_b.canoa
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.cabaca
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A caba\xE7a est\xE1 cheia da \xE1gua que
+      desce da serra, onde a floresta protege a nascente: o que a \xE1gua traz."
+    hintVague: "A \xE1gua boa desce da serra."
+    hintDirect: "Suba a trilha da margem at\xE9 a cachoeira, ao norte, e encha a
+      caba\xE7a no po\xE7o."
+    objectiveText: "Encha a caba\xE7a no po\xE7o da cachoeira, ao norte."
+    journalText: "A caba\xE7a est\xE1 cheia da \xE1gua que desce da serra, onde a
+      floresta protege a nascente: o que a \xE1gua traz."
+    navigatorLine: 
+  - id: line_b.complete
+    title: "O caminho da \xE1gua"
+    lineId: main
+    requiredNodes:
+    - line_b.nascente
+    setsFlags: []
+    grantsItems:
+    - fragment_b
+    - item.arco
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O pescador decidiu o que fazer com o remanso
+      parado, e me deu um arco e flechas: \xE9 assim que se pesca em p\xE9 na canoa,
+      e \xE9 o que eu tenho para me defender."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Volte ao pescador, na lagoa, com a caba\xE7a cheia."
+    journalText: "O pescador decidiu o que fazer com o remanso parado, e me deu um
+      arco e flechas: \xE9 assim que se pesca em p\xE9 na canoa, e \xE9 o que eu
+      tenho para me defender."
+    navigatorLine: "Caba\xE7a cheia da \xE1gua da serra. E voc\xEA ganhou um arco
+      \u2014 \xE9 com arco e flecha que se pesca em p\xE9 na canoa, por aqui."
+  - id: line_c.contact
+    title: "O fogo que n\xE3o pega"
+    lineId: main
+    requiredNodes:
+    - paje.ritual
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A fogueira da pra\xE7a n\xE3o pega e a
+      pe\xE7a da artes\xE3 n\xE3o queima. Sem fogo, barro n\xE3o vira pote."
+    hintVague: "Sem fogo, barro n\xE3o vira pe\xE7a."
+    hintDirect: "A artes\xE3 est\xE1 no lado oeste da pra\xE7a da aldeia."
+    objectiveText: "Fale com a artes\xE3, no lado oeste da pra\xE7a da aldeia."
+    journalText: "A fogueira da pra\xE7a n\xE3o pega e a pe\xE7a da artes\xE3 n\xE3o
+      queima. Sem fogo, barro n\xE3o vira pote."
+    navigatorLine: 
+  - id: line_c.barro
+    title: O barro do barranco
+    lineId: main
+    requiredNodes:
+    - line_c.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.barro
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O barro bom \xE9 o da beira do rio. A artes\xE3
+      faz com ele as panelas do fogo e as grandes iga\xE7abas que guardam o cauim."
+    hintVague: "Barro bom \xE9 o da beira do rio."
+    hintDirect: "O barranco de barro fica na margem, logo depois do port\xE3o oeste
+      da aldeia."
+    objectiveText: "Traga barro do barranco, na margem do rio a oeste da aldeia,
+      para a artes\xE3."
+    journalText: "O barro bom \xE9 o da beira do rio. A artes\xE3 faz com ele as
+      panelas do fogo e as grandes iga\xE7abas que guardam o cauim."
+    navigatorLine: 
+  - id: line_c.pintura
+    title: Urucum e jenipapo
+    lineId: main
+    requiredNodes:
+    - line_c.barro
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Pintei a pe\xE7a de vermelho e de preto
+      sobre o fundo claro. Os arque\xF3logos chamam de tradi\xE7\xE3o tupiguarani
+      uma cer\xE2mica assim, achada em muitas regi\xF5es do Brasil."
+    hintVague: "O vermelho e o preto v\xE3o sobre o fundo claro."
+    hintDirect: "Fale com a artes\xE3 e aceite pintar a pe\xE7a: ela dita o desenho
+      e voc\xEA pinta."
+    objectiveText: "Pinte a pe\xE7a com a artes\xE3, no lado oeste da pra\xE7a."
+    journalText: "Pintei a pe\xE7a de vermelho e de preto sobre o fundo claro. Os
+      arque\xF3logos chamam de tradi\xE7\xE3o tupiguarani uma cer\xE2mica assim,
+      achada em muitas regi\xF5es do Brasil."
+    navigatorLine: 
+  - id: line_c.complete
+    title: O caminho do fogo
+    lineId: main
+    requiredNodes:
+    - line_c.pintura
+    setsFlags: []
+    grantsItems:
+    - fragment_c
+    removesItems:
+    - item.sementes
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: As sementes entraram na caba\xE7a e o marac\xE1
+      est\xE1 pronto: o que o fogo acaba. O paj\xE9 j\xE1 decidiu quem vai cantar
+      diante da cratera."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Leve sementes secas dos varais da pra\xE7a ao paj\xE9 e ou\xE7a
+      quem vai cantar."
+    journalText: "As sementes entraram na caba\xE7a e o marac\xE1 est\xE1 pronto:
+      o que o fogo acaba. O paj\xE9 j\xE1 decidiu quem vai cantar diante da cratera."
+    navigatorLine: "O marac\xE1 est\xE1 pronto, pintado de urucum e de jenipapo.
+      D\xE1 para ouvir as sementes l\xE1 dentro."
+  - id: battle
+    title: O duelo
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O trov\xE3o se afastou serra acima, e a
+      noite da cratera abriu no primeiro amanhecer."
+    hintVague: "O trov\xE3o nunca trancou a porta. Ele s\xF3 nunca precisou."
+    hintDirect: "Siga a trilha sudeste, passe pelo bosque de pau-brasil e des\xE7a
+      a rampa em espiral da cratera at\xE9 o fundo. Tup\xE3 est\xE1 no monte de musgo."
+    objectiveText: "Des\xE7a a rampa da cratera, ao sudeste, e enfrente Tup\xE3 no
+      fundo."
+    journalText: "O trov\xE3o se afastou serra acima, e a noite da cratera abriu
+      no primeiro amanhecer."
+    navigatorLine: "Acabou o trov\xE3o. Olha o c\xE9u da cratera: est\xE1 amanhecendo
+      aqui dentro, pela primeira vez."
+  - id: ending
+    title: A noite acaba
+    lineId: main
+    requiredNodes:
+    - battle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Tup\xE3 \xE9 um nome ligado ao trov\xE3o
+      nas l\xEDnguas tupi e guarani, e o que estava ali s\xF3 o havia emprestado.
+      E os povos ind\xEDgenas n\xE3o ficaram no passado: no Censo de 2022, cerca
+      de 1,7 milh\xE3o de pessoas se declararam ind\xEDgenas no Brasil."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Fale com Tup\xE3, no monte."
+    journalText: "Tup\xE3 \xE9 um nome ligado ao trov\xE3o nas l\xEDnguas tupi e
+      guarani, e o que estava ali s\xF3 o havia emprestado. E os povos ind\xEDgenas
+      n\xE3o ficaram no passado: no Censo de 2022, cerca de 1,7 milh\xE3o de pessoas
+      se declararam ind\xEDgenas no Brasil."
+    navigatorLine: "Ent\xE3o era isso: um nome emprestado. Tup\xE3 \xE9 um nome ligado
+      ao trov\xE3o em tupi e em guarani, e os historiadores ainda discutem o que
+      ele queria dizer antes de os jesu\xEDtas o usarem para o Deus crist\xE3o.\n\nE
+      olha, antes de a gente ir: essa gente n\xE3o \xE9 hist\xF3ria antiga. No Censo
+      de 2022, cerca de 1,7 milh\xE3o de pessoas se declararam ind\xEDgenas no Brasil.
+      O Censo de 2010 contou 305 povos e 274 l\xEDnguas.\n\nO portal abriu no monte.
+      Quando quiser."
+  - id: side.escambo.contact
+    title: Gente na praia
+    lineId: main
+    requiredNodes:
+    - paje.ritual
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Chegou gente de fora no bosque de pau-brasil,
+      e eles querem toras da madeira vermelha.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: Chegou gente de fora no bosque de pau-brasil, e eles querem toras
+      da madeira vermelha.
+    navigatorLine: 
+  - id: side.escambo.conta
+    title: A conta do escambo
+    lineId: main
+    requiredNodes:
+    - side.escambo.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.toras
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A conta do escambo: tantas toras de um
+      lado, tantos machados e facas do outro. Foi assim que a extra\xE7\xE3o come\xE7ou,
+      logo depois de 1500."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Leve uma tora de ibirapitanga aos marinheiros, no bosque de pau-brasil
+      a sudeste, e fa\xE7a a conta."
+    journalText: "A conta do escambo: tantas toras de um lado, tantos machados e
+      facas do outro. Foi assim que a extra\xE7\xE3o come\xE7ou, logo depois de 1500."
+    navigatorLine: 
+  - id: side.escambo.complete
+    title: A troca
+    lineId: main
+    requiredNodes:
+    - side.escambo.conta
+    setsFlags: []
+    grantsItems:
+    - item.peixe
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A troca ficou decidida. Por causa da explora\xE7\xE3o,
+      o pau-brasil ficou raro; desde 1978 ele \xE9 a \xE1rvore nacional do Brasil."
+    hintVague: 
+    hintDirect: 
+    objectiveText: Decida com os marinheiros se a troca se faz.
+    journalText: "A troca ficou decidida. Por causa da explora\xE7\xE3o, o pau-brasil
+      ficou raro; desde 1978 ele \xE9 a \xE1rvore nacional do Brasil."
+    navigatorLine: 
+  - id: side.nomes.ask
+    title: Os nomes da mata
+    lineId: main
+    requiredNodes:
+    - explore.lingua
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O anci\xE3o quer ouvir se eu aprendi os
+      nomes das coisas da mata."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O anci\xE3o quer ouvir se eu aprendi os nomes das coisas da mata."
+    navigatorLine: 
+  - id: side.nomes.done
+    title: "O anci\xE3o satisfeito"
+    lineId: main
+    requiredNodes:
+    - side.nomes.ask
+    setsFlags: []
+    grantsItems:
+    - item.farinha
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Acertei os nomes. Na \xE9poca colonial,
+      uma l\xEDngua geral baseada no tupi era falada por muita gente no Brasil, inclusive
+      pelos colonos."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Diga ao anci\xE3o, na roda de bancos a leste da pra\xE7a, os
+      nomes dos bichos da mata."
+    journalText: "Acertei os nomes. Na \xE9poca colonial, uma l\xEDngua geral baseada
+      no tupi era falada por muita gente no Brasil, inclusive pelos colonos."
+    navigatorLine: 
+  - id: side.ervas.ask
+    title: As folhas da pedra alta
+    lineId: main
+    requiredNodes:
+    - paje.ritual
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O paj\xE9 pediu as folhas que s\xF3 nascem
+      na pedra alta, acima da copa das \xE1rvores."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O paj\xE9 pediu as folhas que s\xF3 nascem na pedra alta, acima
+      da copa das \xE1rvores."
+    navigatorLine: 
+  - id: side.ervas.found
+    title: No alto da pedra
+    lineId: main
+    requiredNodes:
+    - side.ervas.ask
+    setsFlags: []
+    grantsItems:
+    - item.folhas
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Colhi as folhas no alto da pedra. De l\xE1
+      se v\xEA a floresta inteira."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Suba a rampa do mirante da pedra, a oeste, e colha as folhas
+      que nascem l\xE1 em cima."
+    journalText: "Colhi as folhas no alto da pedra. De l\xE1 se v\xEA a floresta
+      inteira."
+    navigatorLine: 
+  - id: side.ervas.done
+    title: "As ervas do paj\xE9"
+    lineId: main
+    requiredNodes:
+    - side.ervas.found
+    setsFlags: []
+    grantsItems:
+    - item.ervas
+    removesItems:
+    - item.folhas
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O paj\xE9 cuida da sa\xFAde das pessoas
+      com plantas e com cantos, e conhece as da mata: as que curam e as que fazem
+      mal."
+    hintVague: 
+    hintDirect: 
+    objectiveText: "Leve as folhas ao paj\xE9, na aldeia."
+    journalText: "O paj\xE9 cuida da sa\xFAde das pessoas com plantas e com cantos,
+      e conhece as da mata: as que curam e as que fazem mal."
+    navigatorLine: 
+  - id: lore.maloca
+    title: As malocas
+    lineId: main
+    requiredNodes:
+    - explore.aldeia
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: As malocas eram compridas e cobertas de
+      folhas de palmeira. Em cada uma moravam muitas fam\xEDlias juntas, que dormiam
+      em redes."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "As malocas eram compridas e cobertas de folhas de palmeira. Em
+      cada uma moravam muitas fam\xEDlias juntas, que dormiam em redes."
+    navigatorLine: 
+  - id: lore.palicada
+    title: "A pali\xE7ada"
+    lineId: main
+    requiredNodes:
+    - explore.aldeia
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Algumas aldeias eram cercadas por pali\xE7adas,
+      cercas de troncos fincados no ch\xE3o."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Algumas aldeias eram cercadas por pali\xE7adas, cercas de troncos
+      fincados no ch\xE3o."
+    navigatorLine: 
+  - id: lore.morubixaba
+    title: O morubixaba
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Morubixaba \xE9 o chefe. Para ser ouvido
+      nas reuni\xF5es, precisava ser respeitado por todos e saber falar bem."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Morubixaba \xE9 o chefe. Para ser ouvido nas reuni\xF5es, precisava
+      ser respeitado por todos e saber falar bem."
+    navigatorLine: 
+  - id: lore.cauim
+    title: "O cauim e as iga\xE7abas"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O cauim \xE9 uma bebida fermentada, muitas
+      vezes feita de mandioca, guardada nas grandes iga\xE7abas de barro e bebida
+      nas festas."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O cauim \xE9 uma bebida fermentada, muitas vezes feita de mandioca,
+      guardada nas grandes iga\xE7abas de barro e bebida nas festas."
+    navigatorLine: 
+  - id: lore.urucum
+    title: O urucum
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: A tinta vermelha da pintura corporal vem
+      das sementes do urucum.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: A tinta vermelha da pintura corporal vem das sementes do urucum.
+    navigatorLine: 
+  - id: lore.jenipapo
+    title: O jenipapo
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A tinta preta vem do fruto do jenipapo,
+      e dura v\xE1rios dias na pele."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "A tinta preta vem do fruto do jenipapo, e dura v\xE1rios dias na
+      pele."
+    navigatorLine: 
+  - id: lore.ceramica
+    title: "A cer\xE2mica tupiguarani"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A tradi\xE7\xE3o tupiguarani \xE9 um tipo
+      de cer\xE2mica, muitas vezes pintada de vermelho e preto sobre fundo branco,
+      encontrada em muitas regi\xF5es do Brasil."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "A tradi\xE7\xE3o tupiguarani \xE9 um tipo de cer\xE2mica, muitas
+      vezes pintada de vermelho e preto sobre fundo branco, encontrada em muitas
+      regi\xF5es do Brasil."
+    navigatorLine: 
+  - id: lore.maraca
+    title: "O marac\xE1"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O marac\xE1 \xE9 uma caba\xE7a com sementes
+      dentro, presa num cabo e enfeitada com penas. O paj\xE9 o balan\xE7a nos cantos
+      e nas cerim\xF4nias."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O marac\xE1 \xE9 uma caba\xE7a com sementes dentro, presa num cabo
+      e enfeitada com penas. O paj\xE9 o balan\xE7a nos cantos e nas cerim\xF4nias."
+    navigatorLine: 
+  - id: lore.coivara
+    title: A coivara
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Coivara \xE9 o que n\xE3o queimou na primeira
+      queima: amontoa-se e queima-se de novo, antes de plantar. Em geral os homens
+      derrubavam a mata e as mulheres cuidavam do plantio, da colheita e do preparo
+      da mandioca."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Coivara \xE9 o que n\xE3o queimou na primeira queima: amontoa-se
+      e queima-se de novo, antes de plantar. Em geral os homens derrubavam a mata
+      e as mulheres cuidavam do plantio, da colheita e do preparo da mandioca."
+    navigatorLine: 
+  - id: lore.mandioca_brava
+    title: A mandioca-brava
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A mandioca-brava tem um veneno, o \xE1cido
+      cian\xEDdrico, e n\xE3o pode ser comida crua."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "A mandioca-brava tem um veneno, o \xE1cido cian\xEDdrico, e n\xE3o
+      pode ser comida crua."
+    navigatorLine: 
+  - id: lore.tipiti
+    title: O tipiti
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O tipiti \xE9 um cesto comprido de palha
+      tran\xE7ada: cheio de massa de mandioca, pendurado e puxado pela ponta de baixo,
+      fica fino e espreme o caldo venenoso para fora."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O tipiti \xE9 um cesto comprido de palha tran\xE7ada: cheio de
+      massa de mandioca, pendurado e puxado pela ponta de baixo, fica fino e espreme
+      o caldo venenoso para fora."
+    navigatorLine: 
+  - id: lore.canoa
+    title: As canoas
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Algumas canoas eram feitas de uma grande
+      casca de \xE1rvore; outras, de um tronco inteiro escavado."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Algumas canoas eram feitas de uma grande casca de \xE1rvore; outras,
+      de um tronco inteiro escavado."
+    navigatorLine: 
+  - id: lore.moquem
+    title: "O moqu\xE9m"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O moqu\xE9m \xE9 uma grelha de varas sobre
+      o fogo: o peixe e a carne assam devagar e duram mais. Dessa palavra vem o verbo
+      moquear, que existe no portugu\xEAs."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O moqu\xE9m \xE9 uma grelha de varas sobre o fogo: o peixe e a
+      carne assam devagar e duram mais. Dessa palavra vem o verbo moquear, que existe
+      no portugu\xEAs."
+    navigatorLine: 
+  - id: lore.rede
+    title: A rede de dormir
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O nome rede foi dado pelos portugueses,
+      pela semelhan\xE7a com as redes de pescar. Em tupi, ela se chamava in\xED,
+      e era feita de algod\xE3o ou de fibras de palmeiras, como o tucum e o buriti."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O nome rede foi dado pelos portugueses, pela semelhan\xE7a com
+      as redes de pescar. Em tupi, ela se chamava in\xED, e era feita de algod\xE3o
+      ou de fibras de palmeiras, como o tucum e o buriti."
+    navigatorLine: 
+  - id: lore.nascente
+    title: As nascentes da serra
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Muitos rios que abastecem cidades brasileiras
+      nascem na Mata Atl\xE2ntica, e a floresta ajuda a proteger as nascentes e as
+      margens."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Muitos rios que abastecem cidades brasileiras nascem na Mata Atl\xE2ntica,
+      e a floresta ajuda a proteger as nascentes e as margens."
+    navigatorLine: 
+  - id: lore.tupi
+    title: Palavras do tupi
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Abacaxi vem de palavras tupi que querem
+      dizer algo como "fruta cheirosa".'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: Abacaxi vem de palavras tupi que querem dizer algo como "fruta cheirosa".
+    navigatorLine: 
+  - id: lore.nheengatu
+    title: O nheengatu
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O nheengatu, que vem do tupi antigo, ainda
+      \xE9 falado hoje na regi\xE3o do rio Negro, no Amazonas."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O nheengatu, que vem do tupi antigo, ainda \xE9 falado hoje na
+      regi\xE3o do rio Negro, no Amazonas."
+    navigatorLine: 
+  - id: lore.pau_brasil
+    title: O pau-brasil
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A explica\xE7\xE3o mais aceita \xE9 que
+      o nome Brasil vem do pau-brasil. A palavra j\xE1 era usada antes na Europa
+      para madeiras que davam tinta vermelha."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "A explica\xE7\xE3o mais aceita \xE9 que o nome Brasil vem do pau-brasil.
+      A palavra j\xE1 era usada antes na Europa para madeiras que davam tinta vermelha."
+    navigatorLine: 
+  - id: lore.escambo
+    title: O escambo
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Os portugueses davam ferramentas e outros
+      objetos aos ind\xEDgenas, que cortavam e carregavam os troncos. Essa troca
+      se chama escambo."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Os portugueses davam ferramentas e outros objetos aos ind\xEDgenas,
+      que cortavam e carregavam os troncos. Essa troca se chama escambo."
+    navigatorLine: 
+  - id: lore.tupa_nome
+    title: "O nome Tup\xE3"
+    lineId: main
+    requiredNodes:
+    - explore.cratera
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Numa carta de 1549, o padre Manuel da N\xF3brega
+      escreveu que os tupinamb\xE1s chamavam os trov\xF5es de Tup\xE3. Depois, jesu\xEDtas
+      como Anchieta passaram a usar o nome para o Deus crist\xE3o ao ensinar em tupi,
+      e por isso os historiadores discutem o que o nome queria dizer antes. Em muitas
+      tradi\xE7\xF5es guarani, o criador \xE9 Nhanderu."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Numa carta de 1549, o padre Manuel da N\xF3brega escreveu que os
+      tupinamb\xE1s chamavam os trov\xF5es de Tup\xE3. Depois, jesu\xEDtas como Anchieta
+      passaram a usar o nome para o Deus crist\xE3o ao ensinar em tupi, e por isso
+      os historiadores discutem o que o nome queria dizer antes. Em muitas tradi\xE7\xF5es
+      guarani, o criador \xE9 Nhanderu."
+    navigatorLine: 
+  - id: lore.censo
+    title: "Os povos ind\xEDgenas hoje"
+    lineId: main
+    requiredNodes:
+    - explore.povos
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O Censo de 2010 contou 305 povos ind\xEDgenas
+      no Brasil, falando 274 l\xEDnguas, e grande parte da popula\xE7\xE3o brasileira
+      vive hoje na regi\xE3o da Mata Atl\xE2ntica."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O Censo de 2010 contou 305 povos ind\xEDgenas no Brasil, falando
+      274 l\xEDnguas, e grande parte da popula\xE7\xE3o brasileira vive hoje na regi\xE3o
+      da Mata Atl\xE2ntica."
+    navigatorLine: 
+  - id: decision.a.velha
+    title: "A ro\xE7a velha"
+    lineId: main
+    requiredNodes:
+    - line_a.farinha
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Voltamos \xE0 ro\xE7a velha e esperamos
+      a capoeira. Deu mais caminhada e um cauim bom."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Voltamos \xE0 ro\xE7a velha e esperamos a capoeira. Deu mais caminhada
+      e um cauim bom."
+    navigatorLine: 
+  - id: decision.a.nova
+    title: "A ro\xE7a nova"
+    lineId: main
+    requiredNodes:
+    - line_a.farinha
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Queimamos um trecho de mata nova. Foi r\xE1pido,
+      e aquele peda\xE7o de floresta n\xE3o volta no mesmo ano."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Queimamos um trecho de mata nova. Foi r\xE1pido, e aquele peda\xE7o
+      de floresta n\xE3o volta no mesmo ano."
+    navigatorLine: 
+  - id: decision.b.poupa
+    title: O remanso em paz
+    lineId: main
+    requiredNodes:
+    - line_b.nascente
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Deixamos o remanso em paz e subimos o rio
+      para pescar longe: mais remo, menos peixe, e a \xE1gua volta a correr."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Deixamos o remanso em paz e subimos o rio para pescar longe: mais
+      remo, menos peixe, e a \xE1gua volta a correr."
+    navigatorLine: 
+  - id: decision.b.pesca
+    title: O remanso pescado
+    lineId: main
+    requiredNodes:
+    - line_b.nascente
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Armamos as cestarias no remanso parado
+      e tiramos o peixe que ainda havia ali. A aldeia comeu bem hoje.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: Armamos as cestarias no remanso parado e tiramos o peixe que ainda
+      havia ali. A aldeia comeu bem hoje.
+    navigatorLine: 
+  - id: decision.c.festa
+    title: A aldeia inteira
+    lineId: main
+    requiredNodes:
+    - line_c.pintura
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A aldeia inteira vai junto \xE0 cratera,
+      com cauim e festa na pra\xE7a."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "A aldeia inteira vai junto \xE0 cratera, com cauim e festa na pra\xE7a."
+    navigatorLine: 
+  - id: decision.c.sozinho
+    title: "O paj\xE9 sozinho"
+    lineId: main
+    requiredNodes:
+    - line_c.pintura
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O paj\xE9 vai cantar sozinho diante da
+      cratera, como sempre foi."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "O paj\xE9 vai cantar sozinho diante da cratera, como sempre foi."
+    navigatorLine: 
+  - id: decision.escambo.troca
+    title: A troca feita
+    lineId: main
+    requiredNodes:
+    - side.escambo.conta
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: A troca se fez: toras de ibirapitanga por
+      machados e facas.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 'A troca se fez: toras de ibirapitanga por machados e facas.'
+    navigatorLine: 
+  - id: decision.escambo.recusa
+    title: A troca recusada
+    lineId: main
+    requiredNodes:
+    - side.escambo.conta
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Recusamos a troca, e os marinheiros voltaram
+      para o barco sem as toras.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: Recusamos a troca, e os marinheiros voltaram para o barco sem as
+      toras.
+    navigatorLine: 
+  - id: echo.chief.a
+    title: "O chefe fala da ro\xE7a"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.shaman.b
+    title: "O paj\xE9 fala do remanso"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.artisan.c
+    title: "A artes\xE3 fala do canto"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.elder.escambo
+    title: "O anci\xE3o fala da troca"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  keyItems:
+  - id: fragment_a
+    displayName: "Iga\xE7aba de cauim"
+    description: "Um pote de barro bojudo, pintado de vermelho e preto, com cauim
+      novo dentro. O que a terra d\xE1."
+    icon: {fileID: 21300000, guid: 4b8cb84cbbc6bb74d90e07a68c733474, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: fragment_b
+    displayName: "Caba\xE7a de \xE1gua da nascente"
+    description: "Uma caba\xE7a cheia da \xE1gua que desce da serra, onde a floresta
+      protege a nascente. O que a \xE1gua traz."
+    icon: {fileID: 21300000, guid: e7a21c90ebf37ea4dab5a072d2844b91, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: fragment_c
+    displayName: "Marac\xE1"
+    description: "Uma caba\xE7a com sementes dentro, num cabo enfeitado com penas.
+      O paj\xE9 o balan\xE7a nos cantos."
+    icon: {fileID: 21300000, guid: 1968204af2c0d08458c6332adcdbde8e, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.raizes
+    displayName: "Ra\xEDzes de mandioca"
+    description: "Tr\xEAs ra\xEDzes arrancadas na coivara. Cruas t\xEAm veneno: viram
+      massa no tipiti."
+    icon: {fileID: 21300000, guid: 0a2ff437cf7ed6a4dab6292194c205e5, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.cabaca
+    displayName: "Caba\xE7a vazia"
+    description: "A caba\xE7a que o pescador emprestou, com cord\xE3o de fibra. Vazia,
+      por enquanto."
+    icon: {fileID: 21300000, guid: c4465e90ee50e25469e41a6e93c2e484, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.barro
+    displayName: Barro do barranco
+    description: "Barro liso da beira do rio, sem pedra dentro. \xC9 dele que a artes\xE3
+      faz as iga\xE7abas."
+    icon: {fileID: 21300000, guid: a3884294d2860d549ad5c07652b7b759, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.sementes
+    displayName: Sementes secas
+    description: "Um punhado de sementes duras dos varais da pra\xE7a. Na m\xE3o,
+      j\xE1 fazem barulho."
+    icon: {fileID: 21300000, guid: 05ef94a4040d38e4f954121a9e63c41a, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.toras
+    displayName: Tora de ibirapitanga
+    description: "Uma tora curta de pau-brasil. O corte mostra o miolo vermelho,
+      que mancha a m\xE3o."
+    icon: {fileID: 21300000, guid: ecaa38c3fd7fc0b46acc36e06c0eccd1, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.folhas
+    displayName: Folhas da pedra alta
+    description: "Folhas duras colhidas na fenda da pedra, acima da copa das \xE1rvores.
+      S\xE3o do paj\xE9."
+    icon: {fileID: 21300000, guid: aaaf5f97e149e644ca4fa32847f317f4, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.arco
+    displayName: Arco e flecha
+    description: "O arco do pescador. \xC9 com ele que se pesca em p\xE9 na canoa."
+    icon: {fileID: 21300000, guid: 0c09987c60329c74b811ac005b046b70, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.peixe
+    displayName: Peixe moqueado
+    description: "Peixe assado devagar no moqu\xE9m, sobre o fogo baixo. Assim ele
+      dura mais."
+    icon: {fileID: 21300000, guid: 76270064614e76b4496abada20867084, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.farinha
+    displayName: Farinha de mandioca
+    description: "Farinha torrada no forno, do cesto do anci\xE3o. Seca, e enche
+      a barriga."
+    icon: {fileID: 21300000, guid: cdf6fb209dda4924791ccc0de421ebef, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.ervas
+    displayName: "Ervas do paj\xE9"
+    description: "Um punhado das folhas que o paj\xE9 usa para cuidar das pessoas."
+    icon: {fileID: 21300000, guid: fae2c5639e4756b40a405689a54da1e7, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  quests:
+  - id: descoberta
+    title: Descubra o que acontece na mata
+    sideQuest: 0
+    showWhenNodes: []
+    subQuests:
+    - id: news
+      title: "O que est\xE1 acontecendo"
+      nodeIds:
+      - aldeia.news
+    - id: paje
+      title: O que o ritual pede
+      nodeIds:
+      - paje.ritual
+  - id: conhecimento
+    title: "Re\xFAna o que o ritual pede"
+    sideQuest: 0
+    showWhenNodes: []
+    subQuests:
+    - id: line_a
+      title: Caminho da terra
+      nodeIds:
+      - line_a.contact
+      - line_a.farinha
+      - line_a.complete
+    - id: line_b
+      title: "Caminho da \xE1gua"
+      nodeIds:
+      - line_b.contact
+      - line_b.canoa
+      - line_b.nascente
+      - line_b.complete
+    - id: line_c
+      title: Caminho do fogo
+      nodeIds:
+      - line_c.contact
+      - line_c.barro
+      - line_c.pintura
+      - line_c.complete
+  - id: trovao
+    title: "Enfrentar Tup\xE3"
+    sideQuest: 0
+    showWhenNodes:
+    - line_a.complete
+    - line_b.complete
+    - line_c.complete
+    subQuests:
+    - id: duelo
+      title: O duelo
+      nodeIds:
+      - battle
+    - id: fim
+      title: A noite acaba
+      nodeIds:
+      - ending
+  - id: escambo
+    title: A conta do escambo
+    sideQuest: 1
+    showWhenNodes: []
+    subQuests:
+    - id: conta
+      title: Gente na praia
+      nodeIds:
+      - side.escambo.contact
+      - side.escambo.conta
+      - side.escambo.complete
+  - id: nomes
+    title: Os nomes da mata
+    sideQuest: 1
+    showWhenNodes: []
+    subQuests:
+    - id: nomes
+      title: Os nomes da mata
+      nodeIds:
+      - side.nomes.ask
+      - side.nomes.done
+  - id: ervas
+    title: As folhas da pedra alta
+    sideQuest: 1
+    showWhenNodes: []
+    subQuests:
+    - id: ervas
+      title: As folhas da pedra alta
+      nodeIds:
+      - side.ervas.ask
+      - side.ervas.found
+      - side.ervas.done
+  recapTitle: "O que a mata guarda de voc\xEA"
+  recapLines:
+  - requiresFlags:
+    - mata_poupada
+    text: "Na ro\xE7a, voc\xEA voltou \xE0 terra velha e esperou a capoeira."
+  - requiresFlags:
+    - mata_poupada=false
+    text: "Na ro\xE7a, voc\xEA queimou um trecho de mata nova para plantar logo."
+  - requiresFlags:
+    - remanso_poupado
+    text: "Na lagoa, voc\xEA deixou o remanso em paz e mandou pescar rio acima."
+  - requiresFlags:
+    - remanso_poupado=false
+    text: "Na lagoa, voc\xEA mandou tirar o peixe que ainda havia no remanso parado."
+  - requiresFlags:
+    - festa_da_aldeia
+    text: Diante da cratera, a aldeia inteira foi junto, com cauim e festa.
+  - requiresFlags:
+    - festa_da_aldeia=false
+    text: "Diante da cratera, o paj\xE9 cantou sozinho, como sempre foi."
+  - requiresFlags:
+    - escambo
+    text: "No bosque, voc\xEA trocou as toras de ibirapitanga por machados e facas."
+  - requiresFlags:
+    - escambo=false
+    text: "No bosque, voc\xEA recusou a troca e os marinheiros voltaram sem as toras."
   levelSelectScene: SampleScene
   quickQuestions:
   - "O que fa\xE7o agora?"
   - "O que est\xE1 faltando?"
   - "O que j\xE1 aprendi?"
+  objectiveItemNoun: objeto
+  objectiveItemsTitle: O que o ritual pede

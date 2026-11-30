@@ -14,6 +14,24 @@ Short version of the plan, in order:
 3. Line puzzles (writing, barley, sky) and the final cone mosaic. **(built: routes + the receipt, shaduf and mosaic minigames)**
 4. Turn-based "memory duel" battle against Gilgamesh **(built: `Atlas.Battle` + `Levels/MesopotamiaBattle.asset`, see PROGRESS checkpoint 7)**, then the ziggurat ending **(built: Gilgamesh and the Boatman on the ziggurat top, exit portal)**.
 
+## Brazil level
+
+Built on `feat-merge` with the same systems; the map and build menus are in [Docs/BRAZIL.md](Docs/BRAZIL.md), the
+quest tree in [Docs/design/BRAZIL.md](Docs/design/BRAZIL.md) and the implementation contract in
+[Docs/BRAZIL_NARRATIVE_SPEC.md](Docs/BRAZIL_NARRATIVE_SPEC.md). Three lines (Terra, Água, Fogo), four minigames,
+four decisions, the Tupã duel.
+**Brazil has no locked door — not even the crater.** Uruk's Eanna rule does not apply here: the ramp runs to the
+floor from the first minute, `battle` requires nothing but `start` (which is what arms the arena), and anyone may
+go down and try Tupã with empty hands. What finishing the quests buys is the advantage *inside* the fight — each
+fragment is one "Lembrar", each decision is that memory's bonus or counter-blow, the side quests are "Itens", and
+each teaching node reached is one more question. The last mission of the level, "Enfrentar Tupã", is **withheld,
+never locked**: `showWhenNodes` holds it out of the tracker until the three `line_*.complete`. A `QuestGate`
+appearing in Brazil.unity means the gate came back, and `BrazilSceneWiringTests` fails for it. Content has one source, `Editor/Brazil/BrazilNarrative.*.cs` (**Atlas > Brazil >
+Update All Content**, **Check Content**); `Brazil.unity` is regenerated whole by **Build Brazil Scene**, which ends
+by calling `BrazilNarrativeSetup.Setup()`. The Uruk rules apply unchanged, including `farewell` and `NpcAside`.
+**Tupã is the AI that took the name people give the thunder, never a Tupi creator god** — the framing in
+`Docs/BRAZIL.md` is binding on every line.
+
 ## Japan level
 
 Built on `feature/japan_narrative` with the same systems; contract in [Docs/JAPAN_NARRATIVE_SPEC.md](Docs/JAPAN_NARRATIVE_SPEC.md), facts in [Docs/JAPAN_FACTCHECK.md](Docs/JAPAN_FACTCHECK.md). Content has one source, `Editor/Japan/JapanNarrative.*.cs` (**Atlas > Japan > Update All Content**, **Check Content**). `Japan.unity` is regenerated whole by **Build Japan Scene**, which ends by calling `JapanNarrativeSetup.Setup()`: narrative wiring lives there, never in hand edits. Dialogue authoring helpers (`Talk`, `C`, `Info`, `Bye`) are shared in `Editor/Content/DialogueAuthoring.cs`; the Uruk rules above (state matrix, option order, mission items, echoes) apply to Japan unchanged, except that the sakaki scene and the duel need all three objects (user decision).
@@ -57,10 +75,63 @@ Built on `feature/japan_narrative` with the same systems; contract in [Docs/JAPA
 - Every HUD surface goes through `Atlas.UI.HoloStyle` — colour, alphas, `Box`/`Border`/`Label`/`Panel`, the cached scanline texture. Do not hand-roll a second look. Canvas sorting: bubble 10, HUDs 20, dialogue 50, minigame 60, pause 100.
 - A line's puzzle is a route, not a minigame (the minigames are the receipt in line A, the shaduf in line B and the final cone mosaic): the NPC states a need, the thing you need is somewhere else, and the walk between them is the content. The tool comes from the place that has it, never from the contact node — a tool that appears when you say hello leaves the line with nothing in it.
 - Line B is the shaduf, and the route is short on purpose. It used to be three `SluiceGate`s worked in the order the water allowed, eighty metres apart, with the bucket 265 m away in the reed village: half a kilometre of walking before the puzzle started, and nobody ever played it. Now the bucket sits at the east-gate post, the Agricultor and the shaduf are ~18 m on, and the puzzle is `MinigameKind.Balance` on the shaduf itself — hold left / right to keep the beam level while the water climbs. `Atlas.Core.WaterBalancePuzzle` has the rules; leaving the band spills what was banked and costs time, never the quest. `partilha` is still about the reed village, which is downstream and still dry.
-- **Every option list has the same shape: progress on top, information in the middle, the way out at the bottom.** The player learns where to look once. `MesopotamiaContent.Talk.Node` sorts them, from the kind the authoring helper records — `C(...)` is progress, `Info(...)` is information, `Bye(...)` is the way out — so write them in whatever order reads best and let the sort place them. The sort is stable, which is what keeps a decision node in its written order ("a verdade" before "o que o rei mandou"). The exit cannot be read off `nextNode == -1` at runtime, because an option that ends the talk is not always a goodbye (`C("Eu levo.", null, grants: item.water_jar)` ends it too), which is why this happens at authoring time. `MesopotamiaContentCheck` and `DialogueChoiceOrderTests` fail if anything slips past.
-- **Two main quests, and the first one is a question.** `discovery` ("Descubra o que está acontecendo em Uruk") is one step, the node `uruk.news`, which **every** speaking NPC reaches on hello (`MesopotamiaPuzzleSetup.Npcs`, the `News` row) — there is nobody particular to find. `tablet` ("Pegue os 3 fragmentos e derrote Gilgamesh") is the rest of the level, market included. The city gate is in neither: it is optional and has no `objectiveText`.
-- **Nothing in Uruk is locked behind a conversation.** The city gates stand open from the first minute (the Guarda do Portão's question buys his respect, not the doorway, and `hub` hangs off `start`), and the Eanna opens for **one** fragment, not three, so the duel is reachable after any single line. The conditions are ANDed and there is no "any of", so "holds any fragment" is written as three options, each also requiring NOT the fragments above it: exactly one is ever visible. `MesopotamiaSceneWiringTests.TheCityIsOpen_AndTheMarketDoesNotWaitForTheGuard` and `TheEanna_OpensForOneFragment` fail if either goes back.
+- **A talk with nothing to decide is not a talk.** When every option the player would see is a goodbye
+  — or there is none — a box is a dead end: they read the line and no choice moves anything, so the only
+  way out is Esc. `NpcAside` (on every person the content owns, added by *Setup Content In Scene*) asks
+  `DialogueSession.TryReadOneWayLine` on every node and flag; while the answer is yes it sets
+  `InteractableTarget.Muted`, which takes the E prompt away, and says the line in the bubble when the
+  player walks inside its `radius`. **The line lives by distance, not by a clock**: leave the radius and
+  `WorldSpeech.StopAside` cuts it off mid-sentence (`SpeechBubble.Say` takes a `holdWhile` predicate for
+  this, and a `generation` counter so a new line cuts the old one). A remark is a quest event and has to
+  be said, so a remark preempts an aside and an aside never delays one. The same person goes back to
+  being a conversation the moment the state gives them something to decide. The reading must stay side
+  effect free — calling `Remember` while probing would mark a node heard before the player heard it, and
+  the first telling would come out as `againText`. The distance is tracked for **everyone** who has the
+  component, not only the one-way people: gating it on "has nothing to decide" left `inside` false for
+  anyone with a menu, and his farewell was cut before its first letter.
+- **The box does not simply vanish: the person answers.** `DialogueAsset.farewell` is one line per
+  person, said over their own head by the same `NpcAside` mouth when a conversation closes — by the
+  goodbye option or by Esc, because someone who turns their back was still spoken to. It is per asset
+  and not per node (a flat `MesopotamiaContent.Farewells` table, nine people, written by `Apply`), so
+  it has to hold in every state and must never name a quest step. It waits a moment before starting
+  (`IsDialogueActive` only clears after `ConversationEnded`, and a choice that opens a minigame claims
+  the screen a frame later) and is **dropped**, never queued, if the window closes or the player is
+  busy: a goodbye arriving after the minigame panel is worse than silence. A remark still wins, because
+  a remark is a quest event. The farewell counts as this mouth having spoken, which is what keeps the
+  person's own idle line from talking over their own goodbye.
+- **Two bubbles, and the look is read off the hierarchy, not off a flag.** `HoloStyle.Panel` and
+  `HoloStyle.Holo` are the HUD's two surfaces; speech has its own two. Navin keeps
+  `NavigatorBubbleGraphic` (navy gradient, cyan rim, glow, VarelaRound, growing out of his mouth); an
+  NPC speaking without a box wears the **dialogue box itself** — `SpeechBubbleGraphic` with
+  `DialogueSceneSetup.Ink`, LiberationSans at 26, the box's 22/16 padding, its 34 c/s typing with the
+  punctuation pauses (`DialogueTextReveal`, reused) and its side tail. `SpeechBubble` tells them apart
+  by which graphic the builder gave it (`BubbleLook`, derived from the `boxBody` reference): a
+  serialized flag would outlive a rebuild and lie. The box's numbers live in code because
+  `NavigatorBubbleSetup.ResetToCodeDefaults` flattens anything tuned in the Inspector. The NPC bubble
+  of a level is built only by that level's **Setup Systems**, never by *Rebuild Speech Bubble*, which
+  is Navin's. The box's side tail sits at 38% of the panel's height, so the NPC bubble hangs that far
+  below the head to make the tail land on the face instead of in the air above it.
+- **Every option list has the same shape: progress on top, information in the middle, the way out at the bottom.** The player learns where to look once. `MesopotamiaContent.Talk.Node` sorts them, from the kind the authoring helper records — `C(...)` is progress, `Info(...)` is information, `Bye(...)` is the way out — so write them in whatever order reads best and let the sort place them. The sort is stable, which is what keeps a decision node in its written order ("a verdade" before "o que o rei mandou"). The exit cannot be read off `nextNode == -1` alone, because an option that ends the talk is not always a goodbye (`C("Eu levo.", null, grants: item.water_jar)` ends it too) — but `nextNode == -1` **plus no effect at all** is exactly a goodbye, which is `DialogueChoice.IsWayOut`: one definition, read by the sort, by the order test and by `NpcAside`. `MesopotamiaContentCheck` and `DialogueChoiceOrderTests` fail if anything slips past.
+- **Three main quests, and the first one ends with a door in your face.** `discovery` ("Descubra o que está acontecendo em Uruk") is one step, the node `gilgamesh.porter`: the player walks the processional way to the king's house and, in the forecourt, the Eanna gate comes down (`gilgamesh.door`, triggered by the `uruk_eanna` POI) while the **Porteiro do Eanna** explains that nobody enters who knows nothing of Uruk. `knowledge` ("Adquirir conhecimento") is the three lines, and none of them exists before that refusal — every `line_*.contact` requires `gilgamesh.porter`. `duel` ("Enfrentar Gilgamesh") is the Eanna, the mosaic, the fight and the ending. The city gate and the market are in none of them: both are places, not steps, and `hub` has no `objectiveText`.
+- **The city is open; the king's house is not.** The city gates stand open from the first minute (the Guarda do Portão's question buys his respect, not the doorway) and the three ways of learning are open in any order. The Eanna is the one locked door, and it opens for **one** fragment, not three, so the duel is reachable after any single line. The conditions are ANDed and there is no "any of", so "holds any fragment" is written as three options, each also requiring NOT the fragments above it: exactly one is ever visible. The Porteiro answers to what the player knows — openers for three, for each pair and for each single fragment, in that order, first match wins. `MesopotamiaSceneWiringTests.TheCityIsOpen_AndTheMarketDoesNotWaitForTheGuard`, `TheEanna_OpensForOneFragment` and `TheEannaGate_StandsOpenUntilThePlayerWalksUpToIt` fail if any of it goes back.
+- **A quest can exist and still be nobody's business yet.** `QuestDefinition.showWhenNodes` holds a merely *available* quest out of the tracker, the pause log and Navin's "what now" until those nodes are reached; a quest already **active** is always listed, because hiding the quest the player is in is a lie. It exists for `duel`, which waits for the three `line_*.complete` — or for the player to be inside the house, which the AND-only node list cannot say on its own. Empty = no restriction, which is how every quest saved before the field loads. One rule, three readers: `QuestProgress.Tracker`, `PauseMenuController.BuildQuests` and `ProgressSummary.ActiveObjectives`, all through `QuestProgress.IsListed`.
+- **People can talk without being asked.** `NpcRemark` on the NPC plus one `WorldSpeech` in the scene (one re-aimed `SpeechBubble` for everybody, `SpeechBubble.SetSpeaker`) let an NPC speak in Navin's kind of bubble when a node is reached — no E, no pause, no menu. A remark may reach a node when it ends, which is how the Porteiro's speech closes the first quest. Navin gives way while the world is talking (`NavigatorBrain.WorldTalking`), one-way so neither can block the other; content lives in `MesopotamiaContent.Remarks`, never in the scene. A remark fires on the event only, never on a node already reached when the scene loaded.
+- **Nobody reaches a node by being greeted.** Progress comes from a choice (`QuestNpcTrigger.ApplyChoice`) or from a remark; `MesopotamiaPuzzleSetup.StripStrangers` empties `reachesNodes` on anyone the content tables do not own, because a leftover demo NPC in the market was once opening the city gate by saying hello.
 - A dialogue choice can be hidden by three conditions, all ANDed: `requiresItems` (the player holds them), `requiresFlags` (`"x"` = true, `"x=false"` = recorded false, `"!x"` = not true, i.e. absent or false) and `requiresNodes` (`"id"` = reached, `"!id"` = not reached). A hidden option is never pickable: `DialogueSession.Choose(index)` indexes `VisibleChoices()`. Use `requiresNodes` for progress and flags only for decisions. **Every node needs at least one unconditional exit**, or the player is stranded with no option at all.
+- **An interaction box is not a wall.** A `Fixture`-style box is a non-trigger collider, so the NavMesh bake sees
+  it. Brazil once put a solid 3.4 m box in the crater's 4 m ramp (the voice of a crystal gate that has since been
+  removed): it sealed the ramp, the crater floor became an island, and the mound and the boss were unreachable on
+  foot. Tuck such a box against a wall and leave the corridor clear;
+  `LevelPlaythroughTests.EveryInteractable_CanBeReachedOnFoot` is what catches it.
+- **A setup menu's `FindObjectsByType` and `GameObject.Find` span EVERY loaded scene**, and a test run leaves other
+  levels open. An unscoped "strip the strangers" pass in Brazil's setup emptied **Japan's** `reachesNodes` in memory
+  while Japan.unity on disk stayed fine. Filter every such search by `gameObject.scene` (see
+  `BrazilNarrativeSetup.Mine`). The same trap applies to `QuestTrailSetup`, which names the mesh after the builder's
+  root when the scene has no name yet: a level missing from that list silently gets `Scene_NavMesh.asset`.
+- **An opener whose node has nothing but a goodbye shadows the menu for good.** A prop's "you are not ready yet"
+  state must still carry the menu (`TipitiMenu()`), or the state that matches it hides the progress option
+  permanently: the tipiti's farinha could never be started and Line A was a dead end. Every state of a thing reuses
+  one menu, exactly as a person's does.
 - Player outfits (Greek, Meso, next levels) share one humanoid skeleton and `AtlasPlayer.controller`. `PlayerGreek.fbx`, `PlayerMeso.fbx` and `PlayerLocomotion.fbx` are generated by `Tools/Blender/` (see its README): re-run the scripts instead of editing them, then **Atlas > Player > Rebuild Player Animation Assets**. Gait speeds must match in `build_player_animations.py`, `PlayerCharacterAssets` and `PlayerAnimationAssetTests`.
 
 ## Assemblies

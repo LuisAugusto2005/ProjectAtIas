@@ -21,14 +21,12 @@ public sealed class DialogueChoiceOrderTests
     }
 
     /// <summary>
-    /// A goodbye: it ends the talk and does nothing else. An option that ends the talk but takes an
-    /// item or sets a flag ("Eu levo.", which pockets the water jar) is progress, not a way out —
-    /// which is why the exit cannot be read off <c>nextNode</c> alone.
+    /// A goodbye: it ends the talk and does nothing else. The definition lives on the data now
+    /// (<see cref="DialogueChoice.IsWayOut"/>), because the view reads it too — the way out gets its
+    /// own band at the bottom of the list, and a node that only says goodbye is spoken as a bubble
+    /// instead of opening a box. One definition, read by the test and by the screen.
     /// </summary>
-    private static bool IsWayOut(DialogueChoice c) =>
-        c.nextNode == -1 && string.IsNullOrEmpty(c.opensPuzzle) &&
-        c.setsFlags.Length == 0 && c.grantsItems.Length == 0 &&
-        c.removesItems.Length == 0 && c.reachesNodes.Length == 0;
+    private static bool IsWayOut(DialogueChoice c) => c.IsWayOut;
 
     [Test]
     public void InformationNeverSitsAboveProgress()

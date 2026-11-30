@@ -176,8 +176,10 @@ namespace Atlas.UI
             }
             else
             {
-                text.Append($"<size=4>\n</size><size=16><b>{view.Child.title}</b></size>");
-                if (view.Step != null) text.Append($"\n<size=14><color={HoloStyle.DimHex}>{view.Step.objectiveText}</color></size>");
+                // The step's own title ("A casa do rei") sat between the quest name and the objective
+                // saying, in other words, what the line below already says.
+                if (view.Step != null)
+                    text.Append($"<size=4>\n</size><size=15><color={HoloStyle.DimHex}>{view.Step.objectiveText}</color></size>");
             }
             body = text.ToString();
             distanceIn = 0f; // the footer catches up on the next frame

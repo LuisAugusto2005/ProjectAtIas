@@ -37,7 +37,7 @@ namespace Atlas.EditorTools.Mesopotamia
             ("Agricultor", null), ("Shaduf", new Vector3(131f, 0f, 164f)),
             ("Balde de Junco", new Vector3(126f, 0f, 157f)), // do lado do shaduf; o portão leste fica atrás da muralha
             ("Sacerdote de Anu", null), ("Altar de Anu", null),
-            ("Guarda do Eanna", new Vector3(-8f, 0f, 80f)), ("Sacerdotisa", new Vector3(-8f, 0f, 80f)),
+            ("Porteiro do Eanna", new Vector3(-8f, 0f, 80f)), ("Sacerdotisa", new Vector3(-8f, 0f, 80f)),
             ("Braseiro", new Vector3(-8f, 0f, 80f)) // the generated one by the Eanna gate that gives the embers
         };
 

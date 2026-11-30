@@ -29,6 +29,23 @@ namespace Atlas.Dialogue
         [Tooltip("A opção só aparece conforme estes nós. \"id\": nó alcançado; \"!id\": nó ainda não alcançado.")]
         public string[] requiresNodes = Array.Empty<string>();
 
+        /// <summary>
+        /// A goodbye: it ends the talk and does nothing else. An option that ends the talk but takes an
+        /// item or sets a flag ("Eu levo.", which pockets the water jar) is progress, not a way out, which
+        /// is why the exit cannot be read off <see cref="nextNode"/> alone. The view reads this to put the
+        /// way out in its own band at the bottom, and NpcAside reads it to know a node that only says
+        /// goodbye: that one is spoken as a bubble instead of opening a box.
+        /// </summary>
+        public bool IsWayOut =>
+            nextNode == -1 && string.IsNullOrEmpty(opensPuzzle) &&
+            (setsFlags == null || setsFlags.Length == 0) &&
+            (grantsItems == null || grantsItems.Length == 0) &&
+            (removesItems == null || removesItems.Length == 0) &&
+            (reachesNodes == null || reachesNodes.Length == 0);
+
+        /// <summary>Only there to be asked: the middle band of the list.</summary>
+        public bool IsInformation => dimWhenRead && !IsWayOut;
+
         /// <summary>True when the option carries no condition at all: the kind every node needs one of.</summary>
         public bool IsUnconditional =>
             (requiresItems == null || requiresItems.Length == 0) &&
@@ -60,6 +77,16 @@ namespace Atlas.Dialogue
         [Tooltip("Aberturas em ordem: a primeira cujas condições valem escolhe o nó de entrada (nextNode) e aplica " +
                  "seus efeitos. O texto é ignorado. Nenhuma vale: nó 0.")]
         public DialogueChoice[] openers = Array.Empty<DialogueChoice>();
+        [Tooltip("Despedida: o que esta pessoa diz no balão quando a conversa acaba, sem caixa e sem input. " +
+                 "Uma por pessoa. Vazio: ela fica calada ao fim da conversa.")]
+        [TextArea(2, 3)] public string farewell = "";
+
+        /// <summary>
+        /// Said over the speaker's head by <c>NpcAside</c> when a conversation ends, in place of the box
+        /// simply vanishing. It is deliberately not part of <see cref="IsValid"/>: somebody with nothing
+        /// to say at the door is valid, only silent.
+        /// </summary>
+        public bool HasFarewell => !string.IsNullOrWhiteSpace(farewell);
 
         public bool IsValid(out string error)
         {

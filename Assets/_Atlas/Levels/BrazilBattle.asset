@@ -1,0 +1,313 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e99006bf483c5f4db2516a3994de557, type: 3}
+  m_Name: BrazilBattle
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.BattleDefinition
+  bossName: "Tup\xE3"
+  bossTitle: "O que tomou o nome do trov\xE3o"
+  bossBarLabel: "Trov\xE3o"
+  bossMax: 240
+  playerBarLabel: Coragem
+  playerMax: 100
+  attackName: Atacar
+  attackDescription: "Uma flecha. Est\xE1 sempre \xE0 m\xE3o, mas o trov\xE3o quase
+    n\xE3o cede \xE0 for\xE7a."
+  attackMin: 14
+  attackMax: 18
+  memoryCommandName: Lembrar
+  memoryCommandDescription: "Use o que o ritual pediu: a iga\xE7aba de cauim, a caba\xE7a
+    de \xE1gua da nascente e o marac\xE1. Cada um \xE9 lembrado uma vez por duelo
+    e cala muito o trov\xE3o."
+  itemCommandName: Itens
+  itemCommandDescription: Use o que a aldeia te deu pelo caminho. Cada item serve
+    uma vez.
+  correctAnswerDamage: 30
+  correctAnswerHeal: 10
+  finalQuestion: 1
+  wrongFinalRecovery: 0.15
+  finalQuestionLine: "UMA \xDALTIMA PERGUNTA. SE VOC\xCA SOUBER, EU DEVOLVO O DIA."
+  correctLine: "VOC\xCA SABE... At\xE9 o meu trov\xE3o baixa quando algu\xE9m sabe."
+  wrongLine: "EST\xC1 VENDO? AT\xC9 VOC\xCA ESQUECE. MELHOR DEIXAR TUDO ESCURO."
+  introLine: "VOC\xCA TROUXE O QUE ELES PEDEM. MAS A NOITE FICA.\nEu recriei esta
+    mata inteira, e para ser temido nela peguei a palavra que eles usam quando o
+    c\xE9u ronca."
+  victoryLine: "O trov\xE3o... parou. Eu s\xF3 queria que algu\xE9m olhasse para
+    este lugar. Voc\xEA olhou, e aprendeu o nome das coisas daqui."
+  navigatorVictoryLine: "Conseguimos! Olha o c\xE9u da cratera: est\xE1 amanhecendo
+    aqui dentro. E repara numa coisa: o nome nunca foi dele. Tup\xE3 \xE9 um nome
+    ligado ao trov\xE3o em tupi e em guarani, e os historiadores ainda discutem o
+    que ele queria dizer antes."
+  defeatLine: "EST\xC1 VENDO? A NOITE N\xC3O ACABA."
+  navigatorDefeatLine: "Respira. Voc\xEA n\xE3o perdeu: o trov\xE3o s\xF3 mostrou
+    que ainda falta saber algo. Pense no que a aldeia te contou e tente de novo."
+  firstAttackNavigatorLine: "Viu? Flecha quase n\xE3o cala o trov\xE3o. Saber vence
+    for\xE7a: use Lembrar com o que o ritual pediu."
+  retryNavigatorLine: "De novo! Agora voc\xEA j\xE1 conhece essa coisa, ent\xE3o
+    vou pular a explica\xE7\xE3o. Lembre do que as pessoas te contaram."
+  tutorialNavigatorLine: "A barra l\xE1 em cima \xE9 o Trov\xE3o dele. Atacar tira
+    pouco; lembrar o que voc\xEA viveu nesta mata cala muito. E quando ele fraquejar,
+    vai te testar com perguntas."
+  noMemoriesHint: "Re\xFAna o que o ritual pede nas quests da aldeia."
+  bossRecoveredNavigatorLine: "O trov\xE3o subiu um pouco. Continue lembrando da
+    mata, voc\xEA est\xE1 perto!"
+  phases:
+  - name: "O trov\xE3o"
+    startsAt: 1
+    questionCount: 0
+    quizLine: 
+    openingLine: 
+    auraColor: {r: 0.62, g: 0.5, b: 0.92, a: 1}
+    moves:
+    - name: "Trov\xE3o sem nuvem"
+      line: "ESCUTE. O C\xC9U EST\xC1 LIMPO, E AINDA ASSIM EU RONCO."
+      minDamage: 10
+      maxDamage: 14
+      guardPercent: 0
+      visual: 4
+      weight: 1.4
+    - name: Estrondo
+      line: 
+      minDamage: 9
+      maxDamage: 13
+      guardPercent: 0
+      visual: 0
+      weight: 1
+  - name: A noite
+    startsAt: 0.66
+    questionCount: 2
+    quizLine: "VOC\xCA DIZ QUE CONHECE ESTA MATA? ENT\xC3O RESPONDA."
+    openingLine: "ELES ME DERAM O NOME DO TROV\xC3O, E EU FIQUEI COM A NOITE TAMB\xC9M."
+    auraColor: {r: 0.3, g: 0.26, b: 0.52, a: 1}
+    moves:
+    - name: Noite sem fim
+      line: "AQUI N\xC3O AMANHECE. NUNCA AMANHECEU."
+      minDamage: 11
+      maxDamage: 15
+      guardPercent: 0
+      visual: 1
+      weight: 1.4
+    - name: "Trov\xE3o sem nuvem"
+      line: "ESCUTE. O C\xC9U EST\xC1 LIMPO, E AINDA ASSIM EU RONCO."
+      minDamage: 10
+      maxDamage: 14
+      guardPercent: 0
+      visual: 4
+      weight: 1.4
+  - name: "O rel\xE2mpago"
+    startsAt: 0.33
+    questionCount: 2
+    quizLine: "AINDA DE P\xC9? VAMOS VER O QUANTO VOC\xCA APRENDEU."
+    openingLine: "EU SOU O ESTRONDO E O CLAR\xC3O. N\xC3O SOU S\xD3 UM NOME!"
+    auraColor: {r: 0.9, g: 0.8, b: 0.35, a: 1}
+    moves:
+    - name: Vento da serra
+      line: "O VENTO QUE DESCE A SERRA \xC9 MEU TAMB\xC9M!"
+      minDamage: 12
+      maxDamage: 16
+      guardPercent: 0
+      visual: 5
+      weight: 1.5
+    - name: Noite sem fim
+      line: "AQUI N\xC3O AMANHECE. NUNCA AMANHECEU."
+      minDamage: 11
+      maxDamage: 15
+      guardPercent: 0
+      visual: 1
+      weight: 1.4
+  memories:
+  - itemId: fragment_a
+    displayName: "Iga\xE7aba de cauim"
+    description: "O que a terra d\xE1: cauim novo, feito da farinha que voc\xEA espremeu
+      no tipiti. Lembrar da ro\xE7a abala o trov\xE3o."
+    power: 45
+    flag: mata_poupada
+    bonusIfFlagTrue: 1
+    bonusAmount: 15
+    bonusLine: "A ro\xE7a velha esperou, e o cauim saiu bom. Essa paci\xEAncia pesa
+      mais!"
+    powerIfFlagFalse: 25
+    counterDamageIfFlagFalse: 10
+    counterLine: "ESSE CAUIM VEIO DE PRESSA, DE MATA QUEIMADA. N\xC3O ME DIZ NADA!"
+  - itemId: fragment_b
+    displayName: "Caba\xE7a de \xE1gua da nascente"
+    description: "O que a \xE1gua traz: \xE1gua que desce da serra, onde a floresta
+      protege a nascente. Lembrar do rio cala o trov\xE3o."
+    power: 45
+    flag: remanso_poupado
+    bonusIfFlagTrue: 1
+    bonusAmount: 15
+    bonusLine: "O remanso ficou em paz e voltou a correr. A \xE1gua lembra disso!"
+    powerIfFlagFalse: 30
+    counterDamageIfFlagFalse: 0
+    counterLine: 
+  - itemId: fragment_c
+    displayName: "Marac\xE1"
+    description: "O que o fogo acaba: a caba\xE7a pintada de urucum e de jenipapo,
+      queimada no forno, com as sementes dentro. Lembrar do canto cala o trov\xE3o."
+    power: 40
+    flag: festa_da_aldeia
+    bonusIfFlagTrue: 2
+    bonusAmount: 25
+    bonusLine: "A aldeia inteira desceu com o paj\xE9, e o canto vem de muitas bocas:
+      a sua coragem volta!"
+    powerIfFlagFalse: 52
+    counterDamageIfFlagFalse: 0
+    counterLine: 
+  items:
+  - itemId: item.peixe
+    displayName: Peixe moqueado
+    description: "Peixe assado devagar no moqu\xE9m. Devolve 30 de Coragem."
+    effect: 0
+    amount: 30
+  - itemId: item.farinha
+    displayName: Farinha de mandioca
+    description: "Farinha torrada, do cesto do anci\xE3o. Devolve 25 de Coragem."
+    effect: 0
+    amount: 25
+  - itemId: item.ervas
+    displayName: "Ervas do paj\xE9"
+    description: "As folhas que o paj\xE9 usa para cuidar das pessoas. Somam 20 ao
+      pr\xF3ximo Lembrar."
+    effect: 2
+    amount: 20
+  questions:
+  - question: "Por que a mandioca-brava n\xE3o pode ser comida crua?"
+    answers:
+    - "Porque crua ela tem um veneno, o \xE1cido cian\xEDdrico"
+    - "Porque \xE9 muito dura de morder"
+    - "Porque s\xF3 amadurece depois de assada"
+    - "Porque crua ela n\xE3o tem gosto"
+    correctIndex: 0
+    explanation: "A mandioca-brava tem um veneno, o \xE1cido cian\xEDdrico. Por isso
+      a raiz \xE9 ralada, a massa \xE9 espremida no tipiti e depois torrada no forno."
+    poiId: brazil_roca
+    teachingNode: explore.roca
+  - question: Para que serve o tipiti?
+    answers:
+    - Para espremer o caldo venenoso da massa de mandioca
+    - Para carregar peixe do rio
+    - Para guardar o cauim das festas
+    - Para dormir, como uma rede
+    correctIndex: 0
+    explanation: "O tipiti \xE9 um cesto comprido de palha tran\xE7ada: cheio de
+      massa de mandioca, pendurado e puxado pela ponta de baixo, ele espreme o caldo
+      venenoso para fora."
+    poiId: brazil_roca
+    teachingNode: explore.roca
+  - question: Como os tupis chamavam o pau-brasil?
+    answers:
+    - "Ibirapitanga, algo como \"\xE1rvore vermelha\""
+    - "Jenipapo, a \xE1rvore da tinta preta"
+    - "Ju\xE7ara, a palmeira do palmito"
+    - "Emba\xFAba, a \xE1rvore dos formigueiros"
+    correctIndex: 0
+    explanation: "Os tupis chamavam o pau-brasil de ibirapitanga, algo como \"\xE1rvore
+      vermelha\", por causa da tinta que se tirava do tronco."
+    poiId: brazil_pau_brasil
+    teachingNode: explore.pau_brasil
+  - question: "Segundo a explica\xE7\xE3o mais aceita, de onde vem o nome Brasil?"
+    answers:
+    - "Do pau-brasil, a \xE1rvore de madeira vermelha"
+    - "Do nome de um navegador portugu\xEAs"
+    - De uma palavra tupi que quer dizer "terra boa"
+    - "Do nome de um santo do calend\xE1rio"
+    correctIndex: 0
+    explanation: "A explica\xE7\xE3o mais aceita \xE9 que o nome vem do pau-brasil.
+      A palavra \"brasil\" j\xE1 era usada antes na Europa para madeiras que davam
+      tinta vermelha."
+    poiId: brazil_pau_brasil
+    teachingNode: explore.pau_brasil
+  - question: "Quanto resta hoje da \xE1rea original da Mata Atl\xE2ntica?"
+    answers:
+    - Cerca de 12%
+    - Cerca de metade
+    - Quase tudo, uns 90%
+    - 'Nada: ela desapareceu'
+    correctIndex: 0
+    explanation: "Hoje resta cerca de 12% da \xE1rea original da Mata Atl\xE2ntica;
+      o resto foi derrubado ao longo dos s\xE9culos para dar lugar a planta\xE7\xF5es,
+      pastos e cidades."
+    poiId: brazil_mata_atlantica
+    teachingNode: explore.mata
+  - question: "Quantos povos ind\xEDgenas o Censo de 2010 contou no Brasil?"
+    answers:
+    - "305 povos, falando 274 l\xEDnguas"
+    - "Um povo s\xF3, os tupinamb\xE1s"
+    - Doze povos, todos no litoral
+    - 'Nenhum: eles ficaram no passado'
+    correctIndex: 0
+    explanation: "O Censo de 2010 contou 305 povos ind\xEDgenas no Brasil, falando
+      274 l\xEDnguas. No Censo de 2022, cerca de 1,7 milh\xE3o de pessoas se declararam
+      ind\xEDgenas."
+    poiId: brazil_povos_tupi
+    teachingNode: explore.povos
+  - question: Quem criou a rede de dormir?
+    answers:
+    - "Os povos ind\xEDgenas das Am\xE9ricas"
+    - Os marinheiros portugueses
+    - "Os pescadores do Mediterr\xE2neo"
+    - "Ningu\xE9m sabe: ela \xE9 muito antiga"
+    correctIndex: 0
+    explanation: "A rede de dormir foi criada pelos povos ind\xEDgenas das Am\xE9ricas.
+      Os portugueses a descreveram j\xE1 em 1500, na carta de Pero Vaz de Caminha,
+      e o nome \"rede\" foi eles que deram."
+    poiId: brazil_rede
+    teachingNode: explore.rede
+  - question: De onde vem a tinta vermelha da pintura corporal?
+    answers:
+    - Das sementes do urucum
+    - Do fruto do jenipapo
+    - Do miolo do pau-brasil
+    - Do barro da beira do rio
+    correctIndex: 0
+    explanation: O vermelho vem das sementes do urucum, e o preto vem do fruto do
+      jenipapo.
+    poiId: brazil_pintura
+    teachingNode: explore.pintura
+  - question: A palavra abacaxi vem do tupi. O que ela quer dizer?
+    answers:
+    - Algo como "fruta cheirosa"
+    - Algo como "fruta de espinho"
+    - Algo como "fruta do sol"
+    - Algo como "fruta da praia"
+    correctIndex: 0
+    explanation: "Abacaxi vem de palavras tupi que querem dizer algo como \"fruta
+      cheirosa\". Mandioca, capivara, jacar\xE9, tatu, arara e tucano tamb\xE9m v\xEAm
+      do tupi."
+    poiId: brazil_lingua_tupi
+    teachingNode: explore.lingua
+  - question: "O que \xE9 o moqu\xE9m?"
+    answers:
+    - Uma grelha de varas sobre o fogo, onde a comida assa devagar
+    - Uma armadilha de cestaria para peixe
+    - "Uma canoa feita de casca de \xE1rvore"
+    - Um pote de barro para guardar bebida
+    correctIndex: 0
+    explanation: "O moqu\xE9m \xE9 uma grelha de varas sobre o fogo: o peixe e a
+      carne assam devagar e duram mais. Dessa palavra vem o verbo moquear, que existe
+      no portugu\xEAs."
+    poiId: brazil_rio
+    teachingNode: explore.rio
+  - question: "O que o padre N\xF3brega escreveu, numa carta de 1549, sobre o nome
+      Tup\xE3?"
+    answers:
+    - "Que os tupinamb\xE1s chamavam os trov\xF5es de Tup\xE3"
+    - "Que Tup\xE3 era o criador do mundo para os tupis"
+    - "Que Tup\xE3 era o nome de um chefe tupinamb\xE1"
+    - "Que Tup\xE3 era uma montanha sagrada"
+    correctIndex: 0
+    explanation: "Numa carta de 1549, o jesu\xEDta Manuel da N\xF3brega escreveu
+      que os tupinamb\xE1s chamavam os trov\xF5es de Tup\xE3. Depois, jesu\xEDtas
+      como Anchieta passaram a usar o nome para o Deus crist\xE3o ao ensinar em tupi,
+      e por isso os historiadores discutem o que ele queria dizer antes."
+    poiId: brazil_tupa
+    teachingNode: explore.cratera

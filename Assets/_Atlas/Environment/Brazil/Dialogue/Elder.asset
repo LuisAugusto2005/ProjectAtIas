@@ -14,30 +14,1232 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: "Anci\xE3o"
   nodes:
-  - text: "Senta, senta. Os mais novos gostam de ouvir os nomes das coisas da mata.
-      Quer ouvir tamb\xE9m?"
+  - text: "Senta, senta. O que voc\xEA quer ouvir?"
+    againText: 
     choices:
-    - text: "Que nomes s\xE3o esses?"
-      nextNode: 1
-    - text: E os bichos do rio?
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Senta, senta. Os mais novos gostam de ouvir os nomes das coisas da mata.
+      Quer ouvir tamb\xE9m?"
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "J\xE1 ouvi trov\xE3o a vida toda, viajante. Esse \xE9 outro: n\xE3o vem
+      de nuvem e n\xE3o vai embora. Vem daquele buraco a sudeste, e o paj\xE9 n\xE3o
+      dorme desde ent\xE3o."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Aquele p\xE1ssaro de bico enorme \xE9 o tucano. O de penas vermelhas e
       azuis, que grita alto, \xE9 a arara. E o bicho de casco, que se enrola numa
       bola, \xE9 o tatu."
+    againText: 
     choices:
-    - text: E os bichos do rio?
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "O grande, de pelo marrom, que come capim na beira da \xE1gua, \xE9 a capivara.
-      O de couro duro e dentes grandes \xE9 o jacar\xE9. E a raiz que vira farinha,
+      O de couro duro e dentes grandes \xE9 o jacar\xE9. E a raiz que vira farinha
       voc\xEA j\xE1 conhece: \xE9 a mandioca."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Pois ent\xE3o presta aten\xE7\xE3o, que depois eu pergunto. Essas palavras
+      todas o portugu\xEAs pegou da nossa l\xEDngua, e ainda usa."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o me diga, viajante: o p\xE1ssaro de bico enorme, que come fruta
+      no alto da \xE1rvore. Qual \xE9 o nome dele?"
+    againText: 
+    choices:
+    - text: Tucano.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes:
+      - side.nomes.done
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Arara.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Capivara.
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixa eu olhar mais um pouco.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tucano! Esse \xE9 o nome. Leve esta farinha, que voc\xEA andou muito hoje.\nNa
+      \xE9poca dos colonos, uma l\xEDngua geral tirada do tupi era falada por muita
+      gente neste pa\xEDs, inclusive por eles."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "N\xE3o, essa \xE9 outra. Olha de novo para o bico: enorme, colorido, maior
+      que a cabe\xE7a do bicho. Volta e me diz."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA aprendeu os nomes. Agora eles n\xE3o se perdem."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube da troca no bosque. Machado de ferro corta num dia o que a gente
+      leva uma lua para cortar. E a \xE1rvore vermelha n\xE3o nasce de novo numa
+      lua."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que voc\xEA mandou os homens do barco de volta sem as toras. Eles
+      voltam, viajante. Gente assim sempre volta."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O trov\xE3o calou. Vou ter uma hist\xF3ria nova para contar na roda, e
+      ela \xE9 sobre voc\xEA."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso a\xED tem dono, e n\xE3o sou eu. Leve a quem pediu."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Me ensine os nomes da mata.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - explore.lingua
+      - '!side.nomes.ask'
+      reachesNodes:
+      - side.nomes.ask
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Pode me perguntar.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.nomes.ask
+      - '!side.nomes.done'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que nomes s\xE3o esses?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.tupi
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E os bichos do rio?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.nheengatu
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - escambo
+    requiresNodes:
+    - side.escambo.complete
+    - '!echo.elder.escambo'
+    reachesNodes:
+    - echo.elder.escambo
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - escambo=false
+    requiresNodes:
+    - side.escambo.complete
+    - '!echo.elder.escambo'
+    reachesNodes:
+    - echo.elder.escambo
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.nomes.done
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.raizes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.cabaca
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.barro
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.sementes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.toras
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.folhas
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: "V\xE1, mas volte para ouvir o resto."

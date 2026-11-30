@@ -21,3 +21,4 @@ MonoBehaviour:
   fallbackText: "Que cachoeira! Na Mata Atl\xE2ntica, muitos rios descem das serras,
     e a floresta protege as nascentes."
   onlyOnce: 1
+  requiresNode: 

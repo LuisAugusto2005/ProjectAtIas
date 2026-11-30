@@ -99,11 +99,19 @@ namespace Atlas.EditorTools.Mesopotamia
             "Priestess|line_c.contact,line_c.priestess|||Já ouviu a minha parte",
             "Priestess|eanna_gate|||pátio é seu",
             "Priestess|eanna_gate,courtyard|||mosaico espera",
-            "Temple Guard|hub|||nem que seja um só",
-            "Temple Guard|hub||fragment_a|Já vejo um pedaço",
-            "Temple Guard|hub||fragment_a,fragment_b,fragment_c|A tábua inteira",
-            "Temple Guard|hub,eanna_gate|||sinais da tábua continuam apagados",
-            "Temple Guard|hub,eanna_gate,final_puzzle|||acenderam",
+            // O Porteiro responde ao que o jogador aprendeu, pedaço por pedaço: antes de ele falar,
+            // depois da recusa, com um, com dois e com os três.
+            "Temple Guard|hub|||eu guardo a porta dele",
+            "Temple Guard|hub,gilgamesh.porter|||não pesa pedra",
+            "Temple Guard|hub,gilgamesh.porter||fragment_a|voltou com a escrita",
+            "Temple Guard|hub,gilgamesh.porter||fragment_b|A cevada, então",
+            "Temple Guard|hub,gilgamesh.porter||fragment_c|gosto por alturas",
+            "Temple Guard|hub,gilgamesh.porter||fragment_a,fragment_b|Falta o céu",
+            "Temple Guard|hub,gilgamesh.porter||fragment_a,fragment_c|campos secos",
+            "Temple Guard|hub,gilgamesh.porter||fragment_b,fragment_c|Falta a escrita",
+            "Temple Guard|hub,gilgamesh.porter||fragment_a,fragment_b,fragment_c|A tábua inteira",
+            "Temple Guard|hub,gilgamesh.porter,eanna_gate|||sinais da tábua continuam apagados",
+            "Temple Guard|hub,gilgamesh.porter,eanna_gate,final_puzzle|||acenderam",
             // Revisão 1: ecos que tocam uma vez, itens de outro, brasa apagada, rei congelado
             "Resident|hub,line_a.complete,line_b.complete|memoria_fiel,partilha||prima mora lá. Fez bem",
             "Resident|hub,line_a.complete,line_b.complete,echo.resident.b|memoria_fiel,partilha||gravou a verdade",
@@ -158,10 +166,32 @@ namespace Atlas.EditorTools.Mesopotamia
             var errors = new List<string>();
             var nodeIds = new HashSet<string>(MesopotamiaContent.Nodes().Select(n => n.id));
             Structure(errors, nodeIds);
+            Farewells(errors);
             foreach (var row in Matrix) Row(errors, row);
             foreach (var e in errors) Debug.LogError("[ContentCheck] " + e);
             Debug.Log($"[ContentCheck] {MesopotamiaContent.Dialogues.Length} dialogues, {Matrix.Length} matrix rows, {errors.Count} errors.");
             return errors.Count;
+        }
+
+        /// <summary>
+        /// The farewell said over a person's head when the box closes. It has to name somebody the
+        /// content owns, it has to fit in a bubble, and it has to belong to a person: the nine who get a
+        /// mouth from <c>MesopotamiaPuzzleSetup.GiveAsides</c>, never a pot and never Gilgamesh, whose
+        /// conversation ends in the duel.
+        /// </summary>
+        private static void Farewells(List<string> errors)
+        {
+            const int limit = 90;
+            var people = new HashSet<string>(MesopotamiaPuzzleSetup.SpeakingFiles);
+            foreach (var (file, line) in MesopotamiaContent.Farewells)
+            {
+                if (!MesopotamiaContent.Dialogues.Any(d => d.file == file))
+                    errors.Add($"farewell '{file}': no such dialogue");
+                else if (!people.Contains(file))
+                    errors.Add($"farewell '{file}': not one of the people who speak from a bubble");
+                if (string.IsNullOrWhiteSpace(line)) errors.Add($"farewell '{file}': empty");
+                else if (line.Length > limit) errors.Add($"farewell '{file}': {line.Length} characters (max {limit})");
+            }
         }
 
         private static void Structure(List<string> errors, HashSet<string> nodeIds)

@@ -27,6 +27,7 @@ public sealed class LevelPlaythroughTests
     {
         yield return new TestCaseData("Assets/_Atlas/CulturalScenes/Japan.unity", "Assets/_Atlas/Levels/Japan.asset").SetName("{m}(Japan)");
         yield return new TestCaseData("Assets/_Atlas/CulturalScenes/Mesopotamia.unity", "Assets/_Atlas/Levels/Mesopotamia.asset").SetName("{m}(Mesopotamia)");
+        yield return new TestCaseData("Assets/_Atlas/CulturalScenes/Brazil.unity", "Assets/_Atlas/Levels/Brazil.asset").SetName("{m}(Brazil)");
     }
 
     // ---------------------------------------------------------------- the playthrough

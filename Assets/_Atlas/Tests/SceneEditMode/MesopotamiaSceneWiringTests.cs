@@ -89,6 +89,8 @@ public class MesopotamiaSceneWiringTests
             .SelectMany(t => NodesReachedBy(t.dialogue))
             .Concat(InScene<QuestNpcTrigger>().SelectMany(t => t.reachesNodes ?? Array.Empty<string>()))
             .Concat(InScene<MinigameStation>().Select(m => m.solvesNode))
+            // E a fala livre: o Porteiro fecha a primeira missão falando, sem o jogador apertar nada.
+            .Concat(InScene<NpcRemark>().SelectMany(r => r.remarks.Select(entry => entry.reachesNode)))
             .Concat(InScene<Atlas.Battle.BattleController>().Select(b => b.battleNode))
             .Concat(InScene<LevelExitPortal>().Select(p => p.enabledOnNode));
 
@@ -181,23 +183,58 @@ public class MesopotamiaSceneWiringTests
             "só repete a primeira e volta a deixar a fase inteira atrás de uma conversa.");
     }
 
+    /// <summary>
+    /// The first quest is the king's door shutting, and only the Porteiro closes it: he speaks on his
+    /// own when the gate comes down. Nobody reaches a node just by being greeted — that was the old
+    /// "talk to anyone" quest, and it also let a leftover demo NPC open the city gate by saying hello.
+    /// </summary>
     [Test]
-    public void TheFirstQuest_IsClosedByTalkingToAnyone()
+    public void TheFirstQuest_IsClosedByThePorterAndNobodyElse()
     {
         Assert.IsNotNull(level, $"'{LevelPath}' não carregou.");
-        Assert.IsNotNull(level.FindNode("uruk.news"), "O nó 'uruk.news' sumiu do grafo.");
+        Assert.IsNull(level.FindNode("uruk.news"),
+            "'uruk.news' voltou ao grafo. A primeira missão não é mais 'fale com alguém'.");
+        Assert.IsNotNull(level.FindNode("gilgamesh.porter"), "O nó 'gilgamesh.porter' sumiu do grafo.");
 
-        // Toda pessoa com fala alcança o nó ao começar a conversa. Props não contam.
-        var people = InScene<NpcDialogue>().Select(n => n.GetComponent<QuestNpcTrigger>()).Where(t => t != null).ToArray();
-        Assert.IsNotEmpty(people, "Nenhum NPC com QuestNpcTrigger na cena.");
+        var door = level.FindNode("gilgamesh.door");
+        Assert.IsNotNull(door, "O nó 'gilgamesh.door' sumiu do grafo.");
+        Assert.AreEqual("uruk_eanna", door.triggerPoiId,
+            "'gilgamesh.door' deixou de ser disparado pelo POI do Eanna, então o portão nunca fecha.");
 
-        var silent = people
-            .Where(t => !(t.reachesNodes ?? Array.Empty<string>()).Contains("uruk.news"))
-            .Select(t => t.name).ToArray();
-        Assert.IsEmpty(silent,
-            "Estas pessoas não alcançam 'uruk.news' ao falar, então encontrá-las não fecha a " +
-            "primeira missão — e a missão é justamente 'fale com alguém, qualquer um'. " +
-            "Rode Atlas > Mesopotamia > Setup Content In Scene. " + string.Join(", ", silent));
+        var remarks = InScene<NpcRemark>()
+            .SelectMany(r => r.remarks.Select(entry => (r.name, entry)))
+            .Where(pair => pair.entry.reachesNode == "gilgamesh.porter")
+            .ToArray();
+        Assert.IsNotEmpty(remarks,
+            "Ninguém na cena fecha 'gilgamesh.porter' falando sozinho, então a primeira missão não " +
+            "tem fim. Rode Atlas > Mesopotamia > Setup Content In Scene.");
+        foreach (var (who, entry) in remarks)
+        {
+            Assert.AreEqual("gilgamesh.door", entry.onNode,
+                $"'{who}' fala em '{entry.onNode}' em vez de quando o portão fecha.");
+            Assert.IsNotEmpty(entry.lines, $"'{who}' alcança o nó sem dizer nada.");
+        }
+
+        var greeters = InScene<QuestNpcTrigger>()
+            .Where(t => (t.reachesNodes ?? Array.Empty<string>()).Length > 0)
+            .Select(t => $"{t.name} -> {string.Join(", ", t.reachesNodes)}")
+            .ToArray();
+        Assert.IsEmpty(greeters,
+            "Estes alcançam nó só por serem cumprimentados. Todo progresso vem de uma escolha ou de " +
+            "uma fala livre: dizer olá não é um passo de missão. " + string.Join(" | ", greeters));
+    }
+
+    /// <summary>The gate stands open on the way in and slams when the player reaches the forecourt.</summary>
+    [Test]
+    public void TheEannaGate_StandsOpenUntilThePlayerWalksUpToIt()
+    {
+        var gates = InScene<QuestGate>().Where(g => g.opensOnNode == "eanna_gate").ToArray();
+        Assert.IsNotEmpty(gates,
+            "Nenhum QuestGate abre em 'eanna_gate'. Rode Atlas > Mesopotamia > Setup Systems.");
+        foreach (var gate in gates)
+            Assert.AreEqual("gilgamesh.door", gate.closesOnNode,
+                $"'{gate.name}' não fecha em 'gilgamesh.door': o portão do rei deixa de bater na cara " +
+                "do jogador, que é o começo da fase.");
     }
 
     [Test]
@@ -217,7 +254,8 @@ public class MesopotamiaSceneWiringTests
         {
             var state = new QuestState();
             state.Level = level;
-            foreach (var id in new[] { "start", "hub", line + ".contact", line + ".water", line + ".clay",
+            foreach (var id in new[] { "start", "hub", "gilgamesh.door", "gilgamesh.porter",
+                                       line + ".contact", line + ".water", line + ".clay",
                                        line + ".lit", line + ".puzzle", line + ".complete" })
             {
                 var node = level.FindNode(id);
@@ -225,7 +263,7 @@ public class MesopotamiaSceneWiringTests
             }
             Assert.IsTrue(state.HasReached(line + ".complete"), $"'{line}.complete' não foi alcançado no teste.");
             Assert.IsTrue(state.CanReach(gate),
-                $"Com só a {line} terminada o Guarda do Eanna não pode abrir: o duelo volta a " +
+                $"Com só a {line} terminada o Porteiro do Eanna não pode abrir: o duelo volta a " +
                 "precisar das três linhas.");
         }
     }

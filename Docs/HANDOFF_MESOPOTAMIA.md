@@ -81,7 +81,7 @@ Approximate world X/Z (sum of local positions, rotation and scale ignored; north
 | East (Line A) | `Casa das Tábuas`: scribe desk, pot, crate; `Canal da Cidade`, `Pontes` (6) | `Escriba` (`Scribe`) — the `Aprendiz de Escriba` was removed on 2026-11-25 | `mesopotamia_writing`, `uruk_canals` | 47, 95 |
 | Northeast (Line B) | `Campos de Cevada` (24 fields), `Shaduf`, `Canal de Irrigação` | `Agricultor` (`Farmer`) | `mesopotamia_irrigation` | 131, 164 |
 | West (Line C) | `Aldeia de Junco` (`Mudhif`, hut, boat); `Distrito de Anu`: terrace, stairs, `Templo Branco`, invisible ramp | `Sacerdote de Anu` (`Priest of Anu`, on the terrace) | `mesopotamia_reed_house`, `uruk_white_temple`, `mesopotamia_euphrates` (river at -160,139) | -95, 26 to 150 |
-| Eanna | courtyard floor, colonnades, 20 pillar colliders, 6 braziers, `Mosaico de Cones`, walls and gate | `Sacerdotisa` (`Priestess`), `Guarda do Eanna` (`Temple Guard`) | `uruk_eanna`, `uruk_ziggurat` | -8, 110 |
+| Eanna | courtyard floor, colonnades, 20 pillar colliders, 6 braziers, `Mosaico de Cones`, walls and gate | `Sacerdotisa` (`Priestess`), `Porteiro do Eanna` (`Temple Guard`) | `uruk_eanna`, `uruk_ziggurat` | -8, 110 |
 | Arena | `Arena do Chefe` (`BossArena`, `armed: 0`), `Portão da Arena`, `Barreiras da Luta`, `Ponto do Chefe` (-8,148), `Ponto do Jogador` (-8,116) | none | none | -8, 136 |
 | Ziggurat | body, glazed band, stairs, ramps, **`Santuário e Portal`** on top | none | none | -8, 184 |
 
@@ -141,7 +141,8 @@ Navigator persona: **Navin**, the player's guide in every level (decided 2026-11
 
 | Node | What happens | Player learns | Gives |
 |---|---|---|---|
-| start | Navin's fixed intro (`navigatorLine`): Uruk around 2700 BC, the city AI took Gilgamesh's form, lost Enkidu, fears death, froze the city; asks for the 3 tablet pieces | where and when | objective |
+| start | Navin's fixed intro (`navigatorLine`): Uruk around 2700 BC, the city AI took Gilgamesh's form, lost Enkidu, fears death, froze the city; says the city's story is on a lapis lazuli tablet he cannot read, and points north to the king's house | where and when | objective |
+| gilgamesh.door / gilgamesh.porter | Walking into the Eanna forecourt brings the gate down and the Porteiro refuses the player for knowing nothing of Uruk, naming the three places to learn. His free speech (`NpcRemark` + `WorldSpeech`) closes the first quest | the king's house, and that knowing the city is the price of entry | the three lines open |
 | explore.* (optional) | Harbor: reed boats sealed with bitumen. Walls: sun-dried mud brick; tradition says Gilgamesh built them. Brickworks (Olaria): sun-dried bricks. Date palms: everyday food | materials of a city with little stone or timber | gate answer |
 | city_gate | Gate Guard asks what the wall is made of and who, by tradition, built it. Right answer: "tijolos de barro secos ao sol; a tradição diz que foi Gilgamesh" | reinforces fact | access (city gate opens) |
 | access_quest | Wrong answer or "Não sei": the Boatman's reed boat leaks; fetch the bitumen pot from the east pier, he seals the boat and tells the answer; he once ferried "um rei triste até o fim do mundo, e de volta" (Urshanabi echo, no name) | the river as a road | gate answer |

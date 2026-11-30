@@ -26,3 +26,4 @@ MonoBehaviour:
   fallbackText: "Este lugar \xE9 de Tup\xE3, nome ligado ao trov\xE3o nas l\xEDnguas
     tupi e guarani. Ouviu esse estrondo?"
   onlyOnce: 1
+  requiresNode: 

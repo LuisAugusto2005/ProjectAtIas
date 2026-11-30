@@ -17,7 +17,7 @@ Versão visual: [artefato em modo escuro](https://claude.ai/artifact/3EPfvhKzo1i
 | Leste | x 47 · z 95 | Casa das Tábuas, mesa do Escriba (2,4 m); argila na margem do canal, 23 m a leste (x 68 · z 96) | Escriba | Casa das Tábuas, Canais da Cidade | Linha A · Escrita |
 | Nordeste | x 131 · z 164 | 24 campos de cevada, canal de irrigação, o shaduf (minijogo do equilíbrio); balde no posto do portão leste, 18 m dali (x 119 · z 150) | Agricultor | Canais e Campos de Cevada | Linha B · Cevada |
 | Oeste | x −95 · z 26 a 150 | Aldeia de junco (rio abaixo, é sobre ela que o `partilha` decide), Distrito de Anu com terraço, Templo Branco e altar, Eufrates além do portão oeste | Sacerdote de Anu | Casa de Junco, Templo Branco, Rio Eufrates | Linha C · Céu |
-| Eanna | x −8 · z 110 | Pátio, colunatas, braseiros, mosaico de cones, muros e portão; braseiro diante do portão (fonte das brasas) | Sacerdotisa (diante do portão, depois no pátio), Guarda do Eanna | Eanna, Zigurate do Eanna | Portão final e antecâmara |
+| Eanna | x −8 · z 110 | Pátio, colunatas, braseiros, mosaico de cones, muros e portão; braseiro diante do portão (fonte das brasas) | Sacerdotisa (diante do portão, depois no pátio), Porteiro do Eanna | Eanna, Zigurate do Eanna | Portão final e antecâmara |
 | Arena | x −8 · z 136 | BossArena com portão que sobe, barreiras e pontos de chefe e jogador (desligada) | — | — | Duelo |
 | Zigurate | x −8 · z 184 | Escadarias, rampas e o Santuário e Portal no topo | Gilgamesh e Barqueiro no topo, depois do duelo | — | Desfecho e saída da fase |
 
@@ -132,7 +132,7 @@ A epopeia começa e termina convidando o leitor a subir na muralha de Uruk e cit
 | Agricultor | `Farmer` | Linha B, a cevada, a água e quem pertence à cidade. Entrega a cimitarra. |
 | Sacerdote de Anu | `Priest of Anu` | Linha C, o céu e os deuses. |
 | Sacerdotisa de Inanna | `Priestess` | A outra versão do mito na Linha C e quem prepara o duelo no pátio. |
-| Guarda do Eanna | `Temple Guard` | Portão final: reconhece o lápis-lazúli do santuário e abre com um pedaço que seja. |
+| Porteiro do Eanna | `Temple Guard` | Portão final: reconhece o lápis-lazúli do santuário e abre com um pedaço que seja. |
 | Moradores | 47 `Morador`; a `Moradora das Tâmaras` (`Resident`) perto do mercado | Cotidiano; a moradora dá tâmaras. |
 
 ### Nó por nó
@@ -145,7 +145,8 @@ Ids finais em `Docs/MESOPOTAMIA_NARRATIVE_SPEC.md` §3. Texto dos nós e dos di�
 | `explore.harbor/walls/brickworks/date_palms` (opcionais) | Entrar no POI. **Porto:** barcos de junco vedados com betume. **Muralha:** tijolos de barro secos ao sol; a tradição diz que foi Gilgamesh. **Olaria:** tijolo seco ao sol. **Tamareiras:** tâmaras do dia a dia. | Materiais de uma cidade com pouca pedra e pouca madeira. | Resposta do portão |
 | `city_gate` (opcional) | Resposta certa ao Guarda do Portão: "tijolos de barro secos ao sol; a tradição diz que foi o rei Gilgamesh". O portão nunca está trancado — o que se ganha é o respeito dele. | Reforça o fato. | O guarda passa a tratar o jogador como gente de casa |
 | `access_quest` | Resposta errada ou "Não sei". O Barqueiro precisa do pote de betume (cais do leste) para vedar o barco de junco; depois conta a resposta e diz que já levou "um rei triste até o fim do mundo, e de volta". | O rio como estrada. | Resposta do portão |
-| `uruk.news` | Falar com **qualquer** NPC com fala. É a primeira missão inteira. | Primeira notícia de que o tempo está parado por ordem do rei. | Missão 1 concluída |
+| `gilgamesh.door` | Entrar no adro do Eanna (POI `uruk_eanna`). Nó de cena, sem objetivo. | — | O portão do Eanna **fecha** e o Porteiro fala sozinho |
+| `gilgamesh.porter` | O fim da fala livre do Porteiro (ou a opção "Eu vim falar com o rei." no diálogo dele). | Nesta casa só entra quem sabe de Uruk; há três lugares onde se aprende. | Missão 1 concluída; as três linhas abrem |
 | `hub` | Entrar no mercado. Não espera o guarda: depende só de `start`. | Comércio com terras distantes. | Rastreador com as 3 linhas |
 | `line_a.contact → clay → puzzle → complete` | Falar com o Escriba; pegar argila na margem do canal (23 m a leste da mesa) e pôr na mesa dele; minijogo do recibo de rações (entalhe pequeno 1, círculo 10, entalhe grande 60); decisão: gravar a verdade ou a ordem do rei de que ele nunca vai morrer. | A escrita protocuneiforme, de tábuas achadas no Eanna, nasceu para fazer contas; a base 60 sobrevive nos minutos e nos graus (Navin). | `fragment_a`, flag `memoria_fiel` |
 | `line_b.contact → water → complete` | Falar com o Agricultor; buscar o balde de junco no posto do portão leste (18 m); minijogo do shaduf: segurar esquerda e direita para manter a viga no fio até o sulco encher; ele conta que Enkidu, criado entre os animais, passa a viver entre as pessoas quando os pastores lhe dão pão e cerveja; decisão: dividir a água com a aldeia de junco, rio abaixo? | Irrigação, o shaduf que levanta a água de um nível para o outro, cevada como base da comida. | `fragment_b`, `item.scimitar` (Navin comenta o anacronismo), flag `partilha` |
@@ -153,7 +154,7 @@ Ids finais em `Docs/MESOPOTAMIA_NARRATIVE_SPEC.md` §3. Texto dos nós e dos di�
 | `side.brickworks` | Usar a forma de tijolo na olaria. | Tijolo seco ao sol. | `item.brick` |
 | `side.residents` | A Moradora das Tâmaras, perto do mercado. | Tâmaras, pão e cerveja no dia a dia. | `item.dates` |
 | `side.merchant` | Levar o jarro d'água do Mercador ao Guarda do Portão, que guardava o selo dele. | — | `item.cylinder_seal` |
-| `eanna_gate` | Falar com o Guarda do Eanna com **ao menos um** fragmento. Quem tem os três ganha outra saudação, mas a ação é a mesma. | — | Portão aberto; a Sacerdotisa entra no pátio |
+| `eanna_gate` | Falar com o Porteiro do Eanna com **ao menos um** fragmento. Ele tem saudação própria para três, para cada par e para cada fragmento sozinho, mas a ação é a mesma. | — | Portão aberto; a Sacerdotisa entra no pátio |
 | `courtyard` | Falar com a Sacerdotisa no pátio: depois de perder Enkidu, Gilgamesh procurou Utnapishtim, o sobrevivente do dilúvio, e voltou sem o que buscava. | O mito do dilúvio. | — |
 | `final_puzzle` | Minijogo do mosaico de cones (vermelho, preto e branco). | Mosaicos de cones de argila. | Tábua inteira; duelo liberado |
 | `battle` | Vencer o duelo de memória (seção 5). | Revisa a fase. | Gilgamesh e o Barqueiro sobem ao topo do zigurate |
@@ -271,7 +272,7 @@ O menu e o chat são iguais em todas as fases (ver README). O que muda é o cont
 
 Plano em `MESOPOTAMIA_NARRATIVE_V2.md`; o conteúdo vive em `Editor/Mesopotamia/MesopotamiaContent*.cs`.
 
-- **Quests:** duas principais. `discovery` ("Descubra o que está acontecendo em Uruk") tem um passo só, o nó `uruk.news`, que **qualquer** NPC com fala alcança ao começar a conversa — não há ninguém certo para encontrar. `tablet` ("Pegue os 3 fragmentos e derrote Gilgamesh") é a fase inteira: mercado, as linhas A, B e C em qualquer ordem, portão do Eanna, pátio e mosaico, duelo, convite. O portão da cidade saiu do rastreador junto com a trava. Secundárias, visíveis só depois do primeiro passo: `boatman` (`access_quest` > `access_quest.sealed`), `merchant` (`side.merchant.accept` > `side.merchant`), `brickworks`, `residents`.
+- **Quests:** três principais, em ordem de história. `discovery` ("Descubra o que está acontecendo em Uruk") tem um passo só, `gilgamesh.porter`: o jogador segue a via até a casa do rei e, no adro, o portão se fecha e o Porteiro explica que ali não entra quem nada sabe de Uruk. `knowledge` ("Adquirir conhecimento") são as três linhas — O Escriba, O canal, O Templo Branco — e nenhuma existe antes dessa recusa. `duel` ("Enfrentar Gilgamesh") é entrar, o pátio e o mosaico, o duelo e o convite; ela fica escondida (`showWhenNodes`) até os três conhecimentos, ou até o jogador já estar dentro. O portão da cidade e o mercado estão fora do rastreador: são lugares, não passos. Secundárias, visíveis só depois do primeiro passo: `boatman` (`access_quest` > `access_quest.sealed`), `merchant` (`side.merchant.accept` > `side.merchant`), `brickworks`, `residents`.
 - **Contato:** `line_*.contact` e `access_quest` vêm da escolha "como posso ajudar", nunca do "olá". Os três POIs de quest antigos foram apagados.
 - **Diário:** todo nó do jogo, exceto os marcadores `echo.*`, tem `journalText`; lições contadas só em conversa e desfechos de decisão têm nós próprios (`lore.*`, `decision.*`, `line_c.priestess`, `access_quest.sealed`).
 - **Matriz de estados:** cada NPC e coisa tem entradas por estado (antes, depois, com o item pedido, com outro item, cada decisão, depois de `eanna_gate`, depois de `battle`). Os ecos das decisões tocam uma vez (`echo.*`). A matriz está em `MesopotamiaContentCheck`.

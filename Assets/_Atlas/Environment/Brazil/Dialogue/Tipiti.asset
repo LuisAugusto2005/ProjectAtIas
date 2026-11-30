@@ -1,0 +1,196 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Tipiti
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Tipiti
+  nodes:
+  - text: O tipiti pendurado na viga, vazio e frouxo.
+    againText: 
+    choices:
+    - text: Fazer a farinha.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.raizes
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.farinha'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Um cesto comprido de palha tran\xE7ada pendurado na viga, com um cocho
+      embaixo e o forno de barro aceso ao lado."
+    againText: 
+    choices:
+    - text: Fazer a farinha.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.raizes
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.farinha'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "M\xE3os \xE0 obra, ent\xE3o. Ralar, encher, pendurar, torrar \u2014 e
+      nessa ordem."
+    againText: 
+    choices:
+    - text: Fazer a farinha.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.raizes
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.farinha'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O tipiti est\xE1 vazio. Sem raiz n\xE3o h\xE1 massa, e sem massa n\xE3o
+      h\xE1 farinha. A coivara fica ali ao lado."
+    againText: 
+    choices:
+    - text: Fazer a farinha.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.raizes
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.farinha'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A farinha est\xE1 peneirada e seca no cocho. Cheiro bom."
+    againText: 
+    choices:
+    - text: Fazer a farinha.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.raizes
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.farinha'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.farinha
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: 

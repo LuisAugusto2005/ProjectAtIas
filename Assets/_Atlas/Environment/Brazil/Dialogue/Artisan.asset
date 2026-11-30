@@ -14,49 +14,1618 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: "Artes\xE3"
   nodes:
-  - text: "Ol\xE1! Estou preparando as tintas. Quer que eu mostre?"
+  - text: "Pois n\xE3o? Estou com as tintas na m\xE3o."
+    againText: 
     choices:
-    - text: De onde vem a tinta vermelha?
-      nextNode: 1
-    - text: E a preta?
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: Para que servem as pinturas?
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
       nextNode: 3
-    - text: "Voc\xEA faz esses potes?"
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
       nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ol\xE1! Estou preparando as tintas. Quer que eu mostre?"
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O fogo da pra\xE7a n\xE3o pega desde que aquele trov\xE3o come\xE7ou,
+      e sem fogo eu n\xE3o queimo pe\xE7a nenhuma. Vem do sudeste, aquilo. Pergunte
+      ao paj\xE9."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A fogueira da pra\xE7a n\xE3o pega desde que o trov\xE3o come\xE7ou, e
+      sem fogo o barro n\xE3o vira pe\xE7a. E eu estou sem barro bom: o que presta
+      \xE9 o da beira do rio, logo depois do port\xE3o oeste."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Esse barro \xE9 bom. Vou levantar a pe\xE7a com ele enquanto voc\xEA descansa."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o pegue o pincel. Eu digo o desenho e voc\xEA p\xF5e a tinta: vermelho
+      e preto sobre o fundo claro, como sempre se fez."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: Das sementes do urucum. A gente esfrega as sementes e sai esta cor vermelha
       bem forte.
+    againText: 
     choices:
-    - text: E a preta?
+    - text: "O que est\xE1 acontecendo aqui?"
       nextNode: 2
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Do jenipapo. Do fruto ainda verde se tira um suco que, na pele, vai escurecendo
       at\xE9 ficar quase preto. E dura v\xE1rios dias!"
+    againText: 
     choices:
-    - text: Para que servem as pinturas?
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
       nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "Cada desenho tem seu sentido. A pintura mostra quem a pessoa \xE9, enfeita
-      para as festas e tamb\xE9m protege a pele do sol e dos mosquitos."
-    choices:
-    - text: "Voc\xEA faz esses potes?"
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
       nextNode: 4
-    - text: Tenho outra pergunta.
-      nextNode: 0
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Fa\xE7o, sim, com barro. As grandes iga\xE7abas guardam o cauim para as
-      festas, e as panelas v\xE3o para o fogo. Algumas eu pinto de vermelho e preto."
+      festas, e as panelas v\xE3o para o fogo. Algumas eu pinto de vermelho e preto
+      sobre fundo branco."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A pe\xE7a ficou boa. Leve as sementes ao paj\xE9: ele sabe o que fazer
+      com ela."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ouvi que a aldeia inteira vai descer com o paj\xE9. Vou pintar todo mundo,
+      ent\xE3o."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ouvi que o paj\xE9 vai sozinho. Pintei ele de manh\xE3, como sempre."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u voltou ao normal e o fogo da pra\xE7a pega de primeira. D\xE1
+      at\xE9 para queimar as panelas grandes."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso a\xED n\xE3o \xE9 para mim. Leve a quem pediu."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe o barro do barranco.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.barro
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.barro'
+      reachesNodes:
+      - line_c.barro
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Vamos pintar a pe\xE7a."
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.barro
+      - '!line_c.pintura'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_c
+    - text: De onde vem a tinta vermelha?
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.urucum
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: E a preta?
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.jenipapo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Voc\xEA faz esses potes?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ceramica
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - festa_da_aldeia
+    requiresNodes:
+    - line_c.complete
+    - '!echo.artisan.c'
+    reachesNodes:
+    - echo.artisan.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - festa_da_aldeia=false
+    requiresNodes:
+    - line_c.complete
+    - '!echo.artisan.c'
+    reachesNodes:
+    - echo.artisan.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.pintura
+    - '!line_c.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.raizes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.cabaca
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.sementes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.toras
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 13
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.folhas
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: Volte quando quiser ver as tintas.

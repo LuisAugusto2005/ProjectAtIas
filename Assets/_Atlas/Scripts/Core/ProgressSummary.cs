@@ -10,8 +10,20 @@ namespace Atlas.Core
     /// <summary>Deterministic PT-BR answers about the player's progress. Works without any network.</summary>
     public static class ProgressSummary
     {
+        /// <summary>
+        /// What the player could do next, in level order. A node whose quest is not listed yet is left
+        /// out, or Navin would announce the duel while the player is still being told to go and learn.
+        /// </summary>
         public static List<QuestNodeDefinition> ActiveObjectives(LevelDefinition level, QuestState state) =>
-            level.nodes.Where(n => state.CanReach(n) && !string.IsNullOrWhiteSpace(n.objectiveText)).ToList();
+            level.nodes.Where(n => state.CanReach(n) && !string.IsNullOrWhiteSpace(n.objectiveText) &&
+                                   IsOfAListedQuest(level, state, n.id)).ToList();
+
+        /// <summary>True for a node owned by no quest at all (the city gate) or by one already listed.</summary>
+        private static bool IsOfAListedQuest(LevelDefinition level, QuestState state, string nodeId)
+        {
+            var quest = QuestProgress.QuestContaining(level, nodeId);
+            return quest == null || QuestProgress.IsListed(level, state, quest);
+        }
 
         /// <summary>Items the level objective needs. Mission material and kept extras are not objectives.</summary>
         public static List<KeyItem> ObjectiveItems(LevelDefinition level) =>

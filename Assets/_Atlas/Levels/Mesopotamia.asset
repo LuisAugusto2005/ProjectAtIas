@@ -38,23 +38,44 @@ MonoBehaviour:
     triggerPoiId: 
     unlockedContext: "O jogador acordou na plataforma de chegada, fora das muralhas.
       Navin explicou que a IA da cidade tomou a forma do rei Gilgamesh, perdeu Enkidu,
-      tem medo da morte e congelou Uruk, e pediu os 3 fragmentos da t\xE1bua de l\xE1pis-laz\xFAli."
+      tem medo da morte e congelou Uruk. A hist\xF3ria da cidade est\xE1 escrita
+      numa t\xE1bua de l\xE1pis-laz\xFAli que Navin n\xE3o consegue ler, e a casa
+      do rei fica ao norte, no fim da via."
     hintVague: "O Navin est\xE1 ao seu lado na plataforma."
     hintDirect: Fique perto do Navin e escute o que aconteceu com a cidade.
     objectiveText: "Ou\xE7a o Navin na plataforma de chegada."
     journalText: "Uruk, por volta de 2700 a.C., recriada. A IA da cidade tomou a
-      forma de Gilgamesh, perdeu Enkidu, teme a morte e congelou tudo. Preciso dos
-      tr\xEAs peda\xE7os da t\xE1bua de l\xE1pis-laz\xFAli."
+      forma de Gilgamesh, perdeu Enkidu, teme a morte e congelou tudo. A hist\xF3ria
+      da cidade est\xE1 numa t\xE1bua de l\xE1pis-laz\xFAli, e ela est\xE1 apagada."
     navigatorLine: "Ei, acordou! Estamos em Uruk, no sul da Mesopot\xE2mia, por volta
       de 2700 a.C., numa cidade recriada.\n\nA IA que cuida dela tomou a forma do
       rei Gilgamesh. Como na epopeia, ele perdeu o amigo Enkidu e passou a ter medo
       da morte.\n\nEnt\xE3o congelou tudo: os canais pararam, as t\xE1buas se apagam
-      e o Templo Branco ficou mudo.\n\nPrecisamos dos tr\xEAs peda\xE7os da t\xE1bua
-      de l\xE1pis-laz\xFAli onde a hist\xF3ria da cidade est\xE1 escrita. O port\xE3o
-      fica logo ao norte.\n\nAnda com WASD, segura Shift para correr, E para falar
-      e pegar as coisas. Esc abre o menu, e eu estou nele."
-  - id: uruk.news
-    title: O que houve com Uruk
+      e o Templo Branco ficou mudo.\n\nA hist\xF3ria desta cidade est\xE1 escrita
+      numa t\xE1bua de l\xE1pis-laz\xFAli, e daqui eu n\xE3o consigo ler nada dela.
+      Vamos entrar e descobrir o que aconteceu: o port\xE3o fica logo ao norte, e
+      a casa do rei \xE9 no fim da via.\n\nAnda com WASD, segura Shift para correr,
+      E para falar e pegar as coisas. Esc abre o menu, e eu estou nele."
+  - id: gilgamesh.door
+    title: A porta do rei
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: uruk_eanna
+    unlockedContext: "O jogador chegou ao adro do Eanna, a casa do rei, e o port\xE3o
+      se fechou na frente dele. O Porteiro do Eanna disse que ali n\xE3o entra quem
+      nada sabe de Uruk."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Cheguei ao adro do Eanna, a casa do rei, e o port\xE3o desceu na
+      minha frente. O porteiro n\xE3o me deixa passar."
+    navigatorLine: 
+  - id: gilgamesh.porter
+    title: O Porteiro do Eanna
     lineId: main
     requiredNodes:
     - start
@@ -62,16 +83,26 @@ MonoBehaviour:
     grantsItems: []
     removesItems: []
     triggerPoiId: 
-    unlockedContext: "O jogador falou com algu\xE9m de Uruk e ouviu de primeira m\xE3o
-      o que a cidade virou: o tempo parado, o rei que n\xE3o deixa nada mudar."
-    hintVague: "Algu\xE9m aqui h\xE1 de saber. H\xE1 gente no port\xE3o, no porto
-      e dentro das muralhas."
-    hintDirect: "Fale com qualquer pessoa: o Guarda do Port\xE3o, o Barqueiro no
-      porto, ou qualquer um l\xE1 dentro. Qualquer conversa serve."
-    objectiveText: "Fale com algu\xE9m em Uruk e descubra o que aconteceu com a cidade."
-    journalText: "Falei com gente de Uruk. O tempo aqui est\xE1 parado por ordem
-      do rei, e ningu\xE9m sabe dizer desde quando."
-    navigatorLine: 
+    unlockedContext: "O Porteiro do Eanna explicou por que o port\xE3o se fechou:
+      a casa \xE9 do rei, e ali s\xF3 entra quem sabe de Uruk. H\xE1 tr\xEAs lugares
+      onde se aprende: a escrita, com o Escriba na Casa das T\xE1buas (leste); a
+      cevada, com o Agricultor nos campos (nordeste); e o c\xE9u, com o Sacerdote
+      de Anu no Templo Branco (oeste). Um s\xF3 j\xE1 basta para o Porteiro abrir."
+    hintVague: "A casa do rei \xE9 o Eanna, o santu\xE1rio ao norte do mercado. \xC9
+      para l\xE1 que a via principal vai."
+    hintDirect: "Entre pelo port\xE3o da cidade, siga a via para o norte, passe o
+      mercado e v\xE1 at\xE9 o port\xE3o do Eanna. Algu\xE9m guarda aquela porta."
+    objectiveText: "Atravesse o port\xE3o da cidade e v\xE1 at\xE9 a casa de Gilgamesh,
+      ao norte."
+    journalText: "O Porteiro do Eanna foi claro: ali n\xE3o entra quem nada sabe
+      de Uruk. Para aprender h\xE1 tr\xEAs lugares, em qualquer ordem: o Escriba,
+      a leste; os campos de cevada, a nordeste; o Templo Branco, a oeste. Um peda\xE7o
+      da t\xE1bua j\xE1 basta para ele abrir."
+    navigatorLine: "Fechou o port\xE3o na nossa cara, e com a gente olhando.\n\nMas
+      ele disse como se entra: a porta n\xE3o abre para quem n\xE3o sabe nada daqui.
+      Aprender \xE9 o nosso jeito de entrar.\n\nTr\xEAs lugares, em qualquer ordem:
+      a escrita a leste, a cevada a nordeste e o c\xE9u a oeste. Um peda\xE7o da
+      t\xE1bua j\xE1 faz o porteiro abrir, mas eu n\xE3o voltaria com um s\xF3."
   - id: explore.harbor
     title: Porto
     lineId: main
@@ -207,8 +238,8 @@ MonoBehaviour:
       cidade."
     journalText: "O Guarda do Port\xE3o me deixou entrar: a muralha \xE9 de barro
       seco ao sol, e a tradi\xE7\xE3o diz que foi Gilgamesh quem a ergueu."
-    navigatorLine: "Boa! O guarda abriu o port\xE3o. Agora s\xF3 falta achar os peda\xE7os
-      da t\xE1bua, e a cidade inteira est\xE1 \xE0 nossa frente."
+    navigatorLine: "Boa! O guarda abriu o port\xE3o. A cidade inteira est\xE1 \xE0
+      nossa frente, e a casa do rei fica l\xE1 no fim da via, ao norte."
   - id: hub
     title: Mercado
     lineId: main
@@ -226,19 +257,19 @@ MonoBehaviour:
     hintVague: "O mercado fica logo depois do port\xE3o da cidade."
     hintDirect: "Passe pelo port\xE3o da cidade, ao norte da plataforma, e siga em
       frente at\xE9 o po\xE7o do mercado."
-    objectiveText: "Atravesse o port\xE3o e chegue ao mercado, no centro da cidade."
-    journalText: "O mercado, no centro de Uruk. H\xE1 tr\xEAs caminhos para os fragmentos,
-      em qualquer ordem: a escrita a leste, a cevada a nordeste e o c\xE9u a oeste."
-    navigatorLine: "Este \xE9 o mercado, o cora\xE7\xE3o de Uruk. H\xE1 tr\xEAs caminhos
-      para os peda\xE7os: a escrita a leste, a cevada a nordeste e o c\xE9u a oeste,
-      em qualquer ordem.\n\nO que a gente est\xE1 fazendo agora aparece no canto
-      da tela. Perdeu o rumo? Aperte V e eu desenho o caminho no ch\xE3o por alguns
-      segundos. Se travar, abra o menu e me pergunte."
+    objectiveText: 
+    journalText: "O mercado, no centro de Uruk. A via principal segue dele para o
+      norte, at\xE9 o santu\xE1rio do Eanna, onde o rei se trancou."
+    navigatorLine: "Este \xE9 o mercado, o cora\xE7\xE3o de Uruk. A via segue para
+      o norte, at\xE9 o santu\xE1rio do Eanna \u2014 \xE9 l\xE1 que o rei se trancou.\n\nO
+      que a gente est\xE1 fazendo agora aparece no canto da tela. Perdeu o rumo?
+      Aperte V e eu desenho o caminho no ch\xE3o por alguns segundos. Se travar,
+      abra o menu e me pergunte."
   - id: line_a.contact
     title: Caminho da escrita
     lineId: line_a
     requiredNodes:
-    - hub
+    - gilgamesh.porter
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -327,7 +358,7 @@ MonoBehaviour:
     title: Caminho da cevada
     lineId: line_b
     requiredNodes:
-    - hub
+    - gilgamesh.porter
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -402,7 +433,7 @@ MonoBehaviour:
     title: "Caminho do c\xE9u"
     lineId: line_c
     requiredNodes:
-    - hub
+    - gilgamesh.porter
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -410,7 +441,7 @@ MonoBehaviour:
     unlockedContext: "O Sacerdote de Anu contou que o fogo do Templo Branco apagou.
       Ele contou, sem luta, que Anu enviou o Touro do C\xE9u contra Gilgamesh a pedido
       de Inanna, e culpa o santu\xE1rio de Inanna. O \xFAnico fogo vivo da cidade
-      queima no braseiro diante do port\xE3o do Eanna, ao lado do Guarda do Eanna."
+      queima no braseiro diante do port\xE3o do Eanna, ao lado do Porteiro do Eanna."
     hintVague: O Templo Branco fica no alto do Distrito de Anu, a oeste.
     hintDirect: "V\xE1 para oeste, passe pela aldeia de junco e suba o terra\xE7o
       do Distrito de Anu."
@@ -435,7 +466,7 @@ MonoBehaviour:
       Eanna, e o Templo Branco voltou a brilhar. Agora o Sacerdote espera que o jogador
       aceite a vers\xE3o dele sobre o Touro do C\xE9u."
     hintVague: "O \xFAnico fogo vivo da cidade queima diante do port\xE3o do Eanna."
-    hintDirect: "Encha o pote no braseiro ao lado do Guarda do Eanna, volte andando
+    hintDirect: "Encha o pote no braseiro ao lado do Porteiro do Eanna, volte andando
       ao terra\xE7o e despeje as brasas no altar de Anu."
     objectiveText: "Leve brasas do braseiro diante do port\xE3o do Eanna at\xE9 o
       altar do Templo Branco, sem correr."
@@ -725,8 +756,8 @@ MonoBehaviour:
     unlockedContext: "O jogador aprendeu: Inanna \xE9 a deusa do amor e da guerra,
       honrada no Eanna. Algumas paredes dali s\xE3o mosaicos de cones de argila com
       pontas vermelhas, pretas e brancas."
-    hintVague: "O Guarda do Eanna conhece a deusa a quem o santu\xE1rio pertence."
-    hintDirect: "Pergunte ao Guarda do Eanna quem \xE9 Inanna."
+    hintVague: "O Porteiro do Eanna conhece a deusa a quem o santu\xE1rio pertence."
+    hintDirect: "Pergunte ao Porteiro do Eanna quem \xE9 Inanna."
     objectiveText: 
     journalText: "Inanna \xE9 a deusa do amor e da guerra, honrada no Eanna. Algumas
       paredes dali s\xE3o mosaicos de cones de argila com pontas vermelhas, pretas
@@ -964,23 +995,22 @@ MonoBehaviour:
     title: "Port\xE3o do Eanna"
     lineId: main
     requiredNodes:
-    - hub
+    - gilgamesh.porter
     setsFlags: []
     grantsItems: []
     removesItems: []
     triggerPoiId: 
-    unlockedContext: "O Guarda do Eanna reconheceu o l\xE1pis-laz\xFAli do santu\xE1rio
+    unlockedContext: "O Porteiro do Eanna reconheceu o l\xE1pis-laz\xFAli do santu\xE1rio
       e abriu o port\xE3o. A t\xE1bua ainda n\xE3o est\xE1 inteira: o jogador entrou
       com o que tinha, e os peda\xE7os que faltam continuam l\xE1 fora. A Sacerdotisa
       entrou no p\xE1tio."
-    hintVague: "O Eanna, ao norte do mercado, abre para quem traz l\xE1pis-laz\xFAli
-      do santu\xE1rio \u2014 um peda\xE7o j\xE1 basta."
-    hintDirect: "Termine uma das tr\xEAs linhas, pegue o fragmento e mostre ao Guarda
+    hintVague: "O Porteiro abre para quem traz um peda\xE7o da t\xE1bua do santu\xE1rio
+      \u2014 um s\xF3 basta."
+    hintDirect: "Termine uma das tr\xEAs linhas, pegue o fragmento e mostre ao Porteiro
       do Eanna, diante do port\xE3o do santu\xE1rio."
-    objectiveText: "Mostre um peda\xE7o da t\xE1bua ao Guarda do Eanna, ao norte
-      do mercado."
-    journalText: "Mostrei l\xE1pis-laz\xFAli do santu\xE1rio ao Guarda do Eanna e
-      ele abriu o port\xE3o. A t\xE1bua ainda n\xE3o est\xE1 inteira, e a escrita
+    objectiveText: "Volte ao Porteiro do Eanna e mostre o que voc\xEA aprendeu."
+    journalText: "Mostrei l\xE1pis-laz\xFAli do santu\xE1rio ao Porteiro do Eanna
+      e ele abriu o port\xE3o. A t\xE1bua ainda n\xE3o est\xE1 inteira, e a escrita
       dela continua apagada."
     navigatorLine: "O port\xE3o do Eanna abriu! Mas olha: os sinais da t\xE1bua continuam
       apagados, mesmo com os peda\xE7os juntos.\n\nE mais um defeito: o zigurate
@@ -1189,40 +1219,46 @@ MonoBehaviour:
   - id: discovery
     title: "Descubra o que est\xE1 acontecendo em Uruk"
     sideQuest: 0
+    showWhenNodes: []
     subQuests:
-    - id: ask
-      title: "Falar com algu\xE9m de Uruk"
+    - id: porter
+      title: A casa do rei
       nodeIds:
-      - uruk.news
-  - id: tablet
-    title: Pegue os 3 fragmentos e derrote Gilgamesh
+      - gilgamesh.porter
+  - id: knowledge
+    title: Adquirir conhecimento
     sideQuest: 0
+    showWhenNodes: []
     subQuests:
-    - id: market
-      title: O mercado
-      nodeIds:
-      - hub
     - id: line_a
-      title: Caminho da escrita
+      title: O Escriba
       nodeIds:
       - line_a.contact
       - line_a.clay
       - line_a.puzzle
       - line_a.complete
     - id: line_b
-      title: Caminho da cevada
+      title: O canal
       nodeIds:
       - line_b.contact
       - line_b.water
       - line_b.complete
     - id: line_c
-      title: "Caminho do c\xE9u"
+      title: O Templo Branco
       nodeIds:
       - line_c.contact
       - line_c.lit
       - line_c.complete
-    - id: eanna
-      title: "O port\xE3o do Eanna"
+  - id: duel
+    title: Enfrentar Gilgamesh
+    sideQuest: 0
+    showWhenNodes:
+    - line_a.complete
+    - line_b.complete
+    - line_c.complete
+    subQuests:
+    - id: entry
+      title: Entrar na casa de Gilgamesh
       nodeIds:
       - eanna_gate
     - id: courtyard
@@ -1230,7 +1266,7 @@ MonoBehaviour:
       nodeIds:
       - courtyard
       - final_puzzle
-    - id: duel
+    - id: fight
       title: O duelo
       nodeIds:
       - battle
@@ -1241,6 +1277,7 @@ MonoBehaviour:
   - id: boatman
     title: O barco do Barqueiro
     sideQuest: 1
+    showWhenNodes: []
     subQuests:
     - id: sealed
       title: Vedar o barco
@@ -1250,6 +1287,7 @@ MonoBehaviour:
   - id: merchant
     title: O recado do Mercador
     sideQuest: 1
+    showWhenNodes: []
     subQuests:
     - id: delivery
       title: "Levar o jarro d'\xE1gua"
@@ -1259,6 +1297,7 @@ MonoBehaviour:
   - id: brickworks
     title: Um tijolo da olaria
     sideQuest: 1
+    showWhenNodes: []
     subQuests:
     - id: brick
       title: Moldar um tijolo
@@ -1267,6 +1306,7 @@ MonoBehaviour:
   - id: residents
     title: "T\xE2maras de uma moradora"
     sideQuest: 1
+    showWhenNodes: []
     subQuests:
     - id: dates
       title: "Aceitar as t\xE2maras"

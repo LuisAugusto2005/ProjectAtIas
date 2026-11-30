@@ -99,6 +99,57 @@ namespace Atlas.Dialogue
             return WasSeen(Asset, NodeIndex, Array.IndexOf(CurrentNode.choices, choice));
         }
 
+        /// <summary>
+        /// Reads, without opening anything and without remembering anything, the line this dialogue would
+        /// say right now — but only when there is nothing in it to decide: every option the player would
+        /// see is a goodbye (<see cref="DialogueChoice.IsWayOut"/>), or there is none at all.
+        /// <para>
+        /// That is the one case a box cannot serve: the player reads a line and no option moves anything,
+        /// so the only way forward is Esc. <c>NpcAside</c> asks this and speaks the line as a bubble
+        /// instead. It must stay side effect free: calling <see cref="Remember"/> here would mark the
+        /// node heard before the player heard it, and the second telling would open with
+        /// <c>againText</c>.
+        /// </para>
+        /// </summary>
+        public static bool TryReadOneWayLine(DialogueAsset asset, out OneWayLine line)
+        {
+            line = default;
+            if (asset == null || !asset.IsValid(out _)) return false;
+
+            DialogueChoice opener = null;
+            if (asset.openers != null)
+                foreach (var candidate in asset.openers)
+                    if (candidate != null && Available(candidate)) { opener = candidate; break; }
+
+            int index = opener != null ? opener.nextNode : 0;
+            if (index < 0 || index >= asset.nodes.Length) return false;
+            var node = asset.nodes[index];
+
+            if (node.choices != null)
+                foreach (var choice in node.choices)
+                    if (choice != null && Available(choice) && !choice.IsWayOut) return false;
+
+            bool again = !string.IsNullOrWhiteSpace(node.againText) && WasSeen(asset, index, -1);
+            line = new OneWayLine(index, again ? node.againText : node.text, opener);
+            return true;
+        }
+
+        /// <summary>A dialogue with nothing to decide: which node it is, what it says, how it got there.</summary>
+        public readonly struct OneWayLine
+        {
+            public readonly int Node;
+            public readonly string Text;
+            /// <summary>The opener that chose the node, whose effects still have to be applied.</summary>
+            public readonly DialogueChoice Opener;
+
+            public OneWayLine(int node, string text, DialogueChoice opener)
+            {
+                Node = node;
+                Text = text;
+                Opener = opener;
+            }
+        }
+
         public void Close()
         {
             Asset = null;

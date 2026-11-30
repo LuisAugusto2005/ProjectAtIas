@@ -12,13 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
   m_Name: Temple Guard
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
-  speakerName: Guarda do Eanna
+  speakerName: Porteiro do Eanna
   nodes:
   - text: "Pois n\xE3o?"
     againText: 
     choices:
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -31,8 +44,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -46,8 +59,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -62,8 +75,20 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -75,7 +100,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -98,12 +123,24 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "Este \xE9 o port\xE3o do Eanna, a casa do c\xE9u, sagrada para a deusa
-      Inanna. N\xE3o abro para m\xE3os vazias: traga um peda\xE7o da t\xE1bua da
-      cidade, nem que seja um s\xF3, e eu abro."
+      Inanna. Hoje \xE9 tamb\xE9m onde o rei se trancou, e eu guardo a porta dele."
     againText: 
     choices:
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -116,8 +153,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -131,8 +168,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -147,8 +184,20 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -160,7 +209,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -182,12 +231,27 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "J\xE1 vejo um peda\xE7o azul com voc\xEA. L\xE1pis-laz\xFAli do santu\xE1rio,
-      eu reconhe\xE7o de longe. Mostre, e o port\xE3o \xE9 seu."
+  - text: "Falar com o rei! Olhe para voc\xEA: chegou agora, n\xE3o sabe o nome de
+      nada aqui, e quer a casa dele aberta. Esta porta n\xE3o pesa pedra, pesa o
+      que voc\xEA sabe de Uruk. V\xE1 aprender, e volte com uma prova disso \u2014
+      um peda\xE7o da t\xE1bua da cidade, nem que seja um s\xF3."
     againText: 
     choices:
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -200,8 +264,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -215,8 +279,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -231,8 +295,20 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -244,7 +320,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -266,12 +342,27 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "Tr\xEAs peda\xE7os azuis. A t\xE1bua inteira, depois de tudo isso. Mostre,
-      e eu abro o que nunca abri."
+  - text: "Tr\xEAs lugares, e tanto faz a ordem. A leste, na Casa das T\xE1buas,
+      o Escriba e a escrita. A nordeste, nos campos, o Agricultor e a cevada. A oeste,
+      no alto, o Sacerdote de Anu e o c\xE9u. Cada um deles guarda um peda\xE7o da
+      t\xE1bua."
     againText: 
     choices:
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -284,8 +375,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -299,8 +390,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -315,8 +406,20 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -328,7 +431,773 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA voltou com a escrita na m\xE3o. L\xE1pis-laz\xFAli do santu\xE1rio,
+      eu reconhe\xE7o de longe \u2014 e agora voc\xEA sabe de onde v\xEAm os sinais.
+      Mostre, e o port\xE3o \xE9 seu."
+    againText: 
+    choices:
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A cevada, ent\xE3o. Aprendeu de onde vem a \xE1gua desta cidade, e isso
+      n\xE3o \xE9 pouco. Mostre o peda\xE7o, e o port\xE3o \xE9 seu."
+    againText: 
+    choices:
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u. Foi falar com o Sacerdote de Anu antes de qualquer outro \u2014
+      tem gosto por alturas. Mostre o peda\xE7o, e o port\xE3o \xE9 seu."
+    againText: 
+    choices:
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A escrita e a cevada. Falta o c\xE9u, e eu diria que o Sacerdote de Anu
+      tem queixas a fazer. Mas dois peda\xE7os j\xE1 \xE9 mais do que este port\xE3o
+      costuma ver."
+    againText: 
+    choices:
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A escrita e o c\xE9u, e os campos secos. O Agricultor ainda espera algu\xE9m,
+      l\xE1 fora. Ainda assim: dois peda\xE7os."
+    againText: 
+    choices:
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A cevada e o c\xE9u. Falta a escrita, que \xE9 a que guarda tudo o resto
+      \u2014 volte \xE0 Casa das T\xE1buas um dia. Dois peda\xE7os j\xE1 bastam para
+      a porta."
+    againText: 
+    choices:
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tr\xEAs peda\xE7os azuis. A t\xE1bua inteira, depois de tudo isso. Voc\xEA
+      aprendeu esta cidade de ponta a ponta, e eu abro o que nunca abri."
+    againText: 
+    choices:
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!eanna_gate'
+      reachesNodes:
+      - eanna_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 Inanna?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.inanna
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Que paredes coloridas s\xE3o essas?"
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -354,8 +1223,21 @@ MonoBehaviour:
       Fale com a Sacerdotisa no p\xE1tio: ela sabe o que falta."
     againText: 
     choices:
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -368,8 +1250,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -383,8 +1265,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -399,8 +1281,20 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -412,7 +1306,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -438,8 +1332,21 @@ MonoBehaviour:
       espera na arena. V\xE1."
     againText: 
     choices:
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -452,8 +1359,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -467,8 +1374,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -483,8 +1390,20 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -496,7 +1415,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -522,8 +1441,21 @@ MonoBehaviour:
       a subir a muralha. Quem diria.
     againText: 
     choices:
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -536,8 +1468,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -551,8 +1483,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -567,8 +1499,20 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -580,7 +1524,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -606,8 +1550,21 @@ MonoBehaviour:
       do santu\xE1rio. Mas fale."
     againText: 
     choices:
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Eu vim falar com o rei.
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!gilgamesh.porter'
+      reachesNodes:
+      - gilgamesh.porter
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -620,8 +1577,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -635,8 +1592,8 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
-    - text: Olhe o que eu trouxe.
-      nextNode: 8
+    - text: Olhe o que eu aprendi.
+      nextNode: 15
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -651,8 +1608,20 @@ MonoBehaviour:
       - eanna_gate
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Onde se aprende alguma coisa nesta cidade?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - gilgamesh.porter
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -664,7 +1633,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -691,7 +1660,7 @@ MonoBehaviour:
       mas o port\xE3o \xE9 seu. A Sacerdotisa espera no p\xE1tio."
     againText: 
     choices:
-    - text: Obrigado, guarda.
+    - text: Obrigado, porteiro.
       nextNode: -1
       setsFlags: []
       grantsItems: []
@@ -707,7 +1676,7 @@ MonoBehaviour:
     againText: 
     choices:
     - text: "Que paredes coloridas s\xE3o essas?"
-      nextNode: 10
+      nextNode: 17
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -734,7 +1703,7 @@ MonoBehaviour:
     againText: 
     choices:
     - text: "Quem \xE9 Inanna?"
-      nextNode: 9
+      nextNode: 16
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -758,7 +1727,7 @@ MonoBehaviour:
       opensPuzzle: 
   openers:
   - text: 
-    nextNode: 6
+    nextNode: 13
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -770,7 +1739,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 5
+    nextNode: 12
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -782,7 +1751,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 4
+    nextNode: 11
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -794,52 +1763,13 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 3
+    nextNode: 10
     setsFlags: []
     grantsItems: []
     removesItems: []
     requiresItems:
     - fragment_a
     - fragment_b
-    - fragment_c
-    requiresFlags: []
-    requiresNodes:
-    - '!eanna_gate'
-    reachesNodes: []
-    dimWhenRead: 0
-    opensPuzzle: 
-  - text: 
-    nextNode: 2
-    setsFlags: []
-    grantsItems: []
-    removesItems: []
-    requiresItems:
-    - fragment_a
-    requiresFlags: []
-    requiresNodes:
-    - '!eanna_gate'
-    reachesNodes: []
-    dimWhenRead: 0
-    opensPuzzle: 
-  - text: 
-    nextNode: 2
-    setsFlags: []
-    grantsItems: []
-    removesItems: []
-    requiresItems:
-    - fragment_b
-    requiresFlags: []
-    requiresNodes:
-    - '!eanna_gate'
-    reachesNodes: []
-    dimWhenRead: 0
-    opensPuzzle: 
-  - text: 
-    nextNode: 2
-    setsFlags: []
-    grantsItems: []
-    removesItems: []
-    requiresItems:
     - fragment_c
     requiresFlags: []
     requiresNodes:
@@ -849,6 +1779,87 @@ MonoBehaviour:
     opensPuzzle: 
   - text: 
     nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_c
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_b
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_c
+    requiresFlags: []
+    requiresNodes:
+    - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 14
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -861,7 +1872,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 7
+    nextNode: 14
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -874,7 +1885,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 7
+    nextNode: 14
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -887,7 +1898,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 7
+    nextNode: 14
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -900,7 +1911,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 7
+    nextNode: 14
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -909,6 +1920,18 @@ MonoBehaviour:
     requiresFlags: []
     requiresNodes:
     - '!eanna_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - gilgamesh.porter
     reachesNodes: []
     dimWhenRead: 0
     opensPuzzle: 
@@ -923,3 +1946,4 @@ MonoBehaviour:
     reachesNodes: []
     dimWhenRead: 0
     opensPuzzle: 
+  farewell: "V\xE1, viajante. O Eanna n\xE3o vai a lugar nenhum."

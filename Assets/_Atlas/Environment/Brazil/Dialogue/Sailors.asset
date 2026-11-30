@@ -1,0 +1,1137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Sailors
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Marinheiros
+  nodes:
+  - text: "Fala, rapaz. Neg\xF3cio \xE9 neg\xF3cio."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Olha quem apareceu. N\xF3s ancoramos ali atr\xE1s e estamos juntando madeira.
+      Fala, rapaz."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Esta \xE1rvore de miolo vermelho. Na nossa terra ela vale dinheiro: d\xE1
+      tinta para tecido e n\xE3o h\xE1 outra igual. Traga uma tora e n\xF3s fazemos
+      a conta: madeira de um lado, machado e faca do outro."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O pau-brasil \xE9 desta mata, e os daqui chamam de ibirapitanga, \xE1rvore
+      vermelha. Do tronco sai uma tinta vermelha muito valorizada na Europa. Dizem
+      at\xE9 que o nome deste pa\xEDs vem dela."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Para tingir pano. E a conta \xE9 simples: a gente d\xE1 ferramenta e objeto,
+      e os daqui cortam e carregam as toras. Chamam isso de escambo."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o vamos conferir junto, que ningu\xE9m confia em conta feita de
+      cabe\xE7a."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A conta est\xE1 certa. Agora \xE9 com voc\xEA: fecha ou n\xE3o fecha?"
+    againText: 
+    choices:
+    - text: Trato feito.
+      nextNode: 7
+      setsFlags:
+      - escambo
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes:
+      - decision.escambo.troca
+      - side.escambo.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "N\xE3o. Levem o barco e v\xE3o."
+      nextNode: 8
+      setsFlags:
+      - escambo=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes:
+      - decision.escambo.recusa
+      - side.escambo.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Depois eu respondo.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Neg\xF3cio fechado. Leve este peixe moqueado para a estrada, e diga aos
+      seus que a gente volta com mais ferro."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Como quiser. Leve este peixe de todo jeito, que voc\xEA veio de longe.
+      Mas n\xF3s voltamos, rapaz. Sempre voltamos."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: Estamos carregando as toras. Boa madeira.
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Estamos levantando \xE2ncora. Sem madeira, desta vez."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ouvimos aquele estrondo parar, l\xE1 na mata. Nem queremos saber o que
+      era."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso a\xED n\xE3o serve para n\xF3s. Madeira vermelha, rapaz, madeira
+      vermelha."
+    againText: 
+    choices:
+    - text: "O que voc\xEAs querem aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!side.escambo.contact'
+      reachesNodes:
+      - side.escambo.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Trouxe uma tora.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - item.toras
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.contact
+      - '!side.escambo.conta'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: escambo
+    - text: Vamos fechar a troca.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - side.escambo.conta
+      - '!side.escambo.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "De onde voc\xEAs v\xEAm?"
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pau_brasil
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Para que serve essa madeira?
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.escambo
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - escambo
+    requiresNodes:
+    - side.escambo.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - escambo=false
+    requiresNodes:
+    - side.escambo.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.raizes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.cabaca
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.barro
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.sementes
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.folhas
+    requiresFlags: []
+    requiresNodes:
+    - '!battle'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  farewell: "Boa sorte na mata, mo\xE7o."

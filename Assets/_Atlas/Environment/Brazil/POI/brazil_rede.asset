@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "A rede de dormir veio dos povos ind\xEDgenas! Os portugueses a viram
     pela primeira vez em 1500."
   onlyOnce: 1
+  requiresNode: 

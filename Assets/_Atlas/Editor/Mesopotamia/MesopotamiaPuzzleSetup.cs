@@ -34,25 +34,31 @@ namespace Atlas.EditorTools.Mesopotamia
         private static readonly Vector2 BrickYard = new Vector2(-44f, 6f);
 
         /// <summary>
-        /// Toda pessoa com fala alcança <c>uruk.news</c> ao começar a conversa: a primeira missão é
-        /// "descubra o que está acontecendo em Uruk", e qualquer um daqui serve para responder isso.
-        /// Não vale para props — uma pilha de tijolos não conta uma notícia.
+        /// Ninguém alcança nó nenhum só por ser cumprimentado: todo progresso sai de uma escolha
+        /// (<c>QuestNpcTrigger.ApplyChoice</c>) ou de uma fala livre (<see cref="Remarks"/>). Dizer olá
+        /// não é um passo de missão.
         /// </summary>
-        private static readonly string[] News = { "uruk.news" };
+        private static readonly string[] Nothing = new string[0];
 
         /// <summary>NPC (nome na cena) -> diálogo e nós alcançados ao começar a conversa.</summary>
         private static readonly (string npc, string dialogue, string[] reaches)[] Npcs =
         {
-            ("Guarda do Portão", "Gate Guard", News),
-            ("Barqueiro", "Boatman", News),
-            ("Mercador", "Merchant", News),
-            ("Moradora das Tâmaras", "Resident", News),
-            ("Escriba", "Scribe", News),
-            ("Agricultor", "Farmer", News),
-            ("Sacerdote de Anu", "Priest of Anu", News),
-            ("Sacerdotisa", "Priestess", News),
-            ("Guarda do Eanna", "Temple Guard", News)
+            ("Guarda do Portão", "Gate Guard", Nothing),
+            ("Barqueiro", "Boatman", Nothing),
+            ("Mercador", "Merchant", Nothing),
+            ("Moradora das Tâmaras", "Resident", Nothing),
+            ("Escriba", "Scribe", Nothing),
+            ("Agricultor", "Farmer", Nothing),
+            ("Sacerdote de Anu", "Priest of Anu", Nothing),
+            ("Sacerdotisa", "Priestess", Nothing),
+            ("Porteiro do Eanna", "Temple Guard", Nothing)
         };
+
+        /// <summary>
+        /// The dialogue files of the people this content owns — the same nine that <see cref="GiveAsides"/>
+        /// gives a mouth to, which is who can say something over their own head.
+        /// </summary>
+        internal static IEnumerable<string> SpeakingFiles => Npcs.Select(n => n.dialogue);
 
         [MenuItem("Atlas/Mesopotamia/Setup Content In Scene")]
         public static void SetupContent()
@@ -64,12 +70,15 @@ namespace Atlas.EditorTools.Mesopotamia
                 return;
             }
             Physics.SyncTransforms();
+            MesopotamiaPlacementSetup.Rename(); // antes de procurar NPC por nome
 
             SetupSession();
             EnsureMerchant();
             EnsureResident();
             int npcs = Npcs.Count(n => WireNpc(n.npc, n.dialogue, n.reaches));
-            npcs += SpreadTheNews();
+            npcs += StripStrangers();
+            int remarks = WireRemarks();
+            int asides = GiveAsides();
 
             var root = (GameObject.Find(PuzzleRoot) ?? new GameObject(PuzzleRoot)).transform;
             int props = 0;
@@ -111,7 +120,8 @@ namespace Atlas.EditorTools.Mesopotamia
             WorldReactions(root); // v2: props and light that change with the quest
 
             EditorSceneManager.MarkSceneDirty(scene);
-            Debug.Log($"[Conteúdo] {npcs} NPCs ligados, {props} objetos de rota, {cleaned} braseiros do pátio desligados.");
+            Debug.Log($"[Conteúdo] {npcs} NPCs ligados, {remarks} com fala livre, {asides} que falam de perto, " +
+                      $"{props} objetos de rota, {cleaned} braseiros do pátio desligados.");
         }
 
         /// <summary>Batch: abre a cena, roda o setup e salva. Não comitar a cena (spec D4).</summary>
@@ -246,37 +256,80 @@ namespace Atlas.EditorTools.Mesopotamia
         // ------------------------------------------------------------ NPCs
 
         /// <summary>
-        /// "Fale com alguém de Uruk" means anyone, so every person in the scene reaches
-        /// <c>uruk.news</c> — including the ones the content tables do not own: Gilgamesh, who is
-        /// built by Setup Systems, and the leftover <c>Guide NPC</c> from the old dialogue demo.
+        /// Takes every node away from the people the content tables do not own: Gilgamesh, who is built
+        /// by Setup Systems, and the leftover <c>Guide NPC</c> from the old dialogue demo.
         /// <para>
-        /// Those unowned ones also lose every OTHER node they reach. The Guide was reaching
-        /// <c>city_gate</c> and <c>hub</c>: a demo NPC standing in the market that opened the city
-        /// gate by being greeted, behind the Guarda do Portão's back. Only the content tables hand
-        /// out progress.
+        /// The Guide was reaching <c>city_gate</c> and <c>hub</c>: a demo NPC standing in the market
+        /// that opened the city gate by being greeted, behind the Guarda do Portão's back. Only the
+        /// content tables hand out progress, and only through a choice or a free remark.
         /// </para>
         /// </summary>
-        private static int SpreadTheNews()
+        /// <summary>
+        /// Every person the content owns gets an <c>NpcAside</c>. It decides for itself, from the state,
+        /// whether this one has anything to decide: while he does not, the E prompt goes quiet and his
+        /// line is said as a bubble when the player walks up. Props are left out — a sluice with nothing
+        /// to decide has a prompt of its own to say why.
+        /// </summary>
+        private static int GiveAsides()
+        {
+            int touched = 0;
+            foreach (var (name, _, _) in Npcs)
+            {
+                var person = FindByName(name);
+                if (person == null) continue;
+                if (!person.TryGetComponent(out NpcDialogue _)) continue;
+                if (person.TryGetComponent(out NpcAside _)) { touched++; continue; }
+                person.AddComponent<NpcAside>();
+                EditorUtility.SetDirty(person);
+                touched++;
+            }
+            return touched;
+        }
+
+        private static int StripStrangers()
         {
             var owned = new HashSet<string>(Npcs.Select(n => n.npc));
             int touched = 0;
             foreach (var person in Object.FindObjectsByType<NpcDialogue>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (owned.Contains(person.name)) continue;
-                if (!person.TryGetComponent(out QuestNpcTrigger trigger))
-                    trigger = person.gameObject.AddComponent<QuestNpcTrigger>();
-                if (trigger.reachesNodes.Length != 1 || trigger.reachesNodes[0] != News[0])
+                if (!person.TryGetComponent(out QuestNpcTrigger trigger)) continue;
+                if (trigger.reachesNodes.Length > 0)
                 {
-                    var stale = trigger.reachesNodes.Where(id => id != News[0]).ToArray();
-                    if (stale.Length > 0)
-                        Debug.Log($"[Conteúdo] '{person.name}' não é do conteúdo e alcançava " +
-                                  $"{string.Join(", ", stale)}; só a notícia fica.");
-                    trigger.reachesNodes = News;
+                    Debug.Log($"[Conteúdo] '{person.name}' não é do conteúdo e alcançava " +
+                              $"{string.Join(", ", trigger.reachesNodes)}; nada fica.");
+                    trigger.reachesNodes = Nothing;
                     EditorUtility.SetDirty(person);
+                    touched++;
                 }
-                touched++;
             }
             return touched;
+        }
+
+        /// <summary>
+        /// Writes the free speeches onto their NPCs. Content, like everything else, comes from
+        /// <c>MesopotamiaContent.Remarks</c> — never from hand edits in the scene.
+        /// </summary>
+        private static int WireRemarks()
+        {
+            int done = 0;
+            foreach (var group in MesopotamiaContent.Remarks.GroupBy(r => r.npc))
+            {
+                var npc = FindByName(group.Key);
+                if (npc == null)
+                {
+                    Debug.LogWarning($"[Conteúdo] '{group.Key}' não está na cena; a fala livre dele foi pulada.");
+                    continue;
+                }
+                if (!npc.TryGetComponent(out NpcRemark speaker)) speaker = npc.AddComponent<NpcRemark>();
+                speaker.remarks = group.Select(r => new NpcRemark.Remark
+                {
+                    onNode = r.onNode, lines = r.lines, reachesNode = r.reaches, once = true
+                }).ToArray();
+                EditorUtility.SetDirty(npc);
+                done++;
+            }
+            return done;
         }
 
         private static bool WireNpc(string name, string dialogueFile, string[] reaches)
@@ -411,16 +464,16 @@ namespace Atlas.EditorTools.Mesopotamia
         }
 
         /// <summary>
-        /// The generated "Braseiro" within 6 m of the Guarda do Eanna gets the ember dialogue; the copy an
+        /// The generated "Braseiro" within 6 m of the Porteiro do Eanna gets the ember dialogue; the copy an
         /// earlier run created is removed so only one brazier stands there. Created only if none is generated.
         /// </summary>
         private static GameObject GateBrazier(Transform root)
         {
             const string created = "Braseiro do Portão";
-            var guard = FindByName("Guarda do Eanna");
+            var guard = FindByName("Porteiro do Eanna");
             if (guard == null)
             {
-                Debug.LogWarning("[Conteúdo] 'Guarda do Eanna' não está na cena; sem braseiro de brasas.");
+                Debug.LogWarning("[Conteúdo] 'Porteiro do Eanna' não está na cena; sem braseiro de brasas.");
                 return null;
             }
             var generated = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
@@ -430,7 +483,7 @@ namespace Atlas.EditorTools.Mesopotamia
             var copy = root.Find(created);
             if (generated == null)
             {
-                Brazier(root, created, "Eanna Brazier", Near("Guarda do Eanna", new Vector3(2.5f, 0f, 0f)), "Aperte E / X para pegar fogo");
+                Brazier(root, created, "Eanna Brazier", Near("Porteiro do Eanna", new Vector3(2.5f, 0f, 0f)), "Aperte E / X para pegar fogo");
                 return root.Find(created).gameObject;
             }
             if (copy != null) Object.DestroyImmediate(copy.gameObject);

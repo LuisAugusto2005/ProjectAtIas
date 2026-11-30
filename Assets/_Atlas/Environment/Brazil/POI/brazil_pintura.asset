@@ -25,3 +25,4 @@ MonoBehaviour:
   fallbackText: "O vermelho vem do urucum e o preto, do jenipapo. Cada povo tem seus
     pr\xF3prios desenhos e significados."
   onlyOnce: 1
+  requiresNode: 

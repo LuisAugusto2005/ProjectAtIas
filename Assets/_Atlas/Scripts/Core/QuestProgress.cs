@@ -81,6 +81,22 @@ namespace Atlas.Core
             return null;
         }
 
+        /// <summary>
+        /// Whether a quest may be shown at all. One the player has already started always may — they
+        /// are in it. One that is merely <see cref="QuestStageStatus.Available"/> waits for its
+        /// <c>showWhenNodes</c>: it is how "Enfrentar Gilgamesh" stays out of sight until the three
+        /// knowledges are in, while still appearing the moment the player is inside the king's house.
+        /// </summary>
+        public static bool IsListed(LevelDefinition level, QuestState state, QuestDefinition quest)
+        {
+            if (quest == null) return false;
+            if (quest.showWhenNodes == null || quest.showWhenNodes.Length == 0) return true;
+            if (Status(level, state, quest) != QuestStageStatus.Available) return true;
+            foreach (var nodeId in quest.showWhenNodes)
+                if (!state.HasReached(nodeId)) return false;
+            return true;
+        }
+
         public static List<QuestDefinition> ActiveQuests(LevelDefinition level, QuestState state) =>
             level.quests.Where(q => Status(level, state, q) == QuestStageStatus.Active).ToList();
 
@@ -139,6 +155,7 @@ namespace Atlas.Core
             {
                 var qs = Status(level, state, quest);
                 if (qs != QuestStageStatus.Active && qs != QuestStageStatus.Available) continue;
+                if (!IsListed(level, state, quest)) continue;
                 var active = quest.subQuests.FirstOrDefault(c => SubQuestStatus(level, state, c) == QuestStageStatus.Active);
                 if (active != null) return ViewOf(level, state, quest, active);
                 var open = quest.subQuests.Where(c => SubQuestStatus(level, state, c) == QuestStageStatus.Available).ToList();

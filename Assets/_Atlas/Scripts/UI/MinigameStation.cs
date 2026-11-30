@@ -41,11 +41,15 @@ namespace Atlas.UI
         [Tooltip("Mosaico: cones por linha e número de linhas.")]
         public Vector2Int mosaicSize = new Vector2Int(12, 6);
         [Tooltip("Equilíbrio: quantos segundos de viga no fio a água leva para encher o sulco.")]
-        [Min(0.1f)] public float balanceSeconds = 6f;
-        [Tooltip("Equilíbrio: meia largura da faixa do fio, em inclinação (0 a 1).")]
-        [Range(0.05f, 0.9f)] public float balanceTolerance = 0.22f;
+        [Min(0.1f)] public float balanceSeconds = 10f;
+        [Tooltip("Equilíbrio: meia largura da faixa do fio, em inclinação (0 a 1). É esta faixa que " +
+                 "o tabuleiro desenha, então aumentar aqui aumenta as duas juntas.")]
+        [Range(0.05f, 0.9f)] public float balanceTolerance = 0.3f;
         [Tooltip("Equilíbrio: quanto a viga cai por segundo para o lado pesado.")]
         [Min(0.05f)] public float balanceDrift = 0.55f;
+        [Tooltip("Equilíbrio: quantos segundos de água o balde entorna por segundo fora do fio. " +
+                 "0 perdoa tudo; acima de 1 perde mais rápido do que enche.")]
+        [Min(0f)] public float balanceSpill = 0.8f;
         [Tooltip("Equilíbrio: título do painel. Vazio: o texto do shaduf.")]
         public string balanceTitle = "";
         [Tooltip("Equilíbrio: instrução do painel, em PT-BR. Vazio: o texto do shaduf.")]
@@ -189,7 +193,7 @@ namespace Atlas.UI
                     // reopened lift keeps the beam it had, because Balance survives Close().
                     if (Balance == null)
                         Balance = new WaterBalancePuzzle(balanceSeconds, balanceTolerance, balanceDrift,
-                            name.GetHashCode());
+                            balanceSpill, name.GetHashCode());
                     board = new BalanceBoard(Balance, holoColor, balanceTitle, balanceHint, balanceReadouts);
                     break;
                 case MinigameKind.Sequence:

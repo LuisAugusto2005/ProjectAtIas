@@ -220,5 +220,43 @@ namespace Atlas.EditorTools.Mesopotamia
             Ziggurat, River, Irrigation, Market, Writing, ReedHouse, DatePalms, Houses, Brickworks,
             UrukWalls, Harbor, CityCanals, Eanna, WhiteTemple, UrukZiggurat
         };
+
+        internal sealed class Remark
+        {
+            public string npc;
+            /// <summary>The node that makes this person speak.</summary>
+            public string onNode;
+            /// <summary>One bubble per line.</summary>
+            public string[] lines;
+            /// <summary>Reached when the last bubble is gone. Empty: the speech only talks.</summary>
+            public string reaches = "";
+        }
+
+        /// <summary>
+        /// What people say without being asked, in Navin's kind of bubble (<c>NpcRemark</c> on the NPC,
+        /// <c>WorldSpeech</c> for the bubble). Written into the scene by <b>Setup Content In Scene</b>.
+        /// <para>
+        /// The Porteiro's is the first beat of the level: the player walks up the processional way to the
+        /// king's house, the gate comes down on <c>gilgamesh.door</c>, and he explains the refusal while
+        /// the player is still standing there. It ends by reaching <c>gilgamesh.porter</c>, which is what
+        /// closes the first quest and opens the three ways of learning.
+        /// </para>
+        /// </summary>
+        public static readonly Remark[] Remarks =
+        {
+            new Remark
+            {
+                npc = "Porteiro do Eanna", onNode = "gilgamesh.door", reaches = "gilgamesh.porter",
+                lines = new[]
+                {
+                    "Para trás. Esta porta é do rei, e hoje ela não se abre.",
+                    "Olhe para você: chegou agora e não sabe o nome de nada aqui. O rei parou o tempo " +
+                    "desta cidade, e você quer entrar na casa dele sem saber sequer de que a muralha é feita.",
+                    "Vá aprender Uruk. A escrita, a leste, na Casa das Tábuas. A cevada, a nordeste, nos " +
+                    "campos. O céu, a oeste, no alto. Volte com um pedaço da tábua da cidade, nem que " +
+                    "seja um só, e eu abro."
+                }
+            }
+        };
     }
 }

@@ -26,3 +26,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 o pau-brasil, a \xE1rvore de madeira vermelha que, segundo
     a explica\xE7\xE3o mais aceita, deu nome ao pa\xEDs."
   onlyOnce: 1
+  requiresNode: 

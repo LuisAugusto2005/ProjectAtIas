@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Atlas.Dialogue;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -34,7 +35,8 @@ namespace Atlas.EditorTools
             GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
             try
             {
-                foreach (SpeechBubble bubble in root.GetComponentsInChildren<SpeechBubble>(true)) Build(bubble, font);
+                foreach (SpeechBubble bubble in root.GetComponentsInChildren<SpeechBubble>(true))
+                    Build(bubble, font, BubbleLook.Navigator);
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             }
             finally
@@ -49,7 +51,7 @@ namespace Atlas.EditorTools
                 foreach (SpeechBubble bubble in Object.FindObjectsByType<SpeechBubble>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 {
                     if (PrefabUtility.IsPartOfPrefabInstance(bubble)) continue; // Updated through the prefab.
-                    Build(bubble, font);
+                    Build(bubble, font, BubbleLook.Navigator);
                     built++;
                 }
                 if (built == 0) continue;
@@ -58,7 +60,9 @@ namespace Atlas.EditorTools
             }
 
             AssetDatabase.SaveAssets();
-            Debug.Log("Navin speech bubble rebuilt in " + PrefabPath + " and " + string.Join(", ", ScenesWithOwnBubble) + ".");
+            Debug.Log("Navin speech bubble rebuilt in " + PrefabPath + " and " + string.Join(", ", ScenesWithOwnBubble) +
+                      ". The NPC bubble of a level wears the dialogue box instead and is rebuilt by that "+
+                      "level's Setup Systems, not by this menu.");
         }
 
         /// <summary>Creates a static TMP font asset for Varela Round with Portuguese glyphs, or returns the existing one.</summary>
@@ -101,7 +105,33 @@ namespace Atlas.EditorTools
             return asset;
         }
 
-        private static void Build(SpeechBubble bubble, TMP_FontAsset font)
+        /// <summary>
+        /// Builds, or rebuilds in place, a bubble in the open scene that belongs to nobody in
+        /// particular: <c>WorldSpeech</c> re-aims it at whoever is speaking, so the follow target is
+        /// deliberately left empty. Same panel, font and sorting order as Navin's.
+        /// </summary>
+        public static SpeechBubble BuildSceneBubble(Transform parent, string name, BubbleLook look)
+        {
+            Transform found = null;
+            foreach (Transform child in parent)
+                if (child.name == name) { found = child; break; }
+
+            GameObject go = found != null
+                ? found.gameObject
+                : new GameObject(name, typeof(RectTransform), typeof(Canvas));
+            if (found == null) go.transform.SetParent(parent, false);
+            if (!go.TryGetComponent(out Canvas _)) go.AddComponent<Canvas>();
+            if (!go.TryGetComponent(out SpeechBubble bubble)) bubble = go.AddComponent<SpeechBubble>();
+
+            Build(bubble, look == BubbleLook.Npc ? BoxFont() : EnsureFont(), look);
+            return bubble;
+        }
+
+        /// <summary>The dialogue box's font, so an NPC saying a line reads as the same surface.</summary>
+        private static TMP_FontAsset BoxFont() =>
+            AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FallbackFontPath);
+
+        private static void Build(SpeechBubble bubble, TMP_FontAsset font, BubbleLook look)
         {
             GameObject go = bubble.gameObject;
             go.layer = 5;
@@ -140,22 +170,38 @@ namespace Atlas.EditorTools
             group.blocksRaycasts = false;
 
             RectTransform bodyRect = Stretch(Rect("Body", panel));
-            var body = bodyRect.gameObject.AddComponent<NavigatorBubbleGraphic>();
-            body.raycastTarget = false;
-            body.showTail = true;
+            NavigatorBubbleGraphic navBody = null;
+            SpeechBubbleGraphic boxBody = null;
+            if (look == BubbleLook.Npc)
+            {
+                // The dialogue box's own graphic, its own colour: one flat fill and a side tail. The
+                // component reads the look off this, so there is no flag that can outlive a rebuild.
+                boxBody = bodyRect.gameObject.AddComponent<SpeechBubbleGraphic>();
+                boxBody.color = DialogueSceneSetup.Ink;
+                boxBody.raycastTarget = false;
+                boxBody.showTail = true;
+            }
+            else
+            {
+                navBody = bodyRect.gameObject.AddComponent<NavigatorBubbleGraphic>();
+                navBody.raycastTarget = false;
+                navBody.showTail = true;
+            }
 
             RectTransform labelRect = Rect("Text", panel);
             var label = labelRect.gameObject.AddComponent<TextMeshProUGUI>();
-            Style(label, font, 29f, TextColor);
+            bool box = look == BubbleLook.Npc;
+            Style(label, font, box ? 26f : 29f, box ? Color.white : TextColor);
             label.alignment = TextAlignmentOptions.TopLeft;
-            label.lineSpacing = 6f;
+            label.lineSpacing = box ? 0f : 6f;
             label.text = "";
 
             var so = new SerializedObject(bubble);
             so.FindProperty("panel").objectReferenceValue = panel;
             so.FindProperty("group").objectReferenceValue = group;
             so.FindProperty("label").objectReferenceValue = label;
-            so.FindProperty("body").objectReferenceValue = body;
+            so.FindProperty("body").objectReferenceValue = navBody;
+            so.FindProperty("boxBody").objectReferenceValue = boxBody;
 
             var follow = so.FindProperty("followTarget").objectReferenceValue as Transform;
             Transform steady = follow != null && follow.parent != null && follow.parent.GetComponent<NavigatorFollower>() != null

@@ -160,43 +160,69 @@ namespace Atlas.EditorTools.Mesopotamia
         /// One fragment opens the Eanna, not three. The same option is written once per fragment because
         /// the conditions are ANDed and there is no "any of": each later one also requires NOT holding the
         /// fragments above it, so exactly one is ever visible, whatever the player is carrying.
+        /// <para>
+        /// The first option is the net under the free speech: the Porteiro normally stops the player by
+        /// talking on his own (<c>NpcRemark</c> on <c>gilgamesh.door</c>), but a player who walks around
+        /// the forecourt and presses E first must be able to close the same quest step by asking.
+        /// </para>
         /// </summary>
         private static Ch[] TempleGuardMenu() => new[]
         {
-            C("Olhe o que eu trouxe.", "deliver", nodes: A("!eanna_gate"),
+            C("Eu vim falar com o rei.", "unworthy", nodes: A("!gilgamesh.porter"),
+                reaches: A("gilgamesh.porter")),
+            C("Olhe o que eu aprendi.", "deliver", nodes: A("!eanna_gate"),
                 items: A("fragment_a"), reaches: A("eanna_gate")),
-            C("Olhe o que eu trouxe.", "deliver", nodes: A("!eanna_gate"),
+            C("Olhe o que eu aprendi.", "deliver", nodes: A("!eanna_gate"),
                 items: A("fragment_b", "!fragment_a"), reaches: A("eanna_gate")),
-            C("Olhe o que eu trouxe.", "deliver", nodes: A("!eanna_gate"),
+            C("Olhe o que eu aprendi.", "deliver", nodes: A("!eanna_gate"),
                 items: A("fragment_c", "!fragment_a", "!fragment_b"), reaches: A("eanna_gate")),
+            Info("Onde se aprende alguma coisa nesta cidade?", "where", nodes: A("gilgamesh.porter")),
             Info("Quem é Inanna?", "inanna", "lore.inanna"),
             Info("Que paredes coloridas são essas?", "cones", "lore.inanna"),
             Bye()
         };
 
+        /// <summary>
+        /// The Porteiro do Eanna: the king's door, and the reason the player goes looking for anything at
+        /// all. He answers to what the player knows, piece by piece — a fragment is a thing learned, and
+        /// he names each one, so coming back with two does not read the same as coming back with one.
+        /// </summary>
         private static Talk TempleGuard()
         {
             var t = new Talk();
             t.Node("menu", "Pois não?", TempleGuardMenu());
-            t.Node("hi", "Este é o portão do Eanna, a casa do céu, sagrada para a deusa Inanna. Não abro para mãos vazias: traga um pedaço da tábua da cidade, nem que seja um só, e eu abro.", TempleGuardMenu());
-            t.Node("partial", "Já vejo um pedaço azul com você. Lápis-lazúli do santuário, eu reconheço de longe. Mostre, e o portão é seu.", TempleGuardMenu());
-            t.Node("whole", "Três pedaços azuis. A tábua inteira, depois de tudo isso. Mostre, e eu abro o que nunca abri.", TempleGuardMenu());
+            t.Node("hi", "Este é o portão do Eanna, a casa do céu, sagrada para a deusa Inanna. Hoje é também onde o rei se trancou, e eu guardo a porta dele.", TempleGuardMenu());
+            t.Node("unworthy", "Falar com o rei! Olhe para você: chegou agora, não sabe o nome de nada aqui, e quer a casa dele aberta. Esta porta não pesa pedra, pesa o que você sabe de Uruk. Vá aprender, e volte com uma prova disso — um pedaço da tábua da cidade, nem que seja um só.", TempleGuardMenu());
+            t.Node("where", "Três lugares, e tanto faz a ordem. A leste, na Casa das Tábuas, o Escriba e a escrita. A nordeste, nos campos, o Agricultor e a cevada. A oeste, no alto, o Sacerdote de Anu e o céu. Cada um deles guarda um pedaço da tábua.", TempleGuardMenu());
+            t.Node("one_a", "Você voltou com a escrita na mão. Lápis-lazúli do santuário, eu reconheço de longe — e agora você sabe de onde vêm os sinais. Mostre, e o portão é seu.", TempleGuardMenu());
+            t.Node("one_b", "A cevada, então. Aprendeu de onde vem a água desta cidade, e isso não é pouco. Mostre o pedaço, e o portão é seu.", TempleGuardMenu());
+            t.Node("one_c", "O céu. Foi falar com o Sacerdote de Anu antes de qualquer outro — tem gosto por alturas. Mostre o pedaço, e o portão é seu.", TempleGuardMenu());
+            t.Node("two_ab", "A escrita e a cevada. Falta o céu, e eu diria que o Sacerdote de Anu tem queixas a fazer. Mas dois pedaços já é mais do que este portão costuma ver.", TempleGuardMenu());
+            t.Node("two_ac", "A escrita e o céu, e os campos secos. O Agricultor ainda espera alguém, lá fora. Ainda assim: dois pedaços.", TempleGuardMenu());
+            t.Node("two_bc", "A cevada e o céu. Falta a escrita, que é a que guarda tudo o resto — volte à Casa das Tábuas um dia. Dois pedaços já bastam para a porta.", TempleGuardMenu());
+            t.Node("whole", "Três pedaços azuis. A tábua inteira, depois de tudo isso. Você aprendeu esta cidade de ponta a ponta, e eu abro o que nunca abri.", TempleGuardMenu());
             t.Node("open", "O portão está aberto, mas os sinais da tábua continuam apagados. Fale com a Sacerdotisa no pátio: ela sabe o que falta.", TempleGuardMenu());
             t.Node("mosaic", "Os sinais da tábua acenderam quando o mosaico ficou inteiro. O rei espera na arena. Vá.", TempleGuardMenu());
             t.Node("after", "O duelo acabou, e o rei desceu a voz. Dizem que ele convidou o Barqueiro a subir a muralha. Quem diria.", TempleGuardMenu());
             t.Node("carry", "Esse peso aí não é uma tábua. Aqui só entra quem traz lápis-lazúli do santuário. Mas fale.", TempleGuardMenu());
-            t.Node("deliver", "Azul como o céu da noite, e do santuário, não há dúvida. Os sinais seguem apagados, e o que falta da tábua continua lá fora — mas o portão é seu. A Sacerdotisa espera no pátio.", Bye("Obrigado, guarda."));
+            t.Node("deliver", "Azul como o céu da noite, e do santuário, não há dúvida. Os sinais seguem apagados, e o que falta da tábua continua lá fora — mas o portão é seu. A Sacerdotisa espera no pátio.", Bye("Obrigado, porteiro."));
             t.Node("inanna", "Inanna é a deusa do amor e da guerra. Uruk a honra aqui há muitos séculos, reconstruindo seus templos de novo e de novo.", Info("Que paredes coloridas são essas?", "cones", "lore.inanna"), Bye());
             t.Node("cones", "São milhares de cones de argila com as pontas pintadas de vermelho, preto e branco, encaixados na parede formando desenhos.", Info("Quem é Inanna?", "inanna", "lore.inanna"), Bye());
 
+            // Primeiro que casa vence, do mais específico para o mais geral: depois do duelo, depois do
+            // mosaico, depois de aberto, e então por conhecimento — três, dois, um, nenhum.
             t.Open("after", nodes: A("battle"));
             t.Open("mosaic", nodes: A("final_puzzle"));
             t.Open("open", nodes: A("eanna_gate"));
             t.Open("whole", nodes: A("!eanna_gate"), items: A("fragment_a", "fragment_b", "fragment_c"));
-            t.Open("partial", nodes: A("!eanna_gate"), items: A("fragment_a"));
-            t.Open("partial", nodes: A("!eanna_gate"), items: A("fragment_b"));
-            t.Open("partial", nodes: A("!eanna_gate"), items: A("fragment_c"));
+            t.Open("two_ab", nodes: A("!eanna_gate"), items: A("fragment_a", "fragment_b"));
+            t.Open("two_ac", nodes: A("!eanna_gate"), items: A("fragment_a", "fragment_c"));
+            t.Open("two_bc", nodes: A("!eanna_gate"), items: A("fragment_b", "fragment_c"));
+            t.Open("one_a", nodes: A("!eanna_gate"), items: A("fragment_a"));
+            t.Open("one_b", nodes: A("!eanna_gate"), items: A("fragment_b"));
+            t.Open("one_c", nodes: A("!eanna_gate"), items: A("fragment_c"));
             t.OpenCarrying("carry", A("!eanna_gate"));
+            t.Open("unworthy", nodes: A("gilgamesh.porter"));
             t.Open("hi");
             return t;
         }
