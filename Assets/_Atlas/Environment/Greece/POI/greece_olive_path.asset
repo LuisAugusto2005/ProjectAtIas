@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: greece_olive_path
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: greece_olive_path
+  displayName: Caminho dos Oliveirais
+  facts: "Uma oliveira leva anos para come\xE7ar a dar azeitonas, e pode viver por
+    s\xE9culos.\nSegundo o mito, Atena e Poseidon disputaram a prote\xE7\xE3o de
+    Atenas. Atena ofereceu uma oliveira e venceu."
+  fallbackText: "Chegamos aos oliveirais. Uma oliveira leva anos para dar fruto,
+    por isso cortar a de algu\xE9m era uma ofensa s\xE9ria."
+  onlyOnce: 1
+  requiresNode: access_quest.asked

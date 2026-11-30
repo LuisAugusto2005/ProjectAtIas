@@ -1,0 +1,244 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Ostraka Urn
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Urna dos \xF3stracos"
+  nodes:
+  - text: "Uma urna de barro tombada, com cacos de cer\xE2mica espalhados em volta."
+    againText: 
+    choices:
+    - text: Contar os votos.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Uma urna de barro tombada, com cacos de cer\xE2mica espalhados em volta.
+      Em cada caco, um nome riscado. Melhor n\xE3o mexer no voto dos outros sem motivo."
+    againText: 
+    choices:
+    - text: Contar os votos.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A urna que o raio derrubou. Os cacos est\xE3o espalhados, cada um com
+      um nome riscado. O Oleiro quer saber quem teve mais votos."
+    againText: 
+    choices:
+    - text: Contar os votos.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA carrega outra coisa, mas os cacos n\xE3o pesam nada. D\xE1 para
+      contar assim mesmo."
+    againText: 
+    choices:
+    - text: Contar os votos.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_a
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os cacos est\xE3o em pilhas, por nome: quatro, quatro e dois. Empate.
+      O Oleiro ainda n\xE3o votou."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A urna est\xE1 de p\xE9 de novo, com um caco a mais dentro."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: Sob o sol, a urna de barro brilha. A contagem terminou, e a cidade votou.
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.counted
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    - '!line_a.counted'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

@@ -14,38 +14,1723 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Jovem Espartana
   nodes:
-  - text: "Sauda\xE7\xF5es, viajante! Estou treinando corrida. Em Esparta, as meninas
-      tamb\xE9m treinam, sabia?"
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
-    - text: "As meninas treinam tamb\xE9m?"
-      nextNode: 1
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "Por que Esparta n\xE3o tem muralhas?"
-      nextNode: 2
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Sim! Corremos e fazemos exerc\xEDcios desde cedo. Em muitas outras cidades
-      gregas isso seria estranho, mas aqui \xE9 costume."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Sauda\xE7\xF5es, viajante! Era para estarmos treinando, mas cada raio
+      que cai desmancha a fila. Em Esparta, as meninas tamb\xE9m treinam, sabia?"
+    againText: 
     choices:
-    - text: E os meninos?
-      nextNode: 3
-    - text: "Por que n\xE3o h\xE1 muralhas?"
-      nextNode: 2
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "As lan\xE7as e os escudos ficam no suporte, na outra ponta do campo. Pegue
+      um par e volte: falta um escudo na fila."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Agora sim, de aspis e lan\xE7a! Venha para a fila: o seu escudo cobre
+      o meu lado, e o do outro cobre o seu."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A fila aguentou! Agora a corrida: at\xE9 o po\xE7o de Pitane, o vilarejo
+      a noroeste, e de volta. O pr\xEAmio \xE9 um ramo de oliveira que caiu com um
+      raio. V\xE1!"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voltou da corrida! Eu vi a poeira l\xE1 do campo. Conta: como foi?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O L\xEDcon n\xE3o para de falar de voc\xEA. Aqui ningu\xE9m esquece quem
+      voltou para buscar um companheiro."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA foi r\xE1pido, isso ningu\xE9m nega. O L\xEDcon chegou depois,
+      sozinho, mancando, e n\xE3o disse nada."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Dizem que os raios largaram a escadaria da montanha. Se for subir, v\xE1
+      com o escudo no bra\xE7o."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u abriu! Amanh\xE3 o treino volta, e a corrida tamb\xE9m. Venha
+      correr com a gente."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que voc\xEA carrega n\xE3o \xE9 lan\xE7a nem escudo. Mas fale: espartano
+      escuta pouco, s\xF3 que escuta."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ficam as lan\xE7as?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Entrar na falange.
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      - '!line_b.phalanx'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: Voltei da corrida.
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Voltei da corrida.
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags:
+      - falange=false
+      requiresNodes:
+      - line_b.race
+      - '!line_b.complete'
+      reachesNodes:
+      - line_b.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "As meninas tamb\xE9m treinam?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.girls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 a agog\xEA?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.agoge
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Por que Esparta n\xE3o tem muralhas?"
+      nextNode: 18
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.walls
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que o escudo cobre o vizinho?
+      nextNode: 19
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.armed
+      reachesNodes:
+      - lore.aspis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os raios espantaram os meninos, e a falange n\xE3o fecha: falta um escudo
+      na fila. Pegue lan\xE7a e escudo no suporte, na outra ponta do campo, e entre
+      na fila comigo."
+    againText: 
+    choices:
+    - text: Vou pegar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "No suporte, na outra ponta do campo de treino. Lan\xE7a na m\xE3o direita,
+      escudo no bra\xE7o esquerdo."
+    againText: 
+    choices:
+    - text: "Vou l\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Escudo no bra\xE7o esquerdo. Ele cobre metade de voc\xEA e metade de quem
+      est\xE1 \xE0 sua esquerda. Se voc\xEA abrir, ele fica sem prote\xE7\xE3o. Fila!"
+    againText: 
+    choices:
+    - text: Vamos.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA voltou para levantar o L\xEDcon. Chegou depois, mas chegou com
+      ele. Na falange \xE9 assim: ningu\xE9m fica para tr\xE1s. O ramo \xE9 seu."
+    againText: 
+    choices:
+    - text: Obrigado.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA chegou primeiro, e chegou sozinho. Corrida se ganha assim. Falange,
+      n\xE3o. Mas pr\xEAmio \xE9 pr\xEAmio: o ramo \xE9 seu."
+    againText: 
+    choices:
+    - text: Obrigado.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Corremos e fazemos exerc\xEDcios desde cedo. Em muitas outras cidades
+      gregas isso seria estranho, mas aqui \xE9 costume."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Por volta dos sete anos, os meninos come\xE7am a agog\xEA, a educa\xE7\xE3o
+      espartana. Vivem em grupos e treinam corrida, luta e resist\xEAncia."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "Por muito tempo, Esparta n\xE3o teve muralhas. A cidade \xE9 um conjunto
       de vilarejos espalhados pelo vale do rio Eurotas."
+    againText: 
     choices:
-    - text: E os meninos?
-      nextNode: 3
-    - text: Tenho outra pergunta.
-      nextNode: 0
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "Por volta dos sete anos, os meninos come\xE7am a agog\xEA, a educa\xE7\xE3o
-      espartana. Eles vivem em grupos e treinam corrida, luta e resist\xEAncia. Os
-      homens adultos comem juntos nos refeit\xF3rios comuns, as siss\xEDtias."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O escudo fica no bra\xE7o esquerdo e cobre tamb\xE9m o vizinho da esquerda.
+      Por isso a fila escorrega para a direita: cada um procura o escudo do outro."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - stair_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - falange
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.race
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.phalanx
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.armed
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes:
+    - '!line_b.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

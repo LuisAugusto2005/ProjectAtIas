@@ -1,11 +1,9 @@
-using System;
-using Atlas.Core;
-using Atlas.Dialogue;
 
 namespace Atlas.EditorTools.Greece
 {
     /// <summary>
-    /// Player-facing data for the Ancient Greece level (PT-BR). Facts are conservative, widely documented points;
+    /// POI facts and the base context of the Ancient Greece level (PT-BR). Nodes, items and dialogue live in
+    /// GreeceNarrative.*.cs. Facts are conservative, widely documented points;
     /// the team should still review them (see Docs/PROGRESS.md, "Greece").
     /// </summary>
     internal static class GreeceContent
@@ -114,109 +112,56 @@ namespace Atlas.EditorTools.Greece
                         "Era um lugar importante de rituais ligados à educação dos jovens espartanos.",
                 fallback = "Este é o santuário de Ártemis Órtia. Arqueólogos acharam aqui milhares de pequenas oferendas."
             },
+            new Poi
+            {
+                id = "greece_crossroads", displayName = "Cruzamento",
+                facts = "Os gregos punham hermas nos cruzamentos e à beira das estradas: pilares de pedra com a cabeça de Hermes.\n" +
+                        "Hermes era o deus dos viajantes, dos caminhos e dos mensageiros.\n" +
+                        "Os Jogos Olímpicos eram feitos em honra a Zeus, em Olímpia. Durante os Jogos valia uma trégua sagrada, a ekecheiria, para atletas e público viajarem em segurança.\n" +
+                        "O vencedor dos Jogos ganhava uma coroa de oliveira selvagem, o kotinos.",
+                fallback = "Este é o cruzamento: Atenas ao norte, Esparta ao sul, o porto a oeste e a montanha a leste. A herma, com a cabeça de Hermes, protegia quem estava na estrada."
+            },
+            new Poi
+            {
+                id = "greece_olive_path", displayName = "Caminho dos Oliveirais",
+                facts = "Uma oliveira leva anos para começar a dar azeitonas, e pode viver por séculos.\n" +
+                        "Segundo o mito, Atena e Poseidon disputaram a proteção de Atenas. Atena ofereceu uma oliveira e venceu.",
+                fallback = "Chegamos aos oliveirais. Uma oliveira leva anos para dar fruto, por isso cortar a de alguém era uma ofensa séria."
+            },
+            new Poi
+            {
+                id = "greece_mountain_road", displayName = "Estrada da Montanha",
+                facts = "Um templo grego era a casa do deus: a estátua dele ficava na sala interna, a cela.\n" +
+                        "Os sacrifícios e as orações aconteciam no altar, do lado de fora do templo.",
+                fallback = "Lá no alto da montanha há um templo em ruínas, e as nuvens de tempestade de Zeus estão bem em cima dele."
+            },
+            new Poi
+            {
+                id = "greece_temple_ruins", displayName = "Templo em Ruínas",
+                facts = "As colunas dóricas não têm base: ficam direto sobre o piso do templo, o estilóbato.\n" +
+                        "Muitas colunas eram feitas de tambores de pedra empilhados, presos uns aos outros por pinos no centro.\n" +
+                        "O capitel dórico é simples: uma almofada arredondada e uma placa quadrada por cima. Sobre os capitéis se apoia a arquitrave.\n" +
+                        "Em Olímpia, onde aconteciam os Jogos, ficava uma enorme estátua de Zeus feita pelo escultor Fídias, o mesmo que cuidou das esculturas do Partenon.",
+                fallback = "O templo em ruínas! As colunas caídas eram dóricas, como as do Partenon: sem base, feitas de tambores de pedra empilhados."
+            },
         };
 
         public const string BaseContext =
             "Cenário: Grécia Antiga, no período clássico (por volta do século V a.C., data aproximada). " +
-            "O mapa junta, de forma simplificada, duas cidades que na realidade ficavam a cerca de 150 km uma da outra em linha reta: Atenas, ao norte, e Esparta, ao sul.\n" +
-            "Objetivo atual: explorar as duas cidades, conhecer seus lugares importantes e comparar como atenienses e espartanos viviam.\n" +
+            "O mapa junta, de forma simplificada, duas cidades que na realidade ficavam a cerca de 150 km uma da outra em linha reta: Atenas, ao norte, e Esparta, ao sul. " +
+            "Atenas e Esparta eram rivais e viviam de jeitos muito diferentes, mas dividiam a língua, os deuses e os Jogos Olímpicos, feitos em honra a Zeus em Olímpia. " +
+            "Durante os Jogos valia uma trégua sagrada, a ekecheiria, para atletas e público viajarem em segurança, e o vencedor ganhava uma coroa de oliveira selvagem, o kotinos.\n" +
+            "Situação: a IA que recria a região assumiu a forma de Zeus. Cansado de ver as cidades brigando, ele quebrou a coroa de oliveira em três ramos, suspendeu a trégua " +
+            "e lança raios sobre as estradas. Zeus e a disputa entre Atena e Poseidon são mitos, e são contados como mitos.\n" +
+            "Objetivo atual: recolher os três ramos da coroa (um em Atenas, um em Esparta e um no que as duas cidades têm em comum, os deuses), " +
+            "levá-los ao templo em ruínas no alto da montanha a leste e mostrar a Zeus que cidades diferentes podem conviver.\n" +
             "Mapa: o jogador chega numa plataforma entre oliveirais, no cruzamento das estradas, numa faixa estreita de terra entre o mar (um golfo, a oeste) " +
-            "e as montanhas (a leste). Ao norte fica Atenas, cercada por muralhas: a colina rochosa da Acrópole com o Partenon " +
+            "e as montanhas (a leste). No cruzamento há uma herma, um pilar de pedra com a cabeça de Hermes. Ao norte fica Atenas, cercada por muralhas: a colina rochosa da Acrópole com o Partenon " +
             "(a subida é pela escadaria do lado oeste), o teatro na encosta sul da colina, a Pnyx a sudoeste da Acrópole e a ágora a noroeste. " +
             "Do portão sudoeste de Atenas, as Longas Muralhas descem até o porto do Pireu, no golfo, a oeste do cruzamento. " +
             "Ao sul fica Esparta, sem muralhas, formada por vilarejos no vale do rio Eurotas, com o campo de treino, o refeitório comum, " +
             "a pequena acrópole a sudoeste e o santuário de Ártemis Órtia a leste, na beira do rio. A oeste de Esparta ficam as montanhas do Taígeto.\n" +
-            "A leste do cruzamento, uma estrada leva a um monte de topo plano com as ruínas de um templo, alcançadas por uma escadaria em zigue-zague.";
-
-        public static QuestNodeDefinition[] Nodes() => new[]
-        {
-            Node("start", "Chegada à Grécia", Array.Empty<string>(), "",
-                "O jogador chegou na plataforma entre os oliveirais, no cruzamento das estradas para Atenas (norte) e Esparta (sul). Navin explicou que o objetivo é explorar e comparar as duas cidades.",
-                ""),
-            Node("explore.olive_grove", "Oliveirais", new[] { "start" }, "greece_olive_grove",
-                "O jogador visitou os oliveirais perto da plataforma de chegada.",
-                "Conheça os oliveirais ao lado da plataforma de chegada."),
-            Node("explore.athens", "Muralhas de Atenas", new[] { "start" }, "athens_walls",
-                "O jogador entrou em Atenas pelo portão das muralhas.",
-                "Siga a estrada para o norte até o portão das muralhas de Atenas."),
-            Node("explore.sparta", "Esparta", new[] { "start" }, "sparta_villages",
-                "O jogador chegou aos vilarejos de Esparta, que não têm muralhas.",
-                "Siga a estrada para o sul até os vilarejos de Esparta."),
-            Node("explore.acropolis", "Acrópole e Partenon", new[] { "explore.athens" }, "athens_acropolis",
-                "O jogador subiu a Acrópole e viu o Partenon, o Erecteion e a estátua de Atena.",
-                "Suba a Acrópole pela escadaria do lado oeste e visite o Partenon."),
-            Node("explore.theater", "Teatro de Dioniso", new[] { "explore.athens" }, "athens_theater",
-                "O jogador visitou o Teatro de Dioniso, na encosta sul da Acrópole.",
-                "Visite o teatro na encosta sul da Acrópole."),
-            Node("explore.agora", "Ágora", new[] { "explore.athens" }, "athens_agora",
-                "O jogador visitou a ágora, com a stoa, o tholos e as barracas do mercado. O oleiro da ágora fala de cerâmica pintada e de ostracismo.",
-                "Vá até a ágora, a noroeste da Acrópole, e converse com o oleiro."),
-            Node("explore.pnyx", "Pnyx", new[] { "explore.athens" }, "athens_pnyx",
-                "O jogador visitou a Pnyx, a colina onde a Assembleia de Atenas se reunia.",
-                "Encontre a Pnyx, a colina da Assembleia, a sudoeste da Acrópole."),
-            Node("explore.piraeus", "Porto do Pireu", new[] { "explore.athens" }, "athens_piraeus",
-                "O jogador seguiu entre as Longas Muralhas até o porto do Pireu e viu as trirremes.",
-                "Saia pelo portão sudoeste de Atenas e siga entre as Longas Muralhas até o porto do Pireu."),
-            Node("explore.agoge", "Campo de Treino", new[] { "explore.sparta" }, "sparta_agoge",
-                "O jogador visitou o campo de treino de Esparta. A jovem espartana do campo fala da agogê, do treino das meninas e da falta de muralhas.",
-                "Visite o campo de treino de Esparta e converse com a jovem espartana."),
-            Node("explore.sparta_acropolis", "Acrópole de Esparta", new[] { "explore.sparta" }, "sparta_acropolis",
-                "O jogador subiu a pequena acrópole de Esparta e viu o templo de Atena da Casa de Bronze.",
-                "Suba a pequena acrópole de Esparta, a sudoeste."),
-            Node("explore.artemis_orthia", "Santuário de Ártemis Órtia", new[] { "explore.sparta" }, "sparta_artemis_orthia",
-                "O jogador visitou o santuário de Ártemis Órtia, perto do rio Eurotas.",
-                "Visite o santuário de Ártemis Órtia, a leste de Esparta, na beira do rio Eurotas."),
-        };
-
-        private static QuestNodeDefinition Node(string id, string title, string[] required, string poi, string context, string objective) =>
-            new QuestNodeDefinition
-            {
-                id = id,
-                title = title,
-                lineId = "main",
-                requiredNodes = required,
-                triggerPoiId = poi,
-                unlockedContext = context,
-                objectiveText = objective,
-            };
-
-        public static DialogueAsset Potter(DialogueAsset asset)
-        {
-            asset.speakerName = "Oleiro";
-            asset.nodes = new[]
-            {
-                Line("Bem-vindo à ágora! Aqui se vende de tudo, mas eu prefiro vender vasos. Quer conhecer o meu trabalho?",
-                    Choice("O que são esses desenhos nos vasos?", 1), Choice("Para que servem esses cacos de cerâmica?", 2), Choice("Até logo.", -1)),
-                Line("Atenas é famosa pela cerâmica pintada. Nas figuras negras, pintamos as figuras em preto sobre o barro alaranjado. Nas figuras vermelhas é o contrário: o fundo fica preto e as figuras ficam da cor do barro.",
-                    Choice("E esses cacos?", 2), Choice("Para que servem as ânforas?", 3), Choice("Até logo.", -1)),
-                Line("Esses cacos se chamam óstracos. No ostracismo, cada cidadão escreve num caco o nome de quem quer afastar da cidade. Quem recebe mais votos passa dez anos longe de Atenas.",
-                    Choice("Quem pode votar?", 4), Choice("Me fale dos vasos.", 1), Choice("Até logo.", -1)),
-                Line("As ânforas guardam e transportam vinho, azeite e grãos. Nas Panateneias, a festa de Atena, os vencedores das competições ganham ânforas cheias de azeite.",
-                    Choice("Me fale dos vasos.", 1), Choice("E esses cacos?", 2), Choice("Até logo.", -1)),
-                Line("Só os cidadãos: homens adultos, filhos de pai e mãe atenienses. Mulheres, estrangeiros e escravizados não votam. Para as grandes decisões, a Assembleia se reúne na Pnyx, aquela colina ao sul daqui.",
-                    Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            };
-            return asset;
-        }
-
-        public static DialogueAsset SpartanGirl(DialogueAsset asset)
-        {
-            asset.speakerName = "Jovem Espartana";
-            asset.nodes = new[]
-            {
-                Line("Saudações, viajante! Estou treinando corrida. Em Esparta, as meninas também treinam, sabia?",
-                    Choice("As meninas treinam também?", 1), Choice("Por que Esparta não tem muralhas?", 2), Choice("Até logo.", -1)),
-                Line("Sim! Corremos e fazemos exercícios desde cedo. Em muitas outras cidades gregas isso seria estranho, mas aqui é costume.",
-                    Choice("E os meninos?", 3), Choice("Por que não há muralhas?", 2), Choice("Até logo.", -1)),
-                Line("Por muito tempo, Esparta não teve muralhas. A cidade é um conjunto de vilarejos espalhados pelo vale do rio Eurotas.",
-                    Choice("E os meninos?", 3), Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-                Line("Por volta dos sete anos, os meninos começam a agogê, a educação espartana. Eles vivem em grupos e treinam corrida, luta e resistência. Os homens adultos comem juntos nos refeitórios comuns, as sissítias.",
-                    Choice("Tenho outra pergunta.", 0), Choice("Até logo.", -1)),
-            };
-            return asset;
-        }
-
-        private static DialogueChoice Choice(string text, int next) => new DialogueChoice { text = text, nextNode = next };
-        private static DialogueNode Line(string text, params DialogueChoice[] choices) => new DialogueNode { text = text, choices = choices };
+            "A leste do cruzamento, uma estrada leva a um monte de topo plano com as ruínas de um templo, alcançadas por uma longa escadaria reta. " +
+            "As nuvens de tempestade de Zeus ficam sobre esse monte.";
     }
 }

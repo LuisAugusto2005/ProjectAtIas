@@ -35,7 +35,7 @@ namespace Atlas.EditorTools
             new RegionSpec
             {
                 objectName = "GreeceCollider", regionName = "Grécia Antiga", subtitle = "Atenas e Esparta  •  por volta do século V a.C.", scene = "Greece",
-                description = "Explore Atenas, com a Acrópole e o Partenon, e Esparta, no vale do rio Eurotas, e compare como atenienses e espartanos viviam.",
+                description = "A IA da região assumiu a forma de Zeus: quebrou a coroa de oliveira dos Jogos em três ramos, suspendeu a trégua sagrada e lança raios nas estradas. Recupere os ramos em Atenas, em Esparta e com os deuses de todos.",
                 latitude = 37.5f, longitude = 23.1f,
             },
             new RegionSpec

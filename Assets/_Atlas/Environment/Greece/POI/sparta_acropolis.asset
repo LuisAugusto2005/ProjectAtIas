@@ -20,3 +20,4 @@ MonoBehaviour:
   fallbackText: "Esta \xE9 a acr\xF3pole de Esparta, uma colina baixa com o templo
     de Atena da Casa de Bronze."
   onlyOnce: 1
+  requiresNode: 

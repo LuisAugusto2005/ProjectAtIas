@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Chegamos \xE0 Acr\xF3pole! O Partenon, dedicado a Atena, foi constru\xEDdo
     h\xE1 quase 2.500 anos, todo em m\xE1rmore."
   onlyOnce: 1
+  requiresNode: 

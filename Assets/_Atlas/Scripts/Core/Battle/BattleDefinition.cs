@@ -4,9 +4,10 @@ using UnityEngine;
 namespace Atlas.Core
 {
     // Serialized as an int: only ever append.
-    public enum BossMoveVisual { Strike, Wall, Lament, Flood, Storm, Gale, Serpent }
+    public enum BossMoveVisual { Strike, Wall, Lament, Flood, Storm, Gale, Serpent, Bolt, Thunder, Judgement }
     public enum BattleItemEffect { Heal, Shield, Boost }
-    public enum MemoryBonus { None, ExtraPower, Heal, Assist }
+    // Guard: an ally steps in and the next boss hit is absorbed (Greece's phalanx companion).
+    public enum MemoryBonus { None, ExtraPower, Heal, Assist, Guard }
 
     [Serializable]
     public sealed class BossMove
@@ -148,6 +149,12 @@ namespace Atlas.Core
         [TextArea(1, 2)] public string noMemoriesHint = "Recupere os fragmentos nas quests de Uruk.";
         [Tooltip("Navin, after a wrong answer lets the boss recover part of its bar (PT-BR).")]
         [TextArea(1, 2)] public string bossRecoveredNavigatorLine = "Ele se recuperou um pouco. Continue lembrando de Uruk, você está perto!";
+
+        [Header("Status lines")]
+        [Tooltip("Status line while the next boss hit will be absorbed (PT-BR).")]
+        public string shieldStatus = "Tijolo: bloqueia o próximo golpe";
+        [Tooltip("Status line while a Boost waits for the next Lembrar; {0} = the bonus (PT-BR).")]
+        public string boostStatus = "Selo: +{0} no próximo Lembrar";
 
         [Header("Content")]
         public BossPhase[] phases = Array.Empty<BossPhase>();

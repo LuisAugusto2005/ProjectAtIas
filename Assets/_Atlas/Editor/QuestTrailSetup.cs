@@ -44,7 +44,8 @@ namespace Atlas.EditorTools
             surface.layerMask = ~((1 << LayerMask.NameToLayer("Player")) | (1 << LayerMask.NameToLayer("UI")));
 
             // A scene being built is not saved yet, so it has no path or name: fall back to the level folder.
-            string name = !string.IsNullOrEmpty(scene.name) ? scene.name : GameObject.Find("Japão") != null ? "Japan" : "Scene";
+            string name = !string.IsNullOrEmpty(scene.name) ? scene.name
+                : GameObject.Find("Japão") != null ? "Japan" : GameObject.Find("Grécia") != null ? "Greece" : "Scene";
             string folder = !string.IsNullOrEmpty(scene.path) ? System.IO.Path.GetDirectoryName(scene.path).Replace('\\', '/') : "Assets/_Atlas/CulturalScenes";
             string assetPath = $"{folder}/{name}_NavMesh.asset";
 

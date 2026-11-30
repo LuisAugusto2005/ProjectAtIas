@@ -14,50 +14,1070 @@ MonoBehaviour:
   m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
   speakerName: Oleiro
   nodes:
-  - text: "Bem-vindo \xE0 \xE1gora! Aqui se vende de tudo, mas eu prefiro vender
-      vasos. Quer conhecer o meu trabalho?"
+  - text: "Pois n\xE3o?"
+    againText: 
     choices:
-    - text: "O que s\xE3o esses desenhos nos vasos?"
-      nextNode: 1
-    - text: "Para que servem esses cacos de cer\xE2mica?"
-      nextNode: 2
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "Atenas \xE9 famosa pela cer\xE2mica pintada. Nas figuras negras, pintamos
-      as figuras em preto sobre o barro alaranjado. Nas figuras vermelhas \xE9 o
-      contr\xE1rio: o fundo fica preto e as figuras ficam da cor do barro."
-    choices:
-    - text: E esses cacos?
-      nextNode: 2
-    - text: "Para que servem as \xE2nforas?"
-      nextNode: 3
-    - text: "At\xE9 logo."
-      nextNode: -1
-  - text: "Esses cacos se chamam \xF3stracos. No ostracismo, cada cidad\xE3o escreve
-      num caco o nome de quem quer afastar da cidade. Quem recebe mais votos passa
-      dez anos longe de Atenas."
-    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: Quem pode votar?
-      nextNode: 4
-    - text: Me fale dos vasos.
-      nextNode: 1
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
-  - text: "As \xE2nforas guardam e transportam vinho, azeite e gr\xE3os. Nas Panateneias,
-      a festa de Atena, os vencedores das competi\xE7\xF5es ganham \xE2nforas cheias
-      de azeite."
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Bem-vindo \xE0 \xE1gora! Hoje devia ser dia de ostracismo, de a cidade
+      inteira votar. Mas com esses raios ningu\xE9m mais fala de pol\xEDtica, s\xF3
+      do c\xE9u."
+    againText: 
     choices:
-    - text: Me fale dos vasos.
-      nextNode: 1
-    - text: E esses cacos?
-      nextNode: 2
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem pode votar?
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A urna est\xE1 perto do altar, no meio da pra\xE7a. Os cacos se espalharam
+      quando o raio caiu: separe cada um pelo nome riscado nele."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem pode votar?
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Empate, \xE9? Quatro para o D\xEAmon e quatro para o F\xEDlon. Ent\xE3o
+      o meu caco decide. E eu tenho um favor para pedir."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem pode votar?
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Pensei bem e escrevi o nome em que acredito, com a minha m\xE3o torta
+      mesmo. N\xE3o foi o do F\xEDlon. O rancor passa; o voto fica com a cidade."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem pode votar?
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O F\xEDlon est\xE1 riscado no meu caco. N\xE3o me olhe assim: ele me roubou
+      fregueses a vida inteira. Mas confesso que o caco pesa na m\xE3o."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem pode votar?
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Dizem que os raios largaram a escadaria da montanha. Zeus est\xE1 perdendo
+      a paci\xEAncia ou ganhando ju\xEDzo?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem pode votar?
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u limpou! A Assembleia volta a se reunir na Pnyx. Voc\xEA devia
+      ver: milhares de cidad\xE3os numa colina s\xF3, votando de m\xE3o erguida."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem pode votar?
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que voc\xEA carrega n\xE3o \xE9 cer\xE2mica, ent\xE3o n\xE3o sei
+      dizer quanto vale. O que deseja?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_a.contact'
+      reachesNodes:
+      - line_a.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Onde fica a urna mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.contact
+      - '!line_a.counted'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Contei os votos.
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para que servem esses cacos?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.ostracism
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que s\xE3o os desenhos nos vasos?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.pottery
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem pode votar?
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.citizens
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Hoje \xE9 dia de ostracismo: cada cidad\xE3o risca num caco o nome de
+      quem quer afastar da cidade. Mas um raio derrubou a urna e a contagem parou.
+      Ela est\xE1 perto do altar, no meio da \xE1gora. Conta os votos para n\xF3s?"
+    againText: 
+    choices:
+    - text: Vou contar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Perto do altar, no meio da pra\xE7a. Separe os cacos pelo nome. Eu fico
+      aqui: forno n\xE3o se vigia sozinho."
+    againText: 
+    choices:
+    - text: "Vou l\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Empate, e eu ainda n\xE3o votei. S\xF3 que eu pinto vasos, n\xE3o escrevo
+      direito. Risque aqui no meu caco: F\xCDLON. Ele me roubou fregueses a vida
+      inteira. Escreve?"
+    againText: 
+    choices:
+    - text: "Escrever F\xCDLON, como ele pediu."
+      nextNode: 12
+      setsFlags:
+      - voto_proprio=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes:
+      - decision.a.potter
+      - line_a.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Devolver o caco: o voto \xE9 seu."
+      nextNode: 13
+      setsFlags:
+      - voto_proprio
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_a.counted
+      - '!line_a.complete'
+      reachesNodes:
+      - decision.a.own
+      - line_a.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Pronto: F\xCDLON. Obrigado, estrangeiro. Olhe, isto caiu do c\xE9u junto
+      com o raio que derrubou a urna: um ramo de oliveira selvagem. N\xE3o \xE9 meu.
+      Leve."
+    againText: 
+    choices:
+    - text: Obrigado, Oleiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Hm. Tem raz\xE3o: o caco \xE9 meu, e o voto tamb\xE9m. Vou pensar no que
+      \xE9 bom para a cidade, n\xE3o no meu forno. Tome isto, que caiu do c\xE9u
+      com o raio: um ramo de oliveira selvagem."
+    againText: 
+    choices:
+    - text: Obrigado, Oleiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "S\xE3o \xF3stracos, cacos de vaso quebrado. No ostracismo, cada cidad\xE3o
+      escreve num deles o nome de quem quer afastar. Quem tiver mais votos passa
+      dez anos longe de Atenas."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Nas figuras negras, pinto as figuras em preto sobre o barro alaranjado.
+      Nas figuras vermelhas \xE9 o contr\xE1rio: o fundo fica preto e as figuras
+      ficam da cor do barro."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
   - text: "S\xF3 os cidad\xE3os: homens adultos, filhos de pai e m\xE3e atenienses.
-      Mulheres, estrangeiros e escravizados n\xE3o votam. Para as grandes decis\xF5es,
-      a Assembleia se re\xFAne na Pnyx, aquela colina ao sul daqui."
+      Mulheres, estrangeiros e escravizados n\xE3o votam. Voc\xEA, por exemplo, s\xF3
+      conta os votos dos outros."
+    againText: 
     choices:
-    - text: Tenho outra pergunta.
-      nextNode: 0
     - text: "At\xE9 logo."
       nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - stair_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - voto_proprio
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.counted
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes:
+    - '!line_a.complete'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_a.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

@@ -442,6 +442,17 @@ namespace Atlas.EditorTools.Greece
             Trigger(group, "POI - Campo de Treino", pois["sparta_agoge"], Ground(AgogeCenter) + Vector3.up * 2f, new Vector3(AgogeSize.x, 8f, AgogeSize.y));
             Trigger(group, "POI - Acrópole de Esparta", pois["sparta_acropolis"], new Vector3(SpartaAcroCenter.x, GroundY + SpartaAcroHeight + 2f, SpartaAcroCenter.y), new Vector3(28f, 10f, 28f));
             Trigger(group, "POI - Santuário de Ártemis Órtia", pois["sparta_artemis_orthia"], Ground(ArtemisCenter + V(7f, 0f)) + Vector3.up * 2f, new Vector3(32f, 8f, 24f));
+
+            // The hub: four boxes a few steps out on the four roads, so leaving the platform any way reaches it.
+            Trigger(group, "POI - Cruzamento (norte)", pois["greece_crossroads"], Ground(V(0.5f, 13f)) + Vector3.up * 2f, new Vector3(16f, 8f, 4f));
+            Trigger(group, "POI - Cruzamento (sul)", pois["greece_crossroads"], Ground(V(0.5f, -15f)) + Vector3.up * 2f, new Vector3(16f, 8f, 4f));
+            Trigger(group, "POI - Cruzamento (oeste)", pois["greece_crossroads"], Ground(V(-13f, -1f)) + Vector3.up * 2f, new Vector3(4f, 8f, 16f));
+            Trigger(group, "POI - Cruzamento (leste)", pois["greece_crossroads"], Ground(V(14f, -2f)) + Vector3.up * 2f, new Vector3(4f, 8f, 16f));
+            // The Viajante's escort: the road north where it enters the olive groves (the POI only counts during the escort).
+            Trigger(group, "POI - Caminho dos Oliveirais", pois["greece_olive_path"], Ground(V(0.5f, 30f)) + Vector3.up * 2f, new Vector3(30f, 8f, 8f));
+            Trigger(group, "POI - Estrada da Montanha", pois["greece_mountain_road"], Ground(V(72f, -6f)) + Vector3.up * 2f, new Vector3(10f, 8f, 16f));
+            Trigger(group, "POI - Templo em Ruínas", pois["greece_temple_ruins"],
+                new Vector3(ArenaEdgeX + 8f, GroundY + ArenaHeight + 2f, ArenaStairZ), new Vector3(16f, 8f, 26f));
         }
 
         private static void Trigger(Transform parent, string name, PointOfInterestData data, Vector3 center, Vector3 size)

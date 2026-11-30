@@ -20,3 +20,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 o Pireu, o porto de Atenas. Veja as trirremes: navios
     com tr\xEAs fileiras de remadores de cada lado!"
   onlyOnce: 1
+  requiresNode: 

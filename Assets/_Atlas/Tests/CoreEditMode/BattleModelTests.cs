@@ -106,4 +106,21 @@ public class BattleModelTests
         Assert.AreEqual(0, model.Remember(def.memories[0]).damage);
     }
 
+    // Greece: the phalanx companion. Without the flag the memory only hits; with it, the next blow is absorbed once.
+    [Test]
+    public void AGuardMemory_AbsorbsTheNextBossHitOnce()
+    {
+        def.memories = new[]
+        {
+            new BattleMemory { itemId = "fragment_b", power = 25, flag = "falange", bonusIfFlagTrue = MemoryBonus.Guard, powerIfFlagFalse = 25 },
+        };
+        var model = Model(new[] { "fragment_b" }, new Dictionary<string, bool> { { "falange", true } });
+        Assert.IsTrue(model.Remember(def.memories[0]).shieldRaised);
+        Assert.AreEqual(0, model.BossAct().damage, "the guarded hit must do nothing");
+        Assert.AreEqual(5, model.BossAct().damage, "the guard lasts one hit");
+
+        var alone = Model(new[] { "fragment_b" }, new Dictionary<string, bool> { { "falange", false } });
+        Assert.IsFalse(alone.Remember(def.memories[0]).shieldRaised);
+    }
+
 }

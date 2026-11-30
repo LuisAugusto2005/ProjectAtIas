@@ -17,34 +17,78 @@ MonoBehaviour:
   baseContext: "Cen\xE1rio: Gr\xE9cia Antiga, no per\xEDodo cl\xE1ssico (por volta
     do s\xE9culo V a.C., data aproximada). O mapa junta, de forma simplificada, duas
     cidades que na realidade ficavam a cerca de 150 km uma da outra em linha reta:
-    Atenas, ao norte, e Esparta, ao sul.\nObjetivo atual: explorar as duas cidades,
-    conhecer seus lugares importantes e comparar como atenienses e espartanos viviam.\nMapa:
-    o jogador chega numa plataforma entre oliveirais, no cruzamento das estradas,
-    numa faixa estreita de terra entre o mar (um golfo, a oeste) e as montanhas (a
-    leste). Ao norte fica Atenas, cercada por muralhas: a colina rochosa da Acr\xF3pole
-    com o Partenon (a subida \xE9 pela escadaria do lado oeste), o teatro na encosta
-    sul da colina, a Pnyx a sudoeste da Acr\xF3pole e a \xE1gora a noroeste. Do port\xE3o
-    sudoeste de Atenas, as Longas Muralhas descem at\xE9 o porto do Pireu, no golfo,
-    a oeste do cruzamento. Ao sul fica Esparta, sem muralhas, formada por vilarejos
-    no vale do rio Eurotas, com o campo de treino, o refeit\xF3rio comum, a pequena
-    acr\xF3pole a sudoeste e o santu\xE1rio de \xC1rtemis \xD3rtia a leste, na beira
-    do rio. A oeste de Esparta ficam as montanhas do Ta\xEDgeto.\nA leste do cruzamento,
-    uma estrada leva a um monte de topo plano com as ru\xEDnas de um templo, alcan\xE7adas
-    por uma escadaria em zigue-zague."
+    Atenas, ao norte, e Esparta, ao sul. Atenas e Esparta eram rivais e viviam de
+    jeitos muito diferentes, mas dividiam a l\xEDngua, os deuses e os Jogos Ol\xEDmpicos,
+    feitos em honra a Zeus em Ol\xEDmpia. Durante os Jogos valia uma tr\xE9gua sagrada,
+    a ekecheiria, para atletas e p\xFAblico viajarem em seguran\xE7a, e o vencedor
+    ganhava uma coroa de oliveira selvagem, o kotinos.\nSitua\xE7\xE3o: a IA que
+    recria a regi\xE3o assumiu a forma de Zeus. Cansado de ver as cidades brigando,
+    ele quebrou a coroa de oliveira em tr\xEAs ramos, suspendeu a tr\xE9gua e lan\xE7a
+    raios sobre as estradas. Zeus e a disputa entre Atena e Poseidon s\xE3o mitos,
+    e s\xE3o contados como mitos.\nObjetivo atual: recolher os tr\xEAs ramos da coroa
+    (um em Atenas, um em Esparta e um no que as duas cidades t\xEAm em comum, os
+    deuses), lev\xE1-los ao templo em ru\xEDnas no alto da montanha a leste e mostrar
+    a Zeus que cidades diferentes podem conviver.\nMapa: o jogador chega numa plataforma
+    entre oliveirais, no cruzamento das estradas, numa faixa estreita de terra entre
+    o mar (um golfo, a oeste) e as montanhas (a leste). No cruzamento h\xE1 uma herma,
+    um pilar de pedra com a cabe\xE7a de Hermes. Ao norte fica Atenas, cercada por
+    muralhas: a colina rochosa da Acr\xF3pole com o Partenon (a subida \xE9 pela
+    escadaria do lado oeste), o teatro na encosta sul da colina, a Pnyx a sudoeste
+    da Acr\xF3pole e a \xE1gora a noroeste. Do port\xE3o sudoeste de Atenas, as Longas
+    Muralhas descem at\xE9 o porto do Pireu, no golfo, a oeste do cruzamento. Ao
+    sul fica Esparta, sem muralhas, formada por vilarejos no vale do rio Eurotas,
+    com o campo de treino, o refeit\xF3rio comum, a pequena acr\xF3pole a sudoeste
+    e o santu\xE1rio de \xC1rtemis \xD3rtia a leste, na beira do rio. A oeste de
+    Esparta ficam as montanhas do Ta\xEDgeto.\nA leste do cruzamento, uma estrada
+    leva a um monte de topo plano com as ru\xEDnas de um templo, alcan\xE7adas por
+    uma longa escadaria reta. As nuvens de tempestade de Zeus ficam sobre esse monte."
   nodes:
   - id: start
-    title: "Chegada \xE0 Gr\xE9cia"
+    title: "Despertar na Gr\xE9cia"
     lineId: main
     requiredNodes: []
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: 
-    unlockedContext: "O jogador chegou na plataforma entre os oliveirais, no cruzamento
-      das estradas para Atenas (norte) e Esparta (sul). Navin explicou que o objetivo
-      \xE9 explorar e comparar as duas cidades."
-    hintVague: 
-    hintDirect: 
-    objectiveText: 
+    unlockedContext: "O jogador acordou na plataforma de chegada, no cruzamento entre
+      os oliveirais. Navin explicou que a IA tomou a forma de Zeus, quebrou a coroa
+      de oliveira dos Jogos em tr\xEAs ramos, suspendeu a tr\xE9gua sagrada e lan\xE7a
+      raios nas estradas. O jogador precisa recolher os tr\xEAs ramos."
+    hintVague: "O Navin est\xE1 ao seu lado na plataforma."
+    hintDirect: "Fique perto do Navin e escute o que aconteceu com a Gr\xE9cia."
+    objectiveText: "Ou\xE7a o Navin na plataforma de chegada."
+    journalText: "Gr\xE9cia, s\xE9culo V a.C., recriada. A IA tomou a forma de Zeus,
+      quebrou a coroa de oliveira dos Jogos em tr\xEAs ramos e lan\xE7a raios nas
+      estradas. Preciso dos tr\xEAs ramos."
+    navigatorLine: "Ei, acordou! Estamos na Gr\xE9cia Antiga, no s\xE9culo V antes
+      de Cristo, numa regi\xE3o recriada. Atenas fica ao norte, Esparta ao sul.\n\nAs
+      duas cidades eram rivais, mas dividiam os deuses e os Jogos Ol\xEDmpicos, feitos
+      em honra a Zeus. Durante os Jogos valia uma tr\xE9gua sagrada, e o vencedor
+      ganhava uma coroa de oliveira selvagem.\n\nA IA que cuida da regi\xE3o tomou
+      a forma de Zeus. Cansado das brigas, ele quebrou a coroa em tr\xEAs ramos,
+      suspendeu a tr\xE9gua e lan\xE7a raios nas estradas. Olha as nuvens l\xE1 na
+      montanha, a leste.\n\nPrecisamos dos tr\xEAs ramos. Anda com WASD, Shift corre,
+      E fala e pega as coisas. Esc abre o menu, e eu estou nele."
+  - id: hellas.news
+    title: O que houve com as estradas
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador falou com algu\xE9m e ouviu de primeira m\xE3o o
+      que os raios de Zeus fizeram com as estradas e as cidades."
+    hintVague: "Algu\xE9m aqui h\xE1 de saber. H\xE1 gente perto da fonte do cruzamento,
+      nos oliveirais, em Atenas e em Esparta."
+    hintDirect: "Fale com qualquer pessoa: o Viajante na fonte do cruzamento, a colhedora
+      nos oliveirais, o Oleiro na \xE1gora. Qualquer conversa serve."
+    objectiveText: "Fale com algu\xE9m e descubra o que est\xE1 acontecendo nas estradas."
+    journalText: "Falei com gente da estrada. Desde que Zeus suspendeu a tr\xE9gua,
+      os raios caem nos caminhos e ningu\xE9m viaja em paz."
+    navigatorLine: 
   - id: explore.olive_grove
     title: Oliveirais
     lineId: main
@@ -52,11 +96,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: greece_olive_grove
     unlockedContext: O jogador visitou os oliveirais perto da plataforma de chegada.
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Conhe\xE7a os oliveirais ao lado da plataforma de chegada."
+    hintVague: Os oliveirais cercam a plataforma de chegada.
+    hintDirect: Ande entre as oliveiras ao norte ou ao sul do cruzamento.
+    objectiveText: 
+    journalText: O azeite servia de comida, de luz para as lamparinas e de cuidado
+      com o corpo. Segundo o mito, Atena venceu Poseidon na disputa por Atenas oferecendo
+      uma oliveira.
+    navigatorLine: 
   - id: explore.athens
     title: Muralhas de Atenas
     lineId: main
@@ -64,12 +113,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: athens_walls
     unlockedContext: "O jogador entrou em Atenas pelo port\xE3o das muralhas."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Siga a estrada para o norte at\xE9 o port\xE3o das muralhas de
-      Atenas."
+    hintVague: "Atenas fica ao norte, atr\xE1s das muralhas."
+    hintDirect: "Siga a estrada para o norte at\xE9 o port\xE3o das muralhas de Atenas."
+    objectiveText: 
+    journalText: "Atenas era cercada de muralhas, reconstru\xEDdas no tempo de Tem\xEDstocles
+      depois das guerras contra os persas. As Longas Muralhas protegiam o caminho
+      at\xE9 o porto."
+    navigatorLine: 
   - id: explore.sparta
     title: Esparta
     lineId: main
@@ -77,12 +130,16 @@ MonoBehaviour:
     - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: sparta_villages
     unlockedContext: "O jogador chegou aos vilarejos de Esparta, que n\xE3o t\xEAm
       muralhas."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Siga a estrada para o sul at\xE9 os vilarejos de Esparta."
+    hintVague: Esparta fica ao sul, no vale do rio.
+    hintDirect: "Siga a estrada para o sul at\xE9 os vilarejos de Esparta."
+    objectiveText: 
+    journalText: Esparta era um conjunto de vilarejos no vale do rio Eurotas, sem
+      muralhas por muito tempo, e tinha dois reis ao mesmo tempo.
+    navigatorLine: 
   - id: explore.acropolis
     title: "Acr\xF3pole e Partenon"
     lineId: main
@@ -90,12 +147,17 @@ MonoBehaviour:
     - explore.athens
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: athens_acropolis
     unlockedContext: "O jogador subiu a Acr\xF3pole e viu o Partenon, o Erecteion
       e a est\xE1tua de Atena."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Suba a Acr\xF3pole pela escadaria do lado oeste e visite o Partenon."
+    hintVague: "A Acr\xF3pole \xE9 a colina de pedra no meio de Atenas."
+    hintDirect: "Suba a Acr\xF3pole pela escadaria do lado oeste e visite o Partenon."
+    objectiveText: 
+    journalText: "O Partenon, dedicado a Atena, foi constru\xEDdo entre 447 e 432
+      a.C., em m\xE1rmore. Os templos eram pintados de cores vivas; o branco \xE9
+      obra do tempo."
+    navigatorLine: 
   - id: explore.theater
     title: Teatro de Dioniso
     lineId: main
@@ -103,11 +165,15 @@ MonoBehaviour:
     - explore.athens
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: athens_theater
     unlockedContext: "O jogador visitou o Teatro de Dioniso, na encosta sul da Acr\xF3pole."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Visite o teatro na encosta sul da Acr\xF3pole."
+    hintVague: "O teatro fica na encosta sul da Acr\xF3pole."
+    hintDirect: "Visite o teatro na encosta sul da Acr\xF3pole."
+    objectiveText: 
+    journalText: "No Teatro de Dioniso se apresentavam trag\xE9dias e com\xE9dias,
+      em festivais como as Grandes Dion\xEDsias. Os atores eram homens e usavam m\xE1scaras."
+    navigatorLine: 
   - id: explore.agora
     title: "\xC1gora"
     lineId: main
@@ -115,13 +181,17 @@ MonoBehaviour:
     - explore.athens
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: athens_agora
     unlockedContext: "O jogador visitou a \xE1gora, com a stoa, o tholos e as barracas
-      do mercado. O oleiro da \xE1gora fala de cer\xE2mica pintada e de ostracismo."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "V\xE1 at\xE9 a \xE1gora, a noroeste da Acr\xF3pole, e converse
-      com o oleiro."
+      do mercado."
+    hintVague: "A \xE1gora \xE9 a pra\xE7a a noroeste da Acr\xF3pole."
+    hintDirect: "V\xE1 at\xE9 a \xE1gora, a noroeste da Acr\xF3pole."
+    objectiveText: 
+    journalText: "A \xE1gora era a pra\xE7a de com\xE9rcio, reuni\xF5es e tribunais
+      de Atenas. No ostracismo, os cidad\xE3os escreviam em cacos, os \xF3stracos,
+      o nome de quem queriam afastar por dez anos."
+    navigatorLine: 
   - id: explore.pnyx
     title: Pnyx
     lineId: main
@@ -129,26 +199,34 @@ MonoBehaviour:
     - explore.athens
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: athens_pnyx
     unlockedContext: O jogador visitou a Pnyx, a colina onde a Assembleia de Atenas
       se reunia.
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Encontre a Pnyx, a colina da Assembleia, a sudoeste da Acr\xF3pole."
+    hintVague: "A Pnyx \xE9 a colina da Assembleia, a sudoeste da Acr\xF3pole."
+    hintDirect: "Encontre a Pnyx, a colina da Assembleia, a sudoeste da Acr\xF3pole."
+    objectiveText: 
+    journalText: "Na Pnyx se reunia a Assembleia dos cidad\xE3os. S\xF3 votavam homens
+      adultos filhos de pai e m\xE3e atenienses; mulheres, estrangeiros e escravizados,
+      n\xE3o."
+    navigatorLine: 
   - id: explore.piraeus
     title: Porto do Pireu
     lineId: main
     requiredNodes:
-    - explore.athens
+    - start
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: athens_piraeus
-    unlockedContext: "O jogador seguiu entre as Longas Muralhas at\xE9 o porto do
-      Pireu e viu as trirremes."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Saia pelo port\xE3o sudoeste de Atenas e siga entre as Longas
-      Muralhas at\xE9 o porto do Pireu."
+    unlockedContext: O jogador chegou ao porto do Pireu e viu as trirremes.
+    hintVague: O porto fica no golfo, a oeste do cruzamento.
+    hintDirect: "Siga a estrada para o oeste at\xE9 o porto do Pireu, ou des\xE7a
+      entre as Longas Muralhas a partir de Atenas."
+    objectiveText: 
+    journalText: "O Pireu era o porto de Atenas. As trirremes eram navios de guerra
+      a remo, com tr\xEAs fileiras de remadores de cada lado."
+    navigatorLine: 
   - id: explore.agoge
     title: Campo de Treino
     lineId: main
@@ -156,12 +234,16 @@ MonoBehaviour:
     - explore.sparta
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: sparta_agoge
-    unlockedContext: "O jogador visitou o campo de treino de Esparta. A jovem espartana
-      do campo fala da agog\xEA, do treino das meninas e da falta de muralhas."
-    hintVague: 
-    hintDirect: 
-    objectiveText: Visite o campo de treino de Esparta e converse com a jovem espartana.
+    unlockedContext: O jogador visitou o campo de treino de Esparta.
+    hintVague: O campo de treino fica em Esparta.
+    hintDirect: Visite o campo de treino de Esparta, a oeste da estrada.
+    objectiveText: 
+    journalText: "Na agog\xEA, a educa\xE7\xE3o espartana, os meninos treinavam a
+      partir dos sete anos. As meninas tamb\xE9m corriam e se exercitavam, algo raro
+      em outras cidades."
+    navigatorLine: 
   - id: explore.sparta_acropolis
     title: "Acr\xF3pole de Esparta"
     lineId: main
@@ -169,12 +251,16 @@ MonoBehaviour:
     - explore.sparta
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: sparta_acropolis
     unlockedContext: "O jogador subiu a pequena acr\xF3pole de Esparta e viu o templo
       de Atena da Casa de Bronze."
-    hintVague: 
-    hintDirect: 
-    objectiveText: "Suba a pequena acr\xF3pole de Esparta, a sudoeste."
+    hintVague: "A acr\xF3pole de Esparta \xE9 uma colina baixa, a sudoeste."
+    hintDirect: "Suba a pequena acr\xF3pole de Esparta, a sudoeste da pra\xE7a."
+    objectiveText: 
+    journalText: "No alto da pequena acr\xF3pole de Esparta ficava o templo de Atena
+      Calcieco, \"da Casa de Bronze\", com as paredes decoradas de placas de bronze."
+    navigatorLine: 
   - id: explore.artemis_orthia
     title: "Santu\xE1rio de \xC1rtemis \xD3rtia"
     lineId: main
@@ -182,17 +268,1279 @@ MonoBehaviour:
     - explore.sparta
     setsFlags: []
     grantsItems: []
+    removesItems: []
     triggerPoiId: sparta_artemis_orthia
     unlockedContext: "O jogador visitou o santu\xE1rio de \xC1rtemis \xD3rtia, perto
       do rio Eurotas."
+    hintVague: "O santu\xE1rio de \xC1rtemis fica a leste de Esparta, na beira do
+      rio."
+    hintDirect: "Visite o santu\xE1rio de \xC1rtemis \xD3rtia, a leste de Esparta,
+      na beira do rio Eurotas."
+    objectiveText: 
+    journalText: "No santu\xE1rio de \xC1rtemis \xD3rtia, arque\xF3logos acharam
+      milhares de pequenas oferendas, como figuras de chumbo e m\xE1scaras de terracota."
+    navigatorLine: 
+  - id: explore.mountain_road
+    title: Estrada da Montanha
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: greece_mountain_road
+    unlockedContext: "O jogador chegou ao p\xE9 da montanha e viu, l\xE1 no alto,
+      o templo em ru\xEDnas sob as nuvens de Zeus."
+    hintVague: A estrada da montanha sai do cruzamento para o leste.
+    hintDirect: "Siga a estrada para o leste at\xE9 o p\xE9 da escadaria da montanha."
+    objectiveText: 
+    journalText: "No alto da montanha a leste h\xE1 um templo em ru\xEDnas, sob as
+      nuvens de Zeus. Um templo grego era a casa do deus; os sacrif\xEDcios eram
+      no altar, do lado de fora."
+    navigatorLine: 
+  - id: access_quest
+    title: O Viajante perdido
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador n\xE3o soube responder \xE0 pergunta da herma e foi
+      mandado ao Viajante, que conhece o mito da oliveira mas perdeu o rumo com os
+      raios."
+    hintVague: "O Viajante est\xE1 perto da fonte do cruzamento, com medo dos raios."
+    hintDirect: Fale com o Viajante junto da fonte do cruzamento. Ele sabe a resposta
+      da herma, mas perdeu o rumo.
+    objectiveText: 
+    journalText: Errei a pergunta da herma. O Viajante, perto da fonte do cruzamento,
+      sabe a resposta, mas perdeu o rumo com os raios.
+    navigatorLine: 
+  - id: access_quest.asked
+    title: O caminho dos oliveirais
+    lineId: main
+    requiredNodes:
+    - access_quest
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: O Viajante pediu para ser levado aos oliveirais, longe dos raios
+      da estrada.
+    hintVague: "O Viajante est\xE1 perto da fonte, a oeste da plataforma."
+    hintDirect: "Fale com o Viajante na fonte do cruzamento e ofere\xE7a lev\xE1-lo
+      aos oliveirais."
+    objectiveText: Fale com o Viajante, junto da fonte do cruzamento.
+    journalText: O Viajante pediu que eu o levasse aos oliveirais, ao norte, longe
+      dos raios da estrada.
+    navigatorLine: 
+  - id: access_quest.found
+    title: O Viajante nos oliveirais
+    lineId: main
+    requiredNodes:
+    - access_quest.asked
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: greece_olive_path
+    unlockedContext: "O jogador levou o Viajante aos oliveirais. Ali ele contou o
+      mito: Atena e Poseidon disputaram Atenas, e Atena venceu oferecendo uma oliveira.
+      \xC9 a resposta da herma."
+    hintVague: "Os oliveirais come\xE7am logo ao norte do cruzamento, dos dois lados
+      da estrada para Atenas."
+    hintDirect: "Siga a estrada para o norte, entre as oliveiras. O Viajante vem
+      atr\xE1s."
+    objectiveText: "Leve o Viajante pela estrada do norte at\xE9 os oliveirais: ele
+      segue voc\xEA."
+    journalText: 'Levei o Viajante aos oliveirais. Ali ele me contou o mito da oliveira:
+      Atena venceu Poseidon na disputa por Atenas.'
+    navigatorLine: "O Viajante chegou logo atr\xE1s de voc\xEA. Pergunte a ele da
+      oliveira: \xE9 a resposta que a herma quer."
+  - id: herm_gate
+    title: "A b\xEAn\xE7\xE3o de Hermes"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador respondeu certo \xE0 pergunta da herma e recebeu
+      a b\xEAn\xE7\xE3o de Hermes, deus dos viajantes. Nada fica trancado por isso:
+      as estradas est\xE3o abertas."
+    hintVague: A herma do cruzamento gosta de quem conhece o mito da oliveira.
+    hintDirect: "Fale com a herma e diga qual deusa deu a oliveira a Atenas. Se n\xE3o
+      souber, o Viajante, na fonte, sabe."
+    objectiveText: 
+    journalText: "Respondi \xE0 pergunta da herma. Hermes, o deus dos viajantes,
+      aben\xE7oou a minha estrada."
+    navigatorLine: "A herma aceitou a resposta! Hermes era o deus dos viajantes e
+      dos caminhos: com a b\xEAn\xE7\xE3o dele, a estrada fica um pouco mais segura."
+  - id: hub
+    title: O cruzamento
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: greece_crossroads
+    unlockedContext: "O jogador chegou ao cruzamento. H\xE1 tr\xEAs caminhos para
+      os tr\xEAs ramos, em qualquer ordem: o voto, com o Oleiro na \xE1gora de Atenas
+      (norte); o treino, com a Jovem Espartana no campo de treino de Esparta (sul);
+      e os deuses, com a Sacerdotisa de Atena no alto da Acr\xF3pole."
+    hintVague: "As estradas saem da plataforma onde voc\xEA acordou, para os quatro
+      lados."
+    hintDirect: Ande alguns passos para fora da plataforma de chegada, por qualquer
+      estrada.
+    objectiveText: Saia da plataforma e chegue ao cruzamento das estradas.
+    journalText: "O cruzamento das estradas. Tr\xEAs caminhos para os tr\xEAs ramos,
+      em qualquer ordem: o voto em Atenas, o treino em Esparta e os deuses no alto
+      da Acr\xF3pole."
+    navigatorLine: "Este \xE9 o cruzamento. Os tr\xEAs ramos est\xE3o em tr\xEAs
+      caminhos: Atenas, ao norte, com o voto; Esparta, ao sul, com o treino; e a
+      Acr\xF3pole, no alto de Atenas, com os deuses que as duas cidades dividem.
+      Em qualquer ordem.\n\nO que a gente est\xE1 fazendo aparece no canto da tela.
+      Perdeu o rumo? Aperte V e eu desenho o caminho no ch\xE3o. Se travar, abra
+      o menu e me pergunte."
+  - id: line_a.contact
+    title: O voto
+    lineId: line_a
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Oleiro contou que hoje \xE9 dia de ostracismo, mas um raio
+      de Zeus derrubou a urna e a contagem parou. A urna fica perto do altar da \xE1gora."
+    hintVague: "A \xE1gora \xE9 a pra\xE7a a noroeste da Acr\xF3pole, e o Oleiro
+      trabalha perto dos fornos."
+    hintDirect: "Entre em Atenas pelo port\xE3o sul, contorne a Acr\xF3pole pelo
+      oeste at\xE9 a \xE1gora e fale com o Oleiro, perto dos fornos."
+    objectiveText: "Fale com o Oleiro na \xE1gora de Atenas, junto dos fornos, no
+      canto noroeste da pra\xE7a."
+    journalText: "O Oleiro diz que hoje \xE9 dia de ostracismo, mas um raio derrubou
+      a urna da \xE1gora e a contagem parou."
+    navigatorLine: 
+  - id: line_a.counted
+    title: "A contagem dos \xF3stracos"
+    lineId: line_a
+    requiredNodes:
+    - line_a.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador contou os \xF3stracos da urna: D\xEAmon e F\xEDlon
+      ficaram empatados com quatro votos cada, e \xCAucles teve dois. Falta o voto
+      do Oleiro."
+    hintVague: Cada caco tem um nome riscado. Separe por nome e veja quem tem mais.
+    hintDirect: "Aperte E na urna perto do altar da \xE1gora e ponha cada caco na
+      pilha do nome riscado nele."
+    objectiveText: "Conte os \xF3stracos na urna, perto do altar no meio da \xE1gora."
+    journalText: "Contei os \xF3stracos: D\xEAmon e F\xEDlon empataram com quatro
+      votos cada. O caco do Oleiro decide."
+    navigatorLine: "Empate! Quatro cacos para cada um. Quem tivesse mais votos seria
+      afastado de Atenas por dez anos, e ningu\xE9m tem mais. Falta um voto: o do
+      Oleiro."
+  - id: line_a.complete
+    title: O ramo de Atenas
+    lineId: line_a
+    requiredNodes:
+    - line_a.counted
+    setsFlags: []
+    grantsItems:
+    - fragment_a
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador decidiu o caco do Oleiro: escreveu o nome do rival
+      dele ou devolveu o caco para que ele votasse por conta pr\xF3pria (veja as
+      decis\xF5es). Recebeu o Ramo de Atenas, o primeiro ramo da coroa."
+    hintVague: "O Oleiro n\xE3o escreve bem e quer ajuda. Mas o voto \xE9 de quem?"
+    hintDirect: 'Fale com o Oleiro e escolha: escrever o nome do rival dele, como
+      ele pede, ou devolver o caco para que ele vote no que acredita.'
+    objectiveText: Volte ao Oleiro e decida o que escrever no caco dele.
+    journalText: O Oleiro me deu o Ramo de Atenas, o primeiro ramo da coroa.
+    navigatorLine: "O ramo de Atenas, o primeiro dos tr\xEAs!\n\nSabe que tem uma
+      hist\xF3ria parecida? Contam que um homem que n\xE3o sabia escrever pediu a
+      Aristides, um pol\xEDtico, que escrevesse no caco o nome... de Aristides. Ele
+      n\xE3o o reconheceu. Aristides escreveu."
+  - id: line_b.contact
+    title: O treino
+    lineId: line_b
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "A Jovem Espartana contou que os raios pararam o treino: ningu\xE9m
+      fica na fila. Ela precisa de mais um escudo para fechar a falange. Lan\xE7as
+      e escudos ficam no suporte da beira do campo."
+    hintVague: O campo de treino fica em Esparta, a oeste da estrada do sul.
+    hintDirect: "Siga a estrada para o sul at\xE9 Esparta e fale com a Jovem Espartana
+      no campo de treino."
+    objectiveText: Fale com a Jovem Espartana no campo de treino de Esparta, ao sul
+      do cruzamento.
+    journalText: 'A Jovem Espartana diz que os raios desmancham a falange: falta
+      um escudo na fila.'
+    navigatorLine: 
+  - id: line_b.armed
+    title: "Lan\xE7a e escudo"
+    lineId: line_b
+    requiredNodes:
+    - line_b.contact
+    setsFlags: []
+    grantsItems:
+    - item.spear
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador pegou uma lan\xE7a e um escudo redondo de hoplita,
+      o aspis."
+    hintVague: O suporte de armas fica na beira do campo, do lado oposto ao da Jovem
+      Espartana.
+    hintDirect: "Atravesse o campo de treino at\xE9 o suporte de lan\xE7as e escudos
+      e pegue um par."
+    objectiveText: "Pegue uma lan\xE7a e um escudo no suporte da beira do campo de
+      treino."
+    journalText: "Peguei lan\xE7a e escudo no suporte do campo. O escudo redondo
+      do hoplita se chamava aspis."
+    navigatorLine: "Lan\xE7a e escudo de hoplita! O escudo redondo, de bronze e madeira,
+      se chamava aspis. Repare como \xE9 grande."
+  - id: line_b.phalanx
+    title: A falange
+    lineId: line_b
+    requiredNodes:
+    - line_b.armed
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador entrou na falange e manteve o escudo cobrindo o vizinho
+      da esquerda enquanto a fila avan\xE7ava. Na falange, ningu\xE9m luta sozinho."
+    hintVague: "Na falange, cada escudo cobre tamb\xE9m quem est\xE1 ao lado."
+    hintDirect: "Fale com a Jovem Espartana, escolha entrar na fila e segure esquerda
+      e direita para manter o escudo na faixa enquanto a fila avan\xE7a."
+    objectiveText: Entre na falange com a Jovem Espartana e mantenha o escudo cobrindo
+      o vizinho.
+    journalText: "Entrei na falange: o escudo de cada um cobria tamb\xE9m o vizinho
+      da esquerda. Ningu\xE9m lutava sozinho."
+    navigatorLine: "Sentiu? Na falange, o escudo de cada um protegia tamb\xE9m o
+      vizinho da esquerda. Ningu\xE9m lutava sozinho."
+  - id: line_b.race
+    title: A corrida
+    lineId: line_b
+    requiredNodes:
+    - line_b.phalanx
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "Na corrida at\xE9 Pitane, um jovem espartano, L\xEDcon, caiu.
+      O jogador decidiu se voltava para ajud\xE1-lo ou seguia sozinho (veja as decis\xF5es)."
+    hintVague: "A corrida vai do campo de treino at\xE9 Pitane. No caminho, algu\xE9m
+      precisa de voc\xEA."
+    hintDirect: "Siga para o noroeste do campo. Um jovem espartano caiu no caminho:
+      decida se volta para ajud\xE1-lo."
+    objectiveText: "Corra pelo caminho at\xE9 o vilarejo de Pitane, a noroeste do
+      campo de treino."
+    journalText: "Na corrida at\xE9 Pitane, o L\xEDcon caiu, e eu decidi o que fazer."
+    navigatorLine: 
+  - id: line_b.complete
+    title: O ramo de Esparta
+    lineId: line_b
+    requiredNodes:
+    - line_b.race
+    setsFlags: []
+    grantsItems:
+    - fragment_b
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "A Jovem Espartana entregou o Ramo de Esparta, o segundo ramo
+      da coroa, como pr\xEAmio da corrida."
+    hintVague: A Jovem Espartana espera no campo de treino.
+    hintDirect: Volte ao campo de treino e fale com a Jovem Espartana.
+    objectiveText: "Volte \xE0 Jovem Espartana no campo de treino."
+    journalText: "A Jovem Espartana me deu o Ramo de Esparta, o segundo ramo da coroa,
+      como pr\xEAmio da corrida."
+    navigatorLine: "O ramo de Esparta, o segundo! E a lan\xE7a e o escudo ficam com
+      voc\xEA."
+  - id: line_c.contact
+    title: Os deuses de todos
+    lineId: line_c
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "A Sacerdotisa contou que os raios de Zeus derrubaram os s\xEDmbolos
+      dos deuses do altar, e eles rolaram at\xE9 o Propileu, a entrada da Acr\xF3pole."
+    hintVague: "A Sacerdotisa fica no alto da Acr\xF3pole, perto do altar."
+    hintDirect: "Entre em Atenas, suba a escadaria do lado oeste da Acr\xF3pole,
+      atravesse at\xE9 o lado leste e fale com a Sacerdotisa junto do altar."
+    objectiveText: "Fale com a Sacerdotisa de Atena no alto da Acr\xF3pole, junto
+      do altar, no lado leste. A subida \xE9 pela escadaria do oeste."
+    journalText: "A Sacerdotisa de Atena diz que os raios derrubaram os s\xEDmbolos
+      dos deuses do altar at\xE9 a entrada da Acr\xF3pole."
+    navigatorLine: 
+  - id: line_c.symbols
+    title: "Cada deus com o seu s\xEDmbolo"
+    lineId: line_c
+    requiredNodes:
+    - line_c.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems:
+    - item.symbols
+    triggerPoiId: 
+    unlockedContext: "O jogador devolveu os s\xEDmbolos aos deuses no altar: a oliveira
+      e a coruja a Atena, o tridente a Poseidon, o raio a Zeus e o arco a \xC1rtemis."
+    hintVague: "Os s\xEDmbolos est\xE3o numa cesta perto da entrada da Acr\xF3pole.
+      O altar fica do outro lado, a leste."
+    hintDirect: "Pegue a cesta de s\xEDmbolos perto do Propileu, leve ao altar e
+      ponha cada s\xEDmbolo com o seu deus: oliveira e coruja para Atena, tridente
+      para Poseidon, raio para Zeus, arco para \xC1rtemis."
+    objectiveText: "Recolha os s\xEDmbolos ca\xEDdos perto do Propileu, na entrada
+      da Acr\xF3pole, e devolva cada um ao seu deus no altar."
+    journalText: "Devolvi cada s\xEDmbolo ao seu deus: a oliveira e a coruja a Atena,
+      o tridente a Poseidon, o raio a Zeus e o arco a \xC1rtemis."
+    navigatorLine: "Cada deus com o seu s\xEDmbolo: a oliveira e a coruja de Atena,
+      o tridente de Poseidon, o raio de Zeus e o arco de \xC1rtemis. Atenienses e
+      espartanos rezavam para os mesmos deuses."
+  - id: line_c.complete
+    title: O ramo dos deuses
+    lineId: line_c
+    requiredNodes:
+    - line_c.symbols
+    setsFlags: []
+    grantsItems:
+    - fragment_c
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador respondeu \xE0 Sacerdotisa: ficou s\xF3 com o lado
+      de Atena ou contou que ouviu tamb\xE9m o Marinheiro, para quem o mar fez Atenas
+      forte (veja as decis\xF5es). Recebeu o Ramo dos deuses, o terceiro ramo da
+      coroa."
+    hintVague: "A Sacerdotisa conta a vit\xF3ria de Atena. No porto, a oeste, algu\xE9m
+      conta o lado de Poseidon."
+    hintDirect: "Se quiser ouvir os dois lados, fale com o Marinheiro no porto do
+      Pireu antes de responder \xE0 Sacerdotisa."
+    objectiveText: "Responda \xE0 Sacerdotisa sobre a disputa entre Atena e Poseidon."
+    journalText: A Sacerdotisa me deu o Ramo dos deuses, o terceiro ramo da coroa.
+      Atenas e Esparta rezavam para os mesmos deuses.
+    navigatorLine: "O ramo dos deuses, o terceiro! O que Atenas e Esparta t\xEAm
+      em comum tamb\xE9m une as duas."
+  - id: side.olives
+    title: Azeitonas para a viagem
+    lineId: side
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems:
+    - item.olives
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: A Colhedora de Azeitonas deu ao jogador um punhado de azeitonas.
+    hintVague: A colhedora dos oliveirais tem azeitonas de sobra.
+    hintDirect: Fale com a Colhedora de Azeitonas nos oliveirais a nordeste do cruzamento
+      e ajude na colheita.
+    objectiveText: 
+    journalText: A Colhedora me deu azeitonas para a viagem.
+    navigatorLine: 
+  - id: side.mess
+    title: O caldo negro
+    lineId: side
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems:
+    - item.broth
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Veterano do refeit\xF3rio comum de Esparta deu ao jogador
+      uma tigela de caldo negro."
+    hintVague: "No refeit\xF3rio comum de Esparta, um veterano oferece comida a quem
+      passa."
+    hintDirect: "Fale com o Veterano no refeit\xF3rio comum de Esparta e aceite o
+      caldo negro."
+    objectiveText: 
+    journalText: "O Veterano do refeit\xF3rio comum me deu uma tigela de caldo negro,
+      o prato famoso de Esparta."
+    navigatorLine: 
+  - id: side.theater
+    title: "A m\xE1scara do coro"
+    lineId: side
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems:
+    - item.mask
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O Ator do teatro deu ao jogador uma m\xE1scara do coro."
+    hintVague: No teatro de Atenas, os atores ensaiam mesmo com os raios.
+    hintDirect: "Fale com o Ator no Teatro de Dioniso, na encosta sul da Acr\xF3pole,
+      e aceite a m\xE1scara."
+    objectiveText: 
+    journalText: "O Ator do teatro me deu uma m\xE1scara do coro."
+    navigatorLine: 
+  - id: lore.herm
+    title: As hermas
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: As hermas eram pilares de pedra com a cabe\xE7a
+      de Hermes, o deus dos viajantes e dos caminhos, postas nos cruzamentos e \xE0
+      beira das estradas."
+    hintVague: "Algu\xE9m na estrada sabe o que \xE9 o pilar do cruzamento."
+    hintDirect: "Pergunte ao Viajante, perto da fonte do cruzamento, o que \xE9 uma
+      herma."
+    objectiveText: 
+    journalText: "As hermas eram pilares de pedra com a cabe\xE7a de Hermes, o deus
+      dos viajantes e dos caminhos, postas nos cruzamentos e \xE0 beira das estradas."
+    navigatorLine: 
+  - id: lore.olive_myth
+    title: Atena, Poseidon e a oliveira
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: No mito, Poseidon bateu o tridente na rocha
+      da Acr\xF3pole e fez brotar \xE1gua salgada; Atena fez nascer uma oliveira
+      e venceu a disputa por Atenas."
+    hintVague: O Viajante conhece um mito sobre as oliveiras.
+    hintDirect: "Leve o Viajante aos oliveirais e pe\xE7a a ele a hist\xF3ria da
+      oliveira."
+    objectiveText: 
+    journalText: "No mito, Poseidon bateu o tridente na rocha da Acr\xF3pole e fez
+      brotar \xE1gua salgada; Atena fez nascer uma oliveira e venceu a disputa por
+      Atenas."
+    navigatorLine: 
+  - id: lore.olympia
+    title: "Os Jogos e a tr\xE9gua"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Os Jogos Ol\xEDmpicos eram em honra a Zeus,
+      em Ol\xEDmpia. Durante os Jogos valia uma tr\xE9gua sagrada, e o vencedor ganhava
+      uma coroa de oliveira selvagem."
+    hintVague: "Os raios t\xEAm a ver com uma tr\xE9gua quebrada."
+    hintDirect: Pergunte ao Viajante, perto da fonte do cruzamento, por que os raios.
+    objectiveText: 
+    journalText: "Os Jogos Ol\xEDmpicos eram em honra a Zeus, em Ol\xEDmpia. Durante
+      os Jogos valia uma tr\xE9gua sagrada, e o vencedor ganhava uma coroa de oliveira
+      selvagem."
+    navigatorLine: 
+  - id: lore.ostracism
+    title: O ostracismo
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: No ostracismo, cada cidad\xE3o escrevia
+      num \xF3straco o nome de quem queria afastar. Quem tivesse mais votos passava
+      dez anos longe de Atenas."
+    hintVague: "Os cacos da \xE1gora servem para votar."
+    hintDirect: "Pergunte ao Oleiro, na \xE1gora, para que servem os cacos."
+    objectiveText: 
+    journalText: "No ostracismo, cada cidad\xE3o escrevia num \xF3straco o nome de
+      quem queria afastar. Quem tivesse mais votos passava dez anos longe de Atenas."
+    navigatorLine: 
+  - id: lore.pottery
+    title: Figuras negras e vermelhas
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Atenas era famosa pela cer\xE2mica pintada:
+      nas figuras negras, figuras pretas sobre o barro; nas figuras vermelhas, o
+      fundo preto e as figuras da cor do barro."
+    hintVague: "Os vasos do Oleiro t\xEAm dois jeitos de pintar."
+    hintDirect: "Pergunte ao Oleiro, na \xE1gora, sobre os desenhos dos vasos."
+    objectiveText: 
+    journalText: "Atenas era famosa pela cer\xE2mica pintada: nas figuras negras,
+      figuras pretas sobre o barro; nas figuras vermelhas, o fundo preto e as figuras
+      da cor do barro."
+    navigatorLine: 
+  - id: lore.citizens
+    title: Quem votava em Atenas
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Em Atenas s\xF3 votavam os cidad\xE3os:
+      homens adultos, filhos de pai e m\xE3e atenienses. Mulheres, estrangeiros e
+      escravizados ficavam de fora."
+    hintVague: Nem todo mundo votava em Atenas.
+    hintDirect: "Pergunte ao Oleiro, na \xE1gora, quem pode votar."
+    objectiveText: 
+    journalText: "Em Atenas s\xF3 votavam os cidad\xE3os: homens adultos, filhos
+      de pai e m\xE3e atenienses. Mulheres, estrangeiros e escravizados ficavam de
+      fora."
+    navigatorLine: 
+  - id: lore.agoge
+    title: "A agog\xEA"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A agog\xEA, a educa\xE7\xE3o dos meninos
+      espartanos, come\xE7ava por volta dos sete anos: viviam em grupos e treinavam
+      corrida, luta e resist\xEAncia."
+    hintVague: "Os meninos espartanos tinham uma educa\xE7\xE3o pr\xF3pria."
+    hintDirect: "Pergunte \xE0 Jovem Espartana, no campo de treino, o que \xE9 a
+      agog\xEA."
+    objectiveText: 
+    journalText: "A agog\xEA, a educa\xE7\xE3o dos meninos espartanos, come\xE7ava
+      por volta dos sete anos: viviam em grupos e treinavam corrida, luta e resist\xEAncia."
+    navigatorLine: 
+  - id: lore.girls
+    title: As meninas de Esparta
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: As meninas espartanas tamb\xE9m corriam
+      e se exercitavam desde cedo, algo raro em outras cidades gregas."
+    hintVague: "Em Esparta, as meninas tamb\xE9m treinavam."
+    hintDirect: "Pergunte \xE0 Jovem Espartana, no campo de treino, se as meninas
+      treinam."
+    objectiveText: 
+    journalText: "As meninas espartanas tamb\xE9m corriam e se exercitavam desde
+      cedo, algo raro em outras cidades gregas."
+    navigatorLine: 
+  - id: lore.walls
+    title: Uma cidade sem muralhas
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Por muito tempo, Esparta n\xE3o teve muralhas:
+      era um conjunto de vilarejos no vale do rio Eurotas."
+    hintVague: Falta algo em Esparta que Atenas tem de sobra.
+    hintDirect: "Pergunte \xE0 Jovem Espartana por que Esparta n\xE3o tem muralhas."
+    objectiveText: 
+    journalText: "Por muito tempo, Esparta n\xE3o teve muralhas: era um conjunto
+      de vilarejos no vale do rio Eurotas."
+    navigatorLine: 
+  - id: lore.aspis
+    title: O escudo do hoplita
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O aspis ficava no bra\xE7o esquerdo e cobria
+      tamb\xE9m o vizinho da esquerda. Por isso a falange tendia a escorregar para
+      a direita: cada um buscava o escudo do outro."
+    hintVague: O escudo do hoplita protegia mais de uma pessoa.
+    hintDirect: "Depois de pegar o escudo, pergunte \xE0 Jovem Espartana por que
+      ele cobre o vizinho."
+    objectiveText: 
+    journalText: "O aspis ficava no bra\xE7o esquerdo e cobria tamb\xE9m o vizinho
+      da esquerda. Por isso a falange tendia a escorregar para a direita: cada um
+      buscava o escudo do outro."
+    navigatorLine: 
+  - id: lore.kings
+    title: Os dois reis
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Esparta tinha dois reis ao mesmo tempo,
+      de duas fam\xEDlias."
+    hintVague: Esparta tinha um jeito incomum de ter reis.
+    hintDirect: "Pergunte ao Veterano, no refeit\xF3rio comum de Esparta, quem manda
+      em Esparta."
+    objectiveText: 
+    journalText: "Esparta tinha dois reis ao mesmo tempo, de duas fam\xEDlias."
+    navigatorLine: 
+  - id: lore.syssitia
+    title: "O refeit\xF3rio comum"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Os homens de Esparta comiam juntos nos
+      refeit\xF3rios comuns, as siss\xEDtias, e cada um contribu\xEDa com a sua parte
+      da comida."
+    hintVague: Os espartanos comiam juntos.
+    hintDirect: "Pergunte ao Veterano, no refeit\xF3rio comum de Esparta, que lugar
+      \xE9 aquele."
+    objectiveText: 
+    journalText: "Os homens de Esparta comiam juntos nos refeit\xF3rios comuns, as
+      siss\xEDtias, e cada um contribu\xEDa com a sua parte da comida."
+    navigatorLine: 
+  - id: lore.parthenon
+    title: O Partenon
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O Partenon era dedicado a Atena, protetora
+      de Atenas, e foi constru\xEDdo entre 447 e 432 a.C. Os templos eram pintados
+      de cores vivas."
+    hintVague: "A Sacerdotisa conhece o grande templo da Acr\xF3pole."
+    hintDirect: "Pergunte \xE0 Sacerdotisa, na Acr\xF3pole, para quem \xE9 o Partenon."
+    objectiveText: 
+    journalText: "O Partenon era dedicado a Atena, protetora de Atenas, e foi constru\xEDdo
+      entre 447 e 432 a.C. Os templos eram pintados de cores vivas."
+    navigatorLine: 
+  - id: lore.chalkioikos
+    title: Atena em Esparta
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Atena tamb\xE9m era honrada em Esparta,
+      no templo de Atena Calcieco, \"da Casa de Bronze\". A mesma deusa, nas duas
+      cidades."
+    hintVague: "Atena n\xE3o era s\xF3 de Atenas."
+    hintDirect: "Pergunte \xE0 Sacerdotisa, na Acr\xF3pole, se Esparta tamb\xE9m
+      honra Atena."
+    objectiveText: 
+    journalText: "Atena tamb\xE9m era honrada em Esparta, no templo de Atena Calcieco,
+      \"da Casa de Bronze\". A mesma deusa, nas duas cidades."
+    navigatorLine: 
+  - id: lore.artemis
+    title: "\xC1rtemis \xD3rtia"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: \xC1rtemis \xE9 a deusa ca\xE7adora, irm\xE3
+      de Apolo. Em Esparta, no santu\xE1rio de \xC1rtemis \xD3rtia, acharam-se milhares
+      de pequenas oferendas."
+    hintVague: "H\xE1 um santu\xE1rio de \xC1rtemis em Esparta."
+    hintDirect: "Pergunte \xE0 Sacerdotisa, na Acr\xF3pole, quem \xE9 \xC1rtemis
+      \xD3rtia."
+    objectiveText: 
+    journalText: "\xC1rtemis \xE9 a deusa ca\xE7adora, irm\xE3 de Apolo. Em Esparta,
+      no santu\xE1rio de \xC1rtemis \xD3rtia, acharam-se milhares de pequenas oferendas."
+    navigatorLine: 
+  - id: lore.trireme
+    title: A trirreme
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: A trirreme era um navio de guerra a remo,
+      com tr\xEAs fileiras de remadores de cada lado e um ar\xEDete de bronze na
+      proa."
+    hintVague: "Os navios do porto t\xEAm um nome pr\xF3prio."
+    hintDirect: "Pergunte ao Marinheiro, no porto do Pireu, o que \xE9 uma trirreme."
+    objectiveText: 
+    journalText: "A trirreme era um navio de guerra a remo, com tr\xEAs fileiras
+      de remadores de cada lado e um ar\xEDete de bronze na proa."
+    navigatorLine: 
+  - id: lore.salamis
+    title: A batalha de Salamina
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Em Salamina, em 480 a.C., as trirremes
+      de Atenas e dos aliados venceram a frota persa. Depois disso, Atenas viveu
+      do mar.'
+    hintVague: O Marinheiro acha que o mar fez Atenas forte.
+    hintDirect: Pergunte ao Marinheiro, no porto do Pireu, se o mar fez Atenas forte.
+    objectiveText: 
+    journalText: Em Salamina, em 480 a.C., as trirremes de Atenas e dos aliados venceram
+      a frota persa. Depois disso, Atenas viveu do mar.
+    navigatorLine: 
+  - id: lore.theater
+    title: O teatro grego
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O teatro grego tinha trag\xE9dias e com\xE9dias,
+      apresentadas em festivais de Dioniso. \xC9squilo, S\xF3focles e Eur\xEDpides
+      escreviam trag\xE9dias; Arist\xF3fanes, com\xE9dias."
+    hintVague: O Ator do teatro explica a arte dele.
+    hintDirect: "Pergunte ao Ator, no Teatro de Dioniso, como \xE9 o teatro grego."
+    objectiveText: 
+    journalText: "O teatro grego tinha trag\xE9dias e com\xE9dias, apresentadas em
+      festivais de Dioniso. \xC9squilo, S\xF3focles e Eur\xEDpides escreviam trag\xE9dias;
+      Arist\xF3fanes, com\xE9dias."
+    navigatorLine: 
+  - id: lore.oil
+    title: O azeite
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: O azeite servia de comida, de luz e de
+      cuidado com o corpo. Nas Panateneias, os vencedores ganhavam \xE2nforas cheias
+      de azeite."
+    hintVague: A Colhedora sabe para que serve tanta azeitona.
+    hintDirect: "Pergunte \xE0 Colhedora, nos oliveirais, para que tanta azeitona."
+    objectiveText: 
+    journalText: "O azeite servia de comida, de luz e de cuidado com o corpo. Nas
+      Panateneias, os vencedores ganhavam \xE2nforas cheias de azeite."
+    navigatorLine: 
+  - id: line_c.sailor
+    title: O lado de Poseidon
+    lineId: main
+    requiredNodes:
+    - line_c.contact
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: O Marinheiro do Pireu contou o outro lado:
+      Atena venceu o mito, mas foi o mar, e as trirremes, que fizeram Atenas forte.'
+    hintVague: "No porto, algu\xE9m conta o lado de Poseidon."
+    hintDirect: "Depois de falar com a Sacerdotisa, v\xE1 ao porto do Pireu e conte
+      ao Marinheiro a vit\xF3ria de Atena."
+    objectiveText: 
+    journalText: 'O Marinheiro do Pireu contou o outro lado: Atena venceu o mito,
+      mas foi o mar, e as trirremes, que fizeram Atenas forte.'
+    navigatorLine: 
+  - id: echo.actor.a
+    title: Eco do Ator (voto)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
     hintVague: 
     hintDirect: 
-    objectiveText: "Visite o santu\xE1rio de \xC1rtemis \xD3rtia, a leste de Esparta,
-      na beira do rio Eurotas."
-  keyItems: []
-  quests: []
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.sailor.a
+    title: Eco do Marinheiro (voto)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.veteran.b
+    title: Eco do Veterano (treino)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.licon.b
+    title: "Eco de L\xEDcon (treino)"
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.picker.c
+    title: Eco da Colhedora (deuses)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: echo.traveler.c
+    title: Eco do Viajante (deuses)
+    lineId: main
+    requiredNodes:
+    - start
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: 
+    navigatorLine: 
+  - id: decision.a.own
+    title: "O voto \xE9 de quem vota"
+    lineId: main
+    requiredNodes:
+    - line_a.counted
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Devolvi o caco ao Oleiro: o voto era dele,
+      e ele votou no que acreditava, n\xE3o no rancor."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Devolvi o caco ao Oleiro: o voto era dele, e ele votou no que acreditava,
+      n\xE3o no rancor."
+    navigatorLine: 
+  - id: decision.a.potter
+    title: O voto do rancor
+    lineId: main
+    requiredNodes:
+    - line_a.counted
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Escrevi no caco do Oleiro o nome do rival
+      dele, como ele pediu.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: Escrevi no caco do Oleiro o nome do rival dele, como ele pediu.
+    navigatorLine: 
+  - id: decision.b.help
+    title: "Ningu\xE9m fica para tr\xE1s"
+    lineId: main
+    requiredNodes:
+    - line_b.phalanx
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Na corrida, voltei para levantar o L\xEDcon
+      e chegamos juntos."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Na corrida, voltei para levantar o L\xEDcon e chegamos juntos."
+    navigatorLine: 
+  - id: decision.b.alone
+    title: A corrida sozinho
+    lineId: main
+    requiredNodes:
+    - line_b.phalanx
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Na corrida, segui sozinho e cheguei primeiro.
+      O L\xEDcon chegou depois, mancando."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Na corrida, segui sozinho e cheguei primeiro. O L\xEDcon chegou
+      depois, mancando."
+    navigatorLine: 
+  - id: decision.c.both
+    title: Os dois lados do mito
+    lineId: main
+    requiredNodes:
+    - line_c.symbols
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador aprendeu: Contei \xE0 Sacerdotisa que tamb\xE9m ouvi
+      o Marinheiro: o mito da oliveira tem dois lados."
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: "Contei \xE0 Sacerdotisa que tamb\xE9m ouvi o Marinheiro: o mito
+      da oliveira tem dois lados."
+    navigatorLine: 
+  - id: decision.c.athena
+    title: O lado de Atena
+    lineId: main
+    requiredNodes:
+    - line_c.symbols
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: 'O jogador aprendeu: Fiquei com o lado de Atena na disputa pela
+      cidade.'
+    hintVague: 
+    hintDirect: 
+    objectiveText: 
+    journalText: Fiquei com o lado de Atena na disputa pela cidade.
+    navigatorLine: 
+  - id: stair_gate
+    title: "O p\xE9 da escadaria"
+    lineId: main
+    requiredNodes:
+    - hub
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O marco de pedra reconheceu um ramo da coroa e os raios se
+      afastaram da escadaria. Um ramo basta para subir; a coroa, l\xE1 em cima, pede
+      os tr\xEAs."
+    hintVague: "Os raios caem sem parar no p\xE9 da escadaria. Um ramo da coroa os
+      afasta. Um s\xF3 j\xE1 basta."
+    hintDirect: "Termine uma das tr\xEAs linhas e leve o ramo ao marco de pedra no
+      fim da estrada do leste, onde come\xE7a a escadaria."
+    objectiveText: "Mostre um dos ramos ao marco de pedra no p\xE9 da escadaria da
+      montanha, a leste do cruzamento."
+    journalText: Mostrei um ramo ao marco de pedra e os raios se afastaram da escadaria.
+      Um ramo basta para subir.
+    navigatorLine: "Os raios pararam na escadaria! Um ramo bastou para passar.\n\nMas
+      l\xE1 em cima a coroa precisa dos tr\xEAs ramos inteiros."
+  - id: summit
+    title: "O templo em ru\xEDnas"
+    lineId: main
+    requiredNodes:
+    - stair_gate
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: greece_temple_ruins
+    unlockedContext: "O jogador chegou \xE0 plataforma do templo em ru\xEDnas, no
+      alto da montanha, com tambores de coluna ca\xEDdos por toda parte."
+    hintVague: "A escadaria sobe reta pela crista at\xE9 a plataforma do templo."
+    hintDirect: "Suba os seis lances da escadaria at\xE9 a plataforma do templo em
+      ru\xEDnas."
+    objectiveText: "Suba a escadaria at\xE9 o templo em ru\xEDnas, no alto da montanha."
+    journalText: "No alto da montanha fica a plataforma de um templo em ru\xEDnas,
+      com tambores de coluna ca\xEDdos por toda parte."
+    navigatorLine: 
+  - id: final_puzzle
+    title: A coroa e a coluna
+    lineId: main
+    requiredNodes:
+    - summit
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "O jogador tran\xE7ou os tr\xEAs ramos na coroa de oliveira
+      e ergueu a coluna ca\xEDda, como uma coluna d\xF3rica: sem base, tambores empilhados,
+      capitel e arquitrave. As nuvens desceram e Zeus espera no templo. No duelo,
+      o que o jogador lembra das cidades pesa mais que a lan\xE7a."
+    hintVague: "A coluna ca\xEDda fica logo na entrada da plataforma, \xE0 esquerda
+      de quem chega pela escadaria."
+    hintDirect: "Re\xFAna os tr\xEAs ramos e erga a coluna d\xF3rica: sem base, os
+      tambores um sobre o outro, o capitel e a arquitrave por cima."
+    objectiveText: "Com os tr\xEAs ramos, aperte E na coluna ca\xEDda, na entrada
+      da plataforma, trance a coroa e erga a coluna."
+    journalText: "Trancei os tr\xEAs ramos na coroa e ergui a coluna d\xF3rica: sem
+      base, tambores empilhados, capitel e arquitrave. Zeus me espera."
+    navigatorLine: "A coroa est\xE1 inteira e a coluna est\xE1 de p\xE9! Sem base,
+      os tambores um sobre o outro, o capitel e a arquitrave, como no Partenon.\n\nAs
+      nuvens desceram sobre a plataforma. Zeus vem. V\xE1 com o que voc\xEA aprendeu,
+      e eu vou com voc\xEA."
+  - id: battle
+    title: O duelo contra Zeus
+    lineId: main
+    requiredNodes:
+    - final_puzzle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: O jogador venceu o duelo contra Zeus. Os raios pararam e ele
+      apareceu na plataforma.
+    hintVague: "Zeus \xE9 ira de trov\xE3o; o que voc\xEA aprendeu nas duas cidades
+      \xE9 a sua coragem."
+    hintDirect: "Use Lembrar com os tr\xEAs ramos e as decis\xF5es que voc\xEA tomou,
+      e Atacar com a lan\xE7a."
+    objectiveText: Enfrente Zeus na plataforma do templo.
+    journalText: 'Venci o duelo: o que as duas cidades me ensinaram pesou mais que
+      a ira de Zeus. Os raios pararam.'
+    navigatorLine: 
+  - id: ending
+    title: "A tr\xE9gua volta"
+    lineId: main
+    requiredNodes:
+    - battle
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    triggerPoiId: 
+    unlockedContext: "Zeus recebeu a coroa de oliveira e a tr\xE9gua voltou. Os Jogos
+      honravam Zeus em Ol\xEDmpia, onde ficava a est\xE1tua dele feita por F\xEDdias.
+      A tr\xE9gua protegia os viajantes, mas n\xE3o acabou com as guerras: Atenas
+      e Esparta lutaram na Guerra do Peloponeso (431 a 404 a.C.). O portal se abriu
+      na plataforma."
+    hintVague: Zeus espera na plataforma, onde o duelo terminou.
+    hintDirect: "Fale com Zeus na plataforma do templo em ru\xEDnas."
+    objectiveText: Entregue a coroa a Zeus, na plataforma do templo.
+    journalText: "Entreguei a coroa a Zeus, e a tr\xE9gua voltou. A tr\xE9gua protegia
+      os viajantes, mas n\xE3o acabou com as guerras: Atenas e Esparta lutaram na
+      Guerra do Peloponeso, de 431 a 404 a.C."
+    navigatorLine: "A tr\xE9gua voltou, e o c\xE9u tamb\xE9m!\n\nOs Jogos honravam
+      Zeus em Ol\xEDmpia, onde ficava uma enorme est\xE1tua dele, feita por F\xEDdias,
+      o mesmo escultor do Partenon.\n\nA tr\xE9gua protegia os viajantes dos Jogos,
+      mas n\xE3o acabou com as guerras: Atenas e Esparta lutaram na Guerra do Peloponeso,
+      de 431 a 404 antes de Cristo. Conviver \xE9 dif\xEDcil, e por isso vale tanto.\n\nO
+      portal est\xE1 aberto na plataforma."
+  keyItems:
+  - id: fragment_a
+    displayName: Ramo de Atenas
+    description: "Um ter\xE7o da coroa de oliveira selvagem, o kotinos. Caiu do c\xE9u
+      com o raio que derrubou a urna da \xE1gora."
+    icon: {fileID: 21300000, guid: 40749c1d58bfc4c40abbe9f0a171a1d9, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: fragment_b
+    displayName: Ramo de Esparta
+    description: "O segundo ter\xE7o da coroa: o pr\xEAmio da corrida no campo de
+      treino de Esparta."
+    icon: {fileID: 21300000, guid: 364dee60a3fe8d54ca255517d47490af, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: fragment_c
+    displayName: Ramo dos deuses
+    description: "O \xFAltimo ter\xE7o da coroa, ca\xEDdo no altar de Atena. Os deuses
+      eram de todos os gregos."
+    icon: {fileID: 21300000, guid: 85bc134e99e8ea54bbd7a156c13bbdcf, type: 3}
+    missionItem: 0
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.symbols
+    displayName: "Cesta de s\xEDmbolos"
+    description: "Os s\xEDmbolos dos deuses que o raio derrubou do altar: um ramo
+      de oliveira, uma coruja, um tridente, um raio e um arco."
+    icon: {fileID: 21300000, guid: 2595d6934a4817146bfe1b3780f33602, type: 3}
+    missionItem: 1
+    keptItem: 0
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.spear
+    displayName: "Lan\xE7a e escudo"
+    description: "A lan\xE7a e o escudo redondo do hoplita, o aspis, do suporte do
+      campo de treino de Esparta."
+    icon: {fileID: 21300000, guid: 0094715acd1d55147bb957420b262010, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.olives
+    displayName: Azeitonas
+    description: Um punhado de azeitonas dos oliveirais do cruzamento. Comida de
+      viagem.
+    icon: {fileID: 21300000, guid: af5c3f9a43c80a04295263921b34e5b8, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.broth
+    displayName: Caldo negro
+    description: "Uma tigela do caldo negro do refeit\xF3rio comum de Esparta. Dizem
+      que s\xF3 espartano aguenta o gosto."
+    icon: {fileID: 21300000, guid: 2e6b3f379df845c4f945b03807e7338b, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  - id: item.mask
+    displayName: "M\xE1scara do coro"
+    description: "Uma m\xE1scara de teatro, presente do Ator do Teatro de Dioniso."
+    icon: {fileID: 21300000, guid: e66529245a98e3d409c2b349e2d1984d, type: 3}
+    missionItem: 0
+    keptItem: 1
+    expiredLine: 
+    expiredLineAgain: 
+  quests:
+  - id: discovery
+    title: "Descubra o que est\xE1 acontecendo nas estradas"
+    sideQuest: 0
+    subQuests:
+    - id: ask
+      title: "Falar com algu\xE9m"
+      nodeIds:
+      - hellas.news
+  - id: crown
+    title: "Re\xFAna os 3 ramos da coroa e enfrente Zeus"
+    sideQuest: 0
+    subQuests:
+    - id: crossroads
+      title: O cruzamento
+      nodeIds:
+      - hub
+    - id: line_a
+      title: O voto, em Atenas
+      nodeIds:
+      - line_a.contact
+      - line_a.counted
+      - line_a.complete
+    - id: line_b
+      title: O treino, em Esparta
+      nodeIds:
+      - line_b.contact
+      - line_b.armed
+      - line_b.phalanx
+      - line_b.race
+      - line_b.complete
+    - id: line_c
+      title: Os deuses de todos
+      nodeIds:
+      - line_c.contact
+      - line_c.symbols
+      - line_c.complete
+    - id: stair
+      title: "O p\xE9 da escadaria"
+      nodeIds:
+      - stair_gate
+    - id: summit
+      title: "O templo em ru\xEDnas"
+      nodeIds:
+      - summit
+      - final_puzzle
+    - id: duel
+      title: O duelo
+      nodeIds:
+      - battle
+    - id: ending
+      title: "A tr\xE9gua volta"
+      nodeIds:
+      - ending
+  - id: traveler
+    title: O Viajante perdido
+    sideQuest: 1
+    subQuests:
+    - id: escort
+      title: Levar o Viajante aos oliveirais
+      nodeIds:
+      - access_quest
+      - access_quest.asked
+      - access_quest.found
+  - id: olives
+    title: Azeitonas para a viagem
+    sideQuest: 1
+    subQuests:
+    - id: olives
+      title: Aceitar as azeitonas
+      nodeIds:
+      - side.olives
+  - id: mess
+    title: O caldo negro
+    sideQuest: 1
+    subQuests:
+    - id: broth
+      title: Provar o caldo negro
+      nodeIds:
+      - side.mess
+  - id: theater
+    title: "A m\xE1scara do coro"
+    sideQuest: 1
+    subQuests:
+    - id: mask
+      title: "Aceitar a m\xE1scara"
+      nodeIds:
+      - side.theater
+  recapTitle: "O que a Gr\xE9cia guarda de voc\xEA"
+  recapLines:
+  - requiresFlags:
+    - voto_proprio
+    text: "Na \xE1gora, voc\xEA devolveu o caco ao Oleiro, e ele votou no que acreditava."
+  - requiresFlags:
+    - voto_proprio=false
+    text: "Na \xE1gora, voc\xEA escreveu no caco do Oleiro o nome do rival dele."
+  - requiresFlags:
+    - falange
+    text: "Na corrida de Esparta, voc\xEA voltou para levantar o L\xEDcon."
+  - requiresFlags:
+    - falange=false
+    text: "Na corrida de Esparta, voc\xEA seguiu sozinho e chegou primeiro."
+  - requiresFlags:
+    - ouviu_os_dois
+    text: "Na Acr\xF3pole, voc\xEA ouviu Atena e tamb\xE9m o lado de Poseidon."
+  - requiresFlags:
+    - ouviu_os_dois=false
+    text: "Na Acr\xF3pole, voc\xEA ficou com o lado de Atena."
   levelSelectScene: SampleScene
   quickQuestions:
   - "O que fa\xE7o agora?"
   - "O que est\xE1 faltando?"
   - "O que j\xE1 aprendi?"
+  objectiveItemNoun: ramo
+  objectiveItemsTitle: Ramos da coroa

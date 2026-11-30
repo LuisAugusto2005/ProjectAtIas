@@ -1,0 +1,303 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Symbols Basket
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Cesta de s\xEDmbolos"
+  nodes:
+  - text: Uma cesta tombada na pedra, com pequenas figuras dentro.
+    againText: 
+    choices:
+    - text: Pegar a cesta.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.symbols
+      removesItems: []
+      requiresItems:
+      - '!item.symbols'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a cesta onde estava.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.symbols
+      requiresItems:
+      - item.symbols
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Uma cesta tombada na pedra, com pequenas figuras dentro: um ramo, uma
+      coruja, um tridente, um raio, um arco. N\xE3o parece estar aqui por acaso."
+    againText: 
+    choices:
+    - text: Pegar a cesta.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.symbols
+      removesItems: []
+      requiresItems:
+      - '!item.symbols'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a cesta onde estava.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.symbols
+      requiresItems:
+      - item.symbols
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A cesta que rolou do altar. A Sacerdotisa espera por ela, do outro lado
+      da Acr\xF3pole."
+    againText: 
+    choices:
+    - text: Pegar a cesta.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.symbols
+      removesItems: []
+      requiresItems:
+      - '!item.symbols'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a cesta onde estava.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.symbols
+      requiresItems:
+      - item.symbols
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva a cesta. O altar fica no lado leste, depois do Partenon."
+    againText: 
+    choices:
+    - text: Pegar a cesta.
+      nextNode: 6
+      setsFlags: []
+      grantsItems:
+      - item.symbols
+      removesItems: []
+      requiresItems:
+      - '!item.symbols'
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Devolver a cesta onde estava.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems:
+      - item.symbols
+      requiresItems:
+      - item.symbols
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "S\xF3 uma marca na pedra mostra onde a cesta caiu. Os s\xEDmbolos voltaram
+      ao altar."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Sob o sol, a pedra do Propileu est\xE1 limpa."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA levanta a cesta. \xC9 leve, e as figuras tilintam l\xE1 dentro."
+    againText: 
+    choices:
+    - text: Levar ao altar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA deixa a cesta onde estava."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.symbols
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

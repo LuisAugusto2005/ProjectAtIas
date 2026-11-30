@@ -647,3 +647,41 @@ trilha que nunca aparecia na missão da trouxa, e um rastreador desorganizado.
 - **Portal**: no chão do palco, logo à frente da rocha (estava em cima dela).
 - Verificado em Play: "Aperte E / X para a rocha sagrada" aparece junto da rocha; depois do fim, a tempestade some,
   o Fuji aparece e o portal está de pé no palco. EditMode 112/112, PlayMode 15/15.
+
+## Grécia: a narrativa de Uruk e do Japão, terceira vez (2026-11-30, branch `feat/greece_narrative`)
+
+Contrato: [GREECE_NARRATIVE_SPEC.md](GREECE_NARRATIVE_SPEC.md) (adapta `design/GREECE.md`). Fatos:
+[GREECE_FACTCHECK.md](GREECE_FACTCHECK.md) (todos marcados [memory]: falta reler 5 itens numa página).
+A branch sai de `feature/japan_narrative`, que ainda não está na `main`: os sistemas compartilhados moram lá.
+
+- Estrutura do Japão: `discovery` (um passo, `hellas.news`, qualquer NPC) e `crown`; herma opcional sem tranca; três
+  linhas rota + minijogo; o marco da trégua abre a escadaria com 1 ramo, a coroa e a coluna pedem os 3.
+- Linha A (Atenas, voto): Oleiro → urna dos óstracos (Match: 10 cacos, empate 4 a 4) → o caco do Oleiro
+  (`voto_proprio`, enquadrado pela anedota de Aristides). Linha B (Esparta, treino): Jovem Espartana → suporte de
+  armas (lança e escudo aparecem no jogador) → falange (Balance) → Lícon caído no caminho de Pitane (`falange`) →
+  ramo. Linha C (deuses): Sacerdotisa → cesta de símbolos no Propileu (item de missão) → altar (Match: cada deus com
+  o seu símbolo) → decisão (`ouviu_os_dois`, a segunda opção exige ouvir o Marinheiro no Pireu).
+- Viajante: escolta até os oliveirais (o POI `greece_olive_path` só conta durante a escolta; ele aparece lá).
+- Final: tempestade de Zeus sobre a montanha (marco visual desde o cruzamento), raios que caem no pé da escadaria
+  até mostrar um ramo, coluna dórica que se ergue depois do minijogo, duelo Ira x Coragem, Zeus recebe a coroa, portal.
+- Sistemas novos, genéricos: `MinigameKind.Match` (`MatchPuzzle`, `MatchBoard`), `MemoryBonus.Guard` (Lícon segura o
+  próximo golpe, com um aspis de bronze em cena), golpes `Bolt`, `Thunder`, `Judgement`; textos de status do duelo
+  (`shieldStatus`, `boostStatus`) saíram do controller para o `BattleDefinition` (Uruk mantém "Tijolo"/"Selo").
+- Conteúdo: `Editor/Greece/GreeceNarrative.*.cs` (70 nós, 6 quests, 8 itens, 17 diálogos), `GreeceItemSetup`
+  (**Atlas > Greece > Update All Content**), `GreeceContentCheck` (**Check Content**), `GreeceItemIcons`,
+  `Editor/Battle/GreeceBattleContent.cs`. Cena: `GreeceSceneBuilder.NarrativeSetup` (**Setup Narrative In Scene**),
+  chamado no fim do **Build Greece Scene**. Moradores mudos passam a `Cloth Plain`.
+- Testes novos: `GreeceSceneWiringTests` (6), Grécia em `LevelPlaythroughTests`, `Match_*`, `AGuardMemory_*`.
+
+### Verificado
+- Compila no Editor (6000.3.2f1), 0 erros, 0 avisos.
+- **Build Greece Scene** regenera `Greece.unity` (113 meshes, 27 peças da narrativa, NavMesh da trilha 56.613 triângulos).
+- Check Content: Grécia 17 diálogos / 118 linhas, Japão 132, Uruk 100, 0 erros nos três.
+- EditMode 123/123 (inclui os 11 novos: alcance a pé, as 8 combinações de decisões, fiação da cena), PlayMode 15/15.
+- Visto na tela (`Atlas > Greece > Capture Views To Logs`, vistas `n1`..`n8` novas, e Play): intro do Navin e
+  rastreador, herma, urna, suporte de armas, cesta, altar, marco + fita + raio da escadaria, coluna caída; a
+  tempestade (partículas, só em Play) aparece sobre a montanha desde o cruzamento e escurece o topo; o painel do Match
+  abre na urna. Ajustes que a tela pediu: a urna virou cilindro de terracota; o suporte de armas deixou de ser um cubo
+  ao lado do suporte que o mapa já desenha e passou a ser uma caixa invisível sobre ele (`Fixture`, (8, -133)).
+- Não jogado de ponta a ponta à mão: o caminho inteiro foi coberto pelo `LevelPlaythroughTests` (simulação), não por
+  uma pessoa no controle.

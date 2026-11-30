@@ -1,0 +1,547 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Fallen Column
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Coluna ca\xEDda"
+  nodes:
+  - text: "Tambores de uma coluna ca\xEDdos na pedra, ao lado de um capitel rachado."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tambores de uma coluna d\xF3rica ca\xEDdos na pedra, ao lado de um capitel
+      rachado. Para tran\xE7ar a coroa e erguer a coluna, faltam os ramos de Atenas,
+      de Esparta e dos deuses."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tambores de uma coluna d\xF3rica ca\xEDdos na pedra, ao lado de um capitel
+      rachado. Para tran\xE7ar a coroa, faltam os ramos de Atenas e de Esparta."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tambores de uma coluna d\xF3rica ca\xEDdos na pedra, ao lado de um capitel
+      rachado. Para tran\xE7ar a coroa, faltam os ramos de Atenas e dos deuses."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tambores de uma coluna d\xF3rica ca\xEDdos na pedra, ao lado de um capitel
+      rachado. Para tran\xE7ar a coroa, faltam os ramos de Esparta e dos deuses."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tambores de uma coluna d\xF3rica ca\xEDdos na pedra, ao lado de um capitel
+      rachado. Para tran\xE7ar a coroa, falta o ramo de Atenas."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tambores de uma coluna d\xF3rica ca\xEDdos na pedra, ao lado de um capitel
+      rachado. Para tran\xE7ar a coroa, falta o ramo de Esparta."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tambores de uma coluna d\xF3rica ca\xEDdos na pedra, ao lado de um capitel
+      rachado. Para tran\xE7ar a coroa, falta o ramo dos deuses."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA tem os tr\xEAs ramos, mas a coroa s\xF3 se refaz na plataforma
+      do templo em ru\xEDnas, l\xE1 no alto."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os tr\xEAs ramos est\xE3o com voc\xEA. Trance a coroa e erga a coluna,
+      tambor por tambor, como os gregos faziam."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A coluna est\xE1 de p\xE9, e a coroa, inteira. As nuvens desceram sobre
+      a plataforma: Zeus espera."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A coluna de p\xE9 brilha ao sol. A coroa j\xE1 est\xE1 com Zeus."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA carrega outra coisa, mas a coluna pede os tr\xEAs ramos: nada
+      al\xE9m."
+    againText: 
+    choices:
+    - text: "Tran\xE7ar a coroa e erguer a coluna."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      - fragment_b
+      - fragment_c
+      requiresFlags: []
+      requiresNodes:
+      - summit
+      - '!final_puzzle'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: final
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 11
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 10
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - final_puzzle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 9
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes:
+    - summit
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - '!fragment_c'
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - '!fragment_b'
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - '!fragment_a'
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - '!fragment_b'
+    - '!fragment_c'
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - '!fragment_a'
+    - fragment_b
+    - '!fragment_c'
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - '!fragment_a'
+    - '!fragment_b'
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 12
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

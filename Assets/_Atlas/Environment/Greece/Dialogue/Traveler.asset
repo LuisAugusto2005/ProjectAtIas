@@ -1,0 +1,1029 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Traveler
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Viajante
+  nodes:
+  - text: "Pois n\xE3o?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: Ai, que susto! Cada raio que cai na estrada me faz esquecer para onde eu
+      ia. Para os oliveirais, acho. Ou eram os vinhedos?
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ainda por aqui? Me leve at\xE9 os oliveirais, ao norte, por favor. V\xE1
+      na frente, que eu vou atr\xE1s, longe dos raios."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os oliveirais! Obrigado por me trazer. Debaixo destas \xE1rvores eu me
+      lembro de tudo, at\xE9 de uma hist\xF3ria antiga. Quer ouvir?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que voc\xEA ouviu a Sacerdotisa e o Marinheiro. A hist\xF3ria da
+      oliveira tem dois deuses, e quem ouve os dois entende melhor a cidade."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que voc\xEA ficou com o lado de Atena. \xC9 o lado da oliveira,
+      e eu, que agora vivo debaixo delas, n\xE3o posso reclamar."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: Dizem que os raios largaram a escadaria da montanha. Eu fico aqui com as
+      oliveiras, obrigado.
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u limpou! Agora consigo andar pela estrada sem esquecer para onde
+      vou. Bom, quase."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que voc\xEA carrega n\xE3o \xE9 meu. Eu s\xF3 carrego as minhas sand\xE1lias
+      e um medo enorme de raio."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.asked'
+      reachesNodes:
+      - access_quest
+      - access_quest.asked
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Para onde vamos mesmo?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.asked
+      - '!access_quest.found'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Conte a hist\xF3ria da oliveira."
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - lore.olive_myth
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "A herma faz uma pergunta. Voc\xEA sabe?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma herma?"
+      nextNode: 13
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.herm
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Por que os raios?
+      nextNode: 14
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.olympia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os raios! Eu ia para os oliveirais e me perdi de tanto susto. Me leva
+      at\xE9 l\xE1? Fica logo ao norte, pela estrada de Atenas. V\xE1 na frente,
+      que eu sigo voc\xEA."
+    againText: 
+    choices:
+    - text: Venha comigo.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os oliveirais, ao norte, pela estrada de Atenas. V\xE1 na frente, que
+      eu sigo."
+    againText: 
+    choices:
+    - text: Vamos.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Atena e Poseidon disputaram Atenas. Poseidon bateu o tridente na rocha
+      e fez brotar \xE1gua salgada. Atena fez nascer uma oliveira, e venceu. \xC9
+      o que contam."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: 'A pergunta da herma? Qual deusa deu a oliveira a Atenas: Atena, claro.
+      Diga isso a ela.'
+    againText: 
+    choices:
+    - text: Obrigado.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "\xC9 um pilar de pedra com a cabe\xE7a de Hermes, o deus dos viajantes
+      e dos caminhos. Os gregos punham hermas nos cruzamentos e \xE0 beira das estradas."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os Jogos Ol\xEDmpicos s\xE3o em honra a Zeus, e durante eles vale uma
+      tr\xE9gua sagrada para quem viaja. Sem tr\xE9gua, olha a\xED: raio na estrada."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois
+    requiresNodes:
+    - line_c.complete
+    - '!echo.traveler.c'
+    reachesNodes:
+    - echo.traveler.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois=false
+    requiresNodes:
+    - line_c.complete
+    - '!echo.traveler.c'
+    reachesNodes:
+    - echo.traveler.c
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - stair_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest.found
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes:
+    - '!access_quest.found'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest.asked
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

@@ -57,6 +57,15 @@ namespace Atlas.EditorTools.Greece
             ("36_crossroads_fountain", new Vector3(-6f, G + 2.5f, 3f), new Vector3(-16f, G + 2f, 13f)),
             ("37_east_athens", new Vector3(132f, G + 12f, 118f), new Vector3(40f, G + 12f, 170f)),
             ("38_eurotas", new Vector3(112f, G + 6f, -148f), new Vector3(90f, G + 2f, -200f)),
+            // The narrative's props (GreeceNarrativeSetup), at the positions its log prints.
+            ("n1_herm", new Vector3(10f, G + 2.2f, 0f), new Vector3(5.5f, G + 1f, 4.5f)),
+            ("n2_ostraka_urn", new Vector3(-34f, G + 2.5f, 213f), new Vector3(-39f, 0f, 219f)),
+            ("n3_weapon_rack", new Vector3(14f, 2f, -131f), new Vector3(9f, 0.5f, -137f)),
+            ("n4_symbols_basket", new Vector3(5f, 17.2f, 161f), new Vector3(0.5f, 15.7f, 166f)),
+            ("n5_athena_altar", new Vector3(46f, 16.5f, 175f), new Vector3(52f, 15.3f, 181f)),
+            ("n6_truce_stone_stair", new Vector3(66f, 2.5f, -16f), new Vector3(80f, 3f, -7f)),
+            ("n7_fallen_column", new Vector3(156f, 25.5f, 7f), new Vector3(163f, 24f, 1f)),
+            ("n8_storm_from_crossroads", new Vector3(2f, G + 2f, -2f), new Vector3(190f, 40f, -6f)),
         };
 
         public static void CaptureBatch()

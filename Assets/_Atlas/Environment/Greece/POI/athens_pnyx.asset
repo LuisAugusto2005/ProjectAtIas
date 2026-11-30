@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "Esta \xE9 a Pnyx. Aqui os cidad\xE3os de Atenas se reuniam para
     votar as decis\xF5es da cidade."
   onlyOnce: 1
+  requiresNode: 
