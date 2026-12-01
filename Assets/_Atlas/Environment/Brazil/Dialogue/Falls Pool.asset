@@ -41,7 +41,7 @@ MonoBehaviour:
       - item.cabaca
       requiresFlags: []
       requiresNodes:
-      - line_b.canoa
+      - line_b.pesca
       - '!line_b.nascente'
       reachesNodes:
       - line_b.nascente

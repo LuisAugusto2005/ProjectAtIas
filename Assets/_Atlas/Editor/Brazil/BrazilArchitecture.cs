@@ -307,6 +307,43 @@ namespace Atlas.EditorTools.Brazil
             Basket(b, new Vector3(0.45f, h + 0.03f, -0.1f), 0.8f, rng.NextDouble() < 0.5);
         }
 
+        /// <summary>
+        /// Varais: two forked posts, a pole across them, and bunches of seeds and cobs drying on cords, with a
+        /// basket at the foot. This is what the "Varais da Praça" interaction box takes its seeds from — before it
+        /// existed, that box stood on bare plaza ground and the player pressed E on nothing.
+        /// </summary>
+        public static void Varais(MeshBuilder b, System.Random rng)
+        {
+            const float h = 1.75f, half = 1.3f;
+            for (int s = -1; s <= 1; s += 2)
+            {
+                b.Cylinder(new Vector3(s * half, 0f, 0f), 0.08f, 0.065f, h, 6, BSlot.Wood);
+                // The fork that holds the pole: two short prongs leaning out of the top.
+                for (int k = -1; k <= 1; k += 2)
+                    b.Box(new Vector3(s * half + k * 0.05f, h + 0.1f, 0f), new Vector3(0.05f, 0.26f, 0.05f),
+                        Quaternion.Euler(0f, 0f, k * 14f), BSlot.Wood);
+            }
+            b.Cylinder(new Vector3(-half - 0.15f, h + 0.2f, 0f), 0.055f, 0.05f, half * 2f + 0.3f, 6, BSlot.WoodDark);
+            // Bunches hanging off the pole: a cord, then seeds or a cob at the end of it.
+            for (int i = 0; i < 7; i++)
+            {
+                float x = Mathf.Lerp(-half + 0.2f, half - 0.2f, i / 6f) + Range(rng, -0.05f, 0.05f);
+                float drop = Range(rng, 0.3f, 0.55f);
+                b.Box(new Vector3(x, h + 0.2f - drop * 0.5f, 0f), new Vector3(0.012f, drop, 0.012f), BSlot.Fiber);
+                var tip = new Vector3(x, h + 0.2f - drop, 0f);
+                if (i % 2 == 0)
+                    b.Blob(tip + Vector3.down * 0.12f, new Vector3(0.1f, 0.14f, 0.1f), 0.3f, i, BSlot.Leaf, 3, 7);
+                else
+                    b.Cylinder(tip + Vector3.down * 0.26f, 0.055f, 0.045f, 0.26f, 7, BSlot.FeatherYellow);
+            }
+            // A mat of seeds spread on the ground under the pole, and the basket they go into.
+            b.Box(new Vector3(0f, 0.03f, 0.55f), new Vector3(1.9f, 0.05f, 0.8f), BSlot.Fiber);
+            for (int i = 0; i < 9; i++)
+                b.Blob(new Vector3(Range(rng, -0.85f, 0.85f), 0.08f, 0.55f + Range(rng, -0.3f, 0.3f)),
+                    Vector3.one * 0.05f, 0.4f, i, BSlot.Leaf, 2, 6);
+            Basket(b, new Vector3(half - 0.15f, 0f, 0.75f), 0.9f, false);
+        }
+
         /// <summary>Rack with bows and a bundle of arrows leaning on it.</summary>
         public static void BowRack(MeshBuilder b)
         {

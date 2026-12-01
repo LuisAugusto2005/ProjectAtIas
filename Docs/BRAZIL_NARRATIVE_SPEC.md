@@ -25,9 +25,9 @@ Map coordinates: **the code wins**. Use the constants at the top of `Editor/Braz
 | D5 | **`battle` requires nothing but `start`.** The arena is armed off that node's requirements (`BattleController.battleNode`, `CheckUnlock` at `Start` and on every node reached), so any other requirement there would shut the crater again by the back door. The arena keeps its OWN slab, the one `BossArena.gates[0]` raises when the fight starts to hold the player in; that is not a quest gate. `startIfAlreadyInside` is **off**: the respawn point after a defeat is inside the arena. | Code reading. |
 | D6 | **"Enfrentar Tupã" is withheld, never locked.** The quest is available from the first minute and `showWhenNodes = line_a.complete, line_b.complete, line_c.complete` keeps it out of the tracker, the pause log and Navin's "what now" until the three lines are done — so the last mission of the level is handed out at the end without the door ever being shut. A player who goes down early and wins reaches `battle`, which makes the quest **active**, and an active quest is always listed (`QuestProgress.IsListed`): it appears and completes normally, no dead end. | User decision + `QuestProgress`. |
 | D7 | Every line's **decision is a dialogue choice at the line's last beat** and both options grant the same fragment; only the flag and the echoes differ. No option changes what the player receives. | Japan's D7 pattern, Uruk's echoes. |
-| D8b | **The minigames are reallocated so that none of them needs a fact the POIs do not have.** Line A takes the `Sequence`, because making farinha is the best documented process in the level (`brazil_roca`: ralar a raiz, espremer no tipiti, torrar no forno). Line B takes the `Balance`, as *poling the canoe upriver* — a mechanic, not a historical claim, and the POI already says canoes were how people travelled the rivers. This retires the bark-canoe `TODO(facts)` of D10 entirely, and `item.casca` with it. | The canoe-steps fact was blocking, and `Sequence` needs at least two real steps. |
+| D8b | **The minigames are reallocated so that none of them needs a fact the POIs do not have.** Line A takes the `Sequence`, because making farinha is the best documented process in the level (`brazil_roca`: ralar a raiz, espremer no tipiti, torrar no forno). Line B takes the `Fishing` — a Stardew-style line, on the Pescador himself (**revised**: it used to be the `Balance`, as poling the canoe upriver). The POI already says people fished with bow and arrow and with basket traps, so the fiction needs no new fact, and the dying backwater is what makes the fish hard to hold: the gourd of spring water is the cure, not the prerequisite. This retires the bark-canoe `TODO(facts)` of D10 entirely, and `item.casca` with it. | The canoe-steps fact was blocking, and `Sequence` needs at least two real steps. |
 | D8 | Line B is the long one (lagoon → canoe landing → falls → back). If playtesting says it drags, the `line_b.nascente` beat moves from `FallsPool` to the `Riacho da Serra` object, which already exists much closer to the landing. **Do not** add walking anywhere else: `CLAUDE.md` records that Uruk's line B had to be cut from half a kilometre. | Risk noted up front. |
-| D9 | The props of this map are **merged meshes** (`Emit` fuses the tipiti, the oven, the igaçabas and the logs into one GameObject per zone). Every interaction point is therefore an invisible box in the shape of Japan's `Fixture(..., encloses:)`, wrapping the visible mesh — never a box at a pivot. `LevelPlaythroughTests.EveryInteractable_CanBeReachedOnFoot` fails otherwise. | Code reading + `CLAUDE.md`. |
+| D9 | The props of this map are **merged meshes** (`Emit` fuses the tipiti, the oven, the igaçabas and the logs into one GameObject per zone), so there is no named renderer for a box to wrap and Japan's `Fixture(..., encloses:)` cannot be used: every interaction point is an invisible box placed by coordinates. **Those coordinates come from the builder's own spot, never from a landmark plus an offset** — where the spot is not already a landmark, `BrazilSceneBuilder` exposes it as an `internal` constant (`BeachedCanoe`, `DryingRacksSpot`) and `BrazilNarrativeSetup` reads that. A second copy of the arithmetic put the `Canoa de Casca`'s prompt 7.4 m from the nearest canoe and the `Varais da Praça`'s over bare plaza ground, with nothing to press E on; the varais had no geometry at all until `BrazilArchitecture.Varais` was written. `BrazilSceneWiringTests.EveryInteractionBox_HasPropGeometryInside` is what catches a box over empty ground (vegetation does not count as something to press E on), and `LevelPlaythroughTests.EveryInteractable_CanBeReachedOnFoot` one that cannot be reached. | Code reading + `CLAUDE.md` + what a scene sweep found. |
 | D10 | The `TODO(facts)` of design §7 that survive (the cauim and the fallow "capoeira"; the bark-canoe steps are retired by D8b, and the timbó went with the Line B decision, which is now "leave the dead pool alone and pole upriver" vs "set the basket traps there" — both techniques the POI names) **must be answered before the lines they feed are written**. Until then the affected lines carry `TODO(facts)` and no number, date or technique that is not in a POI's `facts`. | `CLAUDE.md`. |
 
 ## 2. Quest nodes (ids are the contract)
@@ -46,8 +46,8 @@ existing `explore.*` nodes keep their ids, POIs and requirements, and have their
 | `line_a.farinha` | line_a.raizes | **Sequence** on the `Tipiti` (`opensOnChoice "line_a"`, choice requires `item.raizes`) | removes `item.raizes` |
 | `line_a.complete` | line_a.farinha | Agricultora: the decision | grants `fragment_a`; sets `mata_poupada` (true/false); reaches `decision.a.velha` / `decision.a.nova` |
 | `line_b.contact` | paje.ritual | Pescador, "Como posso ajudar?" | the remanso died; the ritual water comes from the nascente; grants `item.cabaca` |
-| `line_b.canoa` | line_b.contact | **Balance** on the `Canoa de Casca` at the landing (`opensOnChoice "line_b"`) | the trip upriver |
-| `line_b.nascente` | line_b.canoa | **Poço da Cachoeira** prop, option requires `item.cabaca` | removes `item.cabaca`; the gourd is full |
+| `line_b.pesca` | line_b.contact | **Fishing** on the **Pescador** (`opensOnChoice "line_b"`) | what is left of the fish, in the dying backwater |
+| `line_b.nascente` | line_b.pesca | **Poço da Cachoeira** prop, option requires `item.cabaca` | removes `item.cabaca`; the gourd is full |
 | `line_b.complete` | line_b.nascente | Pescador: the decision | grants `fragment_b`, `item.arco`; sets `remanso_poupado`; reaches `decision.b.poupa` / `decision.b.pesca` |
 | `line_c.contact` | paje.ritual | Artesã, "Como posso ajudar?" | the fire will not take, the piece will not fire |
 | `line_c.barro` | line_c.contact | give `item.barro` to the Artesã | removes `item.barro` |
@@ -80,7 +80,7 @@ node before its line's `.complete`.
   ritual pede" [paje.ritual]. Both beats happen in the village.
 - `conhecimento` "Reúna o que o ritual pede": `line_a` "Caminho da
   terra" [line_a.contact, line_a.roca, line_a.tipiti, line_a.complete]; `line_b` "Caminho da água"
-  [line_b.contact, line_b.canoa, line_b.nascente, line_b.complete]; `line_c` "Caminho do fogo"
+  [line_b.contact, line_b.pesca, line_b.nascente, line_b.complete]; `line_c` "Caminho do fogo"
   [line_c.contact, line_c.barro, line_c.pintura, line_c.sementes, line_c.complete].
 - `trovao` "Enfrentar Tupã", `showWhenNodes` = the three `line_*.complete` (an AND, and that is the point —
   see D6): `duelo` "O duelo" [battle]; `fim` "A noite acaba" [ending].
@@ -143,10 +143,14 @@ person, ≤ 90 characters, true in every state, naming no quest step) and an `Np
   of `brazil_roca`'s `facts`: ralar a raiz da mandioca · encher o tipiti com a massa · pendurar o tipiti e puxar a
   ponta de baixo · torrar a massa no forno até virar farinha. Hint: raw bitter manioc is poisonous, so the order
   is not decoration.
-- **Canoa de Casca**, `Balance`, `ownsTarget = false`, `opensOnChoice "line_b"`. Title "Rio acima". Hint: hold
-  LEFT and RIGHT to keep the canoe level while you pole against the current; out of the band it yaws and you lose
-  ground. Tune softer than the shaduf: `balanceSeconds 7`, `tolerance 0.3`, `drift 0.5`, `spill 0.7`, three
-  `balanceReadouts`. Leaving the band costs the ground you had gained, never the quest.
+- **Pescador**, `Fishing`, `ownsTarget = false` (it sits on a person, like the Artesã's), `opensOnChoice
+  "line_b"`. Title "O fundo do remanso". Hint: hold SPACE (or UP / W) to raise the bracket, let go and it falls;
+  on the fish the catch fills, off it the fish gets away and you lose what you had. `fishingSeconds 5`,
+  `barFraction 0.22`, `fishSpeed 0.32`, `drain 0.09`, four `fishingReadouts`. Those numbers are measured, not
+  guessed: a player who tracks the fish lands it in about 7 s with roughly four fifths of the time on it and one
+  or two slips, and one who holds the button in bursts without watching never lands it. **`fishSpeed` has to stay
+  under the bracket's own `RiseSpeed` (0.56) and `FallSpeed` (0.44)** or the fish outruns it and no amount of
+  skill catches it — the first tuning did exactly that. Losing the catch costs the time, never the quest.
 - **Artesã**, `Mosaic`, `ownsTarget = false` (it sits on a person: `true` would mute her before and after the
   line), `opensOnChoice "line_c"`. `mosaicSize` 8×5, red (urucum) and black (jenipapo) over the white ground, the
   tupiguarani pattern the POI's `facts` describe.
@@ -154,9 +158,11 @@ person, ≤ 90 characters, true in every state, naming no quest step) and an `Np
   `lineCounts` must be the same length: toras, machados, facas. The count is the lesson — the escambo is a trade,
   and the receipt shows what each side gave.
 
-There are **four** stations, one per `MinigameKind`, and **none of them owns its target**: every one sits on a
-person or on a prop that has states of its own. The fifth station, the ritual on the `Monte de Musgo`, is gone
-with the gate (D3) — it was the one that owned its target.
+There are **four** stations and **none of them owns its target**: every one sits on a person or on a prop that
+has states of its own. The fifth station, the ritual on the `Monte de Musgo`, is gone with the gate (D3) — it
+was the one that owned its target. Of the five `MinigameKind`s, four are used here: `Balance` is now Uruk's
+alone, and `Fishing` was added for this level (appended to the enum, never inserted — the kind is serialized as
+an int in every scene).
 
 ## 8. Duel
 

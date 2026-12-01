@@ -408,6 +408,135 @@ namespace Atlas.UI
     }
 
     /// <summary>
+    /// The fishing line, upright: the fish wanders it, the player's bracket rises while the button is held and
+    /// falls when it is let go, and the catch fills only while the bracket covers the fish.
+    /// <para>
+    /// No buttons, for the same reason as the shaduf: a line is held, not clicked, so <see cref="Build"/>
+    /// returns null and the whole interface is the track, the bracket and the catch bar.
+    /// </para>
+    /// </summary>
+    internal sealed class FishingBoard : IMinigameBoard
+    {
+        private const float TrackHeight = 300f;
+        private const float TrackX = 248f;
+        private const float FishHalf = 9f;
+
+        private readonly FishingPuzzle puzzle;
+        private readonly Color accent;
+        private RectTransform bracket, fish, fill;
+        private TextMeshProUGUI readout;
+
+        private readonly string title, hint;
+        private readonly string[] readouts;
+
+        /// <param name="title">Empty keeps the backwater's title.</param>
+        /// <param name="hint">Empty keeps the backwater's instruction.</param>
+        public FishingBoard(FishingPuzzle puzzle, Color accent, string title = null, string hint = null,
+            string[] readouts = null)
+        {
+            this.puzzle = puzzle;
+            this.accent = accent;
+            this.title = string.IsNullOrWhiteSpace(title) ? "O remanso" : title;
+            this.hint = string.IsNullOrWhiteSpace(hint)
+                ? "Segure ESPAÇO (ou CIMA / W) para subir o colchete; solte e ele desce. Enquanto ele estiver " +
+                  "em cima do peixe, a fisgada enche; fora dele, o peixe vai escapando — volte para cima dele " +
+                  "antes de perder o que já tinha."
+                : hint;
+            // Solved, on the fish, getting away ({0} = which way it went), and optionally slipping (what has
+            // been banked is draining). Fewer than three keeps the backwater's lines; a fourth is optional.
+            this.readouts = readouts != null && readouts.Length >= 3 ? readouts : new[]
+            {
+                "Fisgou. O peixe veio para a mão.",
+                "Em cima dele. A fisgada está pegando.",
+                "Ele foi {0}. Acompanhe.",
+                "Escapando {0}. Acompanhe antes de perder a fisgada."
+            };
+        }
+
+        public bool IsSolved => puzzle.IsSolved;
+
+        public Selectable Build(RectTransform frame)
+        {
+            // The text stops short of the track's column on the right, instead of running under it.
+            HoloStyle.Label(frame,
+                $"<b>{title}</b>\n<size=15><color={HoloStyle.DimHex}>{hint}</color></size>",
+                22f, TextAlignmentOptions.TopLeft, new Vector2(20f, -108f), new Vector2(-150f, -16f));
+
+            var track = HoloStyle.Box(frame, "Track", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(TrackX - 5f, -TrackHeight * 0.5f), new Vector2(TrackX + 5f, TrackHeight * 0.5f),
+                HoloStyle.Tint(accent, 0.18f));
+            HoloStyle.Border(track, 1f, HoloStyle.Tint(accent, 0.45f));
+
+            // Same scale as the rule: the bracket covers BarFraction of the line, and half the fish marker is
+            // added so the rectangle holds the fish exactly when the rule says it does. This is the mistake the
+            // shaduf's band made once — drawn at a width the rule did not use, so the player saw a hit and the
+            // bar did not fill.
+            float half = TrackHeight * puzzle.BarFraction * 0.5f + FishHalf;
+            bracket = HoloStyle.Box(frame, "Bracket", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(TrackX - 26f, -half), new Vector2(TrackX + 26f, half), HoloStyle.Tint(accent, 0.14f));
+            HoloStyle.Border(bracket, 1f, HoloStyle.Tint(accent, 0.6f));
+
+            fish = HoloStyle.Box(frame, "Fish", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(TrackX - 16f, -FishHalf), new Vector2(TrackX + 16f, FishHalf),
+                HoloStyle.Tint(accent, 0.95f));
+
+            // A barra da fisgada, embaixo, como a do shaduf: a única coisa que cresce aqui.
+            var bar = HoloStyle.Box(frame, "Bar", new Vector2(0f, 0f), new Vector2(1f, 0f),
+                new Vector2(20f, 48f), new Vector2(-20f, 70f), HoloStyle.Tint(accent, 0.12f));
+            HoloStyle.Border(bar, 1f, HoloStyle.Tint(accent, 0.45f));
+            fill = HoloStyle.Box(bar, "Fill", Vector2.zero, new Vector2(0f, 1f), Vector2.zero, Vector2.zero,
+                HoloStyle.Tint(accent, 0.8f));
+
+            var under = HoloStyle.Box(frame, "Readout", Vector2.zero, new Vector2(1f, 0f),
+                new Vector2(20f, 20f), new Vector2(-20f, 44f), Color.clear);
+            readout = HoloStyle.Label(under, string.Empty, 16f, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+
+            Redraw();
+            return null;
+        }
+
+        public void Tick()
+        {
+            // O painel congela o jogo, então o relógio é o sem escala.
+            puzzle.Tick(Time.unscaledDeltaTime, Push());
+            Redraw();
+        }
+
+        /// <summary>1 while the player is holding, 0 when they let go. There is nothing to push downwards.</summary>
+        private static int Push()
+        {
+            var kb = Keyboard.current;
+            if (kb != null && (kb.spaceKey.isPressed || kb.upArrowKey.isPressed || kb.wKey.isPressed)) return 1;
+            var pad = Gamepad.current;
+            if (pad != null && (pad.buttonSouth.isPressed || pad.dpad.up.isPressed ||
+                                pad.leftStick.y.ReadValue() > 0.4f)) return 1;
+            return 0;
+        }
+
+        private void Redraw()
+        {
+            if (bracket != null) bracket.anchoredPosition = new Vector2(0f, (puzzle.Bar - 0.5f) * TrackHeight);
+            if (fish != null) fish.anchoredPosition = new Vector2(0f, (puzzle.Fish - 0.5f) * TrackHeight);
+            if (fill != null)
+            {
+                fill.anchorMax = new Vector2(Mathf.Clamp01(puzzle.Caught), 1f);
+                fill.offsetMax = Vector2.zero;
+            }
+            if (readout == null) return;
+            string way = puzzle.Fish > puzzle.Bar ? "para cima" : "para baixo";
+            if (puzzle.IsSolved)
+                readout.text = $"<color={HoloStyle.AccentHex}>{readouts[0]}</color>";
+            else if (puzzle.IsOnFish)
+                readout.text = $"<color={HoloStyle.AccentHex}>{readouts[1]}</color>";
+            else
+                // What was banked is draining away, which reads differently from never having started.
+                readout.text = $"<color={HoloStyle.DimHex}>" +
+                               string.Format(puzzle.Caught > 0f && readouts.Length > 3 ? readouts[3] : readouts[2],
+                                   way) + "</color>";
+        }
+    }
+
+    /// <summary>
     /// Put the steps in order: the shuffled steps are buttons on the right, the ones already placed pile up
     /// numbered on the left. A wrong pick empties the left column. Up / down + submit (or the d-pad and A) come
     /// from the EventSystem's navigation, the mouse clicks; nothing here reads the keyboard.

@@ -162,6 +162,70 @@ public sealed class MinigameStationTests
         Assert.IsTrue(session.State.HasReached("line_b.water"));
     }
 
+    /// <summary>
+    /// The fishing line. Same shape as the shaduf's test: the board reads the keyboard, which a test cannot
+    /// press, so the bracket is driven by ticking the rules directly — what <c>FishingBoard.Tick</c> does every
+    /// frame — and the drawn bracket is checked against the overlap that actually counts.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator TheFishingLine_SolvesLineBOnceTheFishHasBeenHeld()
+    {
+        station.kind = MinigameKind.Fishing;
+        station.solvesNode = "line_b.water";
+        station.fishingSeconds = 1f;
+        session.ReachNode("line_b.contact");
+        station.Open();
+        Assert.IsNotNull(station.Fishing, "abrir a estação de pesca cria a linha");
+
+        var line = station.Fishing;
+        RectTransform track = null, bracket = null, fish = null;
+        foreach (var rt in Object.FindObjectsByType<RectTransform>(FindObjectsSortMode.None))
+        {
+            if (rt.name == "Track") track = rt;
+            if (rt.name == "Bracket") bracket = rt;
+            if (rt.name == "Fish") fish = rt;
+        }
+        Assert.IsNotNull(track, "the fishing board has no track");
+        Assert.IsNotNull(bracket, "the fishing board has no bracket");
+        Assert.IsNotNull(fish, "the fishing board has no fish");
+        // Half the fish marker is added so the bracket holds the fish on screen exactly when the rule says it
+        // does. This is the shaduf's old mistake: a band drawn at a scale the rule did not use.
+        Assert.AreEqual(track.rect.height * line.BarFraction * 0.5f + fish.rect.height * 0.5f,
+            bracket.rect.height * 0.5f, 0.5f,
+            "the bracket is drawn taller or shorter than the overlap that actually counts as on the fish");
+
+        Assert.IsFalse(session.State.HasReached("line_b.water"),
+            "abrir não resolve: a fisgada só enche enquanto o colchete está em cima do peixe");
+        for (float t = 0f; t < 6f && !line.IsSolved; t += 1f / 60f) Chase(line);
+        Assert.IsTrue(line.IsSolved, "seguir o peixe de perto fisga");
+        yield return WaitClosed();
+
+        Assert.IsTrue(session.State.HasReached("line_b.water"));
+    }
+
+    /// <summary>
+    /// A slip costs the catch, never the attempt: with the bracket left behind, the catch drains to zero and
+    /// stops there, and chasing again picks up from whatever is left.
+    /// </summary>
+    [Test]
+    public void TheFishingLine_DrainsToZeroAndNeverBelow()
+    {
+        var line = new FishingPuzzle(catchSeconds: 20f, barFraction: 0.2f, fishSpeed: 0.3f, drainRate: 0.5f, seed: 7);
+        for (int i = 0; i < 240; i++) Chase(line);
+        Assert.Greater(line.Caught, 0f, "em cima do peixe a fisgada enche");
+
+        // Let go: the bracket falls away and the fish keeps moving.
+        for (int i = 0; i < 600; i++) line.Tick(1f / 60f, 0);
+        Assert.AreEqual(0f, line.Caught, 1e-5f, "a fisgada esvazia");
+        Assert.GreaterOrEqual(line.Caught, 0f, "e para em zero: errar custa tempo, nunca a quest");
+        Assert.IsFalse(line.IsSolved);
+        Assert.That(line.Bar, Is.GreaterThanOrEqualTo(0f).And.LessThanOrEqualTo(1f), "o colchete não sai da linha");
+    }
+
+    /// <summary>Holds the bracket on the fish the way a player chasing it well would.</summary>
+    private static void Chase(FishingPuzzle line) =>
+        line.Tick(1f / 60f, line.Fish > line.Bar ? 1 : 0);
+
     [UnityTest]
     public IEnumerator TheSequence_SolvesItsNodeOnceTheStepsAreInOrder()
     {

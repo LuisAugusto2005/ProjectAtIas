@@ -67,7 +67,8 @@ near its foot when the fight starts, to hold the player in — it is not a quest
 - The crater floor is dark; tune `Brazil Crater Night Post Processing` and the `Luar` / pool lights by eye.
 - The NPCs are the shared placeholder ("cube guy") tinted with the palette, like the other levels.
 - The narrative is **implemented** (2026-11-30): quests, items, the four minigames, the four decisions and the
-  Tupã duel. The quest tree is [design/BRAZIL.md](design/BRAZIL.md); the implementation contract — node ids, item
+  Tupã duel. Line B's minigame is the `Fishing` kind, added for this level (2026-12-01): a Stardew-style line on
+  the Pescador, in place of the canoe's `Balance`. The quest tree is [design/BRAZIL.md](design/BRAZIL.md); the implementation contract — node ids, item
   ids, minigame settings, file ownership — is [BRAZIL_NARRATIVE_SPEC.md](BRAZIL_NARRATIVE_SPEC.md), and it wins
   wherever it and the design doc disagree. **There is no quest gate on the crater**: the ramp runs to the floor
   from the first minute and the duel can be attempted unprepared; the quests buy advantage in the fight, not entry

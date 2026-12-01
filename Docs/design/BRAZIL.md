@@ -60,7 +60,7 @@ flowchart TD
   end
   subgraph LB ["Linha B · Água · Oeste e Noroeste"]
     B1["Pescador<br/>o remanso da lagoa parou<br/>e entrega a cabaça vazia"]:::dlg
-    B3["Minijogo: rio acima na canoa<br/>(Balance)"]:::puz
+    B3["Minijogo: pescar o que restou<br/>no fundo do remanso (Fishing)"]:::puz
     B4["Subir o rio até a nascente<br/>e encher a cabaça"]:::exp
     B2{"De volta ao Pescador:<br/>deixar o remanso em paz<br/>ou tirar o peixe que ficou?"}:::dec
     B5[/"Cabaça de água da nascente<br/>arco e flecha · flag remanso_poupado"/]:::rew
@@ -159,7 +159,7 @@ a fogueira da praça não pega e o cauim azedou nas igaçabas.
 | `explore.cratera` (já existe) | O jogador chega à beira da cratera e o POI narra. Nada o barra: a rampa em espiral desce até o fundo, e Tupã está lá. | A cratera tem noite própria. | — |
 | `paje.ritual` | O Pajé, diante da maloca do norte, diz o que o ritual pede: o que a terra dá, o que a água traz e o que o fogo acaba. **Fim da quest `descoberta`**, e as três linhas abrem. | O maracá e os cantos. | Hub e rastreador |
 | `line_a.*` · **Terra** | O cauim azedou nas igaçabas e a roça não rende. A Agricultora precisa de massa de mandioca nova. Decisão na coivara: queimar um trecho de mata virgem, que dá raiz grande e rápida, ou voltar à roça velha e esperar a capoeira. Na casa de farinha, a farinha inteira na ordem certa (**Sequence**): ralar, encher o tipiti, puxar a ponta, torrar. | Coivara, mandioca-brava e o ácido cianídrico, o tipiti, a farinha, o cauim e as igaçabas. | `fragment_a` **Igaçaba de cauim**, flag `mata_poupada` |
-| `line_b.*` · **Água** | O remanso da lagoa parou e o peixe sumiu. Decisão na lagoa: deixar o remanso parado em paz e subir o rio para pescar longe, ou armar as cestarias ali e tirar o peixe que ficou. A água boa só vem da nascente, e subir o rio de canoa contra a correnteza é o puzzle (**Balance**). | Canoas de casca e de tronco, armadilhas, moquém, e que a floresta protege as nascentes. | `fragment_b` **Cabaça de água da nascente**, o **arco e flecha**, flag `remanso_poupado` |
+| `line_b.*` · **Água** | O remanso da lagoa parou e o peixe sumiu. Decisão na lagoa: deixar o remanso parado em paz e subir o rio para pescar longe, ou armar as cestarias ali e tirar o peixe que ficou. A água boa só vem da nascente, e o puzzle é a **pesca** (**Fishing**, no estilo do Stardew Valley): o peixe que restou está no fundo e não se deixa segurar, porque o remanso está morrendo — e é por isso que a cabaça da nascente é o remédio, não o pré-requisito. | Canoas de casca e de tronco, armadilhas, moquém, e que a floresta protege as nascentes. | `fragment_b` **Cabaça de água da nascente**, o **arco e flecha**, flag `remanso_poupado` |
 | `line_c.*` · **Fogo** | A fogueira da praça não pega e a peça da Artesã não queima. Rota: barro no barranco do rio, cabaça para o corpo do maracá, sementes do mandiocal. Pintura em vermelho de urucum e preto de jenipapo sobre o fundo branco (**Mosaic**) e a queima. Decisão do Pajé: ele canta sozinho diante da cratera, como sempre, ou a aldeia inteira vai junto, com cauim e festa na praça. | Urucum, jenipapo, o sentido dos desenhos, a cerâmica tupiguarani, o maracá e a praça como lugar das reuniões e das festas. | `fragment_c` **Maracá**, flag `festa_da_aldeia` |
 | `side.escambo.*` | Marinheiros desembarcaram no bosque e querem toras de ibirapitanga em troca de machados e facas. **Receipt**: a conta do escambo. Decisão `escambo`. | Pau-brasil, ibirapitanga, a tinta vermelha, o escambo e a origem do nome do país. | `item.peixe` |
 | `side.nomes.*` | Na roda de bancos, o Ancião pede que o jogador diga os nomes da mata: tucano, arara, tatu, capivara, jacaré, mandioca. Só diálogo. | Palavras tupi no português, a língua geral e o nheengatu. | `item.farinha` |
@@ -275,8 +275,10 @@ O menu e o chat são iguais em todas as fases (ver [GDD.md](GDD.md)). O que muda
   do Brasil no `MusicLibrary.asset` existe sem nenhum clipe.
 - Registrar a fase no `LevelPlaythroughTests.Levels()` (uma linha) e copiar o `JapanSceneWiringTests` para um
   `BrazilSceneWiringTests`.
-- Os quatro `MinigameKind` que o jogo já tem bastam, um para cada: `Sequence` (farinha), `Balance` (canoa),
-  `Mosaic` (pintura), `Receipt` (escambo). Nenhum tipo novo, e nenhuma estação dona do próprio alvo.
+- Quatro estações, uma por linha mais a do escambo: `Sequence` (farinha, no tipiti), `Fishing` (pesca, no
+  Pescador), `Mosaic` (pintura, na Artesã), `Receipt` (escambo, nos Marinheiros). Nenhuma é dona do próprio
+  alvo. O `Fishing` é um tipo **novo**, acrescentado ao fim do enum para esta fase (nunca no meio: o kind é
+  serializado como int em todas as cenas); o `Balance` ficou sendo só o shaduf de Uruk.
 
 ### Fatos a conferir antes de virar fala — `TODO(facts)`
 

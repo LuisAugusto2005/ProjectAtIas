@@ -901,6 +901,117 @@ proximidade dela entrava no mesmo quadro, cortando a própria despedida no meio.
   cortada ao andar para longe, e o Navin continuar com a voz dele: nada disso passou pela tela. Os
   testes não foram rodados nesta rodada.
 
+## Dois props invisíveis e a pesca do Stardew na linha da água (2026-12-01)
+
+Branch `Brazil-quest-v1`. Duas coisas, independentes, pedidas juntas: mapear o que está invisível no mapa do
+Brasil, e trocar o minijogo do caminho da água por uma **pesca no estilo do Stardew Valley**.
+
+### O que estava invisível: dois props, não a mata
+
+A primeira coisa foi varrer `Brazil.unity` objeto por objeto, e a primeira hipótese estava **errada**. A mata
+não é o problema: as 7.326 árvores do nível estão nas *tree instances* do Terrain (o Brasil é o único nível que
+faz isso; Japão, Grécia e Mesopotâmia plantam cada árvore como objeto de cena), com 22 protótipos, todos com
+malha, material e shader válidos, `drawTreesAndFoliage` ligado e nenhuma instância fora do `[0,1]`. Também não
+são os materiais (os 38 `.mat` existem, todos os shaders resolvem) nem as malhas (0 renderers sem material, 0
+`MeshFilter` sem malha, nenhum GUID quebrado).
+
+São **16 interagíveis** no nível. Sete pessoas e o Tupã aparecem por prefab; quatro são cubos placeholder com
+material; e quatro são `Fixture` — caixa de colisão **sem renderer de propósito**, por cima da geometria que o
+builder emitiu à parte, porque os props deste mapa são malhas fundidas (`Emit` junta uma zona inteira num
+GameObject) e não há renderer nomeado para embrulhar como o `Fixture(..., encloses:)` do Japão faz.
+
+Dessas quatro, duas acertavam o alvo e duas não:
+
+| Caixa | Posição | Situação |
+|---|---|---|
+| Tipiti | 80,5 · 118,4 | dentro da casa de farinha. **Certa.** |
+| Poço da Cachoeira | −134 · 223 | a 11 m do centro do poço, de raio 13, sobre a água, que tem renderer. **Certa.** |
+| **Canoa de Casca** | −70 · 106 | a canoa encalhada está em −75,5 · 101. **7,4 m de barranco vazio.** |
+| **Varais da Praça** | −18,8 · 98,4 | não havia nada ali, e **não existia receita de varal** em `BrazilArchitecture`. |
+
+### Por que passou, e o que fecha
+
+A posição era calculada **duas vezes, em dois arquivos**: o builder emitia a canoa em `V(-75.5f, 101f)`
+(`Places.cs`) e o setup narrativo calculava a caixa com `CanoeLanding + (3, -2)`. Duas aritméticas para o mesmo
+ponto, livres para divergir. Agora o builder expõe os pontos que não são marcos como constantes `internal`
+(`BeachedCanoe`, `BeachedCanoeYaw`, `DryingRacksSpot`) e o `BrazilNarrativeSetup` lê **as mesmas**.
+
+O varal ganhou geometria de verdade: `BrazilArchitecture.Varais` — dois forcados, uma vara atravessada, sete
+feixes de semente e espiga pendurados em cordas, a esteira de sementes no chão e um cesto —, emitida no grupo
+`Praça e Objetos da Aldeia` no mesmo `DryingRacksSpot` da caixa.
+
+E o `Glow.mat` que o portal procurava **não existe**: o asset no disco é `Spirit Glow.mat` (é como o
+`CreatePalette` nomeia o slot). O `?? Amethyst.mat` engolia isso sem aviso e o brilho do portal era roxo em vez
+de branco. Uma palavra.
+
+### O teste que faltava
+
+`BrazilSceneWiringTests.EveryInteractionBox_HasPropGeometryInside`: para cada `PropInteractable` com
+`BoxCollider`, exige ao menos um **triângulo** de um renderer que **não seja vegetação** dentro da caixa (com 1 m
+de folga). Triângulo, não vértice, porque uma única face grande — a superfície do poço da cachoeira — atravessa
+a caixa sem pôr um vértice nela. E sem vegetação, porque grama no chão não é coisa de apertar E. Os renderers
+são pré-filtrados por `bounds` e ordenados por distância, com saída no primeiro acerto, então os cubos passam
+sem ninguém ler os 85 MB do `ManiocField`.
+
+### A pesca, no lugar da canoa
+
+O minijogo da linha B era `MinigameKind.Balance` na `Canoa de Casca`: segurar esquerda e direita para manter a
+canoa no prumo subindo o rio. Virou `MinigameKind.Fishing` **no Pescador**, no acampamento da lagoa (decisão do
+Theo entre três opções). O nó `line_b.canoa` virou `line_b.pesca` ("O peixe que restou"), e `line_b.nascente`
+agora o exige. Nenhum grant mudou: `line_b.canoa` não concedia nada, e `fragment_b` + `item.arco` continuam
+vindo de `line_b.complete`.
+
+A ficção fecha o furo óbvio (o peixe sumiu — então o que se pesca?): **é por isso que é difícil.** O remanso
+está morrendo, o que restou desceu para o fundo e não se deixa segurar; a cabaça da nascente é o remédio, não o
+pré-requisito. E a linha e as varas já estão na beira do acampamento, que é o lugar que as tem — a ferramenta
+nunca vem do nó de contato.
+
+A canoa ficou sendo o que sempre foi: uma coisa de olhar e perguntar (`lore.canoa`), com a caixa agora em cima
+dela.
+
+### `Fishing`: as regras, e as duas coisas que ele ensinou
+
+`Atlas.Core.FishingPuzzle` (C# puro, sem `UnityEngine`, no molde do `WaterBalancePuzzle`) e
+`Atlas.UI.FishingBoard`. O valor `Fishing` foi **acrescentado ao fim** do enum — o kind é serializado como int
+em todas as cenas, então inserir no meio mudaria o que cada estação já salva é. Barra vertical, o peixe passeia
+por ela com alvo re-sorteado a cada 0,5–1,6 s e uma arrancada em cada cinco, o colchete sobe enquanto se segura
+e cai quando se solta, em cima do peixe a fisgada enche e fora dele esvazia — até zero e para ali, porque errar
+custa tempo, nunca a quest.
+
+Duas coisas só apareceram ao medir:
+
+1. **Faltava arrasto.** Sem ele o colchete acelera o tempo todo que o botão fica apertado, passa do ponto
+   sempre, e o jogo fica *injogável*, não difícil. Com `Drag`, ele assenta numa velocidade — `RiseSpeed` 0,56 e
+   `FallSpeed` 0,44 — e essas duas viram o limite de tudo o mais.
+2. **O peixe estava mais rápido do que o colchete** (0,55 contra 0,56/0,44, e a arrancada a 1,32). Um jogador
+   perfeito simulado **nunca ganhava**: 60 s, 63 escapadas, fisgada zero. `fishSpeed` tem de ficar abaixo do
+   `RiseSpeed` e do `FallSpeed`.
+
+Afinada contra as regras, não no olho: um laço sobre `Tick` responde em um segundo quanto tempo um bom jogador
+leva e se um descuidado consegue ganhar.
+
+### Verificado
+
+- **Compilação limpa** com o Editor aberto (`unity status` conferido **antes** de acreditar no `recompile`
+  verde: sem Editor ele não verifica nada).
+- **Check Content: 16 diálogos, 76 linhas de matriz, 0 erros.** Primeira passada deu 1 erro real — o nó `need`
+  do Pescador com 342 caracteres, limite 300 — e foi encurtado.
+- **Números da pesca, medidos no objeto de regras compilado** (`fishingSeconds 5`, `barFraction 0,22`,
+  `fishSpeed 0,32`, `drain 0,09`): quem acompanha o peixe fisga em **7,4 s**, com 76% do tempo em cima dele e 2
+  escapadas; quem segura o botão em rajadas sem olhar **nunca** fisga (45 s, fisgada 0,12). É a forma que se
+  queria.
+- `Update All Content` reescreveu `Brazil.asset` (o nó agora é `line_b.pesca`) e os três diálogos tocados
+  (`Fisherman`, `Bark Canoe`, `Falls Pool`).
+
+### Não verificado
+
+- **Nada disso foi jogado.** O painel da pesca na tela, o colchete no meio do congelamento do jogo, o varal
+  aparecendo onde a caixa está: nada passou pelos olhos. Os números acima saem da simulação das regras, não da
+  mão.
+- A armadilha dos crases: uma `\n` dentro de heredoc do shell virou newline de verdade e o `replace` falhou
+  silenciosamente — o mesmo tombo da rodada anterior. Literal de string em C# se edita com ferramenta de edição,
+  não com script de shell.
+
 ## O portão de cristal sai: a cratera abre e as quests passam a valer vantagem (2026-11-30)
 
 Branch `feat-merge`, decisão do Theo logo depois do checkpoint abaixo. **Não existe mais portão de cristal.** A

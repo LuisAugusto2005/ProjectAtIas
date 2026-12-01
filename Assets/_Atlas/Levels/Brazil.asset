@@ -396,8 +396,8 @@ MonoBehaviour:
     journalText: "O remanso da lagoa parou e o peixe sumiu. \xC1gua de ritual n\xE3o
       se tira de \xE1gua parada: tem que vir da nascente, serra acima."
     navigatorLine: 
-  - id: line_b.canoa
-    title: Rio acima
+  - id: line_b.pesca
+    title: O peixe que restou
     lineId: main
     requiredNodes:
     - line_b.contact
@@ -405,22 +405,23 @@ MonoBehaviour:
     grantsItems: []
     removesItems: []
     triggerPoiId: 
-    unlockedContext: "O jogador aprendeu: A p\xE9 n\xE3o se sobe o rio. De canoa,
-      contra a correnteza, sim \u2014 e \xE9 com elas que se pesca e se viaja por
-      aqui."
-    hintVague: "A p\xE9 n\xE3o se sobe o rio."
-    hintDirect: "V\xE1 ao porto de canoas, a oeste da aldeia, e aperte E na canoa
-      de casca."
-    objectiveText: "V\xE1 ao porto de canoas, a oeste da aldeia, e suba o rio de
-      canoa."
-    journalText: "A p\xE9 n\xE3o se sobe o rio. De canoa, contra a correnteza, sim
-      \u2014 e \xE9 com elas que se pesca e se viaja por aqui."
+    unlockedContext: "O jogador aprendeu: O peixe n\xE3o sumiu todo: desceu para
+      o fundo, onde a \xE1gua ainda se move. Puxei um na linha, e deu trabalho \u2014
+      \xE9 um remanso morrendo, n\xE3o um rio."
+    hintVague: "O peixe n\xE3o sumiu todo: desceu."
+    hintDirect: Fale com o pescador no acampamento e aceite tentar a linha. Segure
+      para subir o colchete, solte para descer, e fique em cima do peixe.
+    objectiveText: "Pe\xE7a ao pescador para tentar a linha no fundo do remanso,
+      no acampamento a sudoeste."
+    journalText: "O peixe n\xE3o sumiu todo: desceu para o fundo, onde a \xE1gua
+      ainda se move. Puxei um na linha, e deu trabalho \u2014 \xE9 um remanso morrendo,
+      n\xE3o um rio."
     navigatorLine: 
   - id: line_b.nascente
     title: "A \xE1gua da nascente"
     lineId: main
     requiredNodes:
-    - line_b.canoa
+    - line_b.pesca
     setsFlags: []
     grantsItems: []
     removesItems:
@@ -1448,7 +1449,7 @@ MonoBehaviour:
       title: "Caminho da \xE1gua"
       nodeIds:
       - line_b.contact
-      - line_b.canoa
+      - line_b.pesca
       - line_b.nascente
       - line_b.complete
     - id: line_c

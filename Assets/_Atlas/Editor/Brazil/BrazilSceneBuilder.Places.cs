@@ -127,6 +127,8 @@ namespace Atlas.EditorTools.Brazil
             });
             AddProp(plaza, AroundPlaza(250f, 31f), 250f, b => A.Jirau(b, rng));
             AddProp(plaza, AroundPlaza(60f, 30f), 150f, b => A.Jirau(b, rng));
+            // The drying racks line C takes its seeds from. The box is placed on DryingRacksSpot too.
+            AddProp(plaza, DryingRacksSpot, YawTo(DryingRacksSpot, VillageCenter), b => A.Varais(b, rng));
             Emit(plaza, "Praça e Objetos da Aldeia", "VillageProps", group, Vector3.zero, Quaternion.identity);
         }
 
@@ -184,7 +186,8 @@ namespace Atlas.EditorTools.Brazil
                 A.Canoe(landing, 6.5f, true);
                 landing.Pop();
             }
-            landing.Push(Ground(V(-75.5f, 101f)) + Vector3.up * 0.3f, Quaternion.Euler(0f, 80f, 4f));
+            // The beached canoe: the one the player presses E on, so its spot is the shared constant.
+            landing.Push(Ground(BeachedCanoe) + Vector3.up * 0.3f, Quaternion.Euler(0f, BeachedCanoeYaw, 4f));
             A.Canoe(landing, 6f, false);
             landing.Pop();
             // A canoe being made: a trunk on supports beside a strip of bark.

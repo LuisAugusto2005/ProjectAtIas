@@ -44,8 +44,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -58,7 +71,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -70,7 +83,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -82,7 +95,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -134,8 +147,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -148,7 +174,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -160,7 +186,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -172,7 +198,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -225,8 +251,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -239,7 +278,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -251,7 +290,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -263,7 +302,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -287,8 +326,9 @@ MonoBehaviour:
       opensPuzzle: 
   - text: "O remanso da lagoa parou de correr desde que o trov\xE3o come\xE7ou, e
       o peixe sumiu. \xC1gua de ritual n\xE3o se tira de \xE1gua parada: tem que
-      vir da nascente, l\xE1 onde o rio desce da serra.\nLeve esta caba\xE7a. A p\xE9
-      voc\xEA n\xE3o sobe o rio: pegue a canoa no porto, a oeste da aldeia."
+      vir da nascente, serra acima.\nLeve esta caba\xE7a e suba pela margem \u2014
+      a trilha vai at\xE9 a cachoeira.\nE pegue a linha ali, se quiser ver o que
+      este remanso virou."
     againText: 
     choices:
     - text: "O que est\xE1 acontecendo aqui?"
@@ -318,8 +358,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -332,7 +385,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -344,7 +397,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -356,7 +409,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -378,7 +431,10 @@ MonoBehaviour:
       reachesNodes: []
       dimWhenRead: 0
       opensPuzzle: 
-  - text: "A caba\xE7a ainda est\xE1 vazia. De canoa, rio acima, at\xE9 a cachoeira."
+  - text: "A linha e as varas est\xE3o ali na beira, pode pegar. Des\xE7a o anzol
+      at\xE9 o fundo, que \xE9 onde ainda sobrou \xE1gua se movendo.\nEle n\xE3o
+      vai querer vir. Acompanhe ele: sobe, desce, sobe. Quem puxa de uma vez s\xF3
+      perde."
     againText: 
     choices:
     - text: "O que est\xE1 acontecendo aqui?"
@@ -408,8 +464,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -422,7 +491,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -434,7 +503,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -446,7 +515,215 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O peixe n\xE3o sumiu todo, desceu. Tente a linha, se quiser \u2014 e a
+      caba\xE7a, enche na cachoeira, ao norte, subindo pela margem."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
       nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.rede
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A caba\xE7a ainda est\xE1 vazia. Suba pela margem at\xE9 a cachoeira,
+      ao norte, e enche no po\xE7o."
+    againText: 
+    choices:
+    - text: "O que est\xE1 acontecendo aqui?"
+      nextNode: 2
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!aldeia.news'
+      reachesNodes:
+      - aldeia.news
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Como posso ajudar?
+      nextNode: 3
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - paje.ritual
+      - '!line_b.contact'
+      reachesNodes:
+      - line_b.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
+    - text: "A caba\xE7a est\xE1 cheia."
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.nascente
+      - '!line_b.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como voc\xEAs pescam?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.moquem
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Como se faz uma canoa?
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.canoa
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -500,8 +777,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -514,7 +804,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -526,7 +816,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -538,7 +828,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -591,8 +881,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -605,7 +908,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -617,7 +920,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -629,7 +932,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -682,8 +985,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -696,7 +1012,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -708,7 +1024,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -720,7 +1036,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -749,7 +1065,7 @@ MonoBehaviour:
     againText: 
     choices:
     - text: Deixe o remanso em paz.
-      nextNode: 9
+      nextNode: 11
       setsFlags:
       - remanso_poupado
       grantsItems: []
@@ -765,7 +1081,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Tire o que ainda h\xE1 ali."
-      nextNode: 10
+      nextNode: 12
       setsFlags:
       - remanso_poupado=false
       grantsItems: []
@@ -822,8 +1138,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -836,7 +1165,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -848,7 +1177,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -860,7 +1189,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -913,8 +1242,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -927,7 +1269,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -939,7 +1281,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -951,7 +1293,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1004,8 +1346,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1018,7 +1373,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1030,7 +1385,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1042,7 +1397,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1094,8 +1449,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1108,7 +1476,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1120,7 +1488,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1132,7 +1500,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1185,8 +1553,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1199,7 +1580,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1211,7 +1592,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1223,7 +1604,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1275,8 +1656,21 @@ MonoBehaviour:
       - line_b.contact
       dimWhenRead: 0
       opensPuzzle: 
+    - text: Deixe eu tentar a linha.
+      nextNode: 4
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.pesca'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: line_b
     - text: "A caba\xE7a est\xE1 cheia."
-      nextNode: 8
+      nextNode: 10
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1289,7 +1683,7 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
     - text: "Como voc\xEAs pescam?"
-      nextNode: 5
+      nextNode: 7
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1301,7 +1695,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: Como se faz uma canoa?
-      nextNode: 6
+      nextNode: 8
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1313,7 +1707,7 @@ MonoBehaviour:
       dimWhenRead: 1
       opensPuzzle: 
     - text: "O que \xE9 aquilo amarrado entre as \xE1rvores?"
-      nextNode: 7
+      nextNode: 9
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -1337,7 +1731,7 @@ MonoBehaviour:
       opensPuzzle: 
   openers:
   - text: 
-    nextNode: 13
+    nextNode: 15
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1349,7 +1743,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 11
+    nextNode: 13
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1362,7 +1756,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 12
+    nextNode: 14
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1375,7 +1769,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 14
+    nextNode: 16
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1388,7 +1782,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 14
+    nextNode: 16
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1401,7 +1795,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 14
+    nextNode: 16
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1414,7 +1808,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 14
+    nextNode: 16
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1427,7 +1821,7 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 14
+    nextNode: 16
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1440,7 +1834,20 @@ MonoBehaviour:
     dimWhenRead: 0
     opensPuzzle: 
   - text: 
-    nextNode: 4
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.pesca
+    - '!line_b.nascente'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
     setsFlags: []
     grantsItems: []
     removesItems: []
@@ -1448,7 +1855,7 @@ MonoBehaviour:
     requiresFlags: []
     requiresNodes:
     - line_b.contact
-    - '!line_b.nascente'
+    - '!line_b.pesca'
     reachesNodes: []
     dimWhenRead: 0
     opensPuzzle: 

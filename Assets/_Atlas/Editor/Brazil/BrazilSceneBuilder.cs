@@ -72,6 +72,14 @@ namespace Atlas.EditorTools.Brazil
         private static Vector2 ElderSpot => AroundPlaza(20f, 27f);
         private static Vector2 ShamanSpot => AroundPlaza(90f, 26.5f);
 
+        // ------------------------------------------------------------------ spots a narrative E box sits ON
+        // BrazilNarrativeSetup reads these instead of recomputing the point from a nearby landmark. Two copies of
+        // the same arithmetic in two files is exactly how the Canoa de Casca's prompt ended up 7.4 m from the
+        // nearest canoe, over empty riverbank, and the drying racks over bare plaza ground.
+        internal static Vector2 DryingRacksSpot => AroundPlaza(200f, 20f);
+        internal static readonly Vector2 BeachedCanoe = new Vector2(-75.5f, 101f);
+        internal const float BeachedCanoeYaw = 80f;
+
         // ------------------------------------------------------------------ the land round it
         private static readonly Vector2 RocaCenter = new Vector2(95f, 105f);
         private const float RocaRadius = 34f;

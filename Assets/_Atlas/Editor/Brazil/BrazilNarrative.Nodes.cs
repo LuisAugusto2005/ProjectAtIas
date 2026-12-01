@@ -81,9 +81,12 @@ namespace Atlas.EditorTools.Brazil
             N("line_b.contact", "O remanso parado", A("paje.ritual"),
                 "Fale com o pescador, no acampamento da lagoa a sudoeste.",
                 grants: A("item.cabaca")),
-            N("line_b.canoa", "Rio acima", A("line_b.contact"),
-                "Vá ao porto de canoas, a oeste da aldeia, e suba o rio de canoa."),
-            N("line_b.nascente", "A água da nascente", A("line_b.canoa"),
+            // A pesca é o minijogo da linha: o remanso está morrendo, o que restou de peixe está no fundo e
+            // não se deixa segurar — é por isso que é difícil. A cabaça da nascente é o remédio, não o
+            // pré-requisito, e quem pesca pesca com o que já está na beira do acampamento.
+            N("line_b.pesca", "O peixe que restou", A("line_b.contact"),
+                "Peça ao pescador para tentar a linha no fundo do remanso, no acampamento a sudoeste."),
+            N("line_b.nascente", "A água da nascente", A("line_b.pesca"),
                 "Encha a cabaça no poço da cachoeira, ao norte.",
                 removes: A("item.cabaca")),
             N("line_b.complete", "O caminho da água", A("line_b.nascente"),
@@ -234,7 +237,7 @@ namespace Atlas.EditorTools.Brazil
                 subQuests = new[]
                 {
                     Sub("line_a", "Caminho da terra", "line_a.contact", "line_a.farinha", "line_a.complete"),
-                    Sub("line_b", "Caminho da água", "line_b.contact", "line_b.canoa", "line_b.nascente", "line_b.complete"),
+                    Sub("line_b", "Caminho da água", "line_b.contact", "line_b.pesca", "line_b.nascente", "line_b.complete"),
                     Sub("line_c", "Caminho do fogo", "line_c.contact", "line_c.barro", "line_c.pintura", "line_c.complete")
                 }
             },
@@ -297,8 +300,9 @@ namespace Atlas.EditorTools.Brazil
                     "Pegue raízes na coivara, ao lado da roça, e aperte E no tipiti da casa de farinha."),
                 ["line_b.contact"] = ("Água de ritual não se tira de remanso parado.",
                     "O pescador está no acampamento da lagoa, a sudoeste da clareira."),
-                ["line_b.canoa"] = ("A pé não se sobe o rio.",
-                    "Vá ao porto de canoas, a oeste da aldeia, e aperte E na canoa de casca."),
+                ["line_b.pesca"] = ("O peixe não sumiu todo: desceu.",
+                    "Fale com o pescador no acampamento e aceite tentar a linha. Segure para subir o " +
+                    "colchete, solte para descer, e fique em cima do peixe."),
                 ["line_b.nascente"] = ("A água boa desce da serra.",
                     "Suba a trilha da margem até a cachoeira, ao norte, e encha a cabaça no poço."),
                 ["line_c.contact"] = ("Sem fogo, barro não vira peça.",

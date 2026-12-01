@@ -12,10 +12,10 @@ namespace Atlas.EditorTools.Brazil
 {
     /// <summary>
     /// Wires the Brazil narrative (<c>Docs/BRAZIL_NARRATIVE_SPEC.md</c>) into the open Brazil scene: dialogue and
-    /// quest triggers on the six talkers, the two new characters, the route props, the five minigame stations, the
-    /// crystal gate, the duel, the exit portal, the crater night that lifts and the bow that appears. Idempotent:
-    /// every object is found by name and updated, never duplicated. Everything new lives under
-    /// <c>Narrativa (Setup)</c>.
+    /// quest triggers on the six talkers, the two new characters, the route props, the four minigame stations, the
+    /// duel, the exit portal, the crater night that lifts and the bow that appears. There is no gate: the crater is
+    /// open from the first minute. Idempotent: every object is found by name and updated, never duplicated.
+    /// Everything new lives under <c>Narrativa (Setup)</c>.
     /// <para>
     /// Called at the end of <c>BrazilSceneBuilder.Build()</c>, or alone on an existing scene
     /// (<b>Atlas &gt; Brazil &gt; Setup Narrative In Scene</b>). Dialogue assets come from <c>Update All Content</c>.
@@ -23,9 +23,12 @@ namespace Atlas.EditorTools.Brazil
     /// <para>
     /// The props of this map are merged meshes (<c>Emit</c> fuses the tipiti, the oven and the logs into one
     /// GameObject per zone), so an interaction point cannot be wrapped around a named renderer the way Japan's
-    /// <c>Fixture(..., encloses:)</c> does. Every box below is placed from the same constants the builder uses,
-    /// listed again here with the builder as the source of truth, and sized generously.
-    /// <c>LevelPlaythroughTests.EveryInteractable_CanBeReachedOnFoot</c> is what catches one that lands wrong.
+    /// <c>Fixture(..., encloses:)</c> does. So every box below is placed from the builder's own spot, and where
+    /// that spot is not a landmark the builder already exposes, it reads an <c>internal</c> constant from
+    /// <see cref="BrazilSceneBuilder"/> rather than recomputing the point here — the second copy of the
+    /// arithmetic is what put the canoe's prompt 7.4 m from the canoe.
+    /// <c>BrazilSceneWiringTests.EveryInteractionBox_HasPropGeometryInside</c> is what catches a box over empty
+    /// ground, and <c>LevelPlaythroughTests.EveryInteractable_CanBeReachedOnFoot</c> one that cannot be reached.
     /// </para>
     /// </summary>
     internal static class BrazilNarrativeSetup
@@ -41,7 +44,6 @@ namespace Atlas.EditorTools.Brazil
         private const float PalisadeRadius = 50f;
         private static readonly Vector2 FlourHouseSpot = new Vector2(78f, 120f);
         private static readonly Vector2 RocaCenter = new Vector2(95f, 105f);
-        private static readonly Vector2 CanoeLanding = new Vector2(-73f, 108f);
         private static readonly Vector2 FallsPool = new Vector2(-134f, 234f);
         private static readonly Vector2 FishingCamp = new Vector2(-78f, -54f);
         private static readonly Vector2 GroveCenter = new Vector2(55f, -45f);
@@ -290,10 +292,12 @@ namespace Atlas.EditorTools.Brazil
             count(Fixture(root, "Tipiti", "Tipiti", Ground(tipiti), new Vector3(2f, 2.6f, 2f), houseYaw,
                 "Aperte E / X para fazer a farinha", speechY: 2.2f));
 
-            // Linha B. The canoe at the landing, and the pool at the foot of the falls.
-            var canoe = CanoeLanding + new Vector2(3f, -2f);
-            count(Fixture(root, "Canoa de Casca", "Bark Canoe", Ground(canoe), new Vector3(2.4f, 1.6f, 5f),
-                YawTo(canoe, CanoeLanding + new Vector2(-8f, 0f)), "Aperte E / X para subir o rio"));
+            // Linha B. The canoe at the landing, and the pool at the foot of the falls. The canoe's spot and yaw come
+            // from the builder (BrazilSceneBuilder.BeachedCanoe), never from a landmark plus an offset: computing it
+            // here from CanoeLanding put this box 7.4 m from the nearest canoe, on empty riverbank.
+            var canoe = BrazilSceneBuilder.BeachedCanoe;
+            count(Fixture(root, "Canoa de Casca", "Bark Canoe", Ground(canoe), new Vector3(2.4f, 1.6f, 6.5f),
+                BrazilSceneBuilder.BeachedCanoeYaw, "Aperte E / X para ver a canoa"));
             var pool = FallsPool + new Vector2(0f, -11f);
             count(Fixture(root, "Poço da Cachoeira", "Falls Pool", Ground(pool), new Vector3(3.4f, 1.6f, 3.4f), 0f,
                 "Aperte E / X para encher a cabaça"));
@@ -302,9 +306,9 @@ namespace Atlas.EditorTools.Brazil
             var bank = new Vector2(-62f, 106f);
             count(Cube(root, "Barranco de Barro", "Clay Bank", Ground(bank), new Vector3(1.6f, 0.6f, 1.6f),
                 "Aperte E / X para tirar barro", "Clay"));
-            var racks = VillageCenter + Dir(200f) * 20f;
-            count(Fixture(root, "Varais da Praça", "Drying Racks", Ground(racks), new Vector3(3f, 1.8f, 3f),
-                YawTo(racks, VillageCenter), "Aperte E / X para pegar sementes", speechY: 1.9f));
+            var racks = BrazilSceneBuilder.DryingRacksSpot;
+            count(Fixture(root, "Varais da Praça", "Drying Racks", Ground(racks), new Vector3(3f, 2.1f, 3f),
+                YawTo(racks, VillageCenter), "Aperte E / X para pegar sementes", speechY: 2.1f));
 
             // Side quests. A log at the grove, the leaves on top of the rock lookout.
             var logs = GroveCenter + new Vector2(4f, -3f);
@@ -378,28 +382,34 @@ namespace Atlas.EditorTools.Brazil
                 "Ralar a raiz da mandioca", "Encher o tipiti com a massa",
                 "Pendurar o tipiti e puxar a ponta de baixo", "Torrar a massa no forno até virar farinha");
 
-            // Linha B: poling the canoe up against the current. A mechanic, not a historical claim.
-            var canoe = FindTarget("Canoa de Casca");
-            if (canoe == null) { Warn("Canoa de Casca"); ok = false; }
+            // Linha B: fishing what is left in the dying backwater. It sits on the Pescador, the same way line C
+            // sits on the Artesã and Uruk's receipt on the Escriba — ownsTarget stays false, or switching his
+            // target off would mute him before and after the line. The gear is already on the bank beside him.
+            var fisherman = FindTalker("Pescador");
+            if (fisherman == null) { Warn("Pescador"); ok = false; }
             else
             {
-                var station = StationOn(canoe, MinigameKind.Balance, "line_b.canoa", "line_b");
-                // A notch easier than the shaduf (6 s, 0.22, 0.55): a wider band and a lazier drift.
-                station.balanceSeconds = 7f;
-                station.balanceTolerance = 0.3f;
-                station.balanceDrift = 0.5f;
-                station.balanceSpill = 0.7f;
-                station.balanceTitle = "Rio acima";
-                station.balanceHint = "Segure ESQUERDA e DIREITA para manter a canoa no prumo enquanto você " +
-                                      "empurra contra a correnteza. Na faixa, ela avança; fora dela, guina e " +
-                                      "você perde o que já tinha ganhado.";
-                station.balanceReadouts = new[]
+                var station = StationOn(fisherman, MinigameKind.Fishing, "line_b.pesca", "line_b");
+                // Measured against the rules, not guessed: a player who tracks the fish lands it in about 7 s
+                // with roughly four fifths of the time on it and one or two slips, and a player who holds the
+                // button in bursts without watching never lands it at all. The fish must stay slower than the
+                // bracket's own rise and fall (0.56 / 0.44) or no amount of skill catches it.
+                station.fishingSeconds = 5f;
+                station.fishingBarFraction = 0.22f;
+                station.fishingFishSpeed = 0.32f;
+                station.fishingDrain = 0.09f;
+                station.fishingTitle = "O fundo do remanso";
+                station.fishingHint = "Segure ESPAÇO (ou CIMA / W) para subir o colchete; solte e ele desce. " +
+                                      "Em cima do peixe, a fisgada enche; fora dele, ele vai escapando e você " +
+                                      "perde o que já tinha.";
+                station.fishingReadouts = new[]
                 {
-                    "Chegou à cachoeira: a canoa encosta no poço.",
-                    "No prumo. A canoa está subindo.",
-                    "A correnteza joga a proa para a {0}. Puxe do outro lado."
+                    "Fisgou. O peixe veio para a mão, e deu trabalho.",
+                    "Em cima dele. A fisgada está pegando.",
+                    "Ele foi {0}. Acompanhe.",
+                    "Escapando {0}. Acompanhe antes de perder a fisgada."
                 };
-                EditorUtility.SetDirty(canoe);
+                EditorUtility.SetDirty(fisherman);
             }
 
             // Linha C: the red of urucum and the black of jenipapo over the pale ground. It sits on the Artesã —
@@ -507,7 +517,9 @@ namespace Atlas.EditorTools.Brazil
                 Object.DestroyImmediate(temp);
             }
             if (!glow.TryGetComponent(out MeshRenderer renderer)) renderer = glow.AddComponent<MeshRenderer>();
-            var mat = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Glow.mat")
+            // "Spirit Glow" is what CreatePalette names this slot, so that is the asset on disk; asking for
+            // "Glow.mat" silently fell through to Amethyst and the portal glowed purple instead of white.
+            var mat = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Spirit Glow.mat")
                       ?? AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Amethyst.mat");
             if (mat != null) renderer.sharedMaterial = mat;
             glow.transform.localPosition = new Vector3(0f, 1.5f, 0f);
@@ -572,9 +584,6 @@ namespace Atlas.EditorTools.Brazil
                 : terrain.SampleHeight(new Vector3(xz.x, 0f, xz.y)) + terrain.transform.position.y;
             return new Vector3(xz.x, y, xz.y);
         }
-
-        private static Vector2 Dir(float degrees) =>
-            new Vector2(Mathf.Cos(degrees * Mathf.Deg2Rad), Mathf.Sin(degrees * Mathf.Deg2Rad));
 
         private static float YawTo(Vector2 from, Vector2 target) =>
             Mathf.Atan2(target.x - from.x, target.y - from.y) * Mathf.Rad2Deg;

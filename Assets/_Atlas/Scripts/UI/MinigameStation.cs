@@ -14,7 +14,8 @@ namespace Atlas.UI
         Receipt,
         Mosaic,
         Balance,
-        Sequence // appended: the kind is serialized as an int in scenes
+        Sequence, // appended: the kind is serialized as an int in scenes
+        Fishing // likewise: append, never insert, or every station saved in a scene changes kind
     }
 
     /// <summary>
@@ -63,6 +64,23 @@ namespace Atlas.UI
         [TextArea(2, 4)] public string sequenceHint = "";
         [Tooltip("Sequência: os passos na ordem CERTA, em PT-BR. O painel os embaralha.")]
         public string[] sequenceSteps = new string[0];
+        [Tooltip("Pesca: quantos segundos de colchete em cima do peixe, no total, para fisgá-lo.")]
+        [Min(0.1f)] public float fishingSeconds = 5f;
+        [Tooltip("Pesca: altura do colchete como fração da linha inteira (0 a 1). É este colchete que " +
+                 "o tabuleiro desenha, então aumentar aqui aumenta os dois juntos.")]
+        [Range(0.05f, 0.9f)] public float fishingBarFraction = 0.22f;
+        [Tooltip("Pesca: quanto o peixe percorre da linha por segundo. Uma arrancada em cada cinco é mais rápida.")]
+        [Min(0.05f)] public float fishingFishSpeed = 0.32f;
+        [Tooltip("Pesca: quanto da fisgada se perde por segundo com o colchete fora do peixe. " +
+                 "0 perdoa tudo; acima de 1/fishingSeconds perde mais rápido do que enche.")]
+        [Min(0f)] public float fishingDrain = 0.09f;
+        [Tooltip("Pesca: título do painel, em PT-BR. Vazio: o texto do remanso.")]
+        public string fishingTitle = "";
+        [Tooltip("Pesca: instrução do painel, em PT-BR. Vazio: o texto do remanso.")]
+        [TextArea(2, 4)] public string fishingHint = "";
+        [Tooltip("Pesca: linha de estado, em PT-BR: fisgado, em cima, escapando ({0} = subindo/descendo). " +
+                 "Vazio: o texto do remanso.")]
+        public string[] fishingReadouts = new string[0];
         [Tooltip("Dono do objeto: o minijogo liga e desliga o InteractableTarget conforme pode ser " +
                  "resolvido. Desmarque quando a estação mora numa PESSOA — desligar o alvo dela " +
                  "calaria o NPC inteiro.")]
@@ -80,6 +98,7 @@ namespace Atlas.UI
         public ConeMosaicPuzzle Mosaic { get; private set; }
         public WaterBalancePuzzle Balance { get; private set; }
         public SequencePuzzle Sequence { get; private set; }
+        public FishingPuzzle Fishing { get; private set; }
 
         private InteractableTarget target;
         private LevelSession session;
@@ -208,6 +227,14 @@ namespace Atlas.UI
                     }
                     board = new SequenceBoard(Sequence, holoColor, sequenceTitle, sequenceHint);
                     break;
+                case MinigameKind.Fishing:
+                    // Same reasoning as the shaduf: the seed is the object, so two fishing spots do not run the
+                    // same fish, and a reopened attempt keeps the catch it had, because Fishing survives Close().
+                    if (Fishing == null)
+                        Fishing = new FishingPuzzle(fishingSeconds, fishingBarFraction, fishingFishSpeed,
+                            fishingDrain, name.GetHashCode());
+                    board = new FishingBoard(Fishing, holoColor, fishingTitle, fishingHint, fishingReadouts);
+                    break;
                 default:
                     if (Mosaic == null)
                         Mosaic = new ConeMosaicPuzzle(mosaicSize.x, mosaicSize.y,
@@ -248,6 +275,7 @@ namespace Atlas.UI
                 Mosaic = null;
                 Balance = null;
                 Sequence = null;
+                Fishing = null;
                 session?.ReachNode(solvesNode);
                 return;
             }

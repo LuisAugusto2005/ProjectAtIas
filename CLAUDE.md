@@ -18,7 +18,7 @@ Short version of the plan, in order:
 
 Built on `feat-merge` with the same systems; the map and build menus are in [Docs/BRAZIL.md](Docs/BRAZIL.md), the
 quest tree in [Docs/design/BRAZIL.md](Docs/design/BRAZIL.md) and the implementation contract in
-[Docs/BRAZIL_NARRATIVE_SPEC.md](Docs/BRAZIL_NARRATIVE_SPEC.md). Three lines (Terra, Água, Fogo), four minigames,
+[Docs/BRAZIL_NARRATIVE_SPEC.md](Docs/BRAZIL_NARRATIVE_SPEC.md). Three lines (Terra, Água, Fogo), four minigames (one of them the `Fishing` kind this level added),
 four decisions, the Tupã duel.
 **Brazil has no locked door — not even the crater.** Uruk's Eanna rule does not apply here: the ramp runs to the
 floor from the first minute, `battle` requires nothing but `start` (which is what arms the arena), and anyone may
@@ -71,8 +71,17 @@ Built on `feature/japan_narrative` with the same systems; contract in [Docs/JAPA
 - Two surfaces, and they are not interchangeable. `HoloStyle.Panel` has a frame and belongs to the pause menu, a wrist device the player opens and closes. `HoloStyle.Holo` has **no border** and belongs to anything that stays on screen while playing (tracker, mission bag): a glass wash that dissolves towards the centre, one 2 px accent tick on the screen edge, faint scrolling scanlines, a chromatic `Ghost` behind the text (same string, **no `<color>` tags**, or the ghost renders opaque on top), and `HoloGlitch` for the distortion.
 - **The fragment strip is hidden until the player owns a fragment** (`FragmentHud`): three empty slots from the first minute are a scoreboard reading zero. From the first piece on it stays, and the empty slots then say what is left — which Navin announced anyway.
 - **No HUD scales.** A panel that pulses or grows reads as a broken interface. Appearing, disappearing, fading and sliding are the feedback; `HoloGlitch.Fire()` is how a change announces itself. The one exception is the carried item's burn clock, because a timer running out informs rather than decorates.
-- A minigame can live on a **person** — or on any prop with a state matrix: `MinigameStation.ownsTarget = false` (or it would switch the NPC's dialogue off whenever the node is not reachable, muting them before and after the line) plus `opensOnChoice`, matched against the `opensPuzzle` the choice carries. The Escriba opens line A's receipt that way — he dictates and the player presses — instead of the player having to find a second object beside his desk. The shaduf does the same for line B, for the same reason: it has lines before and after. Only a prop that exists purely for its puzzle (the cone mosaic) keeps `ownsTarget = true` and needs no choice id.
+- A minigame can live on a **person** — or on any prop with a state matrix: `MinigameStation.ownsTarget = false` (or it would switch the NPC's dialogue off whenever the node is not reachable, muting them before and after the line) plus `opensOnChoice`, matched against the `opensPuzzle` the choice carries. The Escriba opens line A's receipt that way — he dictates and the player presses — instead of the player having to find a second object beside his desk. The shaduf does the same for line B, for the same reason: it has lines before and after. Brazil's fishing sits on the Pescador the same way. Only a prop that exists purely for its puzzle (the cone mosaic) keeps `ownsTarget = true` and needs no choice id.
 - Every HUD surface goes through `Atlas.UI.HoloStyle` — colour, alphas, `Box`/`Border`/`Label`/`Panel`, the cached scanline texture. Do not hand-roll a second look. Canvas sorting: bubble 10, HUDs 20, dialogue 50, minigame 60, pause 100.
+- There are five `MinigameKind`s and Brazil added the fifth. **Append, never insert**: the kind is serialized as an
+  int in every scene, so a new value in the middle changes what every station already saved is. `Fishing` is a
+  Stardew-style line — `Atlas.Core.FishingPuzzle` has the rules, `Atlas.UI.FishingBoard` draws them — and it holds
+  Brazil's line B, on the Pescador. Two things it taught: a continuous-input board needs **drag** on the thing the
+  player drives (without it the bracket accelerates for as long as the button is held and overshoots every time,
+  which is unplayable rather than hard), and the thing being chased has to stay slower than what chases it
+  (`fishSpeed` under `RiseSpeed` / `FallSpeed`, or no amount of skill catches it — the first tuning did exactly
+  that, and a perfect chaser never won). Tune these against the rules class, not by eye: a loop over `Tick` says
+  in a second how long a good player takes and whether a careless one can win.
 - A line's puzzle is a route, not a minigame (the minigames are the receipt in line A, the shaduf in line B and the final cone mosaic): the NPC states a need, the thing you need is somewhere else, and the walk between them is the content. The tool comes from the place that has it, never from the contact node — a tool that appears when you say hello leaves the line with nothing in it.
 - Line B is the shaduf, and the route is short on purpose. It used to be three `SluiceGate`s worked in the order the water allowed, eighty metres apart, with the bucket 265 m away in the reed village: half a kilometre of walking before the puzzle started, and nobody ever played it. Now the bucket sits at the east-gate post, the Agricultor and the shaduf are ~18 m on, and the puzzle is `MinigameKind.Balance` on the shaduf itself — hold left / right to keep the beam level while the water climbs. `Atlas.Core.WaterBalancePuzzle` has the rules; leaving the band spills what was banked and costs time, never the quest. `partilha` is still about the reed village, which is downstream and still dry.
 - **A talk with nothing to decide is not a talk.** When every option the player would see is a goodbye
@@ -118,6 +127,15 @@ Built on `feature/japan_narrative` with the same systems; contract in [Docs/JAPA
 - **People can talk without being asked.** `NpcRemark` on the NPC plus one `WorldSpeech` in the scene (one re-aimed `SpeechBubble` for everybody, `SpeechBubble.SetSpeaker`) let an NPC speak in Navin's kind of bubble when a node is reached — no E, no pause, no menu. A remark may reach a node when it ends, which is how the Porteiro's speech closes the first quest. Navin gives way while the world is talking (`NavigatorBrain.WorldTalking`), one-way so neither can block the other; content lives in `MesopotamiaContent.Remarks`, never in the scene. A remark fires on the event only, never on a node already reached when the scene loaded.
 - **Nobody reaches a node by being greeted.** Progress comes from a choice (`QuestNpcTrigger.ApplyChoice`) or from a remark; `MesopotamiaPuzzleSetup.StripStrangers` empties `reachesNodes` on anyone the content tables do not own, because a leftover demo NPC in the market was once opening the city gate by saying hello.
 - A dialogue choice can be hidden by three conditions, all ANDed: `requiresItems` (the player holds them), `requiresFlags` (`"x"` = true, `"x=false"` = recorded false, `"!x"` = not true, i.e. absent or false) and `requiresNodes` (`"id"` = reached, `"!id"` = not reached). A hidden option is never pickable: `DialogueSession.Choose(index)` indexes `VisibleChoices()`. Use `requiresNodes` for progress and flags only for decisions. **Every node needs at least one unconditional exit**, or the player is stranded with no option at all.
+- **An interaction box that wraps nothing is an E prompt on empty ground.** Brazil's props are merged meshes
+  (`Emit` fuses a whole zone into one GameObject), so there is no named renderer for a box to wrap and Japan's
+  `Fixture(..., encloses:)` does not apply: the box is placed by coordinates. Take those coordinates from the
+  **builder's own spot** for that object, never from a landmark plus an offset. `BrazilSceneBuilder` exposes the
+  spots that are not already landmarks as `internal` constants (`BeachedCanoe`, `DryingRacksSpot`) and
+  `BrazilNarrativeSetup` reads them, because the second copy of the arithmetic drifted: the `Canoa de Casca`'s
+  prompt stood 7.4 m from the nearest canoe, and the `Varais da Praça`'s over bare plaza ground that had no
+  drying-rack geometry at all. `BrazilSceneWiringTests.EveryInteractionBox_HasPropGeometryInside` fails on a box
+  with no non-vegetation triangle in it — ground cover is not something to press E on.
 - **An interaction box is not a wall.** A `Fixture`-style box is a non-trigger collider, so the NavMesh bake sees
   it. Brazil once put a solid 3.4 m box in the crater's 4 m ramp (the voice of a crystal gate that has since been
   removed): it sealed the ramp, the crater floor became an island, and the mound and the boss were unreachable on

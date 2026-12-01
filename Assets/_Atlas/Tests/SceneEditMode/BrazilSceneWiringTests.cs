@@ -132,7 +132,7 @@ public class BrazilSceneWiringTests
     {
         Assert.IsNotNull(level, $"'{LevelPath}' did not load.");
         var stations = InScene<MinigameStation>().ToArray();
-        foreach (var expected in new[] { "line_a.farinha", "line_b.canoa", "line_c.pintura", "side.escambo.conta" })
+        foreach (var expected in new[] { "line_a.farinha", "line_b.pesca", "line_c.pintura", "side.escambo.conta" })
             Assert.IsTrue(stations.Any(s => s.solvesNode == expected), $"No minigame station solves '{expected}'.");
 
         foreach (var station in stations)
@@ -156,6 +156,15 @@ public class BrazilSceneWiringTests
                 case MinigameKind.Mosaic:
                     Assert.Greater(station.mosaicSize.x * station.mosaicSize.y, 0, $"'{station.name}' is a zero-size mosaic.");
                     break;
+                case MinigameKind.Fishing:
+                    Assert.Greater(station.fishingSeconds, 0f, $"'{station.name}' asks for zero seconds on the fish: it solves itself.");
+                    Assert.That(station.fishingBarFraction, Is.GreaterThan(0f).And.LessThan(1f), $"'{station.name}' has no usable bracket.");
+                    Assert.Greater(station.fishingFishSpeed, 0f, $"'{station.name}' has a fish that does not move.");
+                    // Draining faster than the catch fills would make a slip unrecoverable, which is the one thing
+                    // a minigame here must never be: a mistake costs time, never the quest.
+                    Assert.Less(station.fishingDrain, 1f / station.fishingSeconds * 2f,
+                        $"'{station.name}' drains more than twice as fast as it fills: a slip is unrecoverable.");
+                    break;
                 default:
                     Assert.Fail($"'{station.name}' is a kind this test does not know yet.");
                     break;
@@ -166,6 +175,79 @@ public class BrazilSceneWiringTests
             Assert.IsFalse(station.ownsTarget, $"'{station.name}': ownsTarget would silence its host before and after the line.");
             Assert.IsNotEmpty(station.opensOnChoice, $"'{station.name}' opens on any goodbye: it needs an opensOnChoice id.");
         }
+    }
+
+    /// <summary>
+    /// Every E prompt has something under it. The props of this map are merged meshes — <c>Emit</c> fuses the whole
+    /// canoe landing or the whole plaza into one GameObject — so a narrative interaction box cannot be wrapped
+    /// around a named renderer the way Japan's <c>Fixture(..., encloses:)</c> does: it is placed by coordinates, and
+    /// coordinates computed a second time in a second file drift. The Canoa de Casca's box stood 7.4 m from the
+    /// nearest canoe and the Varais da Praça's over bare plaza ground, and the only way to find out was to walk
+    /// there. Ground cover does not count as something to press E on, so vegetation renderers are skipped.
+    /// </summary>
+    [Test]
+    public void EveryInteractionBox_HasPropGeometryInside()
+    {
+        var renderers = InScene<MeshRenderer>()
+            .Where(r => r.enabled && SharedMesh(r) != null && !IsVegetation(r))
+            .ToArray();
+        Assert.IsNotEmpty(renderers, "No mesh renderers in the scene: run Atlas > Brazil > Build Brazil Scene.");
+
+        var cache = new Dictionary<Mesh, (Vector3[] verts, int[] tris)>();
+        var empty = new List<string>();
+
+        foreach (var prop in InScene<PropInteractable>())
+        {
+            if (!prop.TryGetComponent(out BoxCollider box)) continue;
+            // The box is allowed to stand a little clear of the mesh it wraps; it is not allowed to stand alone.
+            var room = box.bounds;
+            room.Expand(1f);
+            if (!renderers.OrderBy(r => Vector3.SqrMagnitude(r.bounds.ClosestPoint(room.center) - room.center))
+                    .Any(r => Touches(r, room, cache)))
+                empty.Add($"{prop.name} at {box.bounds.center}");
+        }
+
+        Assert.IsEmpty(empty,
+            "These interaction boxes have no prop geometry in them: the player presses E on nothing. Place the box " +
+            "on the builder's own spot for that object (BrazilSceneBuilder exposes the ones that are not " +
+            "landmarks) and run Atlas > Brazil > Build Brazil Scene. " + string.Join("; ", empty));
+    }
+
+    /// <summary>True when any triangle of this renderer reaches into <paramref name="room"/>.</summary>
+    private static bool Touches(MeshRenderer renderer, Bounds room, Dictionary<Mesh, (Vector3[] verts, int[] tris)> cache)
+    {
+        if (!renderer.bounds.Intersects(room)) return false;
+        var mesh = SharedMesh(renderer);
+        if (!cache.TryGetValue(mesh, out var data))
+        {
+            data = (mesh.vertices, mesh.triangles);
+            cache[mesh] = data;
+        }
+        var to = renderer.transform;
+        // Triangle by triangle, not vertex by vertex: one big flat quad (the surface of the falls pool) can span a
+        // box without putting a single vertex in it.
+        for (int i = 0; i + 2 < data.tris.Length; i += 3)
+        {
+            var a = to.TransformPoint(data.verts[data.tris[i]]);
+            var b = to.TransformPoint(data.verts[data.tris[i + 1]]);
+            var c = to.TransformPoint(data.verts[data.tris[i + 2]]);
+            var tri = new Bounds(a, Vector3.zero);
+            tri.Encapsulate(b);
+            tri.Encapsulate(c);
+            if (tri.Intersects(room)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>The mesh a renderer is drawing: it hangs off the MeshFilter beside it, not off the renderer.</summary>
+    private static Mesh SharedMesh(MeshRenderer renderer) =>
+        renderer.TryGetComponent(out MeshFilter filter) ? filter.sharedMesh : null;
+
+    /// <summary>Plants and ground cover: scenery, never a thing to press E on.</summary>
+    private static bool IsVegetation(MeshRenderer renderer)
+    {
+        var material = renderer.sharedMaterial;
+        return material != null && material.name.StartsWith("Vegetation", StringComparison.Ordinal);
     }
 
     /// <summary>

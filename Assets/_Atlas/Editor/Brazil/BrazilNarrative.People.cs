@@ -396,6 +396,9 @@ namespace Atlas.EditorTools.Brazil
             C("O que está acontecendo aqui?", "news", nodes: A("!aldeia.news"), reaches: A("aldeia.news")),
             C("Como posso ajudar?", "need", nodes: A("paje.ritual", "!line_b.contact"),
                 reaches: A("line_b.contact")),
+            // O minijogo da linha B. A linha e as varas já estão na beira do acampamento: a ferramenta vem do
+            // lugar que a tem, nunca do nó de contato (CLAUDE.md).
+            C("Deixe eu tentar a linha.", "tryline", nodes: A("line_b.contact", "!line_b.pesca"), opens: "line_b"),
             C("A cabaça está cheia.", "decide", nodes: A("line_b.nascente", "!line_b.complete")),
             Info("Como vocês pescam?", "fish", "lore.moquem"),
             Info("Como se faz uma canoa?", "canoe", "lore.canoa"),
@@ -411,10 +414,16 @@ namespace Atlas.EditorTools.Brazil
             t.Node("news", "O remanso da lagoa parou de correr e o peixe sumiu. Começou junto com aquele trovão " +
                            "do sudeste, que não vem de nuvem nenhuma.", FishermanMenu());
             t.Node("need", "O remanso da lagoa parou de correr desde que o trovão começou, e o peixe sumiu. Água " +
-                           "de ritual não se tira de água parada: tem que vir da nascente, lá onde o rio desce da " +
-                           "serra.\nLeve esta cabaça. A pé você não sobe o rio: pegue a canoa no porto, a oeste da " +
-                           "aldeia.", FishermanMenu());
-            t.Node("waiting", "A cabaça ainda está vazia. De canoa, rio acima, até a cachoeira.", FishermanMenu());
+                           "de ritual não se tira de água parada: tem que vir da nascente, serra acima.\n" +
+                           "Leve esta cabaça e suba pela margem — a trilha vai até a cachoeira.\n" +
+                           "E pegue a linha ali, se quiser ver o que este remanso virou.", FishermanMenu());
+            t.Node("tryline", "A linha e as varas estão ali na beira, pode pegar. Desça o anzol até o fundo, que é " +
+                              "onde ainda sobrou água se movendo.\nEle não vai querer vir. Acompanhe ele: sobe, " +
+                              "desce, sobe. Quem puxa de uma vez só perde.", FishermanMenu());
+            t.Node("waitPesca", "O peixe não sumiu todo, desceu. Tente a linha, se quiser — e a cabaça, enche na " +
+                                "cachoeira, ao norte, subindo pela margem.", FishermanMenu());
+            t.Node("waiting", "A cabaça ainda está vazia. Suba pela margem até a cachoeira, ao norte, e enche no " +
+                              "poço.", FishermanMenu());
             t.Node("fish", "Com arco e flecha, em pé na canoa ou na beira da água, e com armadilhas de cestaria. " +
                            "O peixe que sobra a gente assa devagar no moquém, sobre o fogo baixo, e assim ele " +
                            "dura mais.", FishermanMenu());
@@ -448,7 +457,8 @@ namespace Atlas.EditorTools.Brazil
             t.Open("afterPoupa", nodes: A("line_b.complete"), flags: A("remanso_poupado"));
             t.Open("afterPesca", nodes: A("line_b.complete"), flags: A("remanso_poupado=false"));
             t.OpenCarrying("carry", A("!battle"), "item.cabaca");
-            t.Open("waiting", nodes: A("line_b.contact", "!line_b.nascente"));
+            t.Open("waiting", nodes: A("line_b.pesca", "!line_b.nascente"));
+            t.Open("waitPesca", nodes: A("line_b.contact", "!line_b.pesca"));
             t.Open("hi");
             return t;
         }

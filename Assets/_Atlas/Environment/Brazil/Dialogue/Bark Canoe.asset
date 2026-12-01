@@ -32,21 +32,8 @@ MonoBehaviour:
       encostada na margem. Ao lado, uma vara comprida de empurrar."
     againText: 
     choices:
-    - text: Subir o rio nesta canoa.
-      nextNode: 2
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes:
-      - line_b.contact
-      - '!line_b.canoa'
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: line_b
     - text: "De que ela \xE9 feita?"
-      nextNode: 3
+      nextNode: 2
       setsFlags: []
       grantsItems: []
       removesItems: []
@@ -57,21 +44,6 @@ MonoBehaviour:
       - lore.canoa
       dimWhenRead: 1
       opensPuzzle: 
-    - text: "At\xE9 logo."
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: 
-  - text: "A correnteza empurra de volta o tempo todo. \xC9 manter a canoa no prumo
-      e ir."
-    againText: 
-    choices:
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -84,62 +56,10 @@ MonoBehaviour:
       dimWhenRead: 0
       opensPuzzle: 
   - text: "De uma casca s\xF3, inteira, amarrada nas duas pontas. Outras canoas daqui
-      s\xE3o de tronco escavado."
+      s\xE3o de tronco escavado. \xC9 em p\xE9 numa destas que se pesca de arco e
+      flecha."
     againText: 
     choices:
-    - text: "At\xE9 logo."
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: 
-  - text: "A canoa est\xE1 amarrada de novo na margem. O rio j\xE1 foi subido."
-    againText: 
-    choices:
-    - text: "De que ela \xE9 feita?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.canoa
-      dimWhenRead: 1
-      opensPuzzle: 
-    - text: "At\xE9 logo."
-      nextNode: -1
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes: []
-      dimWhenRead: 0
-      opensPuzzle: 
-  - text: "Uma canoa de casca encostada na margem, amarrada. N\xE3o tenho o que fazer
-      com ela agora."
-    againText: 
-    choices:
-    - text: "De que ela \xE9 feita?"
-      nextNode: 3
-      setsFlags: []
-      grantsItems: []
-      removesItems: []
-      requiresItems: []
-      requiresFlags: []
-      requiresNodes: []
-      reachesNodes:
-      - lore.canoa
-      dimWhenRead: 1
-      opensPuzzle: 
     - text: "At\xE9 logo."
       nextNode: -1
       setsFlags: []
@@ -153,31 +73,7 @@ MonoBehaviour:
       opensPuzzle: 
   openers:
   - text: 
-    nextNode: 4
-    setsFlags: []
-    grantsItems: []
-    removesItems: []
-    requiresItems: []
-    requiresFlags: []
-    requiresNodes:
-    - line_b.canoa
-    reachesNodes: []
-    dimWhenRead: 0
-    opensPuzzle: 
-  - text: 
     nextNode: 1
-    setsFlags: []
-    grantsItems: []
-    removesItems: []
-    requiresItems: []
-    requiresFlags: []
-    requiresNodes:
-    - line_b.contact
-    reachesNodes: []
-    dimWhenRead: 0
-    opensPuzzle: 
-  - text: 
-    nextNode: 5
     setsFlags: []
     grantsItems: []
     removesItems: []

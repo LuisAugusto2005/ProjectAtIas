@@ -51,8 +51,8 @@ namespace Atlas.EditorTools.Brazil
             ["line_a.complete"] = "A farinha virou cauim novo, e a igaçaba é nossa: o que a terra dá.",
             ["line_b.contact"] = "O remanso da lagoa parou e o peixe sumiu. Água de ritual não se tira de água parada: " +
                                  "tem que vir da nascente, serra acima.",
-            ["line_b.canoa"] = "A pé não se sobe o rio. De canoa, contra a correnteza, sim — e é com elas que se pesca " +
-                               "e se viaja por aqui.",
+            ["line_b.pesca"] = "O peixe não sumiu todo: desceu para o fundo, onde a água ainda se move. Puxei um " +
+                               "na linha, e deu trabalho — é um remanso morrendo, não um rio.",
             ["line_b.nascente"] = "A cabaça está cheia da água que desce da serra, onde a floresta protege a nascente: " +
                                   "o que a água traz.",
             ["line_b.complete"] = "O pescador decidiu o que fazer com o remanso parado, e me deu um arco e flechas: é " +

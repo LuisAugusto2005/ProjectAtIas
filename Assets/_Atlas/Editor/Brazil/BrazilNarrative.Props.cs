@@ -67,7 +67,10 @@ namespace Atlas.EditorTools.Brazil
             return t;
         }
 
-        // ================================================================== Canoa de casca (minijogo Balance, Linha B)
+        // ================================================================== Canoa de casca (lore, Linha B)
+        // Ela já foi o minijogo da linha B — segurar a canoa no prumo subindo o rio. O minijogo virou a pesca,
+        // no acampamento do pescador, e a canoa ficou sendo o que sempre foi: uma coisa de olhar e perguntar.
+        // A caixa de E dela, aliás, estava a 7,4 m da canoa mais próxima, sobre barranco vazio.
 
         private static Talk BarkCanoe()
         {
@@ -75,20 +78,12 @@ namespace Atlas.EditorTools.Brazil
             t.Node("menu", "A canoa de casca, encostada na margem.", Bye());
             t.Node("hi", "Uma canoa feita de uma grande casca de árvore, amarrada nas pontas, encostada na " +
                          "margem. Ao lado, uma vara comprida de empurrar.",
-                C("Subir o rio nesta canoa.", "go", nodes: A("line_b.contact", "!line_b.canoa"), opens: "line_b"),
                 Info("De que ela é feita?", "how", "lore.canoa"),
                 Bye());
-            t.Node("go", "A correnteza empurra de volta o tempo todo. É manter a canoa no prumo e ir.", Bye());
             t.Node("how", "De uma casca só, inteira, amarrada nas duas pontas. Outras canoas daqui são de tronco " +
-                          "escavado.", Bye());
-            t.Node("done", "A canoa está amarrada de novo na margem. O rio já foi subido.",
-                Info("De que ela é feita?", "how", "lore.canoa"), Bye());
-            t.Node("idle", "Uma canoa de casca encostada na margem, amarrada. Não tenho o que fazer com ela agora.",
-                Info("De que ela é feita?", "how", "lore.canoa"), Bye());
+                          "escavado. É em pé numa destas que se pesca de arco e flecha.", Bye());
 
-            t.Open("done", nodes: A("line_b.canoa"));
-            t.Open("hi", nodes: A("line_b.contact"));
-            t.Open("idle");
+            t.Open("hi");
             return t;
         }
 
@@ -100,7 +95,7 @@ namespace Atlas.EditorTools.Brazil
             t.Node("menu", "O poço fundo ao pé da queda, cheio de borrifo.", Bye());
             t.Node("hi", "A água desce do paredão e cai num poço fundo. O borrifo molha a pedra toda em volta, e " +
                          "o barulho não deixa ouvir mais nada.",
-                C("Encher a cabaça.", "fill", nodes: A("line_b.canoa", "!line_b.nascente"),
+                C("Encher a cabaça.", "fill", nodes: A("line_b.pesca", "!line_b.nascente"),
                     items: A("item.cabaca"), reaches: A("line_b.nascente")),
                 Info("De onde vem essa água?", "spring", "lore.nascente"),
                 Bye());
