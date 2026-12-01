@@ -1002,12 +1002,27 @@ leva e se um descuidado consegue ganhar.
   queria.
 - `Update All Content` reescreveu `Brazil.asset` (o nó agora é `line_b.pesca`) e os três diálogos tocados
   (`Fisherman`, `Bark Canoe`, `Falls Pool`).
+- **Cena regerada** (o Theo rodou o menu à mão): 113 malhas, 22 prefabs de árvore, 20 de 20 peças da narrativa,
+  com a `Canoa de Casca` em (−75,50 · −1,80 · 101,00) e os `Varais da Praça` em (−18,79 · −1,02 · 98,16) — as
+  duas caixas em cima da geometria, conferido no log do build e não só no código.
+- **EditMode 132/132** e **PlayMode 17/17**, pelo `Tools/unity-tests.sh` (o batch sai 1 sem rodar teste nenhum
+  enquanto o lockfile do projeto está preso). O EditMode subiu de 131 para 132 com o
+  `EveryInteractionBox_HasPropGeometryInside`, e os dois casos novos da pesca foram conferidos **pelo nome** no
+  `Temp/pipeline_test_status.json` (`TheFishingLine_SolvesLineBOnceTheFishHasBeenHeld`,
+  `TheFishingLine_DrainsToZeroAndNeverBelow`), porque um teste novo que não foi importado simplesmente não
+  existe e a suíte passa verde sem ele.
+- Commit `1873dc6` ("Put the two invisible props on their geometry, and fish line B"), 27 arquivos.
 
 ### Não verificado
 
 - **Nada disso foi jogado.** O painel da pesca na tela, o colchete no meio do congelamento do jogo, o varal
   aparecendo onde a caixa está: nada passou pelos olhos. Os números acima saem da simulação das regras, não da
-  mão.
+  mão — e os testes exercitam o objeto de regras direto, porque o tabuleiro lê entrada de verdade, que teste
+  não aperta.
+- **`Build Brazil Scene` abre um diálogo modal de confirmação** (`BrazilSceneBuilder.cs:151`). Rodar esse menu
+  pela CLI trava a thread principal do Editor até alguém clicar: o RPC desistiu aos 15 min, o Editor ficou
+  `starting` com 0% de CPU e respondendo, e a cena não saiu do lugar. Quem precisa dele sem ninguém na frente da
+  tela chama `BuildBatch()`, que não tem diálogo.
 - A armadilha dos crases: uma `\n` dentro de heredoc do shell virou newline de verdade e o `replace` falhou
   silenciosamente — o mesmo tombo da rodada anterior. Literal de string em C# se edita com ferramenta de edição,
   não com script de shell.
