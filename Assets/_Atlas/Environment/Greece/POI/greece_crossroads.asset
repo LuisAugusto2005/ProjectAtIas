@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: greece_crossroads
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: greece_crossroads
+  displayName: Cruzamento
+  facts: "Os gregos punham hermas nos cruzamentos e \xE0 beira das estradas: pilares
+    de pedra com a cabe\xE7a de Hermes.\nHermes era o deus dos viajantes, dos caminhos
+    e dos mensageiros.\nOs Jogos Ol\xEDmpicos eram feitos em honra a Zeus, em Ol\xEDmpia.
+    Durante os Jogos valia uma tr\xE9gua sagrada, a ekecheiria, para atletas e p\xFAblico
+    viajarem em seguran\xE7a.\nO vencedor dos Jogos ganhava uma coroa de oliveira
+    selvagem, o kotinos."
+  fallbackText: "Este \xE9 o cruzamento: Atenas ao norte, Esparta ao sul, o porto
+    a oeste e a montanha a leste. A herma, com a cabe\xE7a de Hermes, protegia quem
+    estava na estrada."
+  onlyOnce: 1
+  requiresNode: 

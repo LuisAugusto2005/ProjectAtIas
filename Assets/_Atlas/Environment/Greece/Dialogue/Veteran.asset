@@ -1,0 +1,502 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Veteran
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Veterano
+  nodes:
+  - text: "Pois n\xE3o?"
+    againText: 
+    choices:
+    - text: Aceito uma tigela.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.mess'
+      reachesNodes:
+      - side.mess
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que lugar \xE9 este?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.syssitia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem manda em Esparta?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kings
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Hm. Estrangeiro no refeit\xF3rio. Aqui os homens de Esparta comem juntos,
+      todo dia. Com raio ou sem raio, o caldo n\xE3o espera."
+    againText: 
+    choices:
+    - text: Aceito uma tigela.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.mess'
+      reachesNodes:
+      - side.mess
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que lugar \xE9 este?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.syssitia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem manda em Esparta?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kings
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O caldo negro desceu? Ningu\xE9m gosta do gosto na primeira vez. Nem na
+      segunda."
+    againText: 
+    choices:
+    - text: Aceito uma tigela.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.mess'
+      reachesNodes:
+      - side.mess
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que lugar \xE9 este?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.syssitia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem manda em Esparta?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kings
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube da corrida. O L\xEDcon chegou com voc\xEA ao lado, e n\xE3o sozinho.
+      Bom. \xC9 isso que a fila ensina."
+    againText: 
+    choices:
+    - text: Aceito uma tigela.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.mess'
+      reachesNodes:
+      - side.mess
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que lugar \xE9 este?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.syssitia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem manda em Esparta?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kings
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube da corrida. Voc\xEA chegou primeiro, e o L\xEDcon mancando atr\xE1s.
+      Corrida se ganha assim; batalha, n\xE3o."
+    againText: 
+    choices:
+    - text: Aceito uma tigela.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.mess'
+      reachesNodes:
+      - side.mess
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que lugar \xE9 este?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.syssitia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem manda em Esparta?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kings
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u abriu. Hoje o caldo vai ser servido no sol, e at\xE9 parece mais
+      gostoso. Parece."
+    againText: 
+    choices:
+    - text: Aceito uma tigela.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.mess'
+      reachesNodes:
+      - side.mess
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que lugar \xE9 este?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.syssitia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem manda em Esparta?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kings
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA carrega n\xE3o se come. Ent\xE3o n\xE3o \xE9 assunto deste
+      refeit\xF3rio."
+    againText: 
+    choices:
+    - text: Aceito uma tigela.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.mess'
+      reachesNodes:
+      - side.mess
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Que lugar \xE9 este?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.syssitia
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: Quem manda em Esparta?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.kings
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tome. Caldo negro, o prato mais famoso de Esparta. Dizem que quem n\xE3o
+      \xE9 espartano n\xE3o aguenta o gosto. Prove e me diga."
+    againText: 
+    choices:
+    - text: Obrigado... acho.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "\xC9 o siss\xEDtio, o refeit\xF3rio comum. Os homens de Esparta comem
+      juntos, em grupos, e cada um contribui com a sua parte da comida."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Esparta tem dois reis ao mesmo tempo, de duas fam\xEDlias. Dois, sim.
+      Ningu\xE9m aqui acha estranho."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - falange
+    requiresNodes:
+    - line_b.complete
+    - '!echo.veteran.b'
+    reachesNodes:
+    - echo.veteran.b
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - falange=false
+    requiresNodes:
+    - line_b.complete
+    - '!echo.veteran.b'
+    reachesNodes:
+    - echo.veteran.b
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.mess
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

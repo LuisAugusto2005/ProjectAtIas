@@ -1,0 +1,236 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Weapon Rack
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Suporte de armas
+  nodes:
+  - text: "Um suporte de madeira com lan\xE7as compridas e escudos redondos."
+    againText: 
+    choices:
+    - text: "Pegar uma lan\xE7a e um escudo."
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes:
+      - line_b.armed
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Um suporte de madeira com lan\xE7as compridas e escudos redondos de bronze.
+      S\xE3o do treino: melhor n\xE3o pegar sem algu\xE9m pedir."
+    againText: 
+    choices:
+    - text: "Pegar uma lan\xE7a e um escudo."
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes:
+      - line_b.armed
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "As lan\xE7as e os escudos de treino. A Jovem Espartana disse que falta
+      um escudo na fila."
+    againText: 
+    choices:
+    - text: "Pegar uma lan\xE7a e um escudo."
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes:
+      - line_b.armed
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA j\xE1 leva outra coisa, mas o escudo vai no bra\xE7o, n\xE3o na
+      m\xE3o."
+    againText: 
+    choices:
+    - text: "Pegar uma lan\xE7a e um escudo."
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.contact
+      - '!line_b.armed'
+      reachesNodes:
+      - line_b.armed
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Falta um par no suporte: o que est\xE1 com voc\xEA."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O suporte est\xE1 cheio de novo. O treino volta amanh\xE3."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA pega uma lan\xE7a e prende o escudo no bra\xE7o esquerdo. \xC9
+      pesado e grande, feito para cobrir mais que uma pessoa."
+    againText: 
+    choices:
+    - text: "Levar \xE0 fila."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.armed
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    - '!line_b.armed'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

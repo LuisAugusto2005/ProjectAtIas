@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "Oliveiras por todo lado! Para os gregos, o azeite servia de comida,
     de luz para as lamparinas e at\xE9 de cuidado com o corpo."
   onlyOnce: 1
+  requiresNode: 

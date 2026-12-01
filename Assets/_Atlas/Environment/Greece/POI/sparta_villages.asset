@@ -23,3 +23,4 @@ MonoBehaviour:
   fallbackText: "Chegamos a Esparta! Repare: n\xE3o h\xE1 muralhas. A cidade era
     um conjunto de vilarejos no vale do rio Eurotas."
   onlyOnce: 1
+  requiresNode: 

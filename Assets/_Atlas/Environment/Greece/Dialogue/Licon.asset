@@ -1,0 +1,613 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Licon
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "L\xEDcon"
+  nodes:
+  - text: Um jovem espartano sentado na terra, massageando o tornozelo.
+    againText: 
+    choices:
+    - text: "Voltar e ajudar o L\xEDcon a levantar."
+      nextNode: 8
+      setsFlags:
+      - falange
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.help
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Seguir correndo: a corrida \xE9 sua."
+      nextNode: 9
+      setsFlags:
+      - falange=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.alone
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Voc\xEA est\xE1 bem?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ai! Tropecei numa pedra, e o tornozelo n\xE3o quer saber de corrida. Vai,
+      corre! Ou... me d\xE1 uma m\xE3o?"
+    againText: 
+    choices:
+    - text: "Voltar e ajudar o L\xEDcon a levantar."
+      nextNode: 8
+      setsFlags:
+      - falange
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.help
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Seguir correndo: a corrida \xE9 sua."
+      nextNode: 9
+      setsFlags:
+      - falange=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.alone
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Voc\xEA est\xE1 bem?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ela te deu o ramo? Bom. Contei para o campo inteiro que voc\xEA voltou
+      para me buscar. Os meninos n\xE3o acreditaram."
+    againText: 
+    choices:
+    - text: "Voltar e ajudar o L\xEDcon a levantar."
+      nextNode: 8
+      setsFlags:
+      - falange
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.help
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Seguir correndo: a corrida \xE9 sua."
+      nextNode: 9
+      setsFlags:
+      - falange=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.alone
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Voc\xEA est\xE1 bem?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ela te deu o ramo? Voc\xEA correu bem. Eu cheguei depois, mancando. Da
+      pr\xF3xima vez, corro do seu lado."
+    againText: 
+    choices:
+    - text: "Voltar e ajudar o L\xEDcon a levantar."
+      nextNode: 8
+      setsFlags:
+      - falange
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.help
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Seguir correndo: a corrida \xE9 sua."
+      nextNode: 9
+      setsFlags:
+      - falange=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.alone
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Voc\xEA est\xE1 bem?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O tornozelo j\xE1 melhorou. Valeu por voltar: eu ia mancar at\xE9 Pitane
+      sozinho."
+    againText: 
+    choices:
+    - text: "Voltar e ajudar o L\xEDcon a levantar."
+      nextNode: 8
+      setsFlags:
+      - falange
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.help
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Seguir correndo: a corrida \xE9 sua."
+      nextNode: 9
+      setsFlags:
+      - falange=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.alone
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Voc\xEA est\xE1 bem?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O tornozelo melhora. Voc\xEA ganhou a corrida, eu ganhei uma pedra no
+      caminho."
+    againText: 
+    choices:
+    - text: "Voltar e ajudar o L\xEDcon a levantar."
+      nextNode: 8
+      setsFlags:
+      - falange
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.help
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Seguir correndo: a corrida \xE9 sua."
+      nextNode: 9
+      setsFlags:
+      - falange=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.alone
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Voc\xEA est\xE1 bem?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O tornozelo sarou, e o c\xE9u tamb\xE9m! Amanh\xE3 eu corro, e desta vez
+      olho para o ch\xE3o."
+    againText: 
+    choices:
+    - text: "Voltar e ajudar o L\xEDcon a levantar."
+      nextNode: 8
+      setsFlags:
+      - falange
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.help
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Seguir correndo: a corrida \xE9 sua."
+      nextNode: 9
+      setsFlags:
+      - falange=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.alone
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Voc\xEA est\xE1 bem?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA carrega a\xED? Se n\xE3o for atadura, n\xE3o me ajuda muito."
+    againText: 
+    choices:
+    - text: "Voltar e ajudar o L\xEDcon a levantar."
+      nextNode: 8
+      setsFlags:
+      - falange
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.help
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Seguir correndo: a corrida \xE9 sua."
+      nextNode: 9
+      setsFlags:
+      - falange=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_b.phalanx
+      - '!line_b.race'
+      reachesNodes:
+      - decision.b.alone
+      - line_b.race
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Voc\xEA est\xE1 bem?"
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA voltou! Apoio no seu ombro... isso. Chegamos juntos, devagar,
+      mas juntos. Agora v\xE1 falar com ela."
+    againText: 
+    choices:
+    - text: Vamos juntos.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso, corre! Ganha por n\xF3s dois. Eu chego depois, mancando. Vai!"
+    againText: 
+    choices:
+    - text: "At\xE9 l\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Vou ficar. O tornozelo inchou, mas espartano n\xE3o chora. S\xF3 reclama
+      um pouco."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - falange
+    requiresNodes:
+    - line_b.complete
+    - '!echo.licon.b'
+    reachesNodes:
+    - echo.licon.b
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - falange=false
+    requiresNodes:
+    - line_b.complete
+    - '!echo.licon.b'
+    reachesNodes:
+    - echo.licon.b
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - falange
+    requiresNodes:
+    - line_b.race
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_b.race
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

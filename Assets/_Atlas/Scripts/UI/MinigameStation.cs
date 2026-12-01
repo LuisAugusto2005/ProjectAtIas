@@ -14,7 +14,8 @@ namespace Atlas.UI
         Receipt,
         Mosaic,
         Balance,
-        Sequence // appended: the kind is serialized as an int in scenes
+        Sequence, // appended: the kind is serialized as an int in scenes
+        Match
     }
 
     /// <summary>
@@ -63,6 +64,18 @@ namespace Atlas.UI
         [TextArea(2, 4)] public string sequenceHint = "";
         [Tooltip("Sequência: os passos na ordem CERTA, em PT-BR. O painel os embaralha.")]
         public string[] sequenceSteps = new string[0];
+        [Tooltip("Associar: título do painel, em PT-BR.")]
+        public string matchTitle = "";
+        [Tooltip("Associar: instrução do painel, em PT-BR.")]
+        [TextArea(2, 4)] public string matchHint = "";
+        [Tooltip("Associar: as coisas que o jogador põe no lugar, em PT-BR. O painel as embaralha.")]
+        public string[] matchThings = new string[0];
+        [Tooltip("Associar: os lugares (pilhas, altares), em PT-BR.")]
+        public string[] matchPlaces = new string[0];
+        [Tooltip("Associar: para cada coisa, o índice do seu lugar em matchPlaces.")]
+        public int[] matchKey = new int[0];
+        [Tooltip("Associar: a linha mostrada quando tudo está no lugar. Vazio: \"Tudo no seu lugar.\"")]
+        public string matchSolvedLine = "";
         [Tooltip("Dono do objeto: o minijogo liga e desliga o InteractableTarget conforme pode ser " +
                  "resolvido. Desmarque quando a estação mora numa PESSOA — desligar o alvo dela " +
                  "calaria o NPC inteiro.")]
@@ -80,6 +93,7 @@ namespace Atlas.UI
         public ConeMosaicPuzzle Mosaic { get; private set; }
         public WaterBalancePuzzle Balance { get; private set; }
         public SequencePuzzle Sequence { get; private set; }
+        public MatchPuzzle Match { get; private set; }
 
         private InteractableTarget target;
         private LevelSession session;
@@ -208,6 +222,19 @@ namespace Atlas.UI
                     }
                     board = new SequenceBoard(Sequence, holoColor, sequenceTitle, sequenceHint);
                     break;
+                case MinigameKind.Match:
+                    if (Match == null)
+                    {
+                        if (matchThings == null || matchThings.Length == 0 || matchPlaces == null || matchPlaces.Length < 2 ||
+                            matchKey == null || matchKey.Length != matchThings.Length)
+                        {
+                            Debug.LogWarning($"[Minigame] '{name}' needs things, at least two places and one key per thing.", this);
+                            return;
+                        }
+                        Match = new MatchPuzzle(matchThings, matchPlaces, matchKey, name.GetHashCode());
+                    }
+                    board = new MatchBoard(Match, holoColor, matchTitle, matchHint, matchSolvedLine);
+                    break;
                 default:
                     if (Mosaic == null)
                         Mosaic = new ConeMosaicPuzzle(mosaicSize.x, mosaicSize.y,
@@ -248,6 +275,7 @@ namespace Atlas.UI
                 Mosaic = null;
                 Balance = null;
                 Sequence = null;
+                Match = null;
                 session?.ReachNode(solvesNode);
                 return;
             }

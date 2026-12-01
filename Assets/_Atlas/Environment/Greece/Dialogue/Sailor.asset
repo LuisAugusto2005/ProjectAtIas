@@ -1,0 +1,504 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Sailor
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Marinheiro
+  nodes:
+  - text: "Pois n\xE3o?"
+    againText: 
+    choices:
+    - text: "A Sacerdotisa contou a vit\xF3ria de Atena."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.sailor
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma trirreme?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.trireme
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: O mar fez Atenas forte?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.salamis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Bom dia, viajante! Com esses raios, nenhuma trirreme sai do porto, e os
+      remadores est\xE3o de bra\xE7os cruzados no cais."
+    againText: 
+    choices:
+    - text: "A Sacerdotisa contou a vit\xF3ria de Atena."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.sailor
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma trirreme?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.trireme
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: O mar fez Atenas forte?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.salamis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube da contagem na \xE1gora. Dizem que o Oleiro escreveu o pr\xF3prio
+      caco, sem rancor. Assim \xE9 que se vota."
+    againText: 
+    choices:
+    - text: "A Sacerdotisa contou a vit\xF3ria de Atena."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.sailor
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma trirreme?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.trireme
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: O mar fez Atenas forte?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.salamis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube da contagem na \xE1gora: o F\xEDlon foi riscado por rancor de vizinho.
+      Na Assembleia \xE9 igual: tem voto pela cidade e voto pela briga."
+    againText: 
+    choices:
+    - text: "A Sacerdotisa contou a vit\xF3ria de Atena."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.sailor
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma trirreme?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.trireme
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: O mar fez Atenas forte?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.salamis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Dizem que os raios largaram a escadaria da montanha. Se Zeus est\xE1 se
+      acalmando, amanh\xE3 a frota sai."
+    againText: 
+    choices:
+    - text: "A Sacerdotisa contou a vit\xF3ria de Atena."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.sailor
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma trirreme?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.trireme
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: O mar fez Atenas forte?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.salamis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u limpou! A frota sai cedo amanh\xE3. Poseidon e Zeus s\xE3o irm\xE3os,
+      sabia? Hoje parecem de bem."
+    againText: 
+    choices:
+    - text: "A Sacerdotisa contou a vit\xF3ria de Atena."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.sailor
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma trirreme?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.trireme
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: O mar fez Atenas forte?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.salamis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que voc\xEA carrega n\xE3o \xE9 remo nem rede. Mas sente a\xED, o
+      porto \xE9 de todo mundo."
+    againText: 
+    choices:
+    - text: "A Sacerdotisa contou a vit\xF3ria de Atena."
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      reachesNodes:
+      - line_c.sailor
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "O que \xE9 uma trirreme?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.trireme
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: O mar fez Atenas forte?
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.salamis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A vit\xF3ria de Atena? Ela deu a oliveira, e a cidade \xE9 dela, tudo
+      bem. Mas pergunte a qualquer remador: quem salvou Atenas foi o mar. Poseidon
+      perdeu o mito e ganhou o porto."
+    againText: 
+    choices:
+    - text: Obrigado, Marinheiro.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Uma trirreme \xE9 um navio de guerra movido a remo, com tr\xEAs fileiras
+      de remadores de cada lado. Estreita e r\xE1pida, com um ar\xEDete de bronze
+      na proa."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: Na batalha de Salamina, em 480 antes de Cristo, as trirremes de Atenas
+      e dos aliados venceram a frota persa. Depois disso, Atenas viveu do mar.
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - voto_proprio
+    requiresNodes:
+    - line_a.complete
+    - '!echo.sailor.a'
+    reachesNodes:
+    - echo.sailor.a
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - voto_proprio=false
+    requiresNodes:
+    - line_a.complete
+    - '!echo.sailor.a'
+    reachesNodes:
+    - echo.sailor.a
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - stair_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

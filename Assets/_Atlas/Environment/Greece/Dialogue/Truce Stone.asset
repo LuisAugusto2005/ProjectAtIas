@@ -1,0 +1,459 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Truce Stone
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: "Marco da tr\xE9gua"
+  nodes:
+  - text: "Um marco de pedra no p\xE9 da escadaria, com uma coroa de oliveira gravada."
+    againText: 
+    choices:
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Um marco de pedra no p\xE9 da escadaria, com uma coroa de oliveira gravada.
+      Os raios caem sem parar logo atr\xE1s dele: ningu\xE9m sobe."
+    againText: 
+    choices:
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os raios hesitam quando voc\xEA chega perto. Eles parecem reconhecer o
+      ramo na sua m\xE3o."
+    againText: 
+    choices:
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA carrega os tr\xEAs ramos. Um basta para os raios recuarem, mas
+      l\xE1 em cima a coroa vai precisar dos tr\xEAs."
+    againText: 
+    choices:
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O marco espera um ramo da coroa de oliveira. O que voc\xEA carrega agora
+      n\xE3o afasta raio nenhum."
+    againText: 
+    choices:
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_a
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_b
+      - '!fragment_a'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Mostrar um ramo da coroa.
+      nextNode: 5
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems:
+      - fragment_c
+      - '!fragment_a'
+      - '!fragment_b'
+      requiresFlags: []
+      requiresNodes:
+      - '!stair_gate'
+      reachesNodes:
+      - stair_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Deixar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA ergue o ramo. Um \xFAltimo raio cai, e depois nada: o c\xE9u sobre
+      a escadaria se cala. O caminho est\xE1 livre."
+    againText: 
+    choices:
+    - text: Subir depois.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A escadaria est\xE1 livre. L\xE1 em cima, as nuvens de Zeus ainda giram
+      sobre o templo."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u est\xE1 limpo sobre a escadaria. No marco, a coroa gravada parece
+      mais n\xEDtida."
+    againText: 
+    choices:
+    - text: Voltar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - stair_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    - fragment_b
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_a
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_b
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - fragment_c
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes:
+    - '!stair_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

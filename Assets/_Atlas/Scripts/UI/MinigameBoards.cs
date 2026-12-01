@@ -501,4 +501,110 @@ namespace Atlas.UI
             else feedback.text = $"<color={HoloStyle.DimHex}>Passo {Mathf.Min(puzzle.Progress + 1, steps.Length)} de {steps.Length}.</color>";
         }
     }
+
+    /// <summary>
+    /// Put each thing in its place: the thing on the table sits in a card on the left, the places are buttons on the
+    /// right with how many things each already holds, and the last placements are listed under the card. A wrong
+    /// place only says so. Navigation and submit come from the EventSystem, like <see cref="SequenceBoard"/>.
+    /// </summary>
+    internal sealed class MatchBoard : IMinigameBoard
+    {
+        private const string WrongHex = "#FF8A6B";
+
+        private readonly MatchPuzzle puzzle;
+        private readonly Color accent;
+        private readonly string title, hint, solvedLine;
+        private readonly List<Button> buttons = new List<Button>();
+        private readonly List<TextMeshProUGUI> labels = new List<TextMeshProUGUI>();
+        private TextMeshProUGUI card, log, feedback;
+
+        public MatchBoard(MatchPuzzle puzzle, Color accent, string title, string hint, string solvedLine)
+        {
+            this.puzzle = puzzle;
+            this.accent = accent;
+            this.title = title;
+            this.hint = hint;
+            this.solvedLine = solvedLine;
+        }
+
+        public bool IsSolved => puzzle.Solved;
+
+        public Selectable Build(RectTransform frame)
+        {
+            HoloStyle.Label(frame,
+                $"<b>{title}</b>\n<size=15><color={HoloStyle.DimHex}>{hint}</color></size>",
+                22f, TextAlignmentOptions.TopLeft, new Vector2(20f, -108f), new Vector2(-20f, -16f));
+
+            // The card: what is in the player's hands now.
+            var holder = HoloStyle.Box(frame, "Card", new Vector2(0f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(20f, -230f), new Vector2(-10f, -122f), HoloStyle.Tint(accent, 0.08f));
+            HoloStyle.Border(holder, 1f, HoloStyle.Tint(accent, 0.45f));
+            card = HoloStyle.Label(holder, string.Empty, 24f, TextAlignmentOptions.Center, new Vector2(12f, 8f), new Vector2(-12f, -8f));
+
+            var logBox = HoloStyle.Box(frame, "Log", Vector2.zero, new Vector2(0.5f, 1f),
+                new Vector2(20f, 62f), new Vector2(-10f, -240f), Color.clear);
+            log = HoloStyle.Label(logBox, string.Empty, 15f, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero);
+
+            var places = puzzle.Places;
+            float height = Mathf.Min(44f, 280f / places.Length - 6f);
+            for (int p = 0; p < places.Length; p++)
+            {
+                int place = p;
+                float top = 122f + p * (height + 6f);
+                var button = HoloStyle.Button(frame, places[p], 17f, new Vector2(0.5f, 1f), Vector2.one,
+                    new Vector2(10f, -top - height), new Vector2(-20f, -top), accent, () => Pick(place));
+                buttons.Add(button);
+                labels.Add(button.GetComponentInChildren<TextMeshProUGUI>());
+            }
+
+            var fb = HoloStyle.Box(frame, "Feedback", Vector2.zero, new Vector2(1f, 0f),
+                new Vector2(20f, 30f), new Vector2(-20f, 58f), Color.clear);
+            feedback = HoloStyle.Label(fb, string.Empty, 16f, TextAlignmentOptions.Left, Vector2.zero, Vector2.zero);
+
+            Redraw(null);
+            return buttons.Count > 0 ? buttons[0] : null;
+        }
+
+        public void Tick() { }
+
+        private void Pick(int place)
+        {
+            string thing = puzzle.Current;
+            var result = puzzle.Place(place);
+            if (result == MatchResult.Ignored) return;
+            string answer = result == MatchResult.Wrong
+                ? $"<color={WrongHex}>{thing} não vai em {puzzle.Places[place]}. Olhe de novo.</color>"
+                : result == MatchResult.Solved
+                    ? $"<color={HoloStyle.AccentHex}>{(string.IsNullOrWhiteSpace(solvedLine) ? "Tudo no seu lugar." : solvedLine)}</color>"
+                    : null;
+            Redraw(answer);
+            if (result == MatchResult.Solved)
+                foreach (var b in buttons) b.interactable = false;
+        }
+
+        private void Redraw(string answer)
+        {
+            card.text = puzzle.Solved
+                ? $"<color={HoloStyle.AccentHex}>Tudo no lugar</color>"
+                : $"<size=13><color={HoloStyle.DimHex}>NAS SUAS MÃOS</color></size>\n<b>{puzzle.Current}</b>";
+
+            var places = puzzle.Places;
+            for (int p = 0; p < labels.Count; p++)
+            {
+                int n = puzzle.Count(p);
+                labels[p].text = n == 0 ? places[p] : $"{places[p]}  <color={HoloStyle.AccentHex}><b>{n}</b></color>";
+            }
+
+            // The last few placements, newest first: the player sees the piles grow.
+            var sb = new StringBuilder();
+            for (int i = puzzle.Placed - 1, shown = 0; i >= 0 && shown < 5; i--, shown++)
+            {
+                var (thing, place) = puzzle.PlacedAt(i);
+                sb.Append($"<color={HoloStyle.DimHex}>{thing}  ›  </color>{places[place]}\n");
+            }
+            log.text = sb.ToString();
+
+            feedback.text = answer ?? $"<color={HoloStyle.DimHex}>{puzzle.Placed} de {puzzle.Total} no lugar.</color>";
+        }
+    }
 }

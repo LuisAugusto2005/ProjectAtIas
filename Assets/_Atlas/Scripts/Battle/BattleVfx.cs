@@ -11,8 +11,8 @@ namespace Atlas.Battle
     public sealed class BattleVfx : MonoBehaviour
     {
         private ParticleSystem sparks, motes, dust;
-        private Mesh quad, cube;
-        private Material brick;
+        private Mesh quad, cube, cylinder;
+        private Material brick, bronze;
 
         public static Color Hdr(Color c, float intensity) => new Color(c.r * intensity, c.g * intensity, c.b * intensity, c.a);
 
@@ -32,6 +32,8 @@ namespace Atlas.Battle
             // Built-in mesh, no temporary primitive: this can run inside a trigger callback (the arena starts the fight).
             cube = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
             brick = LitMaterial(new Color(0.7f, 0.5f, 0.34f));
+            cylinder = Resources.GetBuiltinResource<Mesh>("Cylinder.fbx");
+            bronze = LitMaterial(new Color(0.72f, 0.5f, 0.24f));
         }
 
         // ---------- building blocks ----------
@@ -327,6 +329,30 @@ namespace Atlas.Battle
             }
             StartCoroutine(Animate(0.35f, t => root.transform.localScale = new Vector3(1f, EaseOut(t), 1f)));
             Burst(ground + Vector3.up * 0.3f, new Color(0.62f, 0.47f, 0.33f, 0.8f), 14, 2f, 0.5f, 0.8f, false);
+            return root;
+        }
+
+        /// <summary>
+        /// A round bronze hoplite shield raised beside the player (Greece's phalanx companion). Same contract as
+        /// <see cref="ShieldWall"/>: its children fly off in <see cref="Shatter"/>.
+        /// </summary>
+        public GameObject Aspis(Vector3 ground, Vector3 facing)
+        {
+            var root = new GameObject("Aspis");
+            root.transform.SetParent(transform, true);
+            root.transform.SetPositionAndRotation(ground, Quaternion.LookRotation(Vector3.ProjectOnPlane(facing, Vector3.up), Vector3.up));
+            var face = MeshObject("Shield", cylinder, bronze);
+            face.transform.SetParent(root.transform, false);
+            face.transform.localPosition = new Vector3(0f, 0.85f, 0f);
+            face.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            face.transform.localScale = new Vector3(0.95f, 0.035f, 0.95f);
+            var boss = MeshObject("Boss", cylinder, brick);
+            boss.transform.SetParent(root.transform, false);
+            boss.transform.localPosition = new Vector3(0f, 0.85f, -0.05f);
+            boss.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            boss.transform.localScale = new Vector3(0.22f, 0.03f, 0.22f);
+            StartCoroutine(Animate(0.3f, t => root.transform.localScale = Vector3.one * EaseOut(t)));
+            Burst(ground + Vector3.up * 0.85f, Hdr(new Color(1f, 0.8f, 0.4f), 2f), 18, 3f, 0.12f, 0.5f);
             return root;
         }
 

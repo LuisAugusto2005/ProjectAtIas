@@ -1,0 +1,495 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Actor
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Ator
+  nodes:
+  - text: "Pois n\xE3o?"
+    againText: 
+    choices:
+    - text: "Posso ver uma m\xE1scara?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.theater'
+      reachesNodes:
+      - side.theater
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como \xE9 o teatro grego?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.theater
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem escreve as pe\xE7as?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ah, plateia! Mesmo com raios, ensaiamos: as Grandes Dion\xEDsias n\xE3o
+      v\xE3o esperar o c\xE9u se acalmar."
+    againText: 
+    choices:
+    - text: "Posso ver uma m\xE1scara?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.theater'
+      reachesNodes:
+      - side.theater
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como \xE9 o teatro grego?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.theater
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem escreve as pe\xE7as?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Cuide bem da m\xE1scara. No palco, ela \xE9 o rosto e a voz do personagem."
+    againText: 
+    choices:
+    - text: "Posso ver uma m\xE1scara?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.theater'
+      reachesNodes:
+      - side.theater
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como \xE9 o teatro grego?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.theater
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem escreve as pe\xE7as?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que na \xE1gora o Oleiro votou por conta pr\xF3pria. Daria uma boa
+      com\xE9dia: o homem que ia votar por rancor e mudou de ideia."
+    againText: 
+    choices:
+    - text: "Posso ver uma m\xE1scara?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.theater'
+      reachesNodes:
+      - side.theater
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como \xE9 o teatro grego?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.theater
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem escreve as pe\xE7as?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Soube que na \xE1gora um caco foi escrito por rancor. Trag\xE9dia ou com\xE9dia?
+      Arist\xF3fanes faria uma com\xE9dia, com certeza."
+    againText: 
+    choices:
+    - text: "Posso ver uma m\xE1scara?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.theater'
+      reachesNodes:
+      - side.theater
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como \xE9 o teatro grego?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.theater
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem escreve as pe\xE7as?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u abriu! Hoje a plateia vai encher a encosta inteira. Fique para
+      a pe\xE7a."
+    againText: 
+    choices:
+    - text: "Posso ver uma m\xE1scara?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.theater'
+      reachesNodes:
+      - side.theater
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como \xE9 o teatro grego?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.theater
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem escreve as pe\xE7as?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Isso que voc\xEA carrega n\xE3o \xE9 adere\xE7o de teatro. Mas no teatro
+      tudo vira adere\xE7o. Pergunte."
+    againText: 
+    choices:
+    - text: "Posso ver uma m\xE1scara?"
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!side.theater'
+      reachesNodes:
+      - side.theater
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Como \xE9 o teatro grego?"
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.theater
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem escreve as pe\xE7as?"
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Tome esta, do coro. Com uma m\xE1scara, um ator vira rei, deus, velha
+      ou soldado. Leve: dizem que d\xE1 coragem a quem a segura."
+    againText: 
+    choices:
+    - text: Obrigado!
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Trag\xE9dias e com\xE9dias, apresentadas nos festivais de Dioniso, como
+      as Grandes Dion\xEDsias. Os atores s\xE3o homens e usam m\xE1scaras, e a plateia
+      senta nos degraus da encosta."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "\xC9squilo, S\xF3focles e Eur\xEDpides escreveram trag\xE9dias; Arist\xF3fanes,
+      com\xE9dias. Todos tiveram pe\xE7as apresentadas aqui, em Atenas."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - voto_proprio
+    requiresNodes:
+    - line_a.complete
+    - '!echo.actor.a'
+    reachesNodes:
+    - echo.actor.a
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - voto_proprio=false
+    requiresNodes:
+    - line_a.complete
+    - '!echo.actor.a'
+    reachesNodes:
+    - echo.actor.a
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - side.theater
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

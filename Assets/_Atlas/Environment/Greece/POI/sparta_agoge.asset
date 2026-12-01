@@ -22,3 +22,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 o campo de treino. Em Esparta, meninos e meninas praticavam
     corrida e exerc\xEDcios desde cedo."
   onlyOnce: 1
+  requiresNode: 

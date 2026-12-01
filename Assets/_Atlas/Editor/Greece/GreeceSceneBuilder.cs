@@ -316,9 +316,14 @@ namespace Atlas.EditorTools.Greece
 
                 Progress("Level data", 0.85f);
                 var pois = CreatePois();
-                var potter = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Potter.asset", d => GreeceContent.Potter(d));
-                var spartanGirl = LoadOrCreate<DialogueAsset>(DialogueFolder + "/Spartan Girl.asset", d => GreeceContent.SpartanGirl(d));
                 var level = LoadOrCreate<LevelDefinition>(LevelPath, FillLevel);
+                // Items, nodes, quests, recap, dialogues and POI facts come from code (GreeceNarrative), like Japan's:
+                // the level asset is only created when missing, and these rewrite its content every build.
+                GreeceItemSetup.SetupItems();
+                GreeceNarrative.WriteDialogues();
+                GreeceItemSetup.SyncPoiFacts();
+                var potter = AssetDatabase.LoadAssetAtPath<DialogueAsset>(DialogueFolder + "/Potter.asset");
+                var spartanGirl = AssetDatabase.LoadAssetAtPath<DialogueAsset>(DialogueFolder + "/Spartan Girl.asset");
 
                 Progress("Player, Navigator and NPCs", 0.9f);
                 SetupPlayerAndSystems(level);
@@ -326,6 +331,8 @@ namespace Atlas.EditorTools.Greece
                 BuildNpcs(world, potter, spartanGirl);
                 // The Greek outfit with its own humanoid Animator (see PlayerCharacterVisual).
                 PlayerVisualSetup.UseGreekModel();
+                // Last, because it finds the player's spear, the terrain colliders and the arena the steps above made.
+                NarrativeSetup.Setup();
 
                 Progress("Saving", 0.97f);
                 RemoveStaleMeshes();
@@ -1034,8 +1041,6 @@ namespace Atlas.EditorTools.Greece
             level.levelId = "greece";
             level.displayName = "Grécia Antiga: Atenas e Esparta";
             level.baseContext = GreeceContent.BaseContext; // the Navigator persona lives only in Atlas.Core.NavigatorPersona
-            level.nodes = GreeceContent.Nodes();
-            level.keyItems = Array.Empty<KeyItem>();
             level.levelSelectScene = "SampleScene";
         }
 
@@ -1084,6 +1089,10 @@ namespace Atlas.EditorTools.Greece
             result[Slot.Fieldstone] = Lit("Fieldstone", new Color(0.6f, 0.57f, 0.52f), 0.08f);
             result[Slot.Ochre] = Lit("Painted Ochre", new Color(0.9f, 0.77f, 0.55f), 0.05f);
             result[Slot.Water] = Lit("Fountain Water", new Color(0.27f, 0.5f, 0.58f), 0.92f);
+            result[Slot.ClothPlain] = Lit("Cloth Plain", new Color(0.66f, 0.62f, 0.55f), 0.05f); // undyed linen: nobody who wears it speaks
+            result[Slot.ClothTeal] = Lit("Cloth Teal", new Color(0.1f, 0.5f, 0.5f), 0.1f);      // the Viajante
+            result[Slot.ClothGreen] = Lit("Cloth Green", new Color(0.34f, 0.5f, 0.24f), 0.1f);  // the Colhedora
+            result[Slot.ClothPurple] = Lit("Cloth Purple", new Color(0.42f, 0.2f, 0.5f), 0.1f); // the Ator
             return result;
         }
 

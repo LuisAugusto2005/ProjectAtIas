@@ -24,3 +24,4 @@ MonoBehaviour:
   fallbackText: "Bem-vindo \xE0 \xE1gora, o cora\xE7\xE3o de Atenas! Aqui se comprava,
     se discutia pol\xEDtica e se conversava sobre tudo."
   onlyOnce: 1
+  requiresNode: 

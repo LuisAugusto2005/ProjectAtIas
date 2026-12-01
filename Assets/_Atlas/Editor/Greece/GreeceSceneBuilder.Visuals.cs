@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
+using A = Atlas.EditorTools.Greece.GreeceArchitecture;
 
 namespace Atlas.EditorTools.Greece
 {
@@ -26,6 +27,114 @@ namespace Atlas.EditorTools.Greece
             Birds(root, birdMat);
             Smoke(root, ParticleMaterial("Particle Smoke", smoke));
             Pollen(root, ParticleMaterial("Particle Pollen", dot));
+            ZeusStorm(root, ParticleMaterial("Particle Storm Cloud", dot));
+        }
+
+        // ---------------------------------------------------------------- Zeus's storm
+
+        /// <summary>
+        /// The storm Zeus keeps over the mountain of the ruined temple: a slow wheel of dark cloud, lightning that flashes
+        /// and strikes around the mesa, and a local grade that darkens the air as the player climbs. It is the level's
+        /// landmark (seen from the crossroads, it says where the end is) and the narrative turns it off with the duel.
+        /// </summary>
+        private static void ZeusStorm(Transform root, Material cloud)
+        {
+            var group = Group("Tempestade de Zeus", root);
+            float top = GroundY + ArenaHeight;
+            var center = new Vector3(ArenaCenter.x, top, ArenaCenter.y);
+
+            var clouds = Particles("Nuvens de Tempestade", group, center + Vector3.up * 34f, cloud, 220, 22f);
+            var main = clouds.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(16f, 22f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(26f, 46f);
+            main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.32f, 0.34f, 0.42f), new Color(0.48f, 0.5f, 0.58f));
+            var emission = clouds.emission;
+            emission.rateOverTime = 10f;
+            var shape = clouds.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.radius = 48f;
+            shape.rotation = new Vector3(90f, 0f, 0f);
+            var orbit = clouds.velocityOverLifetime;
+            orbit.enabled = true;
+            orbit.space = ParticleSystemSimulationSpace.Local;
+            orbit.orbitalY = 0.05f; // a slow wheel around the temple
+            // x, y and z must share one curve mode (Unity logs "Particle Velocity curves must all be in the same mode").
+            orbit.x = new ParticleSystem.MinMaxCurve(0f, 0f);
+            orbit.y = new ParticleSystem.MinMaxCurve(-0.2f, 0.4f);
+            orbit.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+            var color = clouds.colorOverLifetime;
+            color.enabled = true;
+            color.color = Fade(Color.white, Color.white, 0.2f, 0.75f, 0.6f);
+
+            // Lightning: a point light high over the mesa and a jagged bolt shown during the flashes.
+            var lightObject = new GameObject("Relâmpago");
+            lightObject.transform.SetParent(group, false);
+            lightObject.transform.position = center + Vector3.up * 28f;
+            var flash = lightObject.AddComponent<Light>();
+            flash.type = LightType.Point;
+            flash.range = 200f;
+            flash.color = new Color(0.82f, 0.88f, 1f);
+            flash.intensity = 0f;
+            flash.shadows = LightShadows.None;
+            var bolt = new MeshBuilder();
+            var rng = new System.Random(9);
+            Vector3 p = Vector3.zero;
+            for (int i = 0; i < 9; i++)
+            {
+                Vector3 next = p + new Vector3(A.Range(rng, -2.5f, 2.5f), -3.4f, A.Range(rng, -2.5f, 2.5f));
+                Vector3 d = next - p;
+                bolt.Box((p + next) * 0.5f, new Vector3(0.22f, d.magnitude + 0.1f, 0.22f), Quaternion.FromToRotation(Vector3.up, d), 0);
+                p = next;
+            }
+            var boltObject = new GameObject("Raio");
+            boltObject.transform.SetParent(lightObject.transform, false);
+            boltObject.AddComponent<MeshFilter>().sharedMesh = SaveMesh(bolt.ToMesh("ZeusLightningBolt", out _), "ZeusLightningBolt");
+            var boltRenderer = boltObject.AddComponent<MeshRenderer>();
+            boltRenderer.sharedMaterial = LoadOrCreateMaterial("Lightning", Shader.Find("Universal Render Pipeline/Unlit"),
+                m => m.SetColor("_BaseColor", new Color(3f, 3.2f, 4f)));
+            boltRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            var lightning = lightObject.AddComponent<LightningFlash>();
+            var so = new SerializedObject(lightning);
+            so.FindProperty("bolt").objectReferenceValue = boltRenderer;
+            so.FindProperty("boltRadius").floatValue = 36f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            // Local grade: darker, colder and greyer as the camera nears the mountain (the sky stays global).
+            var volumeObject = new GameObject("Clima da Tempestade (Volume Local)");
+            volumeObject.transform.SetParent(group, false);
+            volumeObject.transform.position = center + Vector3.up * 6f;
+            var box = volumeObject.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.size = new Vector3(110f, 70f, 80f);
+            var volume = volumeObject.AddComponent<Volume>();
+            volume.isGlobal = false;
+            volume.blendDistance = 45f;
+            volume.priority = 20f;
+            volume.sharedProfile = StormProfile();
+        }
+
+        private static VolumeProfile StormProfile()
+        {
+            string path = Root + "/Greece Storm Post Processing.asset";
+            var existing = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+            if (existing != null) return existing;
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, path);
+            var grade = profile.Add<UnityEngine.Rendering.Universal.ColorAdjustments>();
+            grade.postExposure.Override(-0.7f);
+            grade.contrast.Override(12f);
+            grade.saturation.Override(-32f);
+            grade.colorFilter.Override(new Color(0.8f, 0.85f, 0.98f));
+            profile.Add<UnityEngine.Rendering.Universal.Vignette>().intensity.Override(0.28f);
+            foreach (var component in profile.components)
+            {
+                component.name = component.GetType().Name;
+                AssetDatabase.AddObjectToAsset(component, profile);
+            }
+            EditorUtility.SetDirty(profile);
+            return profile;
         }
 
         // ---------------------------------------------------------------- helpers

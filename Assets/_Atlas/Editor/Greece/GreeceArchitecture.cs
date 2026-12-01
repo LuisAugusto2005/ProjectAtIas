@@ -7,7 +7,9 @@ namespace Atlas.EditorTools.Greece
     {
         public const int Marble = 0, Limestone = 1, Plaster = 2, Roof = 3, Wood = 4, Bronze = 5, Blue = 6, Red = 7, Dark = 8,
             Adobe = 9, ClothWhite = 10, ClothRed = 11, ClothBlue = 12, ClothOchre = 13, Gold = 14, Paving = 15,
-            Leaf = 16, Hay = 17, Fieldstone = 18, Ochre = 19, Water = 20, Count = 21;
+            Leaf = 16, Hay = 17, Fieldstone = 18, Ochre = 19, Water = 20,
+            // Robes of the talkers the narrative added, and the plain linen of everyone who does not speak.
+            ClothPlain = 21, ClothTeal = 22, ClothGreen = 23, ClothPurple = 24, Count = 25;
     }
 
     /// <summary>

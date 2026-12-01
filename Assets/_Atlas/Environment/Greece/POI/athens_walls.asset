@@ -21,3 +21,4 @@ MonoBehaviour:
   fallbackText: "Estas s\xE3o as muralhas de Atenas. Repare nas Longas Muralhas a
     sudoeste: elas protegiam o caminho at\xE9 o porto."
   onlyOnce: 1
+  requiresNode: 

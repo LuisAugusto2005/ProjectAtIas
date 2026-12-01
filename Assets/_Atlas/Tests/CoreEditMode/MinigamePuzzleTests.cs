@@ -85,4 +85,24 @@ public class MinigamePuzzleTests
         Assert.IsTrue(puzzle.Solved);
     }
 
+    // Greece's ostraka: two piles share a name, so the counts are what the player reads at the end.
+    [Test]
+    public void Match_AWrongPlaceKeepsTheThing_AndTheCountsAddUp()
+    {
+        var things = new[] { "A1", "A2", "B1", "A3", "C1" };
+        var key = new[] { 0, 0, 1, 0, 2 };
+        var puzzle = new MatchPuzzle(things, new[] { "A", "B", "C" }, key, 5);
+
+        string first = puzzle.Current;
+        int right = key[Array.IndexOf(things, first)];
+        Assert.AreEqual(MatchResult.Wrong, puzzle.Place((right + 1) % 3));
+        Assert.AreEqual(first, puzzle.Current, "a wrong place must leave the same thing on the table");
+        Assert.AreEqual(0, puzzle.Placed);
+
+        while (!puzzle.Solved) puzzle.Place(key[Array.IndexOf(things, puzzle.Current)]);
+        Assert.AreEqual(new[] { 3, 1, 1 }, new[] { puzzle.Count(0), puzzle.Count(1), puzzle.Count(2) });
+        Assert.AreEqual(1, puzzle.Mistakes);
+        Assert.AreEqual(MatchResult.Ignored, puzzle.Place(0), "a solved match takes no more places");
+    }
+
 }

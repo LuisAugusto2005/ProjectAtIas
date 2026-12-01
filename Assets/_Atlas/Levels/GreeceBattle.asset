@@ -1,0 +1,308 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e99006bf483c5f4db2516a3994de557, type: 3}
+  m_Name: GreeceBattle
+  m_EditorClassIdentifier: Atlas.Core::Atlas.Core.BattleDefinition
+  bossName: Zeus
+  bossTitle: Rei dos deuses
+  bossBarLabel: Ira
+  bossMax: 240
+  playerBarLabel: Coragem
+  playerMax: 100
+  attackName: Atacar
+  attackDescription: "Um golpe de lan\xE7a. Est\xE1 sempre \xE0 m\xE3o, mas a Ira
+    de Zeus quase n\xE3o cede \xE0 for\xE7a."
+  attackMin: 14
+  attackMax: 18
+  memoryCommandName: Lembrar
+  memoryCommandDescription: "Use um dos ramos da coroa: o de Atenas, o de Esparta
+    e o dos deuses. Cada um \xE9 lembrado uma vez por duelo e acalma muito a Ira."
+  itemCommandName: Itens
+  itemCommandDescription: "Use o que as pessoas da Gr\xE9cia te deram pelo caminho.
+    Cada item serve uma vez."
+  correctAnswerDamage: 30
+  correctAnswerHeal: 10
+  finalQuestion: 1
+  wrongFinalRecovery: 0.15
+  finalQuestionLine: "Uma \xFAltima pergunta. Se voc\xEA lembrar, eu devolvo a tr\xE9gua."
+  correctLine: "Voc\xEA lembra... At\xE9 um trov\xE3o se cala quando algu\xE9m lembra
+    o que as cidades t\xEAm em comum."
+  wrongLine: "Est\xE1 vendo? Voc\xEAs esquecem. Por isso as cidades brigam."
+  introLine: "Tr\xEAs ramos, tran\xE7ados de novo. Mas a tr\xE9gua n\xE3o volta s\xF3
+    com folhas: Atenas e Esparta v\xE3o brigar de novo, e eu estou cansado de olhar."
+  victoryLine: "Chega de raios... Voc\xEA lembrou de Atenas, de Esparta e dos deuses
+    de todos. Talvez elas possam mesmo conviver."
+  navigatorVictoryLine: "Conseguimos! A Ira de Zeus passou. Ningu\xE9m venceu um
+    deus na for\xE7a: voc\xEA venceu lembrando o que as duas cidades dividem."
+  defeatLine: "Est\xE1 vendo? A tr\xE9gua n\xE3o volta. As estradas ficam com os
+    meus raios."
+  navigatorDefeatLine: "Respira. Voc\xEA n\xE3o perdeu: a Ira dele s\xF3 mostrou
+    que ainda falta lembrar algo. Pense no que Atenas e Esparta te contaram e tente
+    de novo."
+  firstAttackNavigatorLine: "Viu? For\xE7a quase n\xE3o acalma a Ira dele. Mem\xF3ria
+    vence for\xE7a: use Lembrar com os ramos da coroa."
+  retryNavigatorLine: "De novo! Agora voc\xEA j\xE1 conhece Zeus, ent\xE3o vou pular
+    a explica\xE7\xE3o. Lembre do que as pessoas te contaram."
+  tutorialNavigatorLine: "A barra l\xE1 em cima \xE9 a Ira dele. Atacar tira pouco;
+    lembrar o que voc\xEA viveu nas duas cidades acalma muito. E quando ele fraquejar,
+    vai te testar com perguntas."
+  noMemoriesHint: "Recupere os ramos da coroa nas quests da Gr\xE9cia."
+  bossRecoveredNavigatorLine: "A Ira dele subiu um pouco. Continue lembrando da Gr\xE9cia,
+    voc\xEA est\xE1 perto!"
+  shieldStatus: "Escudo da falange: bloqueia o pr\xF3ximo golpe"
+  boostStatus: "M\xE1scara do coro: +{0} no pr\xF3ximo Lembrar"
+  phases:
+  - name: "O c\xE9u fechado"
+    startsAt: 1
+    questionCount: 0
+    quizLine: 
+    openingLine: 
+    auraColor: {r: 0.75, g: 0.82, b: 1, a: 1}
+    moves:
+    - name: Raio
+      line: "Um raio para cada estrada onde voc\xEAs brigaram!"
+      minDamage: 10
+      maxDamage: 14
+      guardPercent: 0
+      visual: 7
+      weight: 1.4
+    - name: Investida
+      line: 
+      minDamage: 9
+      maxDamage: 13
+      guardPercent: 0
+      visual: 0
+      weight: 1
+  - name: "O trov\xE3o"
+    startsAt: 0.66
+    questionCount: 2
+    quizLine: "Voc\xEA diz que conhece as minhas cidades? Ent\xE3o responda, viajante."
+    openingLine: "Atenas vota, Esparta marcha, e as duas brigam. O trov\xE3o \xE9
+      para as duas!"
+    auraColor: {r: 0.6, g: 0.68, b: 1, a: 1}
+    moves:
+    - name: "Trov\xE3o do Olimpo"
+      line: "Ou\xE7a o Olimpo! L\xE1 de cima, as suas cidades parecem formigas brigando."
+      minDamage: 11
+      maxDamage: 15
+      guardPercent: 0
+      visual: 8
+      weight: 1.4
+    - name: Raio
+      line: "Um raio para cada estrada onde voc\xEAs brigaram!"
+      minDamage: 10
+      maxDamage: 14
+      guardPercent: 0
+      visual: 7
+      weight: 1.4
+  - name: "O ju\xEDzo"
+    startsAt: 0.33
+    questionCount: 2
+    quizLine: "Ainda de p\xE9? Vamos ver o quanto voc\xEA lembra da Gr\xE9cia."
+    openingLine: "Eu sou o juiz dos deuses. E o ju\xEDzo \xE9 meu!"
+    auraColor: {r: 1, g: 0.8, b: 0.35, a: 1}
+    moves:
+    - name: "Ju\xEDzo dos deuses"
+      line: Os deuses julgam, e eu sou o rei deles!
+      minDamage: 12
+      maxDamage: 16
+      guardPercent: 0
+      visual: 9
+      weight: 1.5
+    - name: "Trov\xE3o do Olimpo"
+      line: "Ou\xE7a o Olimpo! L\xE1 de cima, as suas cidades parecem formigas brigando."
+      minDamage: 11
+      maxDamage: 15
+      guardPercent: 0
+      visual: 8
+      weight: 1.4
+  memories:
+  - itemId: fragment_a
+    displayName: Ramo de Atenas
+    description: "Atenas votava as suas decis\xF5es, cada cidad\xE3o com o seu caco.
+      Lembrar disso abala Zeus."
+    power: 45
+    flag: voto_proprio
+    bonusIfFlagTrue: 1
+    bonusAmount: 15
+    bonusLine: "Voc\xEA devolveu o caco ao Oleiro, e ele votou pela cidade, n\xE3o
+      pelo rancor. Esse ramo pesa mais!"
+    powerIfFlagFalse: 20
+    counterDamageIfFlagFalse: 10
+    counterLine: "Um voto escrito por rancor! At\xE9 em Atenas o voto erra. Tome
+      de volta!"
+  - itemId: fragment_b
+    displayName: Ramo de Esparta
+    description: Na falange espartana, o escudo de cada um cobria o vizinho. Lembrar
+      disso acalma a Ira.
+    power: 40
+    flag: falange
+    bonusIfFlagTrue: 4
+    bonusAmount: 0
+    bonusLine: "Voc\xEA voltou para buscar o L\xEDcon na corrida, e agora ele vem
+      com voc\xEA: o escudo dele vai segurar o pr\xF3ximo golpe!"
+    powerIfFlagFalse: 40
+    counterDamageIfFlagFalse: 0
+    counterLine: 
+  - itemId: fragment_c
+    displayName: Ramo dos deuses
+    description: Atenienses e espartanos rezavam para os mesmos deuses. Lembrar disso
+      traz a coragem de volta.
+    power: 40
+    flag: ouviu_os_dois
+    bonusIfFlagTrue: 2
+    bonusAmount: 25
+    bonusLine: "Voc\xEA ouviu Atena e Poseidon: a Sacerdotisa e o Marinheiro devolvem
+      a sua coragem!"
+    powerIfFlagFalse: 40
+    counterDamageIfFlagFalse: 0
+    counterLine: 
+  items:
+  - itemId: item.olives
+    displayName: Azeitonas
+    description: Comida de viagem dos oliveirais. Devolve 25 de Coragem.
+    effect: 0
+    amount: 25
+  - itemId: item.broth
+    displayName: Caldo negro
+    description: "O caldo do refeit\xF3rio de Esparta. O gosto \xE9 ruim, mas devolve
+      30 de Coragem."
+    effect: 0
+    amount: 30
+  - itemId: item.mask
+    displayName: "M\xE1scara do coro"
+    description: "A m\xE1scara do teatro d\xE1 voz \xE0 mem\xF3ria: +15 no pr\xF3ximo
+      Lembrar."
+    effect: 2
+    amount: 15
+  questions:
+  - question: A que deusa era dedicado o Partenon?
+    answers:
+    - Atena
+    - "\xC1rtemis"
+    - Hera
+    - Afrodite
+    correctIndex: 0
+    explanation: "O Partenon foi constru\xEDdo entre 447 e 432 a.C. e era dedicado
+      \xE0 deusa Atena, protetora da cidade."
+    poiId: athens_acropolis
+    teachingNode: explore.acropolis
+  - question: "Como eram os templos e as est\xE1tuas gregas quando foram feitos?"
+    answers:
+    - Pintados com cores vivas
+    - Brancos, sem pintura
+    - Cobertos de ouro
+    - Pretos, de bronze
+    correctIndex: 0
+    explanation: "Os templos e as est\xE1tuas gregas eram pintados com cores vivas;
+      o branco que vemos hoje \xE9 resultado do tempo."
+    poiId: athens_acropolis
+    teachingNode: explore.acropolis
+  - question: O que acontecia com quem recebia mais votos no ostracismo?
+    answers:
+    - Passava dez anos longe de Atenas
+    - Virava rei da cidade
+    - Ganhava uma coroa de oliveira
+    - Era preso no Pireu
+    correctIndex: 0
+    explanation: "No ostracismo, os cidad\xE3os escreviam em cacos o nome de quem
+      queriam afastar. Quem recebia mais votos passava dez anos longe de Atenas."
+    poiId: athens_agora
+    teachingNode: explore.agora
+  - question: Quem podia votar na Assembleia de Atenas?
+    answers:
+    - "Homens adultos filhos de pai e m\xE3e atenienses"
+    - Todos os moradores da cidade
+    - "S\xF3 os sacerdotes"
+    - "S\xF3 os ricos e os estrangeiros"
+    correctIndex: 0
+    explanation: "S\xF3 eram cidad\xE3os os homens adultos filhos de pai e m\xE3e
+      atenienses; mulheres, estrangeiros e escravizados n\xE3o votavam."
+    poiId: athens_pnyx
+    teachingNode: explore.pnyx
+  - question: Quem atuava no teatro grego?
+    answers:
+    - "Homens, usando m\xE1scaras"
+    - "S\xF3 mulheres"
+    - "Escravizados, sem m\xE1scaras"
+    - "Crian\xE7as do coro"
+    correctIndex: 0
+    explanation: "No teatro grego, os atores eram homens e usavam m\xE1scaras."
+    poiId: athens_theater
+    teachingNode: explore.theater
+  - question: O que era uma trirreme?
+    answers:
+    - "Um navio a remo com tr\xEAs fileiras de remadores de cada lado"
+    - "Um templo de tr\xEAs andares"
+    - "Uma lan\xE7a de tr\xEAs pontas"
+    - "Um carro puxado por tr\xEAs cavalos"
+    correctIndex: 0
+    explanation: "Atenas tinha uma grande frota de trirremes: navios de guerra movidos
+      a remo, com tr\xEAs fileiras de remadores de cada lado."
+    poiId: athens_piraeus
+    teachingNode: explore.piraeus
+  - question: Quantos reis Esparta tinha ao mesmo tempo?
+    answers:
+    - Dois
+    - Um
+    - Nenhum
+    - "Tr\xEAs"
+    correctIndex: 0
+    explanation: Esparta tinha dois reis ao mesmo tempo.
+    poiId: sparta_villages
+    teachingNode: explore.sparta
+  - question: Como Esparta se protegia, por muito tempo?
+    answers:
+    - 'Sem muralhas: era um conjunto de vilarejos'
+    - Com muralhas de bronze
+    - "Com um fosso cheio de \xE1gua"
+    - Com as Longas Muralhas
+    correctIndex: 0
+    explanation: "Esparta era um conjunto de vilarejos no vale do rio Eurotas e,
+      por muito tempo, n\xE3o teve muralhas."
+    poiId: sparta_villages
+    teachingNode: explore.sparta
+  - question: "Com que idade, mais ou menos, os meninos espartanos come\xE7avam a
+      agog\xEA?"
+    answers:
+    - Por volta dos sete anos
+    - Aos dezoito
+    - Aos trinta
+    - Logo ao nascer
+    correctIndex: 0
+    explanation: "A agog\xEA, a educa\xE7\xE3o dos meninos espartanos, come\xE7ava
+      por volta dos sete anos."
+    poiId: sparta_agoge
+    teachingNode: explore.agoge
+  - question: "Segundo o mito, o que Atena ofereceu para ganhar a prote\xE7\xE3o
+      de Atenas?"
+    answers:
+    - Uma oliveira
+    - Um cavalo
+    - Um tridente
+    - Uma coruja de ouro
+    correctIndex: 0
+    explanation: "Segundo o mito, Atena e Poseidon disputaram a prote\xE7\xE3o de
+      Atenas. Atena ofereceu uma oliveira e venceu."
+    poiId: greece_olive_grove
+    teachingNode: explore.olive_grove
+  - question: "Como \xE9 a base de uma coluna d\xF3rica?"
+    answers:
+    - "Ela n\xE3o tem base: fica direto no piso do templo"
+    - Uma base redonda de bronze
+    - "Uma est\xE1tua de le\xE3o"
+    - Um degrau de madeira
+    correctIndex: 0
+    explanation: "As colunas d\xF3ricas n\xE3o t\xEAm base: ficam direto sobre o
+      piso do templo, o estil\xF3bato."
+    poiId: greece_temple_ruins
+    teachingNode: summit

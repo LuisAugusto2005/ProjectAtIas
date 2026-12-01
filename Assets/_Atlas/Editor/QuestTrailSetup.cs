@@ -44,13 +44,8 @@ namespace Atlas.EditorTools
             surface.layerMask = ~((1 << LayerMask.NameToLayer("Player")) | (1 << LayerMask.NameToLayer("UI")));
 
             // A scene being built is not saved yet, so it has no path or name: fall back to the level folder.
-            // A scene mid-build has no name, so the level is recognised by the root its builder makes. Brazil was
-            // missing from this list and its mesh was saved as "Scene_NavMesh.asset": a level whose root is not
-            // named here silently gets the wrong file, and the trail then has no mesh to walk.
             string name = !string.IsNullOrEmpty(scene.name) ? scene.name
-                : GameObject.Find("Japão") != null ? "Japan"
-                : GameObject.Find("Brasil") != null ? "Brazil"
-                : "Scene";
+                : GameObject.Find("Japão") != null ? "Japan" : GameObject.Find("Grécia") != null ? "Greece" : "Scene";
             string folder = !string.IsNullOrEmpty(scene.path) ? System.IO.Path.GetDirectoryName(scene.path).Replace('\\', '/') : "Assets/_Atlas/CulturalScenes";
             string assetPath = $"{folder}/{name}_NavMesh.asset";
 

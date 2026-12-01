@@ -157,6 +157,7 @@ namespace Atlas.Core
                     case MemoryBonus.ExtraPower: power += memory.bonusAmount; break;
                     case MemoryBonus.Heal: hit.heal = memory.bonusAmount; break;
                     case MemoryBonus.Assist: hit.assistDamage = memory.bonusAmount; break;
+                    case MemoryBonus.Guard: Shielded = hit.shieldRaised = true; break;
                 }
             }
             if (Boost > 0)

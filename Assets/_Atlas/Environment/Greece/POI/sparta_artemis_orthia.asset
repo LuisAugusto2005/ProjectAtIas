@@ -21,3 +21,4 @@ MonoBehaviour:
   fallbackText: "Este \xE9 o santu\xE1rio de \xC1rtemis \xD3rtia. Arque\xF3logos
     acharam aqui milhares de pequenas oferendas."
   onlyOnce: 1
+  requiresNode: 

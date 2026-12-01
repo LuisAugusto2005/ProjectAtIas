@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: greece_mountain_road
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: greece_mountain_road
+  displayName: Estrada da Montanha
+  facts: "Um templo grego era a casa do deus: a est\xE1tua dele ficava na sala interna,
+    a cela.\nOs sacrif\xEDcios e as ora\xE7\xF5es aconteciam no altar, do lado de
+    fora do templo."
+  fallbackText: "L\xE1 no alto da montanha h\xE1 um templo em ru\xEDnas, e as nuvens
+    de tempestade de Zeus est\xE3o bem em cima dele."
+  onlyOnce: 1
+  requiresNode: 

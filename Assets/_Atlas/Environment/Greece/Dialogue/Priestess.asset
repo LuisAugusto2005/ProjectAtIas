@@ -1,0 +1,1173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Priestess
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Sacerdotisa de Atena
+  nodes:
+  - text: "Pois n\xE3o?"
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Bem-vindo \xE0 Acr\xF3pole. Sou sacerdotisa de Atena. Desde que os raios
+      come\xE7aram, o altar est\xE1 vazio, e isso me tira o sono."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A cesta de s\xEDmbolos rolou at\xE9 o Propileu, a entrada da Acr\xF3pole,
+      do outro lado. Traga ao altar e devolva cada um ao seu deus."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA achou a cesta! Agora, no altar: cada s\xEDmbolo com o seu deus.
+      Atena, Poseidon, Zeus e \xC1rtemis esperam."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O altar est\xE1 completo de novo. Agora quero contar a hist\xF3ria da
+      oliveira, e saber o que voc\xEA pensa dela."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA ouviu o Marinheiro e voltou para me contar. Atena venceu a disputa,
+      mas o mar tamb\xE9m fez Atenas. As duas coisas podem ser verdade."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Atena deu a oliveira, e Atenas \xE9 dela. Fico feliz que voc\xEA pense
+      como eu. O ramo est\xE1 em boas m\xE3os."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Dizem que os raios largaram a escadaria da montanha. Que Atena guie os
+      seus passos l\xE1 em cima."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O c\xE9u limpou, e o altar brilha ao sol. Atena e Zeus, filha e pai, voltaram
+      a se olhar. Obrigada, viajante."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O que voc\xEA carrega n\xE3o \xE9 oferenda. Se tiver algo a dizer aos
+      deuses, diga com as m\xE3os livres."
+    againText: 
+    choices:
+    - text: Como posso ajudar?
+      nextNode: 10
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!line_c.contact'
+      reachesNodes:
+      - line_c.contact
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Onde ca\xEDram os s\xEDmbolos?"
+      nextNode: 11
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.contact
+      - '!line_c.symbols'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "O altar est\xE1 completo. E agora?"
+      nextNode: 12
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Para quem \xE9 o Partenon?"
+      nextNode: 15
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.parthenon
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Esparta tamb\xE9m honra Atena?"
+      nextNode: 16
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.chalkioikos
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "Quem \xE9 \xC1rtemis \xD3rtia?"
+      nextNode: 17
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes:
+      - lore.artemis
+      dimWhenRead: 1
+      opensPuzzle: 
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Os raios de Zeus derrubaram os s\xEDmbolos dos deuses do altar, e a cesta
+      rolou at\xE9 o Propileu, a entrada da Acr\xF3pole. Traga a cesta e devolva
+      cada s\xEDmbolo ao seu deus, aqui no altar."
+    againText: 
+    choices:
+    - text: Vou buscar.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Perto do Propileu, a entrada da Acr\xF3pole, no lado oeste, onde chega
+      a escadaria. \xC9 uma cesta pequena, com as figuras dentro."
+    againText: 
+    choices:
+    - text: "Vou l\xE1."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Atena e Poseidon disputaram esta cidade. Ele bateu o tridente na rocha
+      e fez brotar \xE1gua salgada; ela fez nascer uma oliveira, e venceu. O presente
+      dela era o melhor, n\xE3o era?"
+    againText: 
+    choices:
+    - text: O presente de Atena era o melhor.
+      nextNode: 13
+      setsFlags:
+      - ouviu_os_dois=false
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      reachesNodes:
+      - decision.c.athena
+      - line_c.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ouvi tamb\xE9m o Marinheiro: o mar fez Atenas forte."
+      nextNode: 14
+      setsFlags:
+      - ouviu_os_dois
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - line_c.symbols
+      - '!line_c.complete'
+      - line_c.sailor
+      reachesNodes:
+      - decision.c.both
+      - line_c.complete
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "Ainda n\xE3o sei."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Ent\xE3o estamos de acordo: a oliveira \xE9 de Atena, e Atenas tamb\xE9m.
+      Leve este ramo, que caiu da coroa partida aqui no altar. Ele \xE9 dos deuses,
+      de todos os gregos."
+    againText: 
+    choices:
+    - text: Obrigado, Sacerdotisa.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O Marinheiro disse isso? Ele tem raz\xE3o: foram as trirremes que salvaram
+      a cidade em Salamina. Atena venceu o mito, mas Poseidon ficou no porto. Leve
+      o ramo: \xE9 dos deuses, de todos."
+    againText: 
+    choices:
+    - text: Obrigado, Sacerdotisa.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O Partenon \xE9 de Atena, a protetora da cidade. Foi constru\xEDdo entre
+      447 e 432 antes de Cristo, em m\xE1rmore. E era pintado de cores vivas: o branco
+      de hoje \xE9 obra do tempo."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Honra! Na acr\xF3pole de Esparta fica o templo de Atena Calcieco, da Casa
+      de Bronze, com as paredes cobertas de placas de bronze. A mesma deusa, nas
+      duas cidades."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "\xC1rtemis \xE9 a deusa ca\xE7adora, irm\xE3 de Apolo, sempre com o arco.
+      Em Esparta, o santu\xE1rio de \xC1rtemis \xD3rtia fica na beira do rio, e l\xE1
+      se acharam milhares de pequenas oferendas."
+    againText: 
+    choices:
+    - text: "At\xE9 logo."
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 8
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 7
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - stair_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags:
+    - ouviu_os_dois
+    requiresNodes:
+    - line_c.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 6
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.complete
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.symbols
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - line_c.contact
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

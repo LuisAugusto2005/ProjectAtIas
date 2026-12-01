@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479cb5e8d1b1cdc40b5a895977614b60, type: 3}
+  m_Name: greece_temple_ruins
+  m_EditorClassIdentifier: Atlas.Navigator::PointOfInterestData
+  id: greece_temple_ruins
+  displayName: "Templo em Ru\xEDnas"
+  facts: "As colunas d\xF3ricas n\xE3o t\xEAm base: ficam direto sobre o piso do
+    templo, o estil\xF3bato.\nMuitas colunas eram feitas de tambores de pedra empilhados,
+    presos uns aos outros por pinos no centro.\nO capitel d\xF3rico \xE9 simples:
+    uma almofada arredondada e uma placa quadrada por cima. Sobre os capit\xE9is
+    se apoia a arquitrave.\nEm Ol\xEDmpia, onde aconteciam os Jogos, ficava uma enorme
+    est\xE1tua de Zeus feita pelo escultor F\xEDdias, o mesmo que cuidou das esculturas
+    do Partenon."
+  fallbackText: "O templo em ru\xEDnas! As colunas ca\xEDdas eram d\xF3ricas, como
+    as do Partenon: sem base, feitas de tambores de pedra empilhados."
+  onlyOnce: 1
+  requiresNode: 

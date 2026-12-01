@@ -36,6 +36,16 @@ by calling `BrazilNarrativeSetup.Setup()`. The Uruk rules apply unchanged, inclu
 
 Built on `feature/japan_narrative` with the same systems; contract in [Docs/JAPAN_NARRATIVE_SPEC.md](Docs/JAPAN_NARRATIVE_SPEC.md), facts in [Docs/JAPAN_FACTCHECK.md](Docs/JAPAN_FACTCHECK.md). Content has one source, `Editor/Japan/JapanNarrative.*.cs` (**Atlas > Japan > Update All Content**, **Check Content**). `Japan.unity` is regenerated whole by **Build Japan Scene**, which ends by calling `JapanNarrativeSetup.Setup()`: narrative wiring lives there, never in hand edits. Dialogue authoring helpers (`Talk`, `C`, `Info`, `Bye`) are shared in `Editor/Content/DialogueAuthoring.cs`; the Uruk rules above (state matrix, option order, mission items, echoes) apply to Japan unchanged, except that the sakaki scene and the duel need all three objects (user decision).
 
+## Greece level
+
+Built on `feat/greece_narrative` (cut from `feature/japan_narrative`) with the same systems; contract in
+[Docs/GREECE_NARRATIVE_SPEC.md](Docs/GREECE_NARRATIVE_SPEC.md), facts in [Docs/GREECE_FACTCHECK.md](Docs/GREECE_FACTCHECK.md).
+Content has one source, `Editor/Greece/GreeceNarrative.*.cs` (**Atlas > Greece > Update All Content**, **Check Content**).
+`Greece.unity` is regenerated whole by **Build Greece Scene**, which ends by calling `GreeceSceneBuilder.NarrativeSetup.Setup()`
+(nested in the builder so it reads the map's layout constants): narrative wiring lives there, never in hand edits. Same
+rule as Japan: the stair opens for one branch, the crown (final puzzle and duel) needs all three. New shared pieces:
+`MinigameKind.Match` (`MatchPuzzle`, `MatchBoard`) and `MemoryBonus.Guard` (an ally absorbs the next boss hit).
+
 ## Rules for this repo
 
 - Code, comments, identifiers and commits in English. Player-facing text in Brazilian Portuguese.
@@ -160,11 +170,15 @@ With the Editor **open**, the Unity CLI drives it directly and is much faster (i
 server only for agents; the CLI itself works on its own):
 
 ```bash
-unity recompile                                   # compile errors, in seconds
+unity command recompile                           # compile errors, in seconds (poll recompile_status)
 unity command run_tests --mode EditMode           # EditMode in place
 unity command run_tests --mode PlayMode --async_tests true   # then poll: unity command test_status
 unity command menu --path "Atlas/..." --timeout 180          # 30 s default is too short for reimports
 ```
+
+`unity command eval` gives up after 5 s on the main thread (the work goes on, the reply is an error): queue anything
+long with `EditorApplication.delayCall += ...` and read `unity command console` for its end. `capture_game_view
+--save_path` is relative to `Assets/`, so a capture lands inside the project: write to `Logs/` from an `eval` instead.
 
 Easier, and the only form that reads the result correctly:
 
@@ -179,7 +193,7 @@ on top of a live one **kills the first**: the framework logs "Playmode tests wer
 the player was stopped" and leaves `test_status` stuck on `"running"`, reporting a run that is
 already dead. The script normalises before looking, and refuses to start while a run is in flight.
 
-A **new script file is not compiled until it is imported**, and `unity recompile` does not import
+A **new script file is not compiled until it is imported**, and `unity command recompile` does not import
 it: a brand-new test file silently does not exist, and the suite passes with the old count. After
 adding a file, refresh the AssetDatabase (or let the Editor regain focus) and check the count went
 up before trusting a green run.

@@ -1,0 +1,337 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebc5fd89e0990543b500d3ed4cf2939, type: 3}
+  m_Name: Herm
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Dialogue.DialogueAsset
+  speakerName: Herma
+  nodes:
+  - text: "Uma herma: um pilar de pedra com a cabe\xE7a de Hermes. Na pedra, uma
+      pergunta gravada."
+    againText: 
+    choices:
+    - text: Ler a pergunta.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!herm_gate'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A herma do cruzamento: um pilar de pedra com a cabe\xE7a de Hermes, deus
+      dos viajantes. Gravada na pedra, uma pergunta."
+    againText: 
+    choices:
+    - text: Ler a pergunta.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!herm_gate'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: A pergunta continua gravada. O Viajante, perto da fonte do cruzamento,
+      deve saber a resposta.
+    againText: 
+    choices:
+    - text: Ler a pergunta.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!herm_gate'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Voc\xEA carrega algo, mas Hermes quer uma resposta, n\xE3o uma oferenda."
+    againText: 
+    choices:
+    - text: Ler a pergunta.
+      nextNode: 6
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!herm_gate'
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "Hermes parece sorrir na pedra. Quem viaja com a b\xEAn\xE7\xE3o dele chega
+      mais longe."
+    againText: 
+    choices:
+    - text: Obrigado, Hermes.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "O sol bate na herma. Algu\xE9m deixou um ramo de oliveira aos p\xE9s dela."
+    againText: 
+    choices:
+    - text: Seguir viagem.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: 'A pergunta gravada na pedra: qual deusa deu a oliveira a Atenas?'
+    againText: 
+    choices:
+    - text: Hera.
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Atena.
+      nextNode: 7
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.found'
+      reachesNodes:
+      - herm_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "\xC1rtemis."
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: 'O Viajante me contou: Atena.'
+      nextNode: 8
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - access_quest.found
+      reachesNodes:
+      - herm_gate
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: "N\xE3o sei."
+      nextNode: 9
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes:
+      - '!access_quest.found'
+      reachesNodes:
+      - access_quest
+      dimWhenRead: 0
+      opensPuzzle: 
+    - text: Volto depois.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: 'A pedra parece mais quente ao toque. Hermes aceita a resposta: foi Atena,
+      com a oliveira.'
+    againText: 
+    choices:
+    - text: Obrigado, Hermes.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: Hermes aceita a resposta que um viajante deu a outro. A estrada parece
+      mais leve.
+    againText: 
+    choices:
+    - text: Obrigado, Hermes.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  - text: "A pergunta continua gravada, e a herma, em sil\xEAncio. Talvez algu\xE9m
+      da estrada saiba: um viajante assustado est\xE1 perto da fonte."
+    againText: 
+    choices:
+    - text: Vou procurar o Viajante.
+      nextNode: -1
+      setsFlags: []
+      grantsItems: []
+      removesItems: []
+      requiresItems: []
+      requiresFlags: []
+      requiresNodes: []
+      reachesNodes: []
+      dimWhenRead: 0
+      opensPuzzle: 
+  openers:
+  - text: 
+    nextNode: 5
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - battle
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 4
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - herm_gate
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 3
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems:
+    - item.symbols
+    requiresFlags: []
+    requiresNodes:
+    - '!herm_gate'
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 2
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes:
+    - access_quest
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 
+  - text: 
+    nextNode: 1
+    setsFlags: []
+    grantsItems: []
+    removesItems: []
+    requiresItems: []
+    requiresFlags: []
+    requiresNodes: []
+    reachesNodes: []
+    dimWhenRead: 0
+    opensPuzzle: 

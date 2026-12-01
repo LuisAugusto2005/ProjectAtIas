@@ -392,6 +392,17 @@ namespace Atlas.Battle
                 hud.SetPlayer(Model.Player, Model.PlayerMax);
                 yield return Wait(0.5f);
             }
+            if (hit.shieldRaised)
+            {
+                // Guard: the ally from the quest takes a place beside the player; their shield takes the next blow.
+                yield return NavinSays(memory.bonusLine);
+                vfx.Ring(duelSpot, BattleVfx.Hdr(BattleHud.Gold, 2.4f), 2.4f, 0.7f);
+                vfx.Rise(At(duelSpot, 0.6f, 1.1f, 0f), BattleVfx.Hdr(BattleHud.Gold, 2f), 30, 0.6f);
+                if (shieldWall != null) Destroy(shieldWall);
+                shieldWall = vfx.Aspis(Ground(duelSpot + forward * 1.1f + right * 0.5f), forward);
+                yield return Wait(0.5f);
+                UpdateStatus();
+            }
             if (hit.counterDamage > 0)
             {
                 yield return BossSays(memory.counterLine);
@@ -489,6 +500,39 @@ namespace Atlas.Battle
                         Color red = BattleVfx.Hdr(new Color(0.55f, 0.05f, 0.08f), 2.2f);
                         for (int i = 0; i < 8; i++)
                             vfx.Stream(boss.Head + right * (i - 3.5f) * 0.45f, Chest(duelSpot), red, 16, 0.3f + i * 0.04f);
+                    });
+                    break;
+                case BossMoveVisual.Bolt: // Zeus: one thunderbolt thrown from his hand, then the sky answers on the player
+                    yield return boss.Cast(0.55f, () =>
+                    {
+                        Color white = BattleVfx.Hdr(new Color(0.85f, 0.9f, 1f), 4f);
+                        vfx.Stream(boss.Head + Vector3.up * 0.6f, Chest(duelSpot), white, 26, 0.12f);
+                        vfx.Stream(Chest(duelSpot) + Vector3.up * 9f, Chest(duelSpot), white, 18, 0.1f);
+                        vfx.Burst(Chest(duelSpot), white, 36, 7f, 0.16f, 0.45f);
+                        vfx.Ring(duelSpot, white, 2.6f, 0.4f);
+                        cam.Shake(0.3f, 0.35f);
+                    });
+                    break;
+                case BossMoveVisual.Thunder: // Zeus: thunder rolling out from him in rings along the floor
+                    yield return boss.Cast(0.7f, () =>
+                    {
+                        Color pale = BattleVfx.Hdr(new Color(0.7f, 0.78f, 1f), 2.2f);
+                        for (int i = 0; i < 4; i++) vfx.Ring(bossHome, pale * (1f - i * 0.18f), 3f + i * 3.2f, 0.5f + i * 0.2f);
+                        vfx.Stream(boss.Chest, Chest(duelSpot), pale, 40, 0.45f);
+                        cam.Shake(0.45f, 0.6f);
+                    });
+                    break;
+                case BossMoveVisual.Judgement: // Zeus: golden beams falling around the player, the gods' verdict
+                    yield return boss.Cast(0.8f, () =>
+                    {
+                        Color gold = BattleVfx.Hdr(new Color(1f, 0.82f, 0.4f), 3f);
+                        for (int i = 0; i < 6; i++)
+                        {
+                            Vector3 around = duelSpot + Quaternion.Euler(0f, i * 60f, 0f) * Vector3.forward * 1.8f;
+                            vfx.Stream(around + Vector3.up * 10f, around, gold, 14, 0.25f + i * 0.05f);
+                        }
+                        vfx.Ring(duelSpot, gold, 2.2f, 0.8f);
+                        vfx.Rise(duelSpot, gold, 30, 0.6f);
                     });
                     break;
                 default:
@@ -689,8 +733,8 @@ namespace Atlas.Battle
         private void UpdateStatus()
         {
             var parts = new List<string>();
-            if (Model.Shielded) parts.Add("Tijolo: bloqueia o próximo golpe");
-            if (Model.Boost > 0) parts.Add($"Selo: +{Model.Boost} no próximo Lembrar");
+            if (Model.Shielded) parts.Add(Def.shieldStatus);
+            if (Model.Boost > 0) parts.Add(string.Format(Def.boostStatus, Model.Boost));
             if (Model.GuardPercent > 0) parts.Add($"Muralha do rei: −{Model.GuardPercent}% no seu golpe");
             hud.SetStatus(string.Join("\n", parts));
         }
