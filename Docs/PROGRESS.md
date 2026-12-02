@@ -685,3 +685,23 @@ A branch sai de `feature/japan_narrative`, que ainda não está na `main`: os si
   ao lado do suporte que o mapa já desenha e passou a ser uma caixa invisível sobre ele (`Fixture`, (8, -133)).
 - Não jogado de ponta a ponta à mão: o caminho inteiro foi coberto pelo `LevelPlaythroughTests` (simulação), não por
   uma pessoa no controle.
+
+## Ataques dos bosses: coreografia, shaders e impacto (2026-12-02)
+
+- **Um golpe agora é uma cena em quatro tempos**: carga (a energia corre para o boss enquanto o nome e a fala
+  aparecem), soltura, viagem e impacto, com rescaldo. Tudo em `BossSpectacle` (um método por `BossMoveVisual`); as peças
+  ficam em `BattleVfx.Attack.cs` e `BattleFx.cs`. **O dano entra no quadro do impacto** (`hit`), não mais ~1 s depois.
+- O boss mantém os tempos de `Attack` e `Cast` (soltura em 0,55 s): os modelos animados encaixam sem mudar nada.
+- **Shaders em `Resources/BattleFx`** (só o código os usa; fora de Resources a build os descartaria): Energy, Particle,
+  Distortion, GroundMark (lê o Depth Texture), Spectre, Wave, Curtain. Cores entram como vetor linear HDR
+  (`BattleFx.Linear`). Cor de partícula emitida é Color32: o brilho vai no alfa (`BattleFx.Pack`).
+- **Escurecer o mundo sem apagar o golpe** (`BattleScreenFx`): as tempestades e noites dos níveis usam exposição negativa
+  e filtro de cor, que deixavam todo clarão cinza. Durante o golpe, o perfil "Battle Mood" neutraliza a correção e uma
+  cortina desenhada entre o mundo e os efeitos assume a escuridão. Tudo que deve brilhar usa fila acima de
+  `Transparent+4`. Perfis: **Atlas > Battle > Create Attack Look Profiles** (só cria o que falta).
+- Golpes novos no fim do enum: `Night` e `ClearThunder` (Tupã usava os tijolos de Gilgamesh e a tempestade de Susanoo).
+  `BrazilBattle.asset` foi atualizado junto com `BrazilBattleContent`.
+- **F10 (editor e development build)** toca todos os golpes do boss do nível em sequência, sem luta e sem dano.
+- Teste novo: `BossAttackTests` (cada golpe acerta uma vez, devolve o tempo e a luz, não deixa objetos).
+- Visto quadro a quadro nas quatro arenas (PlayMode em batch, 512 x 288). Falta: jogar na tela, medir FPS e ver numa
+  build; não há efeitos sonoros.

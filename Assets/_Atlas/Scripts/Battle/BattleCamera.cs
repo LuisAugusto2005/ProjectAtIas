@@ -14,6 +14,7 @@ namespace Atlas.Battle
         private float elapsed, duration;
         private float shakeAmplitude, shakeTime, shakeDuration;
         private float fovFrom, fovTo;
+        private float punch, punchTime, punchDuration;
         private float time;
 
         public BattleCamera(Camera camera)
@@ -43,7 +44,7 @@ namespace Atlas.Battle
         {
             fromPosition = CurrentPosition;
             fromLook = CurrentLook;
-            fovFrom = camera.fieldOfView;
+            fovFrom = Mathf.Lerp(fovFrom, fovTo, Blend); // not the camera's own: a punch may be on it
             toPosition = position;
             toLook = lookAt;
             if (fov > 0f) fovTo = fov;
@@ -59,6 +60,14 @@ namespace Atlas.Battle
             shakeTime = 0f;
         }
 
+        /// <summary>The lens kicks in by some degrees and eases back (a blow landing).</summary>
+        public void Punch(float degrees, float seconds)
+        {
+            punch = degrees;
+            punchTime = 0f;
+            punchDuration = Mathf.Max(0.01f, seconds);
+        }
+
         private float Blend => duration <= 0f ? 1f : Ease(Mathf.Clamp01(elapsed / duration));
         private Vector3 CurrentPosition => Vector3.Lerp(fromPosition, toPosition, Blend);
         private Vector3 CurrentLook => Vector3.Lerp(fromLook, toLook, Blend);
@@ -71,6 +80,7 @@ namespace Atlas.Battle
             time += dt;
             elapsed += dt;
             shakeTime += dt;
+            punchTime += dt;
             Apply();
         }
 
@@ -93,7 +103,8 @@ namespace Atlas.Battle
                 rotation *= Quaternion.Euler(0f, 0f, (Mathf.PerlinNoise(time * 23f, 5.1f) - 0.5f) * 6f * k);
             }
             transform.SetPositionAndRotation(position, rotation);
-            camera.fieldOfView = Mathf.Lerp(fovFrom, fovTo, Blend);
+            float kick = punchTime < punchDuration ? punch * Mathf.Pow(1f - punchTime / punchDuration, 2f) : 0f;
+            camera.fieldOfView = Mathf.Lerp(fovFrom, fovTo, Blend) - kick;
         }
     }
 }

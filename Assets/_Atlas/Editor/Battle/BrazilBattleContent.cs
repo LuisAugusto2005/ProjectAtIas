@@ -94,8 +94,8 @@ namespace Atlas.EditorTools
             d.bossRecoveredNavigatorLine = "O trovão subiu um pouco. Continue lembrando da mata, você está perto!";
 
             var strike = new BossMove { name = "Estrondo", line = "", minDamage = 9, maxDamage = 13, visual = BossMoveVisual.Strike, weight = 1f };
-            var thunder = new BossMove { name = "Trovão sem nuvem", line = "ESCUTE. O CÉU ESTÁ LIMPO, E AINDA ASSIM EU RONCO.", minDamage = 10, maxDamage = 14, visual = BossMoveVisual.Storm, weight = 1.4f };
-            var night = new BossMove { name = "Noite sem fim", line = "AQUI NÃO AMANHECE. NUNCA AMANHECEU.", minDamage = 11, maxDamage = 15, visual = BossMoveVisual.Wall, weight = 1.4f };
+            var thunder = new BossMove { name = "Trovão sem nuvem", line = "ESCUTE. O CÉU ESTÁ LIMPO, E AINDA ASSIM EU RONCO.", minDamage = 10, maxDamage = 14, visual = BossMoveVisual.ClearThunder, weight = 1.4f };
+            var night = new BossMove { name = "Noite sem fim", line = "AQUI NÃO AMANHECE. NUNCA AMANHECEU.", minDamage = 11, maxDamage = 15, visual = BossMoveVisual.Night, weight = 1.4f };
             var wind = new BossMove { name = "Vento da serra", line = "O VENTO QUE DESCE A SERRA É MEU TAMBÉM!", minDamage = 12, maxDamage = 16, visual = BossMoveVisual.Gale, weight = 1.5f };
 
             d.phases = new[]

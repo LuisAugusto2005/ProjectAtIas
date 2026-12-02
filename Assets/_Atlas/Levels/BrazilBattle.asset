@@ -72,7 +72,7 @@ MonoBehaviour:
       minDamage: 10
       maxDamage: 14
       guardPercent: 0
-      visual: 4
+      visual: 11
       weight: 1.4
     - name: Estrondo
       line: 
@@ -93,14 +93,14 @@ MonoBehaviour:
       minDamage: 11
       maxDamage: 15
       guardPercent: 0
-      visual: 1
+      visual: 10
       weight: 1.4
     - name: "Trov\xE3o sem nuvem"
       line: "ESCUTE. O C\xC9U EST\xC1 LIMPO, E AINDA ASSIM EU RONCO."
       minDamage: 10
       maxDamage: 14
       guardPercent: 0
-      visual: 4
+      visual: 11
       weight: 1.4
   - name: "O rel\xE2mpago"
     startsAt: 0.33
@@ -121,7 +121,7 @@ MonoBehaviour:
       minDamage: 11
       maxDamage: 15
       guardPercent: 0
-      visual: 1
+      visual: 10
       weight: 1.4
   memories:
   - itemId: fragment_a

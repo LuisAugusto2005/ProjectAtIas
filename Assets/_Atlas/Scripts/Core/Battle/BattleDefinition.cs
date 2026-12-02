@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Atlas.Core
 {
     // Serialized as an int: only ever append.
-    public enum BossMoveVisual { Strike, Wall, Lament, Flood, Storm, Gale, Serpent, Bolt, Thunder, Judgement }
+    public enum BossMoveVisual { Strike, Wall, Lament, Flood, Storm, Gale, Serpent, Bolt, Thunder, Judgement, Night, ClearThunder }
     public enum BattleItemEffect { Heal, Shield, Boost }
     // Guard: an ally steps in and the next boss hit is absorbed (Greece's phalanx companion).
     public enum MemoryBonus { None, ExtraPower, Heal, Assist, Guard }

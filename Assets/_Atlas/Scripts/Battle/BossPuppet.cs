@@ -25,6 +25,7 @@ namespace Atlas.Battle
         private float flash;
         private Color flashColor = Color.white;
         private float idleWeight = 1f;
+        private Color chargeColor = Color.black;
         private float time;
         private Renderer[] renderers;
         private MaterialPropertyBlock block;
@@ -65,6 +66,9 @@ namespace Atlas.Battle
             Height = Mathf.Max(0.5f, bounds.max.y - transform.position.y);
         }
 
+        /// <summary>The body lights up from inside while it gathers power for an attack. 0 = off.</summary>
+        public void SetCharge(Color color, float amount) => chargeColor = color * Mathf.Max(0f, amount);
+
         public void SetHome(Vector3 position, Quaternion rotation)
         {
             homePosition = position;
@@ -75,6 +79,7 @@ namespace Atlas.Battle
         public void ResetPose()
         {
             StopAllCoroutines();
+            chargeColor = Color.black;
             offset = Vector3.zero;
             pitch = roll = squash = flash = 0f;
             idleWeight = 1f;
@@ -94,7 +99,7 @@ namespace Atlas.Battle
             transform.localScale = new Vector3(homeScale.x * (1f + squash * 0.5f), homeScale.y * s * (1f - squash), homeScale.z * (1f + squash * 0.5f));
 
             flash = Mathf.MoveTowards(flash, 0f, Time.deltaTime * 5f);
-            Color emission = flashColor * (flash * flash * 0.9f);
+            Color emission = flashColor * (flash * flash * 0.9f) + chargeColor * 0.1f;
             foreach (var r in renderers)
             {
                 if (r == null) continue;
@@ -102,7 +107,8 @@ namespace Atlas.Battle
                 block.SetColor(EmissionId, emission);
                 r.SetPropertyBlock(block);
             }
-            if (auraLight != null) auraLight.intensity = Mathf.Lerp(auraLight.intensity, auraIntensity * (1f + 0.15f * Mathf.Sin(time * 3.1f)) + flash * 6f, Time.deltaTime * 6f);
+            if (auraLight != null) auraLight.intensity = Mathf.Lerp(auraLight.intensity, auraIntensity * (1f + 0.15f * Mathf.Sin(time * 3.1f)) + flash * 6f + chargeColor.maxColorComponent * 4f, Time.deltaTime * 6f);
+            if (auraLight != null) auraLight.color = Color.Lerp(Color.Lerp(auraColor, Color.white, 0.25f), Color.Lerp(chargeColor, Color.white, 0.4f), Mathf.Clamp01(chargeColor.maxColorComponent));
         }
 
         private void Trigger(string name)

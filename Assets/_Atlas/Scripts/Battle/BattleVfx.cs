@@ -8,7 +8,7 @@ namespace Atlas.Battle
     /// Code-built effects for the fight (no prefabs): bursts, ground rings, slashes, projectiles, erupting bricks,
     /// a flood spray, lament motes, the brick shield. Glows use HDR colours so the scene's bloom picks them up.
     /// </summary>
-    public sealed class BattleVfx : MonoBehaviour
+    public sealed partial class BattleVfx : MonoBehaviour
     {
         private ParticleSystem sparks, motes, dust;
         private Mesh quad, cube, cylinder;
@@ -34,6 +34,10 @@ namespace Atlas.Battle
             brick = LitMaterial(new Color(0.7f, 0.5f, 0.34f));
             cylinder = Resources.GetBuiltinResource<Mesh>("Cylinder.fbx");
             bronze = LitMaterial(new Color(0.72f, 0.5f, 0.24f));
+            // HDR light for the shared bursts: their colours are packed (BattleFx.Pack).
+            sparks.GetComponent<ParticleSystemRenderer>().sharedMaterial = BattleFx.Glow(BattleInk.SoftDot);
+            motes.GetComponent<ParticleSystemRenderer>().sharedMaterial = BattleFx.Glow(BattleInk.SoftDot);
+            BuildAttackSystems();
         }
 
         // ---------- building blocks ----------
@@ -82,7 +86,7 @@ namespace Atlas.Battle
             {
                 m = new Material(Shader.Find("Sprites/Default")) { mainTexture = texture };
             }
-            m.renderQueue = (int)RenderQueue.Transparent;
+            m.renderQueue = (int)RenderQueue.Transparent + 21; // over the battle curtain (BattleScreenFx)
             return m;
         }
 
@@ -149,7 +153,7 @@ namespace Atlas.Battle
         public void Burst(Vector3 position, Color color, int count, float speed, float size, float life, bool glow = true)
         {
             var system = glow ? sparks : dust;
-            var p = new ParticleSystem.EmitParams { position = position, startColor = color, applyShapeToPosition = false };
+            var p = new ParticleSystem.EmitParams { position = position, startColor = glow ? BattleFx.Pack(color) : color, applyShapeToPosition = false };
             for (int i = 0; i < count; i++)
             {
                 p.velocity = Random.onUnitSphere * speed * Random.Range(0.35f, 1f) + Vector3.up * speed * 0.3f;
@@ -162,7 +166,7 @@ namespace Atlas.Battle
         /// <summary>Slow glowing motes rising around a point (healing, aura bursts).</summary>
         public void Rise(Vector3 position, Color color, int count, float radius)
         {
-            var p = new ParticleSystem.EmitParams { startColor = color };
+            var p = new ParticleSystem.EmitParams { startColor = BattleFx.Pack(color) };
             for (int i = 0; i < count; i++)
             {
                 Vector2 disc = Random.insideUnitCircle * radius;
@@ -177,7 +181,7 @@ namespace Atlas.Battle
         /// <summary>Motes that drift from one point to another (the lament reaching the player).</summary>
         public void Stream(Vector3 from, Vector3 to, Color color, int count, float seconds)
         {
-            var p = new ParticleSystem.EmitParams { startColor = color };
+            var p = new ParticleSystem.EmitParams { startColor = BattleFx.Pack(color) };
             for (int i = 0; i < count; i++)
             {
                 p.position = from + Random.insideUnitSphere * 0.8f;
@@ -212,18 +216,33 @@ namespace Atlas.Battle
 
         private IEnumerator SlashRoutine(Vector3 center, Camera view, float angle, Color color, float size)
         {
-            var material = ParticleMaterial(true, BattleInk.Crescent);
-            material.SetFloat("_SoftDistance", 0.01f);
-            var go = MeshObject("Slash", quad, material);
+            // A blade of energy that sweeps a third of a turn in the plane of the picture, then is eaten away.
+            Vector4 hot = BattleFx.Linear(Color.Lerp(Hue(color), Color.white, 0.4f), 2.1f), edge = BattleFx.Linear(Hue(color), 1.4f);
+            var material = BattleFx.Energy(hot, edge, 0.1f);
+            material.SetVector("_Tiling", new Vector4(1.2f, 0.5f, 2.4f, 0.8f));
+            material.SetVector("_Scroll", new Vector4(1.6f, -0.6f, 2.2f, -0.9f));
+            material.SetVector("_FadeV", new Vector4(0.9f, 0.04f, 0f, 0f));
+            material.SetFloat("_FadeU", 0.3f);
+            material.SetFloat("_Soft", 0.05f);
             Vector3 toCamera = view != null ? (view.transform.position - center).normalized : Vector3.back;
-            go.transform.SetPositionAndRotation(center + toCamera * 0.6f, Quaternion.LookRotation(-toCamera, Vector3.up) * Quaternion.Euler(0f, 0f, angle));
-            yield return Animate(0.32f, t =>
+            Vector3 up = view != null ? view.transform.up : Vector3.up;
+            var go = MeshObject("Slash", BattleFx.Arc, material);
+            go.transform.position = center + toCamera * 0.5f;
+            yield return Animate(0.3f, t =>
             {
-                go.transform.localScale = Vector3.one * size * Mathf.Lerp(0.55f, 1.15f, EaseOut(t));
-                Tint(material, color * new Color(1f, 1f, 1f, t < 0.35f ? 1f : 1f - (t - 0.35f) / 0.65f));
+                float sweep = Mathf.Lerp(-75f, 55f, EaseOut(t));
+                go.transform.rotation = Quaternion.AngleAxis(angle + sweep, toCamera) * Quaternion.LookRotation(up, toCamera);
+                go.transform.localScale = Vector3.one * size * Mathf.Lerp(0.42f, 0.6f, EaseOut(t));
+                material.SetFloat("_Cut", Mathf.Lerp(0.02f, 0.95f, t * t));
             });
             Destroy(go);
             Destroy(material);
+        }
+
+        private static Color Hue(Color hdr)
+        {
+            float m = Mathf.Max(hdr.maxColorComponent, 1f);
+            return new Color(hdr.r / m, hdr.g / m, hdr.b / m);
         }
 
         /// <summary>A glowing shard with a trail along an arc. Yield it to wait for the impact.</summary>

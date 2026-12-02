@@ -52,6 +52,8 @@ namespace Atlas.Battle
         public bool grantTestRewards = true;
         [Tooltip("Editor and development builds only: this key starts the fight from anywhere. None = off.")]
         public Key testStartKey = Key.F9;
+        [Tooltip("Editor and development builds only: this key plays every attack of this boss in a row, without a fight. None = off.")]
+        public Key testAttacksKey = Key.F10;
 
         [Header("Events")]
         public UnityEvent onUnlocked = new UnityEvent();
@@ -81,6 +83,7 @@ namespace Atlas.Battle
         private LevelSession session;
         private BattleHud hud;
         private BattleVfx vfx;
+        private BossSpectacle spectacle;
         private BattleCamera cam;
         private Texture2D portraitTexture;
         private GameObject shieldWall;
@@ -143,8 +146,9 @@ namespace Atlas.Battle
 
         private void Update()
         {
-            if (InBattle || testStartKey == Key.None || Keyboard.current == null) return;
-            if ((Application.isEditor || Debug.isDebugBuild) && Keyboard.current[testStartKey].wasPressedThisFrame) StartNow();
+            if (InBattle || Keyboard.current == null || !(Application.isEditor || Debug.isDebugBuild)) return;
+            if (testStartKey != Key.None && Keyboard.current[testStartKey].wasPressedThisFrame) StartNow();
+            else if (testAttacksKey != Key.None && Keyboard.current[testAttacksKey].wasPressedThisFrame) ShowAttacks();
         }
 
         private void LateUpdate()
@@ -177,6 +181,43 @@ namespace Atlas.Battle
             // Standing inside the arena trigger starts the fight through BossArena; if nothing is wired, start here.
             for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();
             if (!InBattle) Begin();
+        }
+
+        /// <summary>Test shortcut: every attack of this boss in a row, phase by phase, with no fight and no damage.</summary>
+        [ContextMenu("Show All Attacks")]
+        public void ShowAttacks()
+        {
+            if (!Application.isPlaying || InBattle || definition == null || player == null) return;
+            StartCoroutine(ShowAttacksRoutine());
+        }
+
+        private IEnumerator ShowAttacksRoutine()
+        {
+            InBattle = true; // the arena must not start the real fight when the player lands in it
+            SkipIntro();
+            BattleStatus.Set(true);
+            Vector3 back = player.transform.position;
+            Quaternion facing = player.transform.rotation;
+            EnsureRuntime();
+            LockPlayer();
+            yield return hud.FadeTo(1f, 0.25f);
+            BattleFx.Warm();
+            PlaceActors();
+            cam.Cut(At(duelSpot, -3.3f, 1.55f, 1.9f), At(duelSpot, 6.5f, -1.1f, 1.7f), 50f);
+            yield return hud.FadeTo(0f, 0.4f);
+            var shown = new HashSet<BossMoveVisual>();
+            foreach (var phase in Def.phases)
+            foreach (var move in phase.moves)
+            {
+                if (!shown.Add(move.visual)) continue;
+                boss.SetAura(phase.auraColor, 1f);
+                yield return ShowMove(move, Recoil);
+                hud.HideBanner();
+                ShotPlayerTurn(0.8f);
+                yield return Wait(1f);
+            }
+            End();
+            TeleportPlayer(back, facing);
         }
 
         /// <summary>
@@ -219,6 +260,7 @@ namespace Atlas.Battle
             hud.SetupBars(Def.bossName, Def.bossBarLabel, Def.playerBarLabel, Model.PhaseMarks(), Model.BossMax, Model.PlayerMax);
 
             yield return hud.FadeTo(1f, 0.35f);
+            BattleFx.Warm(); // the screen is black: the textures of the attacks can take their time
             PlaceActors();
             if (Model.Phase != null) boss.SetAura(Model.Phase.auraColor, 1f);
             StartCoroutine(CapturePortrait(1.2f));
@@ -406,8 +448,14 @@ namespace Atlas.Battle
             if (hit.counterDamage > 0)
             {
                 yield return BossSays(memory.counterLine);
-                yield return boss.Cast(0.3f, () => vfx.Stream(boss.Chest, Chest(duelSpot), BattleVfx.Hdr(new Color(0.9f, 0.3f, 0.25f), 2f), 40, 0.6f));
-                yield return HurtPlayer(hit.counterDamage, false);
+                bool hurting = true;
+                IEnumerator Counter()
+                {
+                    yield return HurtPlayer(hit.counterDamage, false);
+                    hurting = false;
+                }
+                yield return spectacle.Counter(Stage(), () => StartCoroutine(Counter()));
+                while (hurting) yield return null;
             }
             hud.HideLine();
         }
@@ -446,102 +494,7 @@ namespace Atlas.Battle
             UpdateStatus();
             var turn = Model.BossAct();
             var move = turn.move;
-            // Side profile: both fighters in frame, so the move travels across the screen.
-            Vector3 mid = Vector3.Lerp(duelSpot, bossHome, 0.5f);
-            cam.Move(At(mid, -2.2f, -8.6f, 2.5f), mid + Vector3.up * 1.5f, 0.9f, 50f);
-            hud.ShowBanner(move.name);
-            yield return Wait(0.5f);
-            if (!string.IsNullOrWhiteSpace(move.line)) yield return BossSays(move.line, 1.2f);
-            hud.HideLine();
-
-            Vector3 bossFront = Ground(bossHome - forward * 1.5f);
-            Vector3 playerGround = duelSpot;
-            bool hurt = false;
-            switch (move.visual)
-            {
-                case BossMoveVisual.Wall:
-                    yield return boss.Cast(0.35f, () => StartCoroutine(vfx.Bricks(bossFront, playerGround, 8, 0.55f)));
-                    break;
-                case BossMoveVisual.Lament:
-                    yield return boss.Cast(0.7f, () =>
-                    {
-                        Color blue = BattleVfx.Hdr(new Color(0.3f, 0.45f, 1f), 1.3f);
-                        vfx.Ring(bossHome, blue, 4f, 0.9f);
-                        vfx.Ring(bossHome, blue * 0.7f, 7f, 1.3f);
-                        vfx.Stream(boss.Chest, Chest(duelSpot), BattleVfx.Hdr(new Color(0.3f, 0.45f, 1f), 2.2f), 70, 0.75f);
-                    });
-                    break;
-                case BossMoveVisual.Flood:
-                    yield return boss.Cast(0.6f, () => StartCoroutine(vfx.Flood(bossFront, playerGround + forward * 0.5f, new Color(0.3f, 0.8f, 1f), 0.65f)));
-                    break;
-                case BossMoveVisual.Storm: // Susanoo: bolts falling on the player
-                    yield return boss.Cast(0.6f, () =>
-                    {
-                        Color bolt = BattleVfx.Hdr(new Color(0.75f, 0.85f, 1f), 3f);
-                        for (int i = 0; i < 5; i++)
-                        {
-                            Vector3 target = Chest(duelSpot) + right * Random.Range(-1.2f, 1.2f);
-                            vfx.Stream(target + Vector3.up * (5f + i) + right * Random.Range(-0.5f, 0.5f), target, bolt, 14, 0.15f);
-                        }
-                        vfx.Ring(duelSpot, bolt, 3f, 0.5f);
-                    });
-                    break;
-                case BossMoveVisual.Gale: // Susanoo: a grey-white wind sweeping across the player
-                    yield return boss.Cast(0.5f, () =>
-                    {
-                        Color wind = BattleVfx.Hdr(new Color(0.82f, 0.88f, 0.92f), 1.8f);
-                        for (int i = 0; i < 6; i++)
-                            vfx.Stream(duelSpot - right * 8f + Vector3.up * (0.3f + i * 0.3f), duelSpot + right * 8f + Vector3.up * (0.3f + i * 0.3f), wind, 22, 0.55f);
-                    });
-                    break;
-                case BossMoveVisual.Serpent: // Susanoo: eight heads of Yamata no Orochi
-                    yield return boss.Cast(0.5f, () =>
-                    {
-                        Color red = BattleVfx.Hdr(new Color(0.55f, 0.05f, 0.08f), 2.2f);
-                        for (int i = 0; i < 8; i++)
-                            vfx.Stream(boss.Head + right * (i - 3.5f) * 0.45f, Chest(duelSpot), red, 16, 0.3f + i * 0.04f);
-                    });
-                    break;
-                case BossMoveVisual.Bolt: // Zeus: one thunderbolt thrown from his hand, then the sky answers on the player
-                    yield return boss.Cast(0.55f, () =>
-                    {
-                        Color white = BattleVfx.Hdr(new Color(0.85f, 0.9f, 1f), 4f);
-                        vfx.Stream(boss.Head + Vector3.up * 0.6f, Chest(duelSpot), white, 26, 0.12f);
-                        vfx.Stream(Chest(duelSpot) + Vector3.up * 9f, Chest(duelSpot), white, 18, 0.1f);
-                        vfx.Burst(Chest(duelSpot), white, 36, 7f, 0.16f, 0.45f);
-                        vfx.Ring(duelSpot, white, 2.6f, 0.4f);
-                        cam.Shake(0.3f, 0.35f);
-                    });
-                    break;
-                case BossMoveVisual.Thunder: // Zeus: thunder rolling out from him in rings along the floor
-                    yield return boss.Cast(0.7f, () =>
-                    {
-                        Color pale = BattleVfx.Hdr(new Color(0.7f, 0.78f, 1f), 2.2f);
-                        for (int i = 0; i < 4; i++) vfx.Ring(bossHome, pale * (1f - i * 0.18f), 3f + i * 3.2f, 0.5f + i * 0.2f);
-                        vfx.Stream(boss.Chest, Chest(duelSpot), pale, 40, 0.45f);
-                        cam.Shake(0.45f, 0.6f);
-                    });
-                    break;
-                case BossMoveVisual.Judgement: // Zeus: golden beams falling around the player, the gods' verdict
-                    yield return boss.Cast(0.8f, () =>
-                    {
-                        Color gold = BattleVfx.Hdr(new Color(1f, 0.82f, 0.4f), 3f);
-                        for (int i = 0; i < 6; i++)
-                        {
-                            Vector3 around = duelSpot + Quaternion.Euler(0f, i * 60f, 0f) * Vector3.forward * 1.8f;
-                            vfx.Stream(around + Vector3.up * 10f, around, gold, 14, 0.25f + i * 0.05f);
-                        }
-                        vfx.Ring(duelSpot, gold, 2.2f, 0.8f);
-                        vfx.Rise(duelSpot, gold, 30, 0.6f);
-                    });
-                    break;
-                default:
-                    hurt = true; // the hit lands at the end of the dash
-                    yield return boss.Lunge(duelSpot, duelDistance * 0.45f, () => StartCoroutine(HurtPlayer(turn.damage, turn.shielded)));
-                    yield return Wait(0.2f);
-                    break;
-            }
-            if (!hurt) yield return HurtPlayer(turn.damage, turn.shielded);
+            yield return ShowMove(move, () => HurtPlayer(turn.damage, turn.shielded));
             hud.HideBanner();
             UpdateStatus();
             if (move.guardPercent > 0 && !guardTipShown)
@@ -552,6 +505,37 @@ namespace Atlas.Battle
             }
             yield return Wait(0.3f);
         }
+
+        /// <summary>
+        /// The whole show of one boss move: announced while the boss gathers power, performed, and
+        /// <paramref name="onHit"/> started on the frame the blow lands. Ends when both are over.
+        /// </summary>
+        private IEnumerator ShowMove(BossMove move, Func<IEnumerator> onHit)
+        {
+            var stage = Stage();
+            spectacle.BeginCharge(move.visual, stage);
+            hud.ShowBanner(move.name);
+            yield return Wait(0.7f);
+            if (!string.IsNullOrWhiteSpace(move.line)) yield return BossSays(move.line, 1.2f);
+            hud.HideLine();
+
+            bool hurting = false;
+            IEnumerator Hit()
+            {
+                hurting = true;
+                if (onHit != null) yield return onHit();
+                hurting = false;
+            }
+            yield return spectacle.Perform(move.visual, stage, () => StartCoroutine(Hit()));
+            while (hurting) yield return null;
+        }
+
+        private DuelStage Stage() => new DuelStage
+        {
+            bossHome = bossHome, duelSpot = duelSpot, forward = forward, right = right, distance = duelDistance,
+            boss = boss, cam = cam, ground = Ground,
+            aura = Model != null && Model.Phase != null ? Model.Phase.auraColor : new Color(1f, 0.78f, 0.4f),
+        };
 
         private IEnumerator HurtPlayer(int damage, bool shielded)
         {
@@ -719,6 +703,7 @@ namespace Atlas.Battle
             hud.HideQuiz();
             hud.HideLine();
             hud.HideBanner();
+            vfx.Screen.Clear();
             if (shieldWall != null) Destroy(shieldWall);
             UnlockPlayer();
             InBattle = false;
@@ -781,6 +766,7 @@ namespace Atlas.Battle
             {
                 vfx = new GameObject("Battle VFX").AddComponent<BattleVfx>();
                 vfx.transform.SetParent(transform, false);
+                spectacle = new BossSpectacle(vfx);
             }
             if (boss == null) boss = PlaceholderBoss();
             var camera = exploreCamera != null ? exploreCamera.GetComponent<Camera>() : Camera.main;
@@ -826,6 +812,25 @@ namespace Atlas.Battle
             TeleportPlayer(duelSpot, Quaternion.LookRotation(forward));
             boss.SetHome(bossHome, Quaternion.LookRotation(-forward));
             boss.ResetPose();
+            if (Physics.Raycast(duelSpot + Vector3.up + forward * 2f, Vector3.down, out var floor, 4f, ~0, QueryTriggerInteraction.Ignore)
+                && floor.collider.TryGetComponent(out Renderer tiles) && FloorMaterial(floor, tiles) is Material tile)
+                vfx.TakeGround(BattleFx.AverageColor(tile));
+        }
+
+        /// <summary>The material under the hit: the arenas are merged meshes with one material per submesh.</summary>
+        private static Material FloorMaterial(RaycastHit hit, Renderer renderer)
+        {
+            var materials = renderer.sharedMaterials;
+            if (hit.collider is MeshCollider shape && shape.sharedMesh != null && hit.triangleIndex >= 0)
+            {
+                int index = hit.triangleIndex * 3;
+                for (int i = 0; i < shape.sharedMesh.subMeshCount && i < materials.Length; i++)
+                {
+                    var part = shape.sharedMesh.GetSubMesh(i);
+                    if (index >= part.indexStart && index < part.indexStart + part.indexCount && materials[i] != null) return materials[i];
+                }
+            }
+            return renderer.sharedMaterial;
         }
 
         private void LockPlayer()
