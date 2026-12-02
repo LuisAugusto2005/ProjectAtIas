@@ -267,6 +267,17 @@ namespace Atlas.EditorTools.Brazil
             var npc = existing != null ? existing.gameObject
                 : BrazilSceneBuilder.NewCharacter(root, "Tupã", at, target.eulerAngles.y, BSlot.Amethyst, null);
             if (npc == null) return false;
+            // Its own model (the duel's body at mound size), in its own colours, not a villager in amethyst.
+            var villager = npc.transform.Find("Animated Model");
+            if (villager != null) Object.DestroyImmediate(villager.gameObject);
+            if (BossModels.Visual(npc.transform, BossModels.Boss.Tupa, 1.7f) == null)
+                Debug.LogWarning("[Brazil Narrative] Tupã's model is missing; it has no body.");
+            if (npc.TryGetComponent(out CapsuleCollider capsule))
+            {
+                capsule.center = new Vector3(0f, 1.6f, 0f);
+                capsule.height = 3.2f;
+                capsule.radius = 0.6f;
+            }
             bool ok = Wire(npc, "Tupa");
             if (!npc.TryGetComponent(out QuestNodeRelocator relocator)) relocator = npc.AddComponent<QuestNodeRelocator>();
             relocator.movesOnNode = "battle";

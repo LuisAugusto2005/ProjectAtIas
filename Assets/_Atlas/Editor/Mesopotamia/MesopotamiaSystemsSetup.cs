@@ -24,7 +24,6 @@ namespace Atlas.EditorTools.Mesopotamia
         private const string Root = "Systems (Setup)";
         private const string DialogueFolder = "Assets/_Atlas/Environment/Mesopotamia/Dialogue";
         private const string MaterialFolder = "Assets/_Atlas/Environment/Mesopotamia/Materials";
-        private const string GilgameshModel = "Assets/_Atlas/Models/Bosses/Mesopotamia/Placeholder/GilgameshPlaceholder.fbx";
 
         private const float EannaX = -8f, EannaSouthZ = 110f;
         private static readonly Vector3 Eanna = new Vector3(EannaX, 0f, EannaSouthZ);
@@ -265,20 +264,9 @@ namespace Atlas.EditorTools.Mesopotamia
             capsule.height = 2f;
             capsule.radius = 0.4f;
 
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(GilgameshModel);
-            if (model == null) Debug.LogWarning($"[Systems] '{GilgameshModel}' missing; Gilgamesh has no body.");
-            else
-            {
-                var visual = npc.transform.Find("Model");
-                if (visual == null)
-                {
-                    visual = ((GameObject)PrefabUtility.InstantiatePrefab(model, npc.transform)).transform;
-                    visual.name = "Model";
-                }
-                visual.localPosition = Vector3.zero;
-                // Keep the FBX root's own rotation: it carries the -90° X axis fix, and identity lays him face down.
-                visual.localRotation = model.transform.localRotation;
-            }
+            // His own model at human size (the duel shows him twice as tall).
+            if (BossModels.Visual(npc.transform, BossModels.Boss.Gilgamesh, 1f) == null)
+                Debug.LogWarning("[Systems] Gilgamesh's model is missing; he has no body.");
 
             if (!npc.TryGetComponent(out NpcDialogue talk)) talk = npc.AddComponent<NpcDialogue>();
             talk.dialogue = Dialogue("Gilgamesh");

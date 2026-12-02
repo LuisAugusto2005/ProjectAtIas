@@ -26,8 +26,6 @@ namespace Atlas.EditorTools.Japan
         private const string DialogueFolder = "Assets/_Atlas/Environment/Japan/Dialogue";
         private const string MaterialFolder = "Assets/_Atlas/Environment/Japan/Materials";
         private const string ScenePath = "Assets/_Atlas/CulturalScenes/Japan.unity";
-        // Same placeholder body Mesopotamia uses for its king: the cheapest "boss look" there is.
-        private const string BossModel = "Assets/_Atlas/Models/Bosses/Mesopotamia/Placeholder/GilgameshPlaceholder.fbx";
 
         private static readonly string[] News = { "vale.news" };
 
@@ -219,27 +217,9 @@ namespace Atlas.EditorTools.Japan
             capsule.height = 3.2f;
             capsule.radius = 0.6f;
 
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(BossModel);
-            if (model == null) Debug.LogWarning($"[Japan Narrative] '{BossModel}' missing; Susanoo has no body.");
-            else
-            {
-                var visual = npc.transform.Find("Model");
-                if (visual == null)
-                {
-                    visual = ((GameObject)PrefabUtility.InstantiatePrefab(model, npc.transform)).transform;
-                    visual.name = "Model";
-                }
-                visual.localPosition = Vector3.zero;
-                visual.localRotation = model.transform.localRotation; // the FBX root carries its own axis fix
-                visual.localScale = Vector3.one * 1.7f;
-                var robe = JapanSceneBuilder.Cloth(JSlot.ClothStorm);
-                foreach (var r in visual.GetComponentsInChildren<Renderer>(true))
-                {
-                    var mats = r.sharedMaterials;
-                    for (int i = 0; i < mats.Length; i++) mats[i] = robe;
-                    r.sharedMaterials = mats;
-                }
-            }
+            // His own model (the duel's body at stage size), in his own colours.
+            if (BossModels.Visual(npc.transform, BossModels.Boss.Susanoo, 1.7f) == null)
+                Debug.LogWarning("[Japan Narrative] Susanoo's model is missing; he has no body.");
 
             Wire(npc.gameObject, "Susanoo");
             npc.GetComponent<QuestNpcTrigger>().reachesNodes = News; // his ending choice reaches `ending` itself

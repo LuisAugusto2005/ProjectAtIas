@@ -28,7 +28,6 @@ namespace Atlas.EditorTools.Greece
         internal static class NarrativeSetup
         {
             private const string RootName = "Narrativa (Setup)";
-            private const string BossModel = "Assets/_Atlas/Models/Bosses/Mesopotamia/Placeholder/GilgameshPlaceholder.fbx";
 
             private static readonly string[] News = { "hellas.news" };
 
@@ -239,27 +238,9 @@ namespace Atlas.EditorTools.Greece
                 capsule.height = 3.4f;
                 capsule.radius = 0.6f;
 
-                var model = AssetDatabase.LoadAssetAtPath<GameObject>(BossModel);
-                if (model == null) Debug.LogWarning($"[Greece Narrative] '{BossModel}' missing; Zeus has no body.");
-                else
-                {
-                    var visual = npc.transform.Find("Model");
-                    if (visual == null)
-                    {
-                        visual = ((GameObject)PrefabUtility.InstantiatePrefab(model, npc.transform)).transform;
-                        visual.name = "Model";
-                    }
-                    visual.localPosition = Vector3.zero;
-                    visual.localRotation = model.transform.localRotation; // the FBX root carries its own axis fix
-                    visual.localScale = Vector3.one * 1.8f;
-                    var robe = palette[Slot.Marble];
-                    foreach (var r in visual.GetComponentsInChildren<Renderer>(true))
-                    {
-                        var mats = r.sharedMaterials;
-                        for (int i = 0; i < mats.Length; i++) mats[i] = robe;
-                        r.sharedMaterials = mats;
-                    }
-                }
+                // His own model (the duel's body at temple size), in his own colours.
+                if (BossModels.Visual(npc.transform, BossModels.Boss.Zeus, 1.8f) == null)
+                    Debug.LogWarning("[Greece Narrative] Zeus's model is missing; he has no body.");
 
                 Wire(npc, "Zeus");
                 Relocate(npc, "battle", target, true);
