@@ -197,6 +197,20 @@ namespace Atlas.EditorTools.Mesopotamia
             }
         }
 
+        /// <summary>Copies another builder's faces in, moved through <paramref name="transform"/>.</summary>
+        public void Append(MeshBuilder other, Matrix4x4 transform)
+        {
+            int start = vertices.Count;
+            for (int i = 0; i < other.vertices.Count; i++)
+            {
+                vertices.Add(transform.MultiplyPoint3x4(other.vertices[i]));
+                normals.Add(transform.MultiplyVector(other.normals[i]).normalized);
+                colors.Add(other.colors[i]);
+                uvs.Add(other.uvs[i]);
+            }
+            foreach (int t in other.triangles) triangles.Add(start + t);
+        }
+
         public Mesh ToMesh(string name, bool tangents = false)
         {
             var mesh = new Mesh { name = name };

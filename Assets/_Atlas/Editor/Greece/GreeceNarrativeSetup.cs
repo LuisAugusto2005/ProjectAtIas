@@ -293,8 +293,7 @@ namespace Atlas.EditorTools.Greece
                     "Aperte E / X para ler a herma"));
 
                 // Line A: the urn by the agora's altar, ~20 m from the potter at his kilns.
-                count(Cube(root, "Urna dos Óstracos", "Ostraka Urn", FreeGround(new Vector2(-39f, 219f), 6f),
-                    new Vector3(0.7f, 0.9f, 0.7f), "Aperte E / X para contar os óstracos", "Terracotta Roof", PrimitiveType.Cylinder));
+                count(OstrakaUrn(root, FreeGround(new Vector2(-39f, 219f), 6f)));
 
                 // Line B: the spear-and-shield rack the builder draws in the training ground
                 // (GreeceArchitecture.TrainingGround: field-local (hw - 6, hl - 3) = world (8, -133)); spears lean to 3 m.
@@ -302,16 +301,16 @@ namespace Atlas.EditorTools.Greece
                     new Vector3(4.6f, 3.1f, 1.6f), 0f, "Aperte E / X para pegar lança e escudo"));
 
                 // Line C: the basket by the Propylaea, where the stair arrives on the Acropolis.
-                count(Cube(root, "Cesta de Símbolos", "Symbols Basket", FreeGround(new Vector2(-1f, 166f), 6f),
-                    new Vector3(0.6f, 0.45f, 0.6f), "Aperte E / X para pegar a cesta", "Hay"));
+                count(Modelled(root, "Cesta de Símbolos", "Symbols Basket", FreeGround(new Vector2(-1f, 166f), 6f), 180f,
+                    new Vector3(0.8f, 0.45f, 0.9f), "Aperte E / X para pegar a cesta", GreeceQuestProps.SymbolsBasket));
 
                 // Athena's altar exists in the map ("Altar de Atena", the builder's mesh); the box wraps it.
                 count(Fixture(root, "Altar de Atena (Setup)", "Athena Altar", Ground3(new Vector2(52f, 181f)),
                     new Vector3(3f, 1.6f, 2f), 90f, "Aperte E / X para o altar de Atena", encloses: "Altar de Atena"));
 
                 // The truce stone at the end of the east road, beside the foot of the stair.
-                count(Cube(root, "Marco da Trégua", "Truce Stone", FreeGround(new Vector2(75.5f, -10f), 4f),
-                    new Vector3(0.9f, 1.6f, 0.9f), "Aperte E / X para o marco da trégua", "Marble"));
+                count(Modelled(root, "Marco da Trégua", "Truce Stone", FreeGround(new Vector2(75.5f, -10f), 4f), 270f,
+                    new Vector3(0.95f, 1.8f, 0.8f), "Aperte E / X para o marco da trégua", GreeceQuestProps.TruceStone));
 
                 // The fallen column lies at the platform's entrance, left of the stair, outside the fight trigger.
                 var column = new Vector2(ArenaEdgeX + 15f, ArenaStairZ + 7f);
@@ -323,22 +322,19 @@ namespace Atlas.EditorTools.Greece
             private static Vector2 OlivePath => new Vector2(0.5f, 30f);
 
             /// <summary>
-            /// The column on its side: three drums and a capital, primitives in marble (the placeholder until art exists),
-            /// under one invisible box the player presses E on.
+            /// The column on its side: three fluted drums and the Doric capital (<see cref="GreeceQuestProps.FallenDrums"/>),
+            /// under one invisible box the player presses E on. A scene saved with the old primitive drums loses them here.
             /// </summary>
             private static bool FallenColumn(Transform root, Vector3 foot)
             {
                 var go = Child(root, "Coluna Caída");
                 go.transform.SetPositionAndRotation(foot, Quaternion.Euler(0f, 20f, 0f));
                 if (!go.TryGetComponent(out BoxCollider box)) box = go.AddComponent<BoxCollider>();
-                box.center = new Vector3(0f, 0.6f, 0f);
-                box.size = new Vector3(5.6f, 1.2f, 1.6f);
+                box.center = new Vector3(0.2f, 0.6f, 0f);
+                box.size = new Vector3(6f, 1.2f, 1.7f);
                 var drums = Child(go.transform, "Tambores Caídos");
-                for (int i = 0; i < 3; i++)
-                    Primitive(drums.transform, $"Tambor {i + 1}", PrimitiveType.Cylinder, new Vector3(-1.8f + i * 1.25f, 0.55f, (i % 2) * 0.12f),
-                        Quaternion.Euler(0f, 0f, 90f), new Vector3(1.05f, 0.58f, 1.05f), palette[Slot.Marble]);
-                Primitive(drums.transform, "Capitel", PrimitiveType.Cube, new Vector3(2.25f, 0.45f, 0.2f), Quaternion.Euler(0f, 12f, 0f),
-                    new Vector3(1.4f, 0.9f, 1.4f), palette[Slot.Marble]);
+                ClearChildren(drums.transform);
+                GreeceQuestProps.Dress(drums, "Fallen Column", GreeceQuestProps.FallenDrums);
                 bool ok = Attach(go, "Fallen Column", "Aperte E / X para a coluna caída");
                 if (go.TryGetComponent(out PropInteractable prop)) prop.speechPointOffset = new Vector3(0f, 2f, 0f);
                 return ok;
@@ -353,15 +349,9 @@ namespace Atlas.EditorTools.Greece
                 var fallen = root.Find("Coluna Caída");
                 if (fallen == null) return false;
                 var standing = Child(root, "Coluna Erguida");
-                standing.transform.SetPositionAndRotation(fallen.position + fallen.right * 3.6f, Quaternion.identity);
-                const float drum = 1.25f;
-                for (int i = 0; i < 4; i++)
-                    Primitive(standing.transform, $"Tambor {i + 1}", PrimitiveType.Cylinder, new Vector3(0f, drum * 0.5f + i * drum, 0f),
-                        Quaternion.identity, new Vector3(1.05f, drum * 0.5f, 1.05f), palette[Slot.Marble]);
-                Primitive(standing.transform, "Capitel", PrimitiveType.Cube, new Vector3(0f, 4 * drum + 0.3f, 0f), Quaternion.identity,
-                    new Vector3(1.5f, 0.6f, 1.5f), palette[Slot.Marble]);
-                Primitive(standing.transform, "Arquitrave", PrimitiveType.Cube, new Vector3(0f, 4 * drum + 0.95f, 0f), Quaternion.identity,
-                    new Vector3(1.6f, 0.7f, 3.4f), palette[Slot.Marble]);
+                standing.transform.SetPositionAndRotation(fallen.position + fallen.right * 3.6f, Quaternion.Euler(0f, fallen.eulerAngles.y, 0f));
+                ClearChildren(standing.transform);
+                GreeceQuestProps.Dress(standing, "Standing Column", GreeceQuestProps.StandingColumn);
                 var host = Child(root, "Coluna (Ativador)");
                 QuestNodeActivator.Configure(host, new[] { standing }, new[] { "final_puzzle" }, null, null, null);
                 QuestNodeActivator.Configure(host, new[] { fallen.Find("Tambores Caídos").gameObject }, null, null, new[] { "final_puzzle" }, null);
@@ -369,35 +359,45 @@ namespace Atlas.EditorTools.Greece
                 return true;
             }
 
-            private static GameObject Primitive(Transform parent, string name, PrimitiveType type, Vector3 local, Quaternion rotation,
-                Vector3 scale, Material material)
-            {
-                var existing = parent.Find(name);
-                var go = existing != null ? existing.gameObject : GameObject.CreatePrimitive(type);
-                go.name = name;
-                go.transform.SetParent(parent, false);
-                go.transform.localPosition = local;
-                go.transform.localRotation = rotation;
-                go.transform.localScale = scale;
-                if (go.TryGetComponent(out Collider c)) Object.DestroyImmediate(c); // the host's box is the only collider
-                go.GetComponent<MeshRenderer>().sharedMaterial = material;
-                return go;
-            }
-
-            /// <summary>A visible placeholder cube with collider: item sources and things the map lacks.</summary>
-            private static bool Cube(Transform root, string name, string file, Vector3? foot, Vector3 size, string prompt, string material,
-                PrimitiveType shape = PrimitiveType.Cube)
+            /// <summary>
+            /// The urn by the agora's altar: knocked over with its ostraka spilled until line A is closed, then standing
+            /// again ("A urna está de pé de novo", the urn's own <c>closed</c> line). Both bodies under one box.
+            /// </summary>
+            private static bool OstrakaUrn(Transform root, Vector3? foot)
             {
                 if (foot == null) return false;
-                var existing = root.Find(name);
-                var go = existing != null ? existing.gameObject : GameObject.CreatePrimitive(shape);
-                go.name = name;
-                go.transform.SetParent(root, true);
-                go.transform.position = foot.Value + Vector3.up * (size.y * 0.5f);
-                // Unity's cylinder is 2 units tall.
-                go.transform.localScale = shape == PrimitiveType.Cylinder ? new Vector3(size.x, size.y * 0.5f, size.z) : size;
-                var mat = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/{material}.mat");
-                if (mat != null) go.GetComponent<MeshRenderer>().sharedMaterial = mat;
+                var go = Child(root, "Urna dos Óstracos");
+                QuestPropDressing.StripPrimitive(go);
+                foreach (var stale in go.GetComponents<CapsuleCollider>()) Object.DestroyImmediate(stale); // the old cylinder's
+                go.transform.SetPositionAndRotation(foot.Value, Quaternion.Euler(0f, 160f, 0f));
+                QuestPropDressing.Box(go, new Vector3(1.1f, 0.85f, 1.2f), new Vector3(0f, 0f, 0.05f));
+                var fallen = GreeceQuestProps.Dress(go, "Ostraka Urn Fallen", GreeceQuestProps.UrnFallen);
+                var standing = GreeceQuestProps.Dress(go, "Ostraka Urn Standing", GreeceQuestProps.UrnStanding, "Modelo (de pé)");
+                QuestNodeActivator.Configure(go, new[] { fallen }, null, null, new[] { "line_a.complete" }, null);
+                QuestNodeActivator.Configure(go, new[] { standing }, new[] { "line_a.complete" }, null, null, null);
+                standing.SetActive(false);
+                return Attach(go, "Ostraka Urn", "Aperte E / X para contar os óstracos");
+            }
+
+            private static void ClearChildren(Transform parent)
+            {
+                for (int i = parent.childCount - 1; i >= 0; i--)
+                    if (parent.GetChild(i).name != QuestPropDressing.ModelChild) Object.DestroyImmediate(parent.GetChild(i).gameObject);
+            }
+
+            /// <summary>
+            /// A prop the map does not draw: an interaction box with its own model (<see cref="GreeceQuestProps"/>). A root
+            /// left by the old placeholder cube is stripped back to an empty transform and dressed in place.
+            /// </summary>
+            private static bool Modelled(Transform root, string name, string file, Vector3? foot, float yaw, Vector3 box, string prompt,
+                System.Action<MeshBuilder> model)
+            {
+                if (foot == null) return false;
+                var go = Child(root, name);
+                QuestPropDressing.StripPrimitive(go);
+                go.transform.SetPositionAndRotation(foot.Value, Quaternion.Euler(0f, yaw, 0f));
+                QuestPropDressing.Box(go, box);
+                GreeceQuestProps.Dress(go, file, model);
                 return Attach(go, file, prompt);
             }
 

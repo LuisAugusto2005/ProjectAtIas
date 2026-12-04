@@ -81,6 +81,7 @@ namespace Atlas.EditorTools.Mesopotamia
             Count(SetupStation(root, "Estação: Mosaico", MinigameKind.Mosaic, "final_puzzle", "Cone Mosaic",
                 Eanna + new Vector3(-5f, 0f, 3.9f) + Vector3.up * GroundY(new Vector2(EannaX - 5f, EannaSouthZ + 3.9f)),
                 0f, "Aperte E / X para completar o mosaico", false));
+            Count(DressMosaic(root));
             Count(SetupPortal(root));
             QuestTrailSetup.AddTo(scene);
 
@@ -391,6 +392,36 @@ namespace Atlas.EditorTools.Mesopotamia
             }
             EditorUtility.SetDirty(go);
             return prop.dialogue != null;
+        }
+
+        /// <summary>
+        /// What the mosaic station is about, on the wall itself: a panel of real cone heads at hand height on the gate
+        /// tower's mosaic, with a diamond of empty sockets in the middle ("no meio do desenho, faltam cones") and a basket
+        /// of loose cones on the floor below. From <c>final_puzzle</c> on, the gap is filled and the basket is gone.
+        /// The tower's inner mosaic face is at z = 3.12 in the Eanna's frame (MesopotamiaMapBuilder.BuildEanna), 0.78 m
+        /// behind the station.
+        /// </summary>
+        private static bool DressMosaic(Transform root)
+        {
+            var station = root.Find("Estação: Mosaico");
+            if (station == null) return false;
+            var props = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Props.mat");
+            GameObject Piece(string name, Mesh mesh, Vector3 local)
+            {
+                var saved = QuestPropDressing.SaveMesh(mesh, MesopotamiaQuestProps.MeshFolder, mesh.name);
+                var go = QuestPropDressing.Model(station.gameObject, saved, new[] { props }, name);
+                go.transform.localPosition = local;
+                return go;
+            }
+            const float wall = -0.775f;
+            var gap = Piece("Cones Faltando", MesopotamiaQuestProps.MosaicPanel(false), new Vector3(0f, 2.15f, wall));
+            var full = Piece("Cones Completos", MesopotamiaQuestProps.MosaicPanel(true), new Vector3(0f, 2.15f, wall));
+            var basket = Piece("Cesto de Cones", MesopotamiaQuestProps.ConeBasket(), new Vector3(-0.9f, 0f, -0.3f));
+            QuestNodeActivator.Configure(station.gameObject, new[] { gap, basket }, null, null, new[] { "final_puzzle" }, null);
+            QuestNodeActivator.Configure(station.gameObject, new[] { full }, new[] { "final_puzzle" }, null, null, null);
+            full.SetActive(false);
+            EditorUtility.SetDirty(station.gameObject);
+            return true;
         }
 
         // ------------------------------------------------------------ exit

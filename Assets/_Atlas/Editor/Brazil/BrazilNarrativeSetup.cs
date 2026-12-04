@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using MeshBuilder = Atlas.EditorTools.Greece.MeshBuilder;
 
 namespace Atlas.EditorTools.Brazil
 {
@@ -47,6 +48,7 @@ namespace Atlas.EditorTools.Brazil
         private static readonly Vector2 GroveCenter = new Vector2(55f, -45f);
         private static readonly Vector2 PedraCenter = new Vector2(-178f, 18f);
         private const float PedraTop = 32f;
+        private const float WaterLevel = GroundY - 1.1f; // river, lagoon and falls pool surface
         private static readonly Vector2 CraterCenter = new Vector2(128f, -112f);
         private const float CraterDepth = 26f, MoundHeight = 1.4f;
         private const float RampStart = 90f, RampSweep = 300f, RimHeight = 1f;
@@ -293,42 +295,61 @@ namespace Atlas.EditorTools.Brazil
         {
             // Linha A. Roots at the coivara, ~22 m from the flour house; the walk is the content.
             var coivara = RocaCenter + new Vector2(-12f, -6f);
-            count(Cube(root, "Coivara", "Coivara", Ground(coivara), new Vector3(1.4f, 0.5f, 1.4f),
-                "Aperte E / X para arrancar raízes", "Charred Wood"));
+            count(Modelled(root, "Coivara", "Coivara", Ground(coivara), YawTo(coivara, FlourHouseSpot),
+                new Vector3(1.9f, 0.9f, 1.9f), "Aperte E / X para arrancar raízes", BrazilQuestProps.Coivara));
             // The tipiti hangs inside the flour house, at its local (-2.6, 0, -1.4) (BrazilArchitecture.FlourHouse).
             float houseYaw = YawTo(FlourHouseSpot, VillageCenter + new Vector2(PalisadeRadius, 0f));
             var tipiti = FlourHouseSpot + Rotate(new Vector2(-2.6f, -1.4f), houseYaw);
             count(Fixture(root, "Tipiti", "Tipiti", Ground(tipiti), new Vector3(2f, 2.6f, 2f), houseYaw,
                 "Aperte E / X para fazer a farinha", speechY: 2.2f));
 
-            // Linha B. The canoe at the landing, and the pool at the foot of the falls.
+            // Linha B. The canoe at the landing, and the pool at the foot of the falls. The map draws neither at
+            // these spots (its canoes float further out), so each box gets a model of its own.
             var canoe = CanoeLanding + new Vector2(3f, -2f);
             count(Fixture(root, "Canoa de Casca", "Bark Canoe", Ground(canoe), new Vector3(2.4f, 1.6f, 5f),
-                YawTo(canoe, CanoeLanding + new Vector2(-8f, 0f)), "Aperte E / X para subir o rio"));
+                YawTo(canoe, CanoeLanding + new Vector2(-8f, 0f)), "Aperte E / X para subir o rio",
+                model: BrazilQuestProps.BarkCanoe));
             var pool = FallsPool + new Vector2(0f, -11f);
-            count(Fixture(root, "Poço da Cachoeira", "Falls Pool", Ground(pool), new Vector3(3.4f, 1.6f, 3.4f), 0f,
-                "Aperte E / X para encher a cabaça"));
+            var poolFoot = Ground(pool);
+            count(Fixture(root, "Poço da Cachoeira", "Falls Pool", poolFoot, new Vector3(3.4f, 1.6f, 3.4f), 0f,
+                "Aperte E / X para encher a cabaça", model: b => BrazilQuestProps.FallsLedge(b, WaterLevel - poolFoot.y)));
 
             // Linha C. Clay on the riverbank past the west gate, seeds on the plaza's drying racks.
             var bank = new Vector2(-62f, 106f);
-            count(Cube(root, "Barranco de Barro", "Clay Bank", Ground(bank), new Vector3(1.6f, 0.6f, 1.6f),
-                "Aperte E / X para tirar barro", "Clay"));
+            count(Modelled(root, "Barranco de Barro", "Clay Bank", Ground(bank), YawTo(bank, VillageCenter),
+                new Vector3(2.3f, 1f, 1.6f), "Aperte E / X para tirar barro", BrazilQuestProps.ClayBank, new Vector3(0f, 0f, -0.2f)));
             var racks = VillageCenter + Dir(200f) * 20f;
             count(Fixture(root, "Varais da Praça", "Drying Racks", Ground(racks), new Vector3(3f, 1.8f, 3f),
-                YawTo(racks, VillageCenter), "Aperte E / X para pegar sementes", speechY: 1.9f));
+                YawTo(racks, VillageCenter), "Aperte E / X para pegar sementes", speechY: 2.1f, model: BrazilQuestProps.DryingRacks));
 
             // Side quests. A log at the grove, the leaves on top of the rock lookout.
             var logs = GroveCenter + new Vector2(4f, -3f);
-            count(Cube(root, "Toras de Pau-Brasil", "Brazilwood Logs", Ground(logs), new Vector3(2.6f, 0.7f, 1.2f),
-                "Aperte E / X para carregar uma tora", "Bark"));
-            count(Cube(root, "Folhas da Pedra", "Rock Leaves", new Vector3(PedraCenter.x, GroundY + PedraTop, PedraCenter.y),
-                new Vector3(0.9f, 0.6f, 0.9f), "Aperte E / X para colher as folhas", "Leaf"));
+            count(Modelled(root, "Toras de Pau-Brasil", "Brazilwood Logs", Ground(logs), YawTo(logs, GroveCenter) + 90f,
+                new Vector3(2.4f, 1f, 1.3f), "Aperte E / X para carregar uma tora", BrazilQuestProps.BrazilwoodLogs));
+            count(Modelled(root, "Folhas da Pedra", "Rock Leaves", new Vector3(PedraCenter.x, GroundY + PedraTop, PedraCenter.y), 30f,
+                new Vector3(1f, 0.8f, 1f), "Aperte E / X para colher as folhas", BrazilQuestProps.RockLeaves));
+        }
+
+        /// <summary>
+        /// A prop the map does not draw: an interaction box with its own model (<see cref="BrazilQuestProps"/>). A root
+        /// left by the old placeholder cube is stripped back to an empty transform and dressed in place.
+        /// </summary>
+        private static bool Modelled(Transform root, string name, string file, Vector3 foot, float yaw, Vector3 box,
+            string prompt, System.Action<MeshBuilder> model, Vector3 boxOffset = default)
+        {
+            var go = Child(root, name);
+            QuestPropDressing.StripPrimitive(go);
+            go.transform.SetPositionAndRotation(foot, Quaternion.Euler(0f, yaw, 0f));
+            QuestPropDressing.Box(go, box, boxOffset);
+            BrazilQuestProps.Dress(go, file, model);
+            return Attach(go, file, prompt);
         }
 
         private static bool Fixture(Transform root, string name, string file, Vector3 foot, Vector3 size, float yaw,
-            string prompt, float speechY = 1.6f)
+            string prompt, float speechY = 1.6f, System.Action<MeshBuilder> model = null)
         {
             var go = Child(root, name);
+            if (model != null) BrazilQuestProps.Dress(go, file, model);
             go.transform.SetPositionAndRotation(foot, Quaternion.Euler(0f, yaw, 0f));
             if (!go.TryGetComponent(out BoxCollider box)) box = go.AddComponent<BoxCollider>();
             box.isTrigger = false;
@@ -342,24 +363,6 @@ namespace Atlas.EditorTools.Brazil
                 EditorUtility.SetDirty(prop);
             }
             return ok;
-        }
-
-        /// <summary>
-        /// A placeholder primitive where the player picks something up: an id plus an icon is the whole item, and
-        /// the source in the world is a cube until art exists (CLAUDE.md).
-        /// </summary>
-        private static bool Cube(Transform root, string name, string file, Vector3 foot, Vector3 size, string prompt,
-            string material)
-        {
-            var existing = root.Find(name);
-            var go = existing != null ? existing.gameObject : GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = name;
-            go.transform.SetParent(root, true);
-            go.transform.position = foot + Vector3.up * (size.y * 0.5f);
-            go.transform.localScale = size;
-            var mat = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/{material}.mat");
-            if (mat != null && go.TryGetComponent(out MeshRenderer renderer)) renderer.sharedMaterial = mat;
-            return Attach(go, file, prompt);
         }
 
         private static bool Attach(GameObject go, string file, string prompt)

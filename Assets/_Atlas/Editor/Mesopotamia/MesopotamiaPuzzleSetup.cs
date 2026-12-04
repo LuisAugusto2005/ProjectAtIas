@@ -83,37 +83,38 @@ namespace Atlas.EditorTools.Mesopotamia
             var root = (GameObject.Find(PuzzleRoot) ?? new GameObject(PuzzleRoot)).transform;
             int props = 0;
             // Porto: o pote de betume fica no cais do leste (x 46), uns 26 m do Barqueiro: a busca é a rota.
-            if (Placeholder(root, "Pote de Betume", "Bitumen Pot", Near("POI - Porto de Uruk", new Vector3(26f, 0f, -6f)),
-                    new Vector3(0.6f, 0.6f, 0.6f), "Aperte E / X para pegar o betume")) props++;
+            if (Modelled(root, "Pote de Betume", "Bitumen Pot", Near("POI - Porto de Uruk", new Vector3(26f, 0f, -6f)), 30f,
+                    new Vector3(0.7f, 0.65f, 0.7f), "Aperte E / X para pegar o betume", MesopotamiaQuestProps.BitumenPot)) props++;
             // Linha A: argila na margem do canal da cidade. Ela ficava amarrada ao POI do canal, que
             // mora numa ponte 57 m a NORDESTE da mesa: uma caminhada longa, por um trajeto que não se
             // vê de onde o Escriba pede. O canal desce para o sul e passa por (72, 95), na altura da
             // Casa das Tábuas, com 3,6 m entre o eixo e a borda do barranco: a margem oeste fica em
             // torno de x 68, uns 22 m a LESTE da mesa e à vista de quem sai dela.
-            if (Placeholder(root, "Margem de Argila", "Clay Bank", FreeGround(Ground(ClayBankSeed), 8f),
-                    new Vector3(1.2f, 0.4f, 1.2f), "Aperte E / X para pegar argila")) props++;
+            if (Modelled(root, "Margem de Argila", "Clay Bank", FreeGround(Ground(ClayBankSeed), 8f), 270f,
+                    new Vector3(1.6f, 0.45f, 1.4f), "Aperte E / X para pegar argila", MesopotamiaQuestProps.ClayBank)) props++;
             // A caixa acompanha a mesa maior (2,4 x 1,1), senão o E só pega no meio dela.
             if (AttachToExisting("Mesa do Escriba", "Scribe Desk", "Aperte E / X para usar a mesa",
                     new Vector3(2.6f, 1.4f, 1.6f))) props++;
             // Linha B: o balde ficava na aldeia de junco, a 265 m do canal — meio quilômetro de ida e
             // volta antes de o puzzle começar. Agora está no posto da estrada que sai do portão leste
             // (110, 140) rumo aos campos, a uns 20 m do shaduf e à vista de quem sai do portão.
-            if (Placeholder(root, "Balde de Junco", "Reed Bucket", FreeGround(Ground(BucketSeed), 8f),
-                    new Vector3(0.6f, 0.7f, 0.6f), "Aperte E / X para pegar o balde")) props++;
+            if (Modelled(root, "Balde de Junco", "Reed Bucket", FreeGround(Ground(BucketSeed), 8f), 200f,
+                    new Vector3(0.7f, 0.8f, 0.8f), "Aperte E / X para pegar o balde", MesopotamiaQuestProps.ReedBucket,
+                    new Vector3(0f, 0f, -0.1f))) props++;
             // Linha B: o shaduf é malha do mapa e é onde a linha acontece. Aqui ele ganha a fala e a
             // ponte de quest; a estação do minijogo vem depois, no Setup Systems.
             if (AttachToExisting("Shaduf", "Shaduf Lever", "Aperte E / X para puxar a vara",
                     new Vector3(2.4f, 2.2f, 1.6f))) props++;
             // Side quest da olaria: fora dos 4,5 m da grade de tijolos (que não tem collider), do lado de quem chega.
-            if (Placeholder(root, "Forma de Tijolo", "Brick Mould", Ground(BrickYard + new Vector2(5.8f, 1.5f)),
-                    new Vector3(1f, 0.3f, 0.6f), "Aperte E / X para moldar um tijolo")) props++;
+            if (Modelled(root, "Forma de Tijolo", "Brick Mould", Ground(BrickYard + new Vector2(5.8f, 1.5f)), 270f,
+                    new Vector3(1.2f, 0.35f, 1.1f), "Aperte E / X para moldar um tijolo", MesopotamiaQuestProps.BrickMould)) props++;
             // Linha C: brasas do braseiro gerado DIANTE do portão do Eanna, ao lado do guarda; sem ele, um novo.
             var gateBrazier = GateBrazier(root);
             if (gateBrazier != null) props++;
             // 3 m à frente do sacerdote, no mesmo piso do terraço (sem raio: ele bateria no telhado do templo).
             var priest = FindByName("Sacerdote de Anu");
-            if (priest != null && Brazier(root, "Altar de Anu", "Anu Altar",
-                    priest.transform.position + priest.transform.forward * 3f, "Aperte E / X para usar o altar")) props++;
+            if (priest != null && Altar(root, "Altar de Anu", "Anu Altar",
+                    priest.transform.position + priest.transform.forward * 3f, priest.transform.eulerAngles.y, "Aperte E / X para usar o altar")) props++;
             int cleaned = UnhookCourtyardBraziers(gateBrazier);
             MesopotamiaPlacementSetup.Place(); // o que mexe em objetos gerados: aposentados, malhas, folga
             MesopotamiaQuestPoiSetup.SetupCurrentScene(); // POI - Olaria; removes the stale quest POIs
@@ -169,8 +170,8 @@ namespace Atlas.EditorTools.Mesopotamia
         // ------------------------------------------------------------ o mundo reage
 
         /// <summary>
-        /// Placeholders that appear or vanish with the quest (QuestNodeActivator): the altar flame, clay on the desk,
-        /// mud in the sluices and water in the canal, roof smoke after the duel. Only shape and colour: art comes later.
+        /// Pieces of the world that appear or vanish with the quest (QuestNodeActivator): the altar flame, clay on the desk,
+        /// the furrow at the shaduf (dry, then running) and roof smoke after the duel.
         /// </summary>
         private static void WorldReactions(Transform root)
         {
@@ -183,8 +184,10 @@ namespace Atlas.EditorTools.Mesopotamia
             var altar = FindByName("Altar de Anu");
             if (altar != null)
             {
-                var flame = Reaction(host, "Chama do Altar", PrimitiveType.Sphere, altar.transform.position + Vector3.up * 1.7f,
-                    new Vector3(0.5f, 0.9f, 0.5f), new Color(1f, 0.55f, 0.1f), true);
+                // Tongues of flame in the map's glowing fire material, standing in the altar's bowl of ash.
+                var flame = Reaction(host, "Chama do Altar", MesopotamiaQuestProps.AltarFlame(),
+                    altar.transform.position + Vector3.up * (MesopotamiaQuestProps.AltarFireHeight - 0.04f), Quaternion.identity,
+                    AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Fire.mat"));
                 if (flame.GetComponentInChildren<Light>() == null)
                 {
                     var lightGo = new GameObject("Luz da Chama");
@@ -202,8 +205,8 @@ namespace Atlas.EditorTools.Mesopotamia
             {
                 var top = desk.GetComponentsInChildren<Renderer>().Select(r => r.bounds).DefaultIfEmpty(new Bounds(desk.transform.position, Vector3.one))
                     .Aggregate((a, b) => { a.Encapsulate(b); return a; });
-                var clay = Reaction(host, "Argila na Mesa", PrimitiveType.Cube, new Vector3(top.center.x, top.max.y + 0.06f, top.center.z),
-                    new Vector3(0.5f, 0.1f, 0.4f), new Color(0.35f, 0.24f, 0.16f), false);
+                var clay = Reaction(host, "Argila na Mesa", MesopotamiaQuestProps.DeskClay(), new Vector3(top.center.x, top.max.y, top.center.z),
+                    desk.transform.rotation, null);
                 Activate(host, "Argila na Mesa", clay, new[] { "line_a.clay" }, null);
             }
             // O sulco ao pé do shaduf: seco antes de a água subir, correndo depois. Ficava amarrado à
@@ -216,32 +219,35 @@ namespace Atlas.EditorTools.Mesopotamia
                 // desenharia a água por cima do próprio canal.
                 var foot = shaduf.transform.position;
                 var field = foot - shaduf.transform.forward * 4f + Vector3.up * 0.05f;
-                var dry = Reaction(host, "Sulco Seco", PrimitiveType.Cube, field,
-                    new Vector3(1.4f, 0.1f, 6f), new Color(0.42f, 0.33f, 0.21f), false);
-                dry.transform.rotation = shaduf.transform.rotation;
+                field -= Vector3.up * 0.05f;
+                var dry = Reaction(host, "Sulco Seco", MesopotamiaQuestProps.Furrow(false), field, shaduf.transform.rotation, null);
                 Activate(host, "Sulco Seco", dry, null, new[] { "line_b.water" });
-                var water = Reaction(host, "Água no Sulco", PrimitiveType.Cube, field + Vector3.up * 0.06f,
-                    new Vector3(1.2f, 0.12f, 6f), new Color(0.25f, 0.5f, 0.75f), false);
-                water.transform.rotation = shaduf.transform.rotation;
+                var water = Reaction(host, "Água no Sulco", MesopotamiaQuestProps.Furrow(true), field, shaduf.transform.rotation, null);
                 Activate(host, "Água no Sulco", water, new[] { "line_b.water" }, null);
             }
             var smoke = FindByName("Fumaça dos Telhados");
             if (smoke != null) Activate(host, "Fumaça dos Telhados", smoke, new[] { "battle" }, null);
         }
 
-        private static GameObject Reaction(Transform host, string name, PrimitiveType shape, Vector3 position, Vector3 scale,
-            Color color, bool unlit)
+        /// <summary>
+        /// A piece of the world that appears or vanishes with the quest: <paramref name="mesh"/> drawn with
+        /// <paramref name="material"/> (Props.mat when null; a mesh not yet saved goes to QuestProps). Decoration, never
+        /// in the way: no collider. A scene saved with the old primitive gets it replaced in place.
+        /// </summary>
+        private static GameObject Reaction(Transform host, string name, Mesh mesh, Vector3 position, Quaternion rotation, Material material)
         {
             var existing = host.Find(name);
-            var go = existing != null ? existing.gameObject : GameObject.CreatePrimitive(shape);
-            go.name = name;
+            var go = existing != null ? existing.gameObject : new GameObject(name);
             go.transform.SetParent(host, true);
-            go.transform.position = position;
-            go.transform.localScale = scale;
-            if (go.TryGetComponent(out Collider collider)) Object.DestroyImmediate(collider); // decoration, never in the way
-            var material = new Material(Shader.Find(unlit ? "Universal Render Pipeline/Unlit" : "Universal Render Pipeline/Lit"));
-            material.SetColor("_BaseColor", color);
-            go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            go.transform.SetPositionAndRotation(position, rotation);
+            go.transform.localScale = Vector3.one;
+            foreach (var collider in go.GetComponents<Collider>()) Object.DestroyImmediate(collider);
+            if (!AssetDatabase.Contains(mesh)) mesh = QuestPropDressing.SaveMesh(mesh, MesopotamiaQuestProps.MeshFolder, mesh.name);
+            if (!go.TryGetComponent(out MeshFilter filter)) filter = go.AddComponent<MeshFilter>();
+            filter.sharedMesh = mesh;
+            if (!go.TryGetComponent(out MeshRenderer renderer)) renderer = go.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material != null ? material : AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Props.mat");
+            EditorUtility.SetDirty(go);
             return go;
         }
 
@@ -395,25 +401,50 @@ namespace Atlas.EditorTools.Mesopotamia
 
         // ------------------------------------------------------------ objetos de rota
 
-        /// <summary>Cubo provisório com collider, alvo de E e ponte de quest.</summary>
-        private static bool Placeholder(Transform root, string name, string dialogueFile, Vector3? position,
-            Vector3 size, string prompt)
+        /// <summary>
+        /// A route prop with its own model (<see cref="MesopotamiaQuestProps"/>): solid box, E target and quest bridge on
+        /// the root, the mesh on a child. A scene saved with the old placeholder cube has it stripped back and dressed.
+        /// </summary>
+        private static bool Modelled(Transform root, string name, string dialogueFile, Vector3? position, float yaw,
+            Vector3 size, string prompt, System.Func<Mesh> model, Vector3 boxOffset = default)
         {
             if (position == null) return false;
             var existing = root.Find(name);
-            var go = existing != null ? existing.gameObject : GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = name;
+            var go = existing != null ? existing.gameObject : new GameObject(name);
             go.transform.SetParent(root, true);
-            go.transform.position = position.Value + Vector3.up * (size.y * 0.5f);
-            go.transform.localScale = size;
-            go.GetComponent<MeshRenderer>().sharedMaterial =
-                AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Props.mat");
-            // O collider do cubo já é sólido e do tamanho dele; a conversa fica um pouco acima.
+            QuestPropDressing.StripPrimitive(go);
+            go.transform.SetPositionAndRotation(position.Value, Quaternion.Euler(0f, yaw, 0f));
+            Dress(go, model());
+            QuestPropDressing.Box(go, size, boxOffset);
             Attach(go, dialogueFile, prompt, null);
             return true;
         }
 
-        /// <summary>Um braseiro de verdade (malha do mapa), para fogo e altar.</summary>
+        /// <summary>Hangs a vertex-coloured prop mesh (saved under QuestProps) on <paramref name="go"/>, drawn with Props.mat.</summary>
+        private static GameObject Dress(GameObject go, Mesh mesh, string child = QuestPropDressing.ModelChild)
+        {
+            var saved = QuestPropDressing.SaveMesh(mesh, MesopotamiaQuestProps.MeshFolder, mesh.name);
+            return QuestPropDressing.Model(go, saved, new[] { AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Props.mat") }, child);
+        }
+
+        /// <summary>
+        /// Anu's altar: whitewashed mud brick with a bronze bowl of cold ash on top (<see cref="MesopotamiaQuestProps.AnuAltar"/>).
+        /// It used to borrow the map's brazier, whose red coals contradicted "o altar está frio".
+        /// </summary>
+        private static bool Altar(Transform root, string name, string dialogueFile, Vector3? position, float yaw, string prompt)
+        {
+            if (position == null) return false;
+            var existing = root.Find(name);
+            var go = existing != null ? existing.gameObject : new GameObject(name);
+            go.transform.SetParent(root, false);
+            QuestPropDressing.StripPrimitive(go); // the brazier mesh it used to carry on its own root
+            go.transform.SetPositionAndRotation(position.Value, Quaternion.Euler(0f, yaw, 0f));
+            Dress(go, MesopotamiaQuestProps.AnuAltar());
+            Attach(go, dialogueFile, prompt, new Vector3(1.4f, 1.6f, 1.4f));
+            return true;
+        }
+
+        /// <summary>Um braseiro de verdade (malha do mapa), para o fogo do portão quando o mapa não tem um.</summary>
         private static bool Brazier(Transform root, string name, string dialogueFile, Vector3? position, string prompt)
         {
             if (position == null) return false;

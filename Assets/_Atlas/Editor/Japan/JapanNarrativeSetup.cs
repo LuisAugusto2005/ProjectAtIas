@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using L = Atlas.EditorTools.Japan.JapanSceneBuilder.Layout;
+using MeshBuilder = Atlas.EditorTools.Greece.MeshBuilder;
 
 namespace Atlas.EditorTools.Japan
 {
@@ -269,23 +270,23 @@ namespace Atlas.EditorTools.Japan
 
         private static void Props(Transform root, System.Action<bool> count)
         {
-            // Fixtures that already exist in the map get an invisible box; things that do not exist yet get a cube.
+            // Fixtures that already exist in the map get an invisible box; things that do not exist yet get a model.
             // Crossroads: the two Jizō statues stand at (-6.5, 6) turned 140°, their pair a little behind that point.
             count(Fixture(root, "Estátua de Jizō", "Jizo Statue", At(new Vector2(-6.76f, 5.72f), TerrainY(new Vector2(-6.76f, 5.72f))),
                 new Vector3(1.8f, 1.6f, 1.4f), 140f, "Aperte E / X para falar com a estátua de Jizō"));
 
             // Luggage: among the cherry trees of the spawn ring, ~25 m from the Viajante at (9, 8).
-            count(Cube(root, "Trouxa do Viajante", "Lost Luggage", FreeGround(new Vector2(-16f, 3f), 8f), new Vector3(0.7f, 0.5f, 0.5f),
-                "Aperte E / X para pegar a trouxa", "Cedar Wood"));
+            count(Modelled(root, "Trouxa do Viajante", "Lost Luggage", FreeGround(new Vector2(-16f, 3f), 8f), 110f,
+                new Vector3(0.9f, 0.55f, 0.75f), "Aperte E / X para pegar a trouxa", JapanQuestProps.Luggage));
 
             // Charcoal: by the road to the shrine, ~20 m up the street from the forge's smith (8.5, 75).
-            count(Cube(root, "Pilha de Carvão", "Charcoal Pile", FreeGround(new Vector2(16f, 56f), 8f), new Vector3(1.1f, 0.6f, 1.1f),
-                "Aperte E / X para pegar carvão", "Black Lacquer"));
+            count(Modelled(root, "Pilha de Carvão", "Charcoal Pile", FreeGround(new Vector2(16f, 56f), 8f), 200f,
+                new Vector3(1.7f, 0.75f, 1.4f), "Aperte E / X para pegar carvão", JapanQuestProps.Charcoal));
 
             // Lamp oil: a jar on the neighbouring pier, ~20 m from the lantern at the end of the third one.
             var jar = new Vector3(L.PierX[1] + 0.8f, L.GroundY + 0.13f, L.PierStartZ - 14f);
-            count(Cube(root, "Jarro de Óleo", "Oil Jar", jar, new Vector3(0.5f, 0.7f, 0.5f),
-                "Aperte E / X para pegar o jarro de óleo", "Cedar Wood"));
+            count(Modelled(root, "Jarro de Óleo", "Oil Jar", jar, 180f, new Vector3(0.6f, 0.7f, 0.6f),
+                "Aperte E / X para pegar o jarro de óleo", JapanQuestProps.OilJar));
 
             // The harbour lantern (tōmyōdai) is the third pier's end.
             var lantern = new Vector3(L.PierX[2], L.GroundY + 0.13f, L.PierStartZ - L.PierLength + 1.6f);
@@ -297,8 +298,8 @@ namespace Atlas.EditorTools.Japan
             count(Fixture(root, "Chōzuya", "Chozuya", basin, new Vector3(3f, 1.8f, 3f), 0f, "Aperte E / X para se purificar"));
 
             // A marker stone on the cape, beside the road's end, to read what the sea torii asks for.
-            count(Cube(root, "Torii do Mar", "Sea Torii", FreeGround(new Vector2(L.BridgeStartX - 3f, L.BridgeZ + 2.8f), 4f),
-                new Vector3(0.8f, 1.3f, 0.8f), "Aperte E / X para olhar o torii do mar", "Granite"));
+            count(Modelled(root, "Torii do Mar", "Sea Torii", FreeGround(new Vector2(L.BridgeStartX - 3f, L.BridgeZ + 2.8f), 4f), 90f,
+                new Vector3(1f, 1.6f, 0.75f), "Aperte E / X para olhar o torii do mar", JapanQuestProps.ToriiStone));
 
             // The sacred rock is the map's own iwakura, wrapped in its straw rope at the back of the stage
             // (JapanArchitecture.StormArena: radius * 0.72 along +X). A grey cube used to stand in for it at the stage's
@@ -324,18 +325,19 @@ namespace Atlas.EditorTools.Japan
             old.localScale = Vector3.one;
         }
 
-        /// <summary>A visible placeholder cube with collider: item sources and things the map lacks.</summary>
-        private static bool Cube(Transform root, string name, string file, Vector3? foot, Vector3 size, string prompt, string material)
+        /// <summary>
+        /// A prop the map does not draw: an interaction box with its own model (<see cref="JapanQuestProps"/>). A root
+        /// left by the old placeholder cube is stripped back to an empty transform and dressed in place.
+        /// </summary>
+        private static bool Modelled(Transform root, string name, string file, Vector3? foot, float yaw, Vector3 box, string prompt,
+            System.Action<MeshBuilder> model)
         {
             if (foot == null) return false;
-            var existing = root.Find(name);
-            var go = existing != null ? existing.gameObject : GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = name;
-            go.transform.SetParent(root, true);
-            go.transform.position = foot.Value + Vector3.up * (size.y * 0.5f);
-            go.transform.localScale = size;
-            var mat = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/{material}.mat");
-            if (mat != null) go.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            var go = Child(root, name);
+            QuestPropDressing.StripPrimitive(go);
+            go.transform.SetPositionAndRotation(foot.Value, Quaternion.Euler(0f, yaw, 0f));
+            QuestPropDressing.Box(go, box);
+            JapanQuestProps.Dress(go, file, model);
             return Attach(go, file, prompt);
         }
 
