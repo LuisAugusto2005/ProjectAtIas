@@ -9,6 +9,51 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: ArmBandBBL
     second: {fileID: 2100000, guid: d273893be1e0ede4392bce7a7b842d18, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ArmBandBBR
+    second: {fileID: 2100000, guid: 5fef08e9e41317240a0a6880f5402de7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BaseBody
+    second: {fileID: 2100000, guid: 39cadccc360825445b436ddc8a53bdc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cocar
+    second: {fileID: 2100000, guid: 9087baba9cb6a704f9c2bf480a5e0cf4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CocarBase
+    second: {fileID: 2100000, guid: dd4e1d7f06d5cb046a655310214a736f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Feather
+    second: {fileID: 2100000, guid: e713b891c6d990943bc4771dc277443b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HairBB
+    second: {fileID: 2100000, guid: 65073c64aba52754e82f67c84fdde7f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeafBelt
+    second: {fileID: 2100000, guid: 68c5c723b33b77145909f243582f11d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LegsBB
+    second: {fileID: 2100000, guid: 9c9eeaf41203755479de1f896cb64c4c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Thighs
+    second: {fileID: 2100000, guid: 6d6c50d2bef5fa94da761ef402e1fa1a, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
@@ -103,13 +148,13 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 0
+  animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
-  userData: atlas-boss-model-v1
+  userData: atlas-boss-model-v2
   assetBundleName: 
   assetBundleVariant: 

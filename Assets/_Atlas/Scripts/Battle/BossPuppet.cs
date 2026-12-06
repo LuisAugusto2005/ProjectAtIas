@@ -4,10 +4,10 @@ using UnityEngine;
 namespace Atlas.Battle
 {
     /// <summary>
-    /// Makes a static boss model act in the fight: breathing idle, lunges, casts, recoils with a flash, kneeling
-    /// on defeat, and a coloured aura per phase. Works on any model (it only moves this transform).
-    /// If the model has an Animator with triggers named Attack, Cast, Hit, Stagger or Defeat, they are fired too,
-    /// so a future animated model only needs those clips.
+    /// Makes a boss act in the fight: breathing idle, lunges, casts, recoils with a flash, kneeling on defeat, and a
+    /// coloured aura per phase. It moves this transform, which works on any model. When the model has an Animator
+    /// (Boss.controller), the triggers Attack, Cast, Hit, Stagger and Defeat play its clips and the transform only
+    /// carries what a clip cannot: the dash toward the player, a short push back, and a little of the lean.
     /// </summary>
     public sealed class BossPuppet : MonoBehaviour
     {
@@ -15,6 +15,8 @@ namespace Atlas.Battle
         public Animator animator;
         [Min(0f)] public float idleBob = 0.06f;
         [Min(0f)] public float idleSway = 1.5f;
+        [Tooltip("With clips: seconds into Attack when the blow lands (the dash ends there).")]
+        [Min(0.15f)] public float attackImpact = 0.67f;
 
         private Vector3 homePosition;
         private Quaternion homeRotation;
@@ -40,6 +42,9 @@ namespace Atlas.Battle
         public Vector3 Chest => transform.position + Vector3.up * Height * 0.62f;
         public Vector3 Head => transform.position + Vector3.up * Height * 0.9f;
         public Vector3 Forward => homeRotation * Vector3.forward;
+        /// <summary>The clips do the posing; the transform keeps only a little of its own lean on top of them.</summary>
+        public bool Animated => animator != null && animator.runtimeAnimatorController != null;
+        private float Lean => Animated ? 0.25f : 1f;
 
         private void Awake()
         {
@@ -85,18 +90,25 @@ namespace Atlas.Battle
             idleWeight = 1f;
             transform.localScale = homeScale;
             SetAura(auraColor, 1f);
+            if (Animated)
+            {
+                animator.Rebind(); // back to Idle, off its knees
+                animator.Update(0f);
+            }
         }
 
         private void Update()
         {
             time += Time.deltaTime;
             float breathe = Mathf.Sin(time * 1.3f);
-            Vector3 idle = Vector3.up * (breathe * idleBob * idleWeight);
-            float sway = Mathf.Sin(time * 0.7f) * idleSway * idleWeight;
+            float own = Animated ? 0f : idleWeight; // the Idle clip breathes by itself
+            Vector3 idle = Vector3.up * (breathe * idleBob * own);
+            float sway = Mathf.Sin(time * 0.7f) * idleSway * own;
+            float lean = Lean, sq = squash * lean;
             transform.SetPositionAndRotation(homePosition + idle + offset,
-                homeRotation * Quaternion.Euler(pitch, sway, roll));
-            float s = 1f + breathe * 0.012f * idleWeight;
-            transform.localScale = new Vector3(homeScale.x * (1f + squash * 0.5f), homeScale.y * s * (1f - squash), homeScale.z * (1f + squash * 0.5f));
+                homeRotation * Quaternion.Euler(pitch * lean, sway, roll * lean));
+            float s = 1f + breathe * 0.012f * own;
+            transform.localScale = new Vector3(homeScale.x * (1f + sq * 0.5f), homeScale.y * s * (1f - sq), homeScale.z * (1f + sq * 0.5f));
 
             flash = Mathf.MoveTowards(flash, 0f, Time.deltaTime * 5f);
             Color emission = flashColor * (flash * flash * 0.9f) + chargeColor * 0.1f;
@@ -125,7 +137,8 @@ namespace Atlas.Battle
         {
             Trigger("Attack");
             Vector3 direction = Vector3.ProjectOnPlane(target - homePosition, Vector3.up).normalized;
-            yield return Animate(0.32f, t => { offset = -direction * 0.5f * Ease(t); pitch = -10f * Ease(t); squash = 0.06f * Ease(t); });
+            // The clip winds up for longer than the procedural lean: the dash waits for its swing.
+            yield return Animate(Animated ? Mathf.Max(0.2f, attackImpact - 0.12f) : 0.32f, t => { offset = -direction * 0.5f * Ease(t); pitch = -10f * Ease(t); squash = 0.06f * Ease(t); });
             yield return Animate(0.12f, t => { offset = Vector3.Lerp(-direction * 0.5f, direction * distance, t * t); pitch = Mathf.Lerp(-10f, 16f, t); squash = Mathf.Lerp(0.06f, -0.04f, t); });
             onImpact?.Invoke();
             yield return new WaitForSeconds(0.22f);
@@ -154,7 +167,7 @@ namespace Atlas.Battle
 
         private IEnumerator Recoil(Vector3 away, float strength)
         {
-            float push = 0.35f * strength;
+            float push = 0.35f * strength * (Animated ? 0.5f : 1f); // the Hit clip already rocks back
             yield return Animate(0.08f, t => { offset = away * push * t; pitch = -8f * strength * t; roll = 3f * strength * t; });
             yield return Animate(0.45f, t => { offset = away * push * (1f - Ease(t)); pitch = -8f * strength * (1f - Ease(t)); roll = 3f * strength * (1f - Ease(t)); });
         }
@@ -170,6 +183,7 @@ namespace Atlas.Battle
             flash = 1f;
             flashColor = newAura;
             yield return Animate(0.5f, t => { offset = Vector3.down * 0.35f * (1f - Ease(t)); pitch = 14f * (1f - Ease(t)); squash = 0.08f * (1f - Ease(t)); });
+            if (Animated) yield return new WaitForSeconds(0.25f); // the clip straightens up a little later
             idleWeight = 1f;
         }
 
@@ -177,10 +191,11 @@ namespace Atlas.Battle
         public IEnumerator Defeat()
         {
             Trigger("Defeat");
-            yield return Animate(1.6f, t =>
+            float sink = Animated ? 0f : Height * 0.18f; // the clip kneels by itself
+            yield return Animate(Animated ? 2f : 1.6f, t =>
             {
                 idleWeight = 1f - t;
-                offset = Vector3.down * Height * 0.18f * Ease(t);
+                offset = Vector3.down * sink * Ease(t);
                 pitch = 22f * Ease(t);
                 squash = 0.05f * Ease(t);
             });

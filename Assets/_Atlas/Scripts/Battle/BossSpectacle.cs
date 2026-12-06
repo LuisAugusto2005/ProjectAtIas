@@ -397,19 +397,29 @@ namespace Atlas.Battle
             material.SetFloat("_Rim", 0.9f);
             material.SetFloat("_RimPower", 1.5f);
             material.SetFloat("_Alpha", 0f);
-            foreach (var filter in s.boss.GetComponentsInChildren<MeshFilter>())
+            var baked = new List<Mesh>();
+            void Copy(Transform from, Mesh mesh, Vector3 scale)
             {
-                if (filter.sharedMesh == null) continue;
                 var copy = new GameObject("Body");
-                copy.transform.SetPositionAndRotation(filter.transform.position, filter.transform.rotation);
-                copy.transform.localScale = filter.transform.lossyScale;
+                copy.transform.SetPositionAndRotation(from.position, from.rotation);
+                copy.transform.localScale = scale;
                 copy.transform.SetParent(root.transform, true);
-                copy.AddComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
+                copy.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var r = copy.AddComponent<MeshRenderer>();
-                var shared = new Material[filter.sharedMesh.subMeshCount];
+                var shared = new Material[mesh.subMeshCount];
                 for (int i = 0; i < shared.Length; i++) shared[i] = material;
                 r.sharedMaterials = shared;
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            foreach (var filter in s.boss.GetComponentsInChildren<MeshFilter>())
+                if (filter.sharedMesh != null) Copy(filter.transform, filter.sharedMesh, filter.transform.lossyScale);
+            foreach (var skin in s.boss.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                // An animated body: freeze the pose he has right now, scale and all.
+                var mesh = new Mesh { name = "Shade" };
+                skin.BakeMesh(mesh, true);
+                baked.Add(mesh);
+                Copy(skin.transform, mesh, Vector3.one);
             }
             Vector3 pivot = s.bossHome;
             foreach (Transform t in root.transform) t.position -= pivot;
@@ -419,7 +429,9 @@ namespace Atlas.Battle
                 float t = k * 3.4f;
                 root.transform.position = pivot + s.forward * 1.9f + s.right * 0.9f + Vector3.up * Mathf.Lerp(-2.5f, 0.15f, Smooth(0f, 1.1f, t));
                 material.SetFloat("_Alpha", Smooth(0f, 0.7f, t) * (1f - Smooth(2.3f, 3.3f, t)));
-                if (k >= 1f) UnityEngine.Object.Destroy(material);
+                if (k < 1f) return;
+                UnityEngine.Object.Destroy(material);
+                foreach (var mesh in baked) UnityEngine.Object.Destroy(mesh);
             });
             return root;
         }

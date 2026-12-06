@@ -1,22 +1,32 @@
-"""Turns the four boss models (rigged GLB, T-pose, no clips) into static FBX files for Unity.
+"""Turns the four boss models (rigged GLB, T-pose) into rigged FBX files for Unity, and the animator's clips into
+one clip file that all four share.
 
 Unity has no glTF importer in this project, so each GLB is converted here:
 - only the boss's own parts are kept (MesoBoss.glb carries the whole wardrobe of the character file: the
-  Mesopotamia boss is BaseBody plus the parts whose name has "MB");
-- the arms are lowered out of the T-pose and the pose is baked into the meshes (the armature is dropped: the battle
-  animates the boss procedurally, see BossPuppet.cs; the rigged GLB stays next to the FBX for future animation);
-- all parts are joined into one mesh (one renderer, one material per texture);
-- metres, facing Unity +Z (Blender -Y; the GLBs face Blender +X), feet on the origin, the body BODY_HEIGHT tall
-  (hair, crowns and feathers come on top, so every boss shares one body scale);
+  Mesopotamia boss is BaseBody, ArmorCape and the parts whose name has "MB");
+- parts that hang rigidly from a bone (arm bands, the keraunos) are skinned to that bone, mirrored parts are turned
+  the right way out, and everything is joined into one skinned mesh on the GLB's own skeleton (rest = T-pose);
+- metres, facing Unity +Z (Blender -Y; the GLBs face Blender +X), the bare body BODY_HEIGHT tall with its soles on
+  the origin. The four bosses share BaseBody, so they share this skeleton exactly; a boss whose shoes reach below
+  the body (Susanoo's geta) gets the difference as "lift" in <Name>.fit.json, which Unity adds on top;
 - textures are written next to the FBX as "Textures/<part> Base Color.png" (BossModels.cs builds URP materials).
 
+Clips: every FBX in Models/Bosses/Anims (the animator's files, one clip each, named Boss<Region?><Clip>.fbx) is
+moved onto that same skeleton and written to Models/Bosses/Clips/BossClips.fbx, one take per clip. They are moved
+bone by bone in world space, not copied curve by curve: an armature-only FBX has no bind pose, so Blender reads its
+first frame as the rest pose and the curves alone would not mean the same thing on the GLB's skeleton.
+
     "C:/Program Files/Blender Foundation/Blender 4.2/blender.exe" -b --factory-startup -P Tools/Blender/build_bosses.py
-    ... -- --only Japan          converts one boss
+    ... -- --only Japan          converts one boss (the clips come with Mesopotamia)
+    ... -- --clips               only the clips
     ... -- --preview <folder>    also renders front / three-quarter previews there
 """
 
+import glob
+import json
 import math
 import os
+import re
 import sys
 
 import bpy
@@ -24,28 +34,26 @@ from mathutils import Matrix, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BOSSES_FOLDER = os.path.join(ROOT, "Assets", "_Atlas", "Models", "Bosses")
+ANIMS_FOLDER = os.path.join(BOSSES_FOLDER, "Anims")
+CLIPS_FILE = os.path.join(BOSSES_FOLDER, "Clips", "BossClips.fbx")
 
 # region folder -> (source GLB in that folder, output name, part filter)
 BOSSES = {
-    "Mesopotamia": ("MesoBoss.glb", "Gilgamesh", lambda name: name == "BaseBody" or "MB" in name),
+    # The armour plate in front that runs over the shoulders into the red cape has no "MB" in its name.
+    "Mesopotamia": ("MesoBoss.glb", "Gilgamesh", lambda name: name in ("BaseBody", "ArmorCape") or "MB" in name),
     "Japan": ("JapanBoss.glb", "Susanoo", None),
     "Greece": ("GreeceBoss.glb", "Zeus", None),
     "Brazil": ("BrazilBoss.glb", "Tupa", None),
 }
 
 BODY_HEIGHT = 1.75     # metres, BaseBody sole to crown; the scenes scale the boss up (BossPuppet root)
-ARM_DROP = 72.0        # degrees from the T-pose down toward the hips
-ARM_FORWARD = 8.0      # degrees forward, so the hands clear the clothes
-UPPER_ARMS = {"upper_arm.L": 1.0, "upper_arm.R": -1.0}  # after the turn, +X is the model's left
-FOREARMS = {"lower_arm.L": 1.0, "lower_arm.R": -1.0}
-ELBOW_BEND = 18.0
 
 
 def args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     preview = argv[argv.index("--preview") + 1] if "--preview" in argv else None
     only = argv[argv.index("--only") + 1] if "--only" in argv else None
-    return preview, only
+    return preview, only, "--clips" in argv
 
 
 def set_active(ob):
@@ -72,36 +80,22 @@ def keep_parts(arm, part_filter):
     return meshes
 
 
-def rotate_bone(arm, name, axis, degrees):
-    """Rotates a pose bone about a world axis through its head."""
-    pb = arm.pose.bones.get(name)
-    if pb is None:
-        raise RuntimeError(f"bone {name} not found")
-    head = arm.matrix_world @ pb.head
-    rot = Matrix.Translation(head) @ Matrix.Rotation(math.radians(degrees), 4, axis) @ Matrix.Translation(-head)
-    pb.matrix = arm.matrix_world.inverted() @ rot @ arm.matrix_world @ pb.matrix
-    bpy.context.view_layer.update()
-
-
-def pose_arms(arm):
-    for name, side in UPPER_ARMS.items():
-        rotate_bone(arm, name, 'Y', ARM_DROP * side)          # down toward the hips
-        rotate_bone(arm, name, 'Z', -ARM_FORWARD * side)      # a little forward (model faces -Y)
-    for name, side in FOREARMS.items():
-        rotate_bone(arm, name, 'Z', -ELBOW_BEND * side)
-
-
-def bake_pose(meshes):
+def skin_rigid(meshes, arm):
+    """A part that hangs from a bone without weights becomes a part skinned to that bone, so the boss is one mesh."""
     for ob in meshes:
-        set_active(ob)
-        for mod in list(ob.modifiers):
-            if mod.type == 'ARMATURE':
-                bpy.ops.object.modifier_apply(modifier=mod.name)
-        world = ob.matrix_world.copy()   # unrigged parts (arm bands, the keraunos) may hang from a bone
-        ob.parent = None
+        if any(m.type == 'ARMATURE' for m in ob.modifiers):
+            continue
+        bone = ob.parent_bone if ob.parent_type == 'BONE' and ob.parent_bone else "Pelvis"
+        world = ob.matrix_world.copy()
+        ob.parent = arm
+        ob.parent_type = 'OBJECT'
         ob.matrix_world = world
-        ob.vertex_groups.clear()
-        fix_inside_out(ob)
+        set_active(ob)
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        group = ob.vertex_groups.new(name=bone)
+        group.add(range(len(ob.data.vertices)), 1.0, 'REPLACE')
+        ob.modifiers.new("Armature", 'ARMATURE').object = arm
+        print(f"[boss]   {ob.name}: skinned to {bone}")
 
 
 def fix_inside_out(ob):
@@ -109,7 +103,7 @@ def fix_inside_out(ob):
     anyway; Unity lets the body show through. A part whose signed volume is negative is turned the right way out."""
     set_active(ob)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)  # measure what will be exported
-    pts = [v.co.copy() for v in ob.data.vertices]
+    pts = [ob.matrix_world @ v.co for v in ob.data.vertices]
     if not pts:
         return
     c = sum(pts, Vector()) / len(pts)
@@ -158,25 +152,30 @@ def join(meshes, name):
     bpy.ops.object.join()
     ob = bpy.context.view_layer.objects.active
     ob.name = ob.data.name = name
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     return ob
 
 
-def normalize(ob, body):
-    """Scales by the bare body, centres it on its own feet and stands everything on the lowest sole."""
-    pts = [v.co for v in ob.data.vertices]
-    lo_z = min(p.z for p in pts)
+def normalize(arm, meshes, body):
+    """Turns the boss to face -Y, scales it by the bare body and stands the body's soles on the origin, then applies
+    it to the skeleton and the meshes. Returns the matrix (the clips need the same one) and the lift in metres."""
+    turn = Matrix.Rotation(math.radians(-90.0), 4, 'Z')
+    body = [turn @ p for p in body]
     blo = Vector((min(p.x for p in body), min(p.y for p in body), min(p.z for p in body)))
     bhi = Vector((max(p.x for p in body), max(p.y for p in body), max(p.z for p in body)))
     k = BODY_HEIGHT / (bhi.z - blo.z)
     feet = [p for p in body if p.z < blo.z + 0.05 * (bhi.z - blo.z)]
     cy = sum(p.y for p in feet) / len(feet)
-    m = Matrix.Diagonal((k, k, k, 1.0)) @ Matrix.Translation((-(blo.x + bhi.x) * 0.5, -cy, -lo_z))
-    ob.data.transform(m)
-    ob.data.update()
-    pts = [v.co for v in ob.data.vertices]
-    size = Vector([max(p[i] for p in pts) - min(p[i] for p in pts) for i in range(3)])
-    print(f"[boss]   size {size.to_tuple(2)} m (body {BODY_HEIGHT} m)")
+    lowest = min((turn @ (ob.matrix_world @ v.co)).z for ob in meshes for v in ob.data.vertices)
+    m = Matrix.Diagonal((k, k, k, 1.0)) @ Matrix.Translation((-(blo.x + bhi.x) * 0.5, -cy, -blo.z)) @ turn
+    arm.matrix_world = m @ arm.matrix_world
+    bpy.context.view_layer.update()
+    set_active(arm)
+    for ob in meshes:
+        ob.select_set(True)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    lift = (blo.z - lowest) * k
+    print(f"[boss]   scale {k:.4f}, lift {lift:.3f} m")
+    return m, lift
 
 
 def write_textures(ob, folder):
@@ -199,12 +198,15 @@ def write_textures(ob, folder):
         mat.name = part
 
 
-def export(ob, target):
-    set_active(ob)
+def export_fbx(objects, target, types, animated):
+    set_active(objects[0])
+    for ob in objects:
+        ob.select_set(True)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
     bpy.ops.export_scene.fbx(
         filepath=target,
         use_selection=True,
-        object_types={'MESH'},
+        object_types=types,
         apply_unit_scale=True,
         apply_scale_options='FBX_SCALE_ALL',
         global_scale=1.0,
@@ -212,11 +214,67 @@ def export(ob, target):
         axis_up='Y',
         use_mesh_modifiers=False,
         mesh_smooth_type='FACE',
+        add_leaf_bones=False,
+        armature_nodetype='NULL',
         path_mode='RELATIVE',
         embed_textures=False,
-        bake_anim=False,
+        bake_anim=animated,
+        bake_anim_use_all_bones=True,
+        bake_anim_use_nla_strips=False,
+        bake_anim_use_all_actions=animated,
+        bake_anim_force_startend_keying=True,
+        bake_anim_step=1.0,
+        bake_anim_simplify_factor=0.0,
     )
     print(f"[boss]   wrote {os.path.relpath(target, ROOT)}")
+
+
+def clip_name(path):
+    """BossMesoAttack.fbx -> Attack: the clips are shared, so the region in the name is dropped."""
+    name = os.path.splitext(os.path.basename(path))[0]
+    name = re.sub(r"^Boss", "", name)
+    return re.sub(r"^(Meso|Mesopotamia|Japan|Greece|Brazil)", "", name) or name
+
+
+def retarget(arm, m):
+    """Each clip, frame by frame: every bone of the boss takes the place the animator's bone has in the world."""
+    scene = bpy.context.scene
+    order = [b.name for b in arm.data.bones]  # parents before children
+    arm.animation_data_create()
+    taken = []
+    for path in sorted(glob.glob(os.path.join(ANIMS_FOLDER, "*.fbx"))):
+        name = clip_name(path)
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=path)
+        source = next(o for o in bpy.data.objects if o not in before and o.type == 'ARMATURE')
+        action = source.animation_data.action
+        first, last = int(action.frame_range[0]), int(action.frame_range[1])
+        clip = bpy.data.actions.new(name)
+        clip.use_fake_user = True
+        arm.animation_data.action = clip
+        for frame in range(first, last + 1):
+            scene.frame_set(frame)
+            for bone in order:
+                if bone not in source.pose.bones:
+                    continue
+                loc, rot, _ = (m @ source.matrix_world @ source.pose.bones[bone].matrix).decompose()
+                pb = arm.pose.bones[bone]
+                pb.matrix = arm.matrix_world.inverted() @ Matrix.LocRotScale(loc, rot, Vector((1.0, 1.0, 1.0)))
+                bpy.context.view_layer.update()
+            for bone in order:
+                pb = arm.pose.bones[bone]
+                pb.rotation_mode = 'QUATERNION'
+                for path_name in ("location", "rotation_quaternion", "scale"):
+                    pb.keyframe_insert(path_name, frame=frame - first)
+        for ob in [o for o in bpy.data.objects if o not in before]:
+            bpy.data.objects.remove(ob)
+        bpy.data.actions.remove(action)
+        taken.append(name)
+        print(f"[boss]   clip {name}: {last - first + 1} frames ({(last - first) / scene.render.fps:.2f} s)")
+    arm.animation_data.action = None
+    for pb in arm.pose.bones:
+        pb.matrix_basis = Matrix.Identity(4)
+    return taken
 
 
 def preview(ob, folder, name):
@@ -242,32 +300,40 @@ def preview(ob, folder, name):
         bpy.ops.render.render(write_still=True)
 
 
-def build(region, source, name, part_filter, preview_folder):
+def build(region, source, name, part_filter, preview_folder, clips):
     folder = os.path.join(BOSSES_FOLDER, region)
     print(f"[boss] {region}: {name}")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=os.path.join(folder, source))
     arm = bpy.data.objects["Armature"]
+    arm.name = arm.data.name = "Armature"
     meshes = keep_parts(arm, part_filter)
-    arm.matrix_world = Matrix.Rotation(math.radians(-90.0), 4, 'Z') @ arm.matrix_world  # face -Y like Blender's front
-    bpy.context.view_layer.update()
-    pose_arms(arm)
-    bake_pose(meshes)
+    skin_rigid(meshes, arm)
+    for ob in meshes:
+        fix_inside_out(ob)
     body = world_points(next(o for o in meshes if o.name == "BaseBody"))
-    bpy.data.objects.remove(arm)
+    m, lift = normalize(arm, meshes, body)
+    if clips:
+        retarget(arm, m)
+        export_fbx([arm], CLIPS_FILE, {'ARMATURE'}, True)
+        return
     ob = join(meshes, name)
-    normalize(ob, body)
     write_textures(ob, folder)
-    export(ob, os.path.join(folder, f"{name}.fbx"))
+    export_fbx([arm, ob], os.path.join(folder, f"{name}.fbx"), {'ARMATURE', 'MESH'}, False)
+    with open(os.path.join(folder, f"{name}.fit.json"), "w", encoding="utf-8") as f:
+        json.dump({"lift": round(lift, 4)}, f)
     if preview_folder:
         preview(ob, preview_folder, name)
 
 
 def main():
-    preview_folder, only = args()
+    preview_folder, only, clips_only = args()
     for region, (source, name, part_filter) in BOSSES.items():
-        if only is None or only == region:
-            build(region, source, name, part_filter, preview_folder)
+        if not clips_only and (only is None or only == region):
+            build(region, source, name, part_filter, preview_folder, False)
+    if only is None or only == "Mesopotamia" or clips_only:
+        source, name, part_filter = BOSSES["Mesopotamia"]
+        build("Mesopotamia", source, name, part_filter, None, True)  # same skeleton for all four
 
 
 main()

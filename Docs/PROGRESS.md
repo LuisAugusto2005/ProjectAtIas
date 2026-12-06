@@ -705,3 +705,19 @@ A branch sai de `feature/japan_narrative`, que ainda não está na `main`: os si
 - Teste novo: `BossAttackTests` (cada golpe acerta uma vez, devolve o tempo e a luz, não deixa objetos).
 - Visto quadro a quadro nas quatro arenas (PlayMode em batch, 512 x 288). Falta: jogar na tela, medir FPS e ver numa
   build; não há efeitos sonoros.
+
+## Bosses animados: os clipes do animador nos quatro (2026-12-04)
+
+- Os bosses voltaram a ter esqueleto: `build_bosses.py` exporta cada um com o rig do GLB (pose de repouso T) e uma
+  malha só. Os quatro dividem BaseBody, logo o mesmo esqueleto; a diferença de sapato vai em `<Name>.fit.json`.
+- Os arquivos do animador (`Models/Bosses/Anims/BossMeso*.fbx`, um clipe cada) viram um `Clips/BossClips.fbx` comum,
+  transferidos osso a osso no espaço do mundo: um FBX só de esqueleto não tem bind pose, então o Blender lê o primeiro
+  quadro como repouso. O importador do Unity precisa de `preserveHierarchy` nesse arquivo, ou o nó `Armature` some,
+  as curvas não ligam e o boss deita no chão.
+- `Boss.controller` (gerado por `BossModels.Controller`): Idle em loop; Attack, Cast, Hit, Stagger e Defeat por gatilho
+  (os que o `BossPuppet` já disparava), voltando ao Idle; Defeat fica ajoelhado. Clipe novo do animador = rode o script
+  e **Apply Boss Models To Levels**.
+- Com animação, o `BossPuppet` não balança sozinho, guarda só 25% da inclinação, espera o soco do Attack (0,67 s) para
+  terminar o avanço, recua pela metade no Hit e não afunda no Defeat. A sombra de Enkidu copia a pose atual (BakeMesh).
+- Visto quadro a quadro nos quatro níveis (golpe, Hit, Stagger, Defeat). Os bosses da história depois do duelo
+  usam o mesmo controller (só Idle).

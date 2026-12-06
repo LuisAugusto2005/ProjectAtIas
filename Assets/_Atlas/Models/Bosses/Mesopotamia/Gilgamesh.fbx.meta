@@ -7,8 +7,73 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: ArmorCape
+    second: {fileID: 2100000, guid: c417fae4844d62d4f802eb452515cb1d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BaseBody
+    second: {fileID: 2100000, guid: d9bccf6c64dd18349ab4507997452714, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BeardMB
+    second: {fileID: 2100000, guid: fbce3ba8539993d4d94d66dac153e219, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeetMBL
+    second: {fileID: 2100000, guid: 4070dfcefd554dd43bdf0f35e86d31e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeetMBR
+    second: {fileID: 2100000, guid: 073a79659b7e521409a4217da9eab594, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HairMB
+    second: {fileID: 2100000, guid: 267352c5703cff54591004baf9b569da, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LegMBL
+    second: {fileID: 2100000, guid: 76529a001810cec48b2db2cc7b2015b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LegMBR
+    second: {fileID: 2100000, guid: 1a744aa76da1d7b4c8fb732f46b4da1d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PantsMB
+    second: {fileID: 2100000, guid: 8a46b6811a4243643ab842a3e32d1f80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShirtMB
+    second: {fileID: 2100000, guid: 3abb232b8ed360c44b864c197ded0ec4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: ShoulderPadsMBL
     second: {fileID: 2100000, guid: 6ec0befd6618dac4f97408cea8f62f57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShoulderPadsMBR
+    second: {fileID: 2100000, guid: d4aec100009b8d344b7058231acc5e18, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ThighMBL
+    second: {fileID: 2100000, guid: 7b651d20eeac3ee42bb581104bdfdd1c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ThighMBR
+    second: {fileID: 2100000, guid: c02505f13d3a25342b5f2376623641e5, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
@@ -103,13 +168,13 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 0
+  animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
-  userData: atlas-boss-model-v1
+  userData: atlas-boss-model-v2
   assetBundleName: 
   assetBundleVariant: 

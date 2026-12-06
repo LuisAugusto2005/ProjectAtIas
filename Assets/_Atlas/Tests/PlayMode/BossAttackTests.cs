@@ -66,7 +66,9 @@ public sealed class BossAttackTests
             Assert.IsTrue(done, $"{visual} never ended");
             Assert.AreEqual(1, hits, $"{visual} must hit exactly once");
 
-            // The longest scar on the ground takes about four seconds to fade.
+            // The longest scar on the ground takes about four seconds to fade. The hit stop is timed in real seconds,
+            // and frames here take a millisecond of real time each: wait for both clocks.
+            yield return new WaitForSecondsRealtime(0.3f);
             for (int i = 0; i < 100; i++) yield return null;
             Assert.AreEqual(1f, Time.timeScale, $"{visual} did not give time back");
             Assert.AreEqual(still, vfx.transform.childCount, $"{visual} left objects behind");

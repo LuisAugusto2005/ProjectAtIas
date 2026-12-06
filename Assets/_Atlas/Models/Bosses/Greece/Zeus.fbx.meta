@@ -7,8 +7,38 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: BaseBody
+    second: {fileID: 2100000, guid: 6d44956dc17ec8349ad36d0f256784d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BeltSash
+    second: {fileID: 2100000, guid: 4bfffc2bae195644992aa91f19fece18, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Clothes
     second: {fileID: 2100000, guid: 68cba9c8e79faff419102b418d566e5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HairGB
+    second: {fileID: 2100000, guid: 574c389b2996afe4c9cc301f2d106c15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Keraunos
+    second: {fileID: 2100000, guid: 7554d441d1b317a48ac3f1f411f068f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShoesGBL
+    second: {fileID: 2100000, guid: 72b3c93fdca438d41adfaed7bb4df0e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShoesGBR
+    second: {fileID: 2100000, guid: 2525f1e3b5b34454e9708c1d6678970b, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
@@ -103,13 +133,13 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 0
+  animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
-  userData: atlas-boss-model-v1
+  userData: atlas-boss-model-v2
   assetBundleName: 
   assetBundleVariant: 

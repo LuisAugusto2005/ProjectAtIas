@@ -7,8 +7,58 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: ArmArmorL
+    second: {fileID: 2100000, guid: 5eef535d85226224397d95a22edc9aa9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ArmArmorR
+    second: {fileID: 2100000, guid: 0514e405823302041ad1ac895cdfcf50, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BaseBody
+    second: {fileID: 2100000, guid: eb9b94f304d847443be2c34c26240fff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HairJB
+    second: {fileID: 2100000, guid: a3294b3bd9046884da5f8e942d358438, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HeadBand
+    second: {fileID: 2100000, guid: 05d1815a9dbe79a4d9c3ffc3d6b57e45, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KimonoBottom
+    second: {fileID: 2100000, guid: c164b9d75badd4641adf73b8dfe02acf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KimonoTop
+    second: {fileID: 2100000, guid: dd0c9b8adb2f0cf4986574d0fe453f4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pants
+    second: {fileID: 2100000, guid: 7e3fc45609cce0c41bcb1de0d1850d77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: SashJB
     second: {fileID: 2100000, guid: acaf87ce61313db4f815bf2a5fa475ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShoesJBL
+    second: {fileID: 2100000, guid: e0cc26074f227a54eb69fed21c3ed878, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShoesJBR
+    second: {fileID: 2100000, guid: 29c82ac7e25b74b4eafea2b7ac39dcd7, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
@@ -103,13 +153,13 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 0
+  animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
-  userData: atlas-boss-model-v1
+  userData: atlas-boss-model-v2
   assetBundleName: 
   assetBundleVariant: 

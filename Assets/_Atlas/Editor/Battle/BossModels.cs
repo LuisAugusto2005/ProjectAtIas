@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEngine;
 
 namespace Atlas.EditorTools
@@ -10,13 +12,23 @@ namespace Atlas.EditorTools
     /// <c>Models/Bosses/&lt;Region&gt;/&lt;Name&gt;.fbx</c> plus a Textures folder). One place imports them with URP
     /// materials and puts them under a parent, for the duel prefab (<see cref="BattleSetup"/>) and for the boss
     /// standing in the story after the duel (the level setups). The models keep their own textures: never recolour them.
+    /// <para>
+    /// The four share one skeleton, so they share one set of clips (<c>Models/Bosses/Clips/BossClips.fbx</c>, made by the
+    /// same script from the animator's files in <c>Models/Bosses/Anims</c>) and one controller, <c>Boss.controller</c>:
+    /// Idle loops, and the triggers <see cref="Atlas.Battle.BossPuppet"/> fires (Attack, Cast, Hit, Stagger, Defeat) play
+    /// their clip and go back to Idle, except Defeat, which stays down. A clip that does not exist yet simply has no state.
+    /// </para>
     /// </summary>
     public static class BossModels
     {
         public enum Boss { Gilgamesh, Susanoo, Zeus, Tupa }
 
         private const string Root = "Assets/_Atlas/Models/Bosses";
-        private const string ImportMarker = "atlas-boss-model-v1";
+        private const string ImportMarker = "atlas-boss-model-v2"; // v2: rigged, generic
+        private const string ClipsPath = Root + "/Clips/BossClips.fbx";
+        private const string ControllerPath = Root + "/Clips/Boss.controller";
+        private static readonly string[] Actions = { "Attack", "Cast", "Hit", "Stagger", "Defeat" };
+        private static AnimatorController controller;
 
         public static string Folder(Boss boss)
         {
@@ -80,7 +92,7 @@ namespace Atlas.EditorTools
             Debug.Log($"[Boss] {level}: {boss} applied.");
         }
 
-        /// <summary>The imported model, set up once: static mesh, no rig or clips, URP materials from its textures.</summary>
+        /// <summary>The imported model, set up once: generic rig, no clips of its own, URP materials from its textures.</summary>
         public static GameObject Model(Boss boss)
         {
             string path = ModelPath(boss);
@@ -89,10 +101,14 @@ namespace Atlas.EditorTools
                 Debug.LogWarning($"[Boss] {path} not found. Run Tools/Blender/build_bosses.py first.");
                 return null;
             }
-            if (importer.userData != ImportMarker)
+            // A part added to the model later (Gilgamesh's ArmorCape) brings a material nobody mapped yet.
+            var mapped = importer.GetExternalObjectMap().Keys.Select(k => k.name);
+            bool unmapped = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Material>().Any(m => !mapped.Contains(m.name));
+            if (importer.userData != ImportMarker || unmapped)
             {
                 importer.importAnimation = false;
-                importer.animationType = ModelImporterAnimationType.None;
+                importer.animationType = ModelImporterAnimationType.Generic;
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                 importer.importCameras = false;
                 importer.importLights = false;
                 importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
@@ -129,10 +145,96 @@ namespace Atlas.EditorTools
                 visual = ((GameObject)PrefabUtility.InstantiatePrefab(model, parent)).transform;
                 visual.name = childName;
             }
-            visual.localPosition = Vector3.zero;
+            visual.localPosition = Vector3.up * Lift(boss) * scale;
             visual.localRotation = model.transform.localRotation; // the FBX root carries its own axis fix
             visual.localScale = Vector3.one * scale;
+            if (!visual.TryGetComponent(out Animator animator)) animator = visual.gameObject.AddComponent<Animator>();
+            animator.runtimeAnimatorController = Controller();
+            animator.applyRootMotion = false;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            if (PrefabUtility.IsPartOfPrefabInstance(animator)) PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
             return visual;
+        }
+
+        [System.Serializable]
+        private sealed class Fit { public float lift; }
+
+        /// <summary>How far this boss's soles reach below the shared body (Susanoo's geta), from &lt;Name&gt;.fit.json.</summary>
+        private static float Lift(Boss boss)
+        {
+            string path = $"{Folder(boss)}/{boss}.fit.json";
+            return File.Exists(path) ? JsonUtility.FromJson<Fit>(File.ReadAllText(path)).lift : 0f;
+        }
+
+        /// <summary>The shared clips, named after their takes ("Armature|Attack" -> Attack); only Idle loops.</summary>
+        public static AnimationClip[] Clips()
+        {
+            if (!(AssetImporter.GetAtPath(ClipsPath) is ModelImporter importer)) return new AnimationClip[0];
+            // The file holds a skeleton and nothing else: without this Unity folds the "Armature" node into the root,
+            // the curves bind to "Pelvis/..." instead of the model's "Armature/Pelvis/..." and the axis turn lands on
+            // the boss's own root (he lies on the floor).
+            bool folded = !importer.preserveHierarchy;
+            importer.preserveHierarchy = true;
+            importer.animationType = ModelImporterAnimationType.Generic;
+            importer.importAnimation = true;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            var wanted = importer.defaultClipAnimations.Select(c =>
+            {
+                c.name = c.takeName.Substring(c.takeName.LastIndexOf('|') + 1);
+                c.loopTime = c.name == "Idle";
+                return c;
+            }).ToArray();
+            // A new clip from the animator shows up as a new take: compare, and reimport only when the list changed.
+            string Names(IEnumerable<ModelImporterClipAnimation> list) => string.Join(",", list.Select(c => c.name + c.loopTime));
+            if (folded || Names(importer.clipAnimations) != Names(wanted))
+            {
+                importer.clipAnimations = wanted;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAllAssetsAtPath(ClipsPath).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__")).ToArray();
+        }
+
+        /// <summary>Boss.controller, rebuilt in place (same asset) once per editor session from the clips that exist.</summary>
+        public static AnimatorController Controller()
+        {
+            if (controller != null) return controller;
+            var clips = Clips().ToDictionary(c => c.name);
+            if (!clips.TryGetValue("Idle", out var idleClip))
+            {
+                Debug.LogWarning($"[Boss] {ClipsPath} has no Idle clip: the bosses stay in their rest pose.");
+                return null;
+            }
+            var c = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath) ?? AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+            foreach (var p in c.parameters.ToArray()) c.RemoveParameter(p);
+            var machine = c.layers[0].stateMachine;
+            foreach (var t in machine.anyStateTransitions.ToArray()) machine.RemoveAnyStateTransition(t);
+            foreach (var st in machine.states.ToArray()) machine.RemoveState(st.state);
+            var idle = machine.AddState("Idle", new Vector3(300f, 0f));
+            idle.motion = idleClip;
+            machine.defaultState = idle;
+            for (int i = 0; i < Actions.Length; i++)
+            {
+                string name = Actions[i];
+                if (!clips.TryGetValue(name, out var clip)) continue;
+                c.AddParameter(name, AnimatorControllerParameterType.Trigger);
+                var state = machine.AddState(name, new Vector3(600f, i * 70f - 140f));
+                state.motion = clip;
+                var enter = machine.AddAnyStateTransition(state);
+                enter.AddCondition(AnimatorConditionMode.If, 0f, name);
+                enter.hasExitTime = false;
+                enter.hasFixedDuration = true;
+                enter.duration = name == "Hit" ? 0.05f : 0.12f;
+                enter.canTransitionToSelf = name == "Hit";
+                if (name == "Defeat") continue; // stays on its knees
+                var back = state.AddTransition(idle);
+                back.hasExitTime = true;
+                back.exitTime = 0.9f;
+                back.hasFixedDuration = true;
+                back.duration = 0.2f;
+            }
+            EditorUtility.SetDirty(c);
+            AssetDatabase.SaveAssets();
+            return controller = c;
         }
 
         /// <summary>URP Lit, alpha-clipped and two-sided (hair cards, feathers, cloth edges), emission ready for hit flashes.</summary>
