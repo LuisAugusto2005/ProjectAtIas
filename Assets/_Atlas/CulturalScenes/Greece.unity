@@ -238310,7 +238310,7 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: fab4fe868e00a6642a37fb54fe829200, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: b1df7282825d8fa42909ab299df9c060, type: 2}
+      objectReference: {fileID: 22100000, guid: c11f527bb8aa1ef4693935859969d76d, type: 2}
     - target: {fileID: 5866666021909216657, guid: fab4fe868e00a6642a37fb54fe829200, type: 3}
       propertyPath: m_CullingMode
       value: 0
@@ -238430,6 +238430,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fab4fe868e00a6642a37fb54fe829200, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1155590396}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fab4fe868e00a6642a37fb54fe829200, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1155590397}
   m_SourcePrefab: {fileID: 100100000, guid: fab4fe868e00a6642a37fb54fe829200, type: 3}
 --- !u!1 &1155590391 stripped
 GameObject:
@@ -238512,6 +238515,26 @@ MonoBehaviour:
   - MaskB
   - Hair
   - Feathers
+--- !u!114 &1155590397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155590393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83ee27414945cd0448a0b2bee31a5c2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Exploration.PlayerBattleAnimation
+  kit: {fileID: 11400000, guid: ea4a5da0472f77841a964e5efef70716, type: 2}
+  animator: {fileID: 1155590394}
+  battleParam: Battle
+  attackParam: BattleAttack
+  hitParam: BattleHit
+  rememberParam: BattleRemember
+  defeatParam: BattleDefeat
+  dropAt: 0.3
 --- !u!1 &1157445532
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,6 +15,7 @@ namespace Atlas.EditorTools
         private const string ScenePath = "Assets/Scenes/SampleScene.unity";
         private const string TemplateName = "MesoCollider";
         private const float FocusDistance = 2f;
+        private const string TitleFontPath = "Assets/_Atlas/Fonts/Cinzel/Cinzel SDF.asset";
 
         private struct RegionSpec
         {
@@ -123,6 +124,13 @@ namespace Atlas.EditorTools
             }
 
             RemoveOldPanel(scene);
+
+            // The title screen draws over this planet (RegionSelector adds it at runtime when missing, without the font).
+            if (!selector.TryGetComponent(out TitleMenu title)) title = Undo.AddComponent<TitleMenu>(selector.gameObject);
+            Undo.RecordObject(title, "Setup Globe Regions");
+            title.titleFont = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>(TitleFontPath);
+            EditorUtility.SetDirty(title);
+
             EditorSceneManager.MarkSceneDirty(scene);
             return true;
         }

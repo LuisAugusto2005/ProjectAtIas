@@ -721,3 +721,79 @@ A branch sai de `feature/japan_narrative`, que ainda não está na `main`: os si
   terminar o avanço, recua pela metade no Hit e não afunda no Defeat. A sombra de Enkidu copia a pose atual (BakeMesh).
 - Visto quadro a quadro nos quatro níveis (golpe, Hit, Stagger, Defeat). Os bosses da história depois do duelo
   usam o mesmo controller (só Idle).
+
+## História: título, intro no Núcleo e final no museu (2026-12-06)
+
+- **Título sobre o planeta** (`TitleMenu`, na SampleScene): Continuar / Novo jogo (pede confirmação se há save) /
+  Epílogo (depois do final) / Créditos / Música / Sair. Abre na primeira vez, depois do final e com Esc no globo.
+  `GlobeMenuSetup` acrescenta o componente com a fonte Cinzel.
+- **Intro `AtlasIntro.unity`** (`Editor/Story/IntroSceneBuilder.cs`, **Atlas > Story > Build Intro Scene**): uma
+  cutscene, sem controle do jogador. A câmera é o olhar do técnico acordando no berço do Núcleo; a coordenadora
+  surge no projetor (`Materialize`) e explica quem ele é, o que é o Atlas, o que deu errado e o prazo do museu; o
+  Navin se materializa no console e diz as primeiras falas; o feixe do globo cresce e a câmera mergulha nele. Clarão
+  branco, intro marcada como feita, e o globo abre direto nas regiões (`AtlasProgress.RegionsRequested`).
+- **Final `AtlasEnding.unity`** (`EndingSceneBuilder`, **Atlas > Story > Build Ending Scene**): cartões em preto,
+  passeio de câmera pelo museu (quatro alas com o boss, a relíquia e a placa; átrio com o globo, Navin guia e uma turma
+  de escola), título e créditos (`AtlasCredits`, a mesma fonte do título). Volta ao título.
+- As duas cenas são tocadas pelo mesmo `Atlas.UI.CutsceneDirector` (papel `Intro` ou `Ending`): cartões em preto,
+  planos de câmera com falas na caixa de legenda (fundo escuro opaco, borda e nome na cor de quem fala), objetos que
+  surgem num plano (`Shot.cues`), planos contínuos sem corte. Segurar Esc/Start pula uma etapa. Falas em
+  `Editor/Story/StoryContent.cs`.
+- **Progresso salvo** (`Atlas.Core.AtlasProgress`, PlayerPrefs): uma cena está concluída quando chega ao nó `ending`
+  (`LevelSession`). Região concluída fica "Restaurada" no globo e **não pode ser jogada de novo**
+  (`RegionHotspot.CanEnter`). Com as quatro, o globo anuncia e carrega o final uma vez.
+- **Atlas > Progress**: ver, apagar (novo jogo), pular a intro, concluir todas menos o Brasil, concluir todas (testa o
+  final). PlayerPrefs sobrevive entre sessões no editor.
+- Visto quadro a quadro (intro, as sete tomadas do final, título e globo com duas restauradas). EditMode 142/142.
+- Falta / precisa do usuário: música da intro e do final (entradas vazias em `MusicLibrary`, **Atlas > Music**);
+  autores das músicas nos créditos (`TODO(credits)` em `AtlasCredits`); o nome da coordenadora foi inventado;
+  progresso no meio de uma região não é salvo (sair no meio recomeça a região); o avatar de calibração e os
+  visitantes são o CubeGuy provisório.
+- Gotcha: no CoolEarth da SampleScene o planeta visível é o `NiceEarth.fbx` aninhado; a esfera "Globe" do CoolEarth
+  fica desligada (branca se aparecer). Os builders da história usam o NiceEarth direto.
+
+## Player animado na batalha: os clipes do animador nas quatro roupas (2026-12-06)
+
+- Os arquivos do animador ficam em `Models/Player/Animations/Battle/Source/`: `<Região><Clipe>.fbx` (MesoAttack,
+  GreeceIdle, BrazilHit...) é de uma roupa, `<Clipe>.fbx` sem região (Remember) é de todas. Se um dia vier a versão
+  regional de um clipe geral (`MesoRemember.fbx`), ela substitui o geral só naquela roupa.
+- `Tools/Blender/build_player_battle.py` → `Animations/PlayerBattle.fbx` (uma take por clipe, `Meso_Attack`,
+  `Remember`) + `PlayerBattle.json`. Retarget osso a osso no espaço do mundo. O rig do animador é o original
+  (`Greek/Body/Greece.fbx`); o build das roupas tinha dado outro roll a alguns ossos do PlayerGreek (Pelvis 60°,
+  shoulder.R 179°, dedos da mão direita 90°), corrigido pela diferença entre os dois T-poses: as juntas caem a 1 mm.
+- Armas: o animador as animou à parte, com o osso padrão do Blender em pé no lugar da arma; o movimento desse osso
+  leva o prop da roupa do T-pose até a mão. O Unity (`PlayerCharacterAssets.BuildBattleKits`) amostra cada clipe na
+  própria roupa e guarda a pose da arma relativa à mão, quadro a quadro (`PlayerBattleKit`), porque a arma escorrega
+  na pegada (a katana até ~20 cm, nas duas mãos).
+- `AtlasPlayer.controller` ganhou Battle Idle / Battle Attack / Battle Hit / Remember (bool `Battle`, gatilhos
+  `BattleAttack` / `BattleHit` / `BattleRemember`); cada roupa tem `Battle/AtlasPlayer <Roupa>.overrideController` e
+  `Battle/PlayerBattle <Roupa>.asset`. `PlayerBattleAnimation` (no visual) põe a arma na mão durante a luta e a
+  devolve às costas no fim.
+- `BattleController`: espada, lança e katana correm até o boss, param a distância do avanço do próprio golpe e o dano
+  sai no quadro mais rápido da lâmina; o arco atira do lugar, a flecha do animador some da corda no disparo (0,46 s)
+  e uma cópia voa até o boss, a próxima volta encaixada (1,08 s); Hit toca a reação (empurrão menor); Remember sobe o
+  bracelete (0,42 s) e a memória sai no empurrão (1,17 s). Sem kit, tudo volta ao comportamento antigo.
+- Cenas: **Atlas > Player > Set Up Battle Animations In Levels** atualiza o visual existente em cada fase sem recriá-lo
+  (os ativadores de arma de Grécia e Japão continuam ligados). `UseOutfit` já faz isso para os builders.
+- Visto em jogo nas quatro fases (guarda, golpe, hit, Remember) e no fluxo real do ataque (Japão, Brasil).
+  EditMode 139/139, PlayMode 16/16.
+- Falta: Victory, Block e os três itens (Item_Eat/Shield/Boost) ainda não chegaram. No Remember a arma sobe
+  com o braço esquerdo, porque espada, lança e arco ficam nessa mão.
+
+### Defeat e o atalho F11 (2026-12-06)
+
+- `Defeat.fbx` (geral): o corpo cai para a frente e fica de bruços (40 quadros; no chão em 1,17 s, o `down` do JSON).
+  Estado `Defeat` no controller pelo gatilho `BattleDefeat`, de qualquer estado, sem volta para a guarda: o corpo fica
+  no último quadro até o `Battle` desligar (a tela já está preta). `PlayerBattleAnimation.Defeat()` toca a queda e
+  solta as armas quando os joelhos cedem (30% da queda): cada uma é jogada para o lado da mão que a segurava (o corpo
+  cai para a frente, em cima de onde ela cairia), cai até o chão sob ela (raycast, o arena do Brasil é inclinado) e
+  deita no maior eixo de todas as suas malhas. `Exit` devolve tudo às costas.
+- `BattleController.Defeat`: corte para a frente do player (`FallShot`; um movimento desde trás atravessava o corpo
+  caindo) e aproximação lenta onde o corpo cai; o boss só fala depois que ele está no chão.
+- **F11** (Editor e development builds, `testPlayerKey`), ao lado do F10 dos bosses: guarda, ataque, um hit do
+  primeiro golpe do boss, Lembrar e a derrota, em sequência, sem luta nem dano; volta ao ponto de onde partiu.
+  Também no menu de contexto do BattleController (**Show Player Animations**). O golpe e o Lembrar são os mesmos da
+  luta (`Strike`, `RememberCast`, extraídos de `DoAttack` / `DoRemember`).
+- Lembrete: na Grécia e no Japão a arma só aparece depois da missão dela (QuestNodeActivator); sem ela, o F11 mostra
+  os golpes de mão vazia. Visto em captura nas três fases com arma (lança, katana, arco e flecha).
+  EditMode 139/139, PlayMode 16/16.

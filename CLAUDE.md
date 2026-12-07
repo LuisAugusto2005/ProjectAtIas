@@ -46,6 +46,19 @@ Content has one source, `Editor/Greece/GreeceNarrative.*.cs` (**Atlas > Greece >
 rule as Japan: the stair opens for one branch, the crown (final puzzle and duel) needs all three. New shared pieces:
 `MinigameKind.Match` (`MatchPuzzle`, `MatchBoard`) and `MemoryBonus.Guard` (an ally absorbs the next boss hit).
 
+## Story flow: title, intro, ending
+
+The game opens on a title state over the globe (`TitleMenu` in SampleScene), the first run goes to `AtlasIntro.unity`
+(the Núcleo de Imersão: a cutscene, no player, ending on the globe's regions), and once all four regions are done the
+globe hands over to `AtlasEnding.unity` (a camera tour of the museum, then credits, then back to the title). Both are
+played by `Atlas.UI.CutsceneDirector` (role `Intro` / `Ending`; what appears in a shot is a cue grown in by
+`Materialize`) and regenerated whole by **Atlas > Story > Build Intro Scene / Build Ending Scene**; their lines live
+only in `Editor/Story/StoryContent.cs`, the credits in `Atlas.Core.AtlasCredits`. The intro is recorded as done when
+its director finishes or is skipped. Saved progress is `Atlas.Core.AtlasProgress`
+(PlayerPrefs): a scene counts as completed when it reaches the node `ending` (`LevelSession`), and **a completed region
+cannot be entered again** (`RegionHotspot.CanEnter`). PlayerPrefs outlive Play mode in the Editor: use
+**Atlas > Progress** to reset, skip the intro or complete regions for testing.
+
 ## Rules for this repo
 
 - Code, comments, identifiers and commits in English. Player-facing text in Brazilian Portuguese.

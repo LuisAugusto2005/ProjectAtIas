@@ -76,7 +76,7 @@ namespace Atlas.EditorTools
             }
             PlayerCharacterAssets.EnsureAll(false);
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(outfit.model);
-            var controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(PlayerCharacterAssets.ControllerPath);
+            var controller = PlayerCharacterAssets.ControllerFor(outfit);
             var avatar = PlayerCharacterAssets.AvatarOf(outfit.model);
             if (model == null || controller == null || avatar == null || !avatar.isHuman)
             {
@@ -128,12 +128,67 @@ namespace Atlas.EditorTools
             component.walkClipSpeed = PlayerCharacterAssets.WalkSpeed;
             component.sprintClipSpeed = PlayerCharacterAssets.SprintSpeed;
             EditorUtility.SetDirty(component);
+            SetUpBattle(visual, outfit);
 
             EditorSceneManager.MarkSceneDirty(player.gameObject.scene);
             Selection.activeGameObject = visual;
             Debug.Log($"[PlayerVisual] '{visual.name}' added under '{player.name}' in '{player.gameObject.scene.name}' " +
                       $"({placeholder.Count} placeholder renderers hidden). Save the scene to keep it.");
             return visual;
+        }
+
+        /// <summary>
+        /// The boss fight's animations on an outfit visual: its override controller (its own guard, attack and hit) and
+        /// a PlayerBattleAnimation with its kit (weapon in hand, timings). Safe to run again on a visual already set up.
+        /// </summary>
+        public static void SetUpBattle(GameObject visual, PlayerCharacterAssets.Outfit outfit)
+        {
+            if (!visual.TryGetComponent(out Animator animator)) return;
+            var controller = PlayerCharacterAssets.ControllerFor(outfit);
+            if (controller != null && animator.runtimeAnimatorController != controller)
+            {
+                Undo.RecordObject(animator, "Set up battle animations");
+                animator.runtimeAnimatorController = controller;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
+            }
+            var kit = PlayerCharacterAssets.KitFor(outfit);
+            if (!visual.TryGetComponent(out PlayerBattleAnimation battle)) battle = Undo.AddComponent<PlayerBattleAnimation>(visual);
+            Undo.RecordObject(battle, "Set up battle animations");
+            battle.Configure(kit, animator);
+            EditorUtility.SetDirty(battle);
+            if (kit == null) Debug.LogWarning($"[PlayerVisual] No battle kit for {outfit.name}: the fight runs without its animations.");
+        }
+
+        /// <summary>
+        /// Rebuilds the battle assets and puts them on each level's existing outfit visual, in place: the visual is not
+        /// recreated, so what the narrative setups wired to its weapons (QuestNodeActivator) stays wired.
+        /// Batch: Unity.exe -batchmode -projectPath . -executeMethod Atlas.EditorTools.PlayerVisualSetup.SetUpBattleInLevels -quit
+        /// </summary>
+        [MenuItem("Atlas/Player/Set Up Battle Animations In Levels")]
+        public static void SetUpBattleInLevels()
+        {
+            PlayerCharacterAssets.EnsureAll(true);
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            foreach (var (scene, outfit) in new[]
+                     {
+                         (GreeceScene, PlayerCharacterAssets.Greek), (MesopotamiaScene, PlayerCharacterAssets.Meso),
+                         (JapanScene, PlayerCharacterAssets.Japan), (BrazilScene, PlayerCharacterAssets.Brazil),
+                     })
+            {
+                if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scene) == null) continue;
+                var opened = EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
+                var visual = FindPlayer()?.GetComponentsInChildren<PlayerCharacterVisual>(true)
+                    .FirstOrDefault(v => v.name == outfit.name + VisualSuffix);
+                if (visual == null)
+                {
+                    Debug.LogWarning($"[PlayerVisual] {scene}: no '{outfit.name}{VisualSuffix}' under the player; skipped.");
+                    continue;
+                }
+                SetUpBattle(visual.gameObject, outfit);
+                EditorSceneManager.MarkSceneDirty(opened);
+                EditorSceneManager.SaveScene(opened);
+                Debug.Log($"[PlayerVisual] {scene}: battle animations on '{visual.name}'.");
+            }
         }
 
         private static PlayerController FindPlayer() =>

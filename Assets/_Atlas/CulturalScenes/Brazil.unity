@@ -35869,7 +35869,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -42722,7 +42722,7 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: b1d8004e54a848647bbaafc6f36ffe3b, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: b1df7282825d8fa42909ab299df9c060, type: 2}
+      objectReference: {fileID: 22100000, guid: 07edacbeef9594946ab208fa435b3577, type: 2}
     - target: {fileID: 5866666021909216657, guid: b1d8004e54a848647bbaafc6f36ffe3b, type: 3}
       propertyPath: m_CullingMode
       value: 0
@@ -42834,6 +42834,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b1d8004e54a848647bbaafc6f36ffe3b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 315294808}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b1d8004e54a848647bbaafc6f36ffe3b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 315294809}
   m_SourcePrefab: {fileID: 100100000, guid: b1d8004e54a848647bbaafc6f36ffe3b, type: 3}
 --- !u!1 &315294803 stripped
 GameObject:
@@ -42920,6 +42923,26 @@ MonoBehaviour:
   - MaskB
   - Hair
   - Feathers
+--- !u!114 &315294809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 315294805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83ee27414945cd0448a0b2bee31a5c2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Atlas.Exploration::Atlas.Exploration.PlayerBattleAnimation
+  kit: {fileID: 11400000, guid: 1d768767661fb70478ebacc223e69a78, type: 2}
+  animator: {fileID: 315294806}
+  battleParam: Battle
+  attackParam: BattleAttack
+  hitParam: BattleHit
+  rememberParam: BattleRemember
+  defeatParam: BattleDefeat
+  dropAt: 0.3
 --- !u!1 &315982409
 GameObject:
   m_ObjectHideFlags: 0

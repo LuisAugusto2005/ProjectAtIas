@@ -17,12 +17,24 @@ namespace Atlas.Core
         {
             Current = this;
             State = new QuestState { Level = definition }; // tells a mission item from an objective one
+            State.NodeReached += OnNodeReached;
             if (definition != null && definition.nodes.Length > 0) State.Reach(definition.nodes[0]);
         }
 
         private void OnDestroy()
         {
+            if (State != null) State.NodeReached -= OnNodeReached;
             if (Current == this) Current = null;
+        }
+
+        /// <summary>
+        /// Reaching the level's last node finishes the scene for good: the globe will not open it again
+        /// (<see cref="AtlasProgress"/>). Recorded here and not at the exit portal, so a player who reaches the
+        /// ending and then quits from the pause menu does not have to beat the boss a second time.
+        /// </summary>
+        private void OnNodeReached(string id)
+        {
+            if (id == AtlasProgress.FinishNode && Application.isPlaying) AtlasProgress.MarkCompleted(gameObject.scene.name);
         }
 
         public void VisitPoi(string id, string displayName, string facts)

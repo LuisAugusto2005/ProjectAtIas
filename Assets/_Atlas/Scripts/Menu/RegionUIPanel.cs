@@ -13,6 +13,8 @@ public class RegionUIPanel : MonoBehaviour
 {
     public Color holoColor = new Color(0.35f, 0.95f, 1f, 1f);
     public Color lockedColor = new Color(0.62f, 0.66f, 0.72f, 1f);
+    [Tooltip("Cor de uma região já restaurada: concluída e fechada para sempre.")]
+    public Color completedColor = new Color(1f, 0.8f, 0.42f, 1f);
     public float cardAnimationDuration = 0.25f;
 
     private const float CardSlide = 40f;
@@ -31,7 +33,10 @@ public class RegionUIPanel : MonoBehaviour
     private RegionSelector selector;
     private Marker[] markers;
     private Canvas canvas;
-    private RectTransform markerLayer;
+    private RectTransform markerLayer, titleBox, hintBar;
+    private TextMeshProUGUI titleSubtitle;
+    private CanvasGroup banner;
+    private TextMeshProUGUI bannerLabel;
     private CanvasGroup card;
     private RectTransform cardRect;
     private TextMeshProUGUI cardIndex, cardName, cardSubtitle, cardDescription, cardStatus, enterLabel, hints;
@@ -55,17 +60,67 @@ public class RegionUIPanel : MonoBehaviour
         cardSubtitle.text = region.subtitle;
         cardDescription.text = region.description;
 
-        Color accent = region.locked ? lockedColor : holoColor;
+        Color accent = Accent(region);
         cardSubtitle.color = accent;
         statusDot.color = accent;
-        cardStatus.text = region.locked ? "Em breve: esta região ainda está sendo construída" : "Disponível para explorar";
+        cardStatus.text = region.locked ? "Em breve: esta região ainda está sendo construída"
+            : region.Completed ? "Restaurada: esta história já foi contada e não se abre de novo"
+            : "Disponível para explorar";
         enterButton.interactable = region.CanEnter;
-        enterLabel.text = region.CanEnter ? "Entrar  <size=70%><color=#9FB8C0>Enter</color></size>" : "Em breve";
+        enterLabel.text = region.CanEnter ? "Entrar  <size=70%><color=#9FB8C0>Enter</color></size>"
+            : region.Completed ? "Restaurada" : "Em breve";
 
         AnimateCard(true);
     }
 
     public void Hide() => AnimateCard(false);
+
+    /// <summary>
+    /// The title screen draws over the same planet: while it is up, the globe's own markers, heading and hints
+    /// step aside. Coming back refreshes the heading, which counts the restored regions.
+    /// </summary>
+    public void SetGlobeUiVisible(bool visible)
+    {
+        if (markerLayer == null) return;
+        markerLayer.gameObject.SetActive(visible);
+        titleBox.gameObject.SetActive(visible);
+        hintBar.gameObject.SetActive(visible);
+        if (visible) RefreshHeading();
+    }
+
+    /// <summary>A line in the middle of the screen (the whole globe restored), faded in; null or empty hides it.</summary>
+    public void ShowBanner(string text)
+    {
+        if (banner == null) return;
+        if (!string.IsNullOrEmpty(text)) bannerLabel.text = text;
+        StartCoroutine(FadeGroup(banner, string.IsNullOrEmpty(text) ? 0f : 1f, 0.6f));
+    }
+
+    private static IEnumerator FadeGroup(CanvasGroup group, float to, float seconds)
+    {
+        float from = group.alpha;
+        for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / seconds)
+        {
+            group.alpha = Mathf.Lerp(from, to, t);
+            yield return null;
+        }
+        group.alpha = to;
+    }
+
+    private void RefreshHeading()
+    {
+        if (titleSubtitle == null || selector == null) return;
+        int open = 0, done = 0;
+        foreach (var region in selector.Regions)
+        {
+            if (region.locked) continue;
+            open++;
+            if (region.Completed) done++;
+        }
+        string count = done == 0 ? "" : done == open ? "  •  todas restauradas" : $"  •  {done} de {open} restauradas";
+        titleSubtitle.text = "<color=#" + ColorUtility.ToHtmlStringRGB(holoColor) + ">Escolha uma região do globo</color>" +
+                             (count.Length > 0 ? "<color=#" + ColorUtility.ToHtmlStringRGB(completedColor) + ">" + count + "</color>" : "");
+    }
 
     public void SetFade(float alpha)
     {
@@ -111,23 +166,23 @@ public class RegionUIPanel : MonoBehaviour
             // Sonar ping: an outline that grows and fades every two seconds.
             float ping = Mathf.Repeat(time * 0.5f + i * 0.27f, 1f);
             m.ping.localScale = Vector3.one * (m.scale * (1f + ping * 2.2f));
-            m.pingGroup.alpha = (1f - ping) * (m.region.locked ? 0.35f : 0.8f);
+            m.pingGroup.alpha = (1f - ping) * (m.region.locked || m.region.Completed ? 0.35f : 0.8f);
 
             // The focused region's name is already on the card.
             m.label.alpha = current ? 0f : hovered ? 1f : selector.IsFocused ? 0.45f : 0.8f;
             m.label.text = hovered
-                ? $"<b>{m.region.regionName}</b>\n<size=75%><color=#{ColorUtility.ToHtmlStringRGB(Accent(m.region))}>{(m.region.locked ? "Em breve" : m.region.subtitle)}</color></size>"
+                ? $"<b>{m.region.regionName}</b>\n<size=75%><color=#{ColorUtility.ToHtmlStringRGB(Accent(m.region))}>{(m.region.locked ? "Em breve" : m.region.Completed ? "Restaurada" : m.region.subtitle)}</color></size>"
                 : m.region.regionName;
         }
 
         hints.text = selector.IsFocused
             ? "Enter  entrar     •     Esc  voltar     •     A / D  outras regiões"
             : selector.CurrentRegion == null
-                ? "Arraste para girar     •     Role para aproximar     •     Clique em uma região     •     A / D  alternar"
+                ? "Arraste para girar     •     Role para aproximar     •     Clique em uma região     •     A / D  alternar     •     Esc  título"
                 : "";
     }
 
-    private Color Accent(RegionHotspot region) => region.locked ? lockedColor : holoColor;
+    private Color Accent(RegionHotspot region) => region.locked ? lockedColor : region.Completed ? completedColor : holoColor;
 
     private void AnimateCard(bool show)
     {
@@ -172,16 +227,26 @@ public class RegionUIPanel : MonoBehaviour
         for (int i = 0; i < regions.Length; i++)
             markers[i] = BuildMarker(markerLayer, regions[i]);
 
-        var title = Box(root, "Title", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(56f, -150f), new Vector2(760f, -48f), Color.clear);
-        Label(title, "ATLAS", 54, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero).characterSpacing = 18f;
-        Label(title, "<color=#" + ColorUtility.ToHtmlStringRGB(holoColor) + ">Escolha uma região do globo</color>", 20,
-            TextAlignmentOptions.BottomLeft, Vector2.zero, Vector2.zero).characterSpacing = 4f;
+        titleBox = Box(root, "Title", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(56f, -150f), new Vector2(960f, -48f), Color.clear);
+        Label(titleBox, "ATLAS", 54, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.zero).characterSpacing = 18f;
+        titleSubtitle = Label(titleBox, "", 20, TextAlignmentOptions.BottomLeft, Vector2.zero, Vector2.zero);
+        titleSubtitle.characterSpacing = 4f;
+        RefreshHeading();
 
-        var hintBar = Box(root, "Hints", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-640f, 28f), new Vector2(640f, 64f), Color.clear);
+        hintBar = Box(root, "Hints", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-760f, 28f), new Vector2(760f, 64f), Color.clear);
         hints = Label(hintBar, "", 17, TextAlignmentOptions.Center, Vector2.zero, Vector2.zero);
         hints.color = new Color(0.62f, 0.72f, 0.75f, 1f);
 
         BuildCard(root);
+
+        var bannerRect = Box(root, "Banner", new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(0f, 140f), new Vector2(0f, 300f), Color.clear);
+        banner = bannerRect.gameObject.AddComponent<CanvasGroup>();
+        banner.alpha = 0f;
+        banner.blocksRaycasts = false;
+        bannerLabel = Label(bannerRect, "", 34, TextAlignmentOptions.Center, Vector2.zero, Vector2.zero);
+        bannerLabel.characterSpacing = 6f;
+        bannerLabel.outlineWidth = 0.2f;
+        bannerLabel.outlineColor = new Color32(0, 0, 0, 200);
 
         fade = Box(root, "Fade", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, Color.black).GetComponent<Image>();
         SetFade(0f);

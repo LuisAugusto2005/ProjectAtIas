@@ -15,7 +15,11 @@ namespace Atlas.EditorTools
     /// <item>Outfit models (built by Tools/Blender/build_player_outfits.py): Humanoid avatar + URP materials.</item>
     /// <item>PlayerLocomotion.fbx (Tools/Blender/build_player_animations.py): Idle, Walk, Run, Sprint, looping, in place.</item>
     /// <item>PlayerIntro.anim: the placeholder's Mixamo "getting up" intro baked to a humanoid clip (keeps EndIntro).</item>
-    /// <item>AtlasPlayer.controller: Intro -> Idle &lt;-> Locomotion (1D blend on MoveSpeed, m/s).</item>
+    /// <item>AtlasPlayer.controller: Intro -> Idle &lt;-> Locomotion (1D blend on MoveSpeed, m/s), and the boss fight's
+    /// states (Battle Idle, Battle Attack, Battle Hit, Remember, Defeat) on the bool Battle and four triggers.</item>
+    /// <item>PlayerBattle.fbx (Tools/Blender/build_player_battle.py): the animator's battle clips, Outfit_Clip per outfit
+    /// plus the shared ones. The controller's battle states hold the Meso clips; each outfit has an override controller
+    /// (Animations/Battle/AtlasPlayer &lt;Outfit&gt;.overrideController) and a PlayerBattleKit (weapon in hand, timings).</item>
     /// </list>
     /// </summary>
     public static class PlayerCharacterAssets
@@ -25,6 +29,12 @@ namespace Atlas.EditorTools
         public const string LocomotionModel = AnimationsFolder + "/PlayerLocomotion.fbx";
         public const string IntroClipPath = AnimationsFolder + "/PlayerIntro.anim";
         public const string ControllerPath = AnimationsFolder + "/AtlasPlayer.controller";
+        public const string BattleModel = AnimationsFolder + "/PlayerBattle.fbx";
+        public const string BattleData = AnimationsFolder + "/PlayerBattle.json";
+        public const string BattleFolder = AnimationsFolder + "/Battle";
+        /// <summary>The outfit whose clips the controller's battle states hold; the others override them.</summary>
+        private const string BaseBattleOutfit = "Meso";
+        private static readonly string[] BattleKinds = { PlayerBattleKit.Idle, PlayerBattleKit.Attack, PlayerBattleKit.Hit };
         private const string PlaceholderModel = PlayerFolder + "/Placeholder/_CharacterCubeGuy.fbx";
         private const string PlaceholderIntro = PlayerFolder + "/Placeholder/GettingUp.anim";
 
@@ -118,15 +128,18 @@ namespace Atlas.EditorTools
                 if (File.Exists(outfit.model)) ConfigureOutfit(outfit);
             // The clips file has no mesh, so its default pose is not a clean T-pose: borrow the Greek avatar, which
             // has the same skeleton, so clips convert to muscles against the real rest pose.
-            ConfigureHumanoid(LocomotionModel, true, AvatarOf(Greek.model));
+            ConfigureHumanoid(LocomotionModel, LocomotionClipSettings, AvatarOf(Greek.model));
+            // Same for the battle clips: no mesh of their own to take a clean T-pose from.
+            if (File.Exists(BattleModel)) ConfigureHumanoid(BattleModel, BattleClipSettings, AvatarOf(Greek.model));
             if (rebuild || AssetDatabase.LoadAssetAtPath<AnimationClip>(IntroClipPath) == null) BakeIntro();
             if (rebuild || AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath) == null) BuildController();
+            if (rebuild || Outfits.Any(o => File.Exists(BattleModel) && KitFor(o) == null)) BuildBattleAssets();
             AssetDatabase.SaveAssets();
         }
 
         public static void ConfigureOutfit(Outfit outfit)
         {
-            ConfigureHumanoid(outfit.model, false);
+            ConfigureHumanoid(outfit.model, null);
             SetUpMaterials(outfit);
         }
 
@@ -137,12 +150,28 @@ namespace Atlas.EditorTools
             AssetDatabase.LoadAllAssetsAtPath(LocomotionModel).OfType<AnimationClip>()
                 .FirstOrDefault(c => c.name == clipName);
 
+        public static AnimationClip BattleClip(string clipName) =>
+            AssetDatabase.LoadAllAssetsAtPath(BattleModel).OfType<AnimationClip>()
+                .FirstOrDefault(c => c.name == clipName && !c.name.StartsWith("__preview__"));
+
+        public static string KitPath(Outfit outfit) => $"{BattleFolder}/PlayerBattle {outfit.name}.asset";
+        public static string OverridePath(Outfit outfit) => $"{BattleFolder}/AtlasPlayer {outfit.name}.overrideController";
+        public static PlayerBattleKit KitFor(Outfit outfit) => AssetDatabase.LoadAssetAtPath<PlayerBattleKit>(KitPath(outfit));
+
+        /// <summary>The outfit's override of AtlasPlayer.controller (its own battle clips), or the base controller.</summary>
+        public static RuntimeAnimatorController ControllerFor(Outfit outfit) =>
+            AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(OverridePath(outfit)) is AnimatorOverrideController o && o != null
+                ? o
+                : AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(ControllerPath);
+
         // ------------------------------------------------------------------------------------------------------------
         // Import settings
         // ------------------------------------------------------------------------------------------------------------
 
-        private static void ConfigureHumanoid(string path, bool clips, Avatar copyFrom = null)
+        private static void ConfigureHumanoid(string path, System.Func<ModelImporter, ModelImporterClipAnimation[]> clipSettings,
+            Avatar copyFrom = null)
         {
+            bool clips = clipSettings != null;
             if (!(AssetImporter.GetAtPath(path) is ModelImporter importer))
             {
                 Debug.LogWarning($"[PlayerAssets] Model not found: {path}");
@@ -172,7 +201,7 @@ namespace Atlas.EditorTools
                     importer.animationCompression = ModelImporterAnimationCompression.Off;
                     changed = true;
                 }
-                var wanted = LocomotionClipSettings(importer);
+                var wanted = clipSettings(importer);
                 if (!SameClips(importer.clipAnimations, wanted))
                 {
                     importer.clipAnimations = wanted;
@@ -186,20 +215,29 @@ namespace Atlas.EditorTools
                 Debug.LogError($"[PlayerAssets] {path}: humanoid avatar is not valid. Check the bone names.");
         }
 
-        private static ModelImporterClipAnimation[] LocomotionClipSettings(ModelImporter importer)
+        private static ModelImporterClipAnimation[] LocomotionClipSettings(ModelImporter importer) =>
+            ClipSettings(importer, LocomotionClips.Contains, _ => true)
+                .OrderBy(c => System.Array.IndexOf(LocomotionClips, c.name)).ToArray();
+
+        /// <summary>Every take; only the guard stance loops.</summary>
+        private static ModelImporterClipAnimation[] BattleClipSettings(ModelImporter importer) =>
+            ClipSettings(importer, _ => true, n => n.EndsWith("_" + PlayerBattleKit.Idle)).OrderBy(c => c.name).ToArray();
+
+        private static IEnumerable<ModelImporterClipAnimation> ClipSettings(ModelImporter importer,
+            System.Func<string, bool> wanted, System.Func<string, bool> loops)
         {
             var result = new List<ModelImporterClipAnimation>();
             foreach (var take in importer.defaultClipAnimations)
             {
                 string clipName = take.takeName.Contains("|") ? take.takeName.Substring(take.takeName.LastIndexOf('|') + 1) : take.takeName;
-                if (!LocomotionClips.Contains(clipName)) continue;
+                if (!wanted(clipName)) continue;
                 result.Add(new ModelImporterClipAnimation
                 {
                     name = clipName,
                     takeName = take.takeName,
                     firstFrame = take.firstFrame,
                     lastFrame = take.lastFrame,
-                    loopTime = true,
+                    loopTime = loops(clipName),
                     loopPose = false, // cycles are generated seamless; blending the ends would only blur them
                     // In place: root motion stays in the pose exactly as authored (PlayerController moves the body).
                     lockRootRotation = true, keepOriginalOrientation = true,
@@ -207,14 +245,14 @@ namespace Atlas.EditorTools
                     lockRootPositionXZ = true, keepOriginalPositionXZ = true,
                 });
             }
-            return result.OrderBy(c => System.Array.IndexOf(LocomotionClips, c.name)).ToArray();
+            return result;
         }
 
         private static bool SameClips(ModelImporterClipAnimation[] a, ModelImporterClipAnimation[] b)
         {
             if (a == null || b == null || a.Length != b.Length) return false;
             for (int i = 0; i < a.Length; i++)
-                if (a[i].name != b[i].name || a[i].takeName != b[i].takeName || !a[i].loopTime || a[i].loopPose
+                if (a[i].name != b[i].name || a[i].takeName != b[i].takeName || a[i].loopTime != b[i].loopTime || a[i].loopPose
                     || !Mathf.Approximately(a[i].firstFrame, b[i].firstFrame) || !Mathf.Approximately(a[i].lastFrame, b[i].lastFrame)
                     || !a[i].lockRootRotation || !a[i].lockRootHeightY || !a[i].lockRootPositionXZ)
                     return false;
@@ -505,9 +543,273 @@ namespace Atlas.EditorTools
             stop.interruptionSource = TransitionInterruptionSource.Destination;
             stop.AddCondition(AnimatorConditionMode.Less, 0.12f, "MoveSpeed");
 
+            bool battle = AddBattleStates(controller, machine, idleState, locomotion);
+            if (battle) stop.AddCondition(AnimatorConditionMode.IfNot, 0f, "Battle");
+
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
-            Debug.Log("[PlayerAssets] AtlasPlayer.controller built (Intro -> Idle <-> Locomotion).");
+            Debug.Log("[PlayerAssets] AtlasPlayer.controller built (Intro -> Idle <-> Locomotion" + (battle ? ", battle states)." : ")."));
+        }
+
+        /// <summary>
+        /// The boss fight: bool Battle swaps Idle for the guard stance (running still blends through Locomotion), and
+        /// three triggers play one clip each from anywhere, back to the guard when it ends. The states hold the
+        /// <see cref="BaseBattleOutfit"/> clips; the other outfits override them. Remember exists once its clip does.
+        /// </summary>
+        private static bool AddBattleStates(AnimatorController controller, AnimatorStateMachine machine,
+            AnimatorState idleState, AnimatorState locomotion)
+        {
+            var guard = BattleClip($"{BaseBattleOutfit}_{PlayerBattleKit.Idle}");
+            var attack = BattleClip($"{BaseBattleOutfit}_{PlayerBattleKit.Attack}");
+            var hit = BattleClip($"{BaseBattleOutfit}_{PlayerBattleKit.Hit}");
+            var remember = BattleClip(PlayerBattleKit.Remember);
+            var defeat = BattleClip(PlayerBattleKit.Defeat);
+            if (guard == null || attack == null || hit == null)
+            {
+                Debug.LogWarning("[PlayerAssets] PlayerBattle.fbx has no Meso Idle / Attack / Hit: no battle states.");
+                return false;
+            }
+            controller.AddParameter("Battle", AnimatorControllerParameterType.Bool);
+            controller.AddParameter("BattleAttack", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("BattleHit", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("BattleRemember", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("BattleDefeat", AnimatorControllerParameterType.Trigger);
+
+            var guardState = machine.AddState("Battle Idle", new Vector3(260f, 300f));
+            guardState.motion = guard;
+
+            var enter = idleState.AddTransition(guardState);
+            enter.hasExitTime = false;
+            enter.duration = 0.3f;
+            enter.AddCondition(AnimatorConditionMode.If, 0f, "Battle");
+            var leave = guardState.AddTransition(idleState);
+            leave.hasExitTime = false;
+            leave.duration = 0.35f;
+            leave.AddCondition(AnimatorConditionMode.IfNot, 0f, "Battle");
+
+            var run = guardState.AddTransition(locomotion);
+            run.hasExitTime = false;
+            run.duration = 0.15f;
+            run.interruptionSource = TransitionInterruptionSource.Destination;
+            run.AddCondition(AnimatorConditionMode.Greater, 0.2f, "MoveSpeed");
+            var halt = locomotion.AddTransition(guardState);
+            halt.hasExitTime = false;
+            halt.duration = 0.22f;
+            halt.interruptionSource = TransitionInterruptionSource.Destination;
+            halt.AddCondition(AnimatorConditionMode.Less, 0.12f, "MoveSpeed");
+            halt.AddCondition(AnimatorConditionMode.If, 0f, "Battle");
+
+            void OneShot(string stateName, Motion clip, string trigger, float fadeIn, Vector3 at)
+            {
+                var state = machine.AddState(stateName, at);
+                state.motion = clip;
+                var start = machine.AddAnyStateTransition(state);
+                start.hasExitTime = false;
+                start.duration = fadeIn;
+                start.canTransitionToSelf = true; // two hits in a row play twice
+                start.AddCondition(AnimatorConditionMode.If, 0f, trigger);
+                var back = state.AddTransition(guardState);
+                back.hasExitTime = true;
+                back.exitTime = 0.92f;
+                back.duration = 0.12f;
+            }
+            OneShot("Battle Attack", attack, "BattleAttack", 0.1f, new Vector3(560f, 260f));
+            OneShot("Battle Hit", hit, "BattleHit", 0.05f, new Vector3(560f, 340f));
+            if (remember != null) OneShot("Remember", remember, "BattleRemember", 0.15f, new Vector3(560f, 420f));
+            if (defeat != null)
+            {
+                // The fall does not come back to the guard: the body stays down on the last frame until the fight is
+                // over (Battle off), and the screen is black by then.
+                var down = machine.AddState("Defeat", new Vector3(560f, 500f));
+                down.motion = defeat;
+                var fall = machine.AddAnyStateTransition(down);
+                fall.hasExitTime = false;
+                fall.duration = 0.15f;
+                fall.canTransitionToSelf = false;
+                fall.AddCondition(AnimatorConditionMode.If, 0f, "BattleDefeat");
+                var up = down.AddTransition(idleState);
+                up.hasExitTime = false;
+                up.duration = 0f;
+                up.AddCondition(AnimatorConditionMode.IfNot, 0f, "Battle");
+            }
+            return true;
+        }
+
+        // ------------------------------------------------------------------------------------------------------------
+        // Battle: override controllers and kits
+        // ------------------------------------------------------------------------------------------------------------
+
+        [System.Serializable] private sealed class BattleJson { public float fps; public OutfitJson[] outfits; public ClipJson[] shared; }
+        [System.Serializable] private sealed class OutfitJson { public string name; public PropJson[] props; public ClipJson[] clips; }
+        [System.Serializable] private sealed class PropJson { public string name, hand; public bool projectile; }
+        [System.Serializable] private sealed class ClipJson
+        {
+            public string kind, take;
+            public float length, forward, impact, release, nocked, raised, down;
+            public int frames;
+            public TrackJson[] tracks;
+        }
+        [System.Serializable] private sealed class TrackJson { public string prop; public float[] matrices; }
+
+        /// <summary>Blender game space (metres, Z up, facing -Y) to the outfit model's space in Unity (Y up, facing +Z).</summary>
+        private static readonly Matrix4x4 BlenderToUnity = new Matrix4x4(
+            new Vector4(-1f, 0f, 0f, 0f), new Vector4(0f, 0f, -1f, 0f), new Vector4(0f, 1f, 0f, 0f), new Vector4(0f, 0f, 0f, 1f));
+
+        /// <summary>Override controllers and kits for every outfit, from PlayerBattle.fbx / .json.</summary>
+        public static void BuildBattleAssets()
+        {
+            var baseController = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+            var data = File.Exists(BattleData) ? JsonUtility.FromJson<BattleJson>(File.ReadAllText(BattleData)) : null;
+            if (baseController == null || data == null || BattleClip($"{BaseBattleOutfit}_{PlayerBattleKit.Idle}") == null)
+            {
+                Debug.LogWarning("[PlayerAssets] No battle clips or data (run Tools/Blender/build_player_battle.py): battle kits not built.");
+                return;
+            }
+            if (!AssetDatabase.IsValidFolder(BattleFolder)) AssetDatabase.CreateFolder(AnimationsFolder, "Battle");
+            foreach (var outfit in Outfits)
+            {
+                var json = data.outfits.FirstOrDefault(o => o.name == outfit.name);
+                if (json == null || !File.Exists(outfit.model)) continue;
+                BuildOverride(outfit, baseController);
+                BuildKit(outfit, json, data.shared ?? new ClipJson[0], data.fps);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void BuildOverride(Outfit outfit, AnimatorController baseController)
+        {
+            var path = OverridePath(outfit);
+            var o = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(path);
+            if (o == null)
+            {
+                o = new AnimatorOverrideController(baseController);
+                AssetDatabase.CreateAsset(o, path);
+            }
+            o.runtimeAnimatorController = baseController;
+            var pairs = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+            // The outfit's own clips replace the Meso ones; an outfit version of a shared clip (Meso_Remember from
+            // MesoRemember.fbx) replaces the shared one for that outfit only.
+            var shared = AssetDatabase.LoadAllAssetsAtPath(BattleModel).OfType<AnimationClip>()
+                .Where(c => !c.name.Contains("_") && !c.name.StartsWith("__preview__")).ToList();
+            foreach (var clip in shared)
+            {
+                var own = BattleClip($"{outfit.name}_{clip.name}");
+                pairs.Add(new KeyValuePair<AnimationClip, AnimationClip>(clip, own));
+            }
+            foreach (var kind in BattleKinds)
+            {
+                var from = BattleClip($"{BaseBattleOutfit}_{kind}");
+                var to = BattleClip($"{outfit.name}_{kind}");
+                if (from != null) pairs.Add(new KeyValuePair<AnimationClip, AnimationClip>(from, to != null && to != from ? to : null));
+            }
+            o.ApplyOverrides(pairs);
+            EditorUtility.SetDirty(o);
+        }
+
+        /// <summary>
+        /// Plays each clip on the outfit itself and reads, frame by frame, where its hand is and where the animator put
+        /// the weapon (the Blender motion of the prop from its T-pose spot), and keeps the weapon's pose in the hand.
+        /// </summary>
+        private static void BuildKit(Outfit outfit, OutfitJson json, ClipJson[] shared, float fps)
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(outfit.model);
+            var avatar = AvatarOf(outfit.model);
+            if (model == null || avatar == null || !avatar.isHuman) return;
+            var go = Object.Instantiate(model);
+            go.hideFlags = HideFlags.HideAndDontSave;
+            try
+            {
+                go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                go.transform.localScale = Vector3.one;
+                if (!go.TryGetComponent(out Animator animator)) animator = go.AddComponent<Animator>();
+                animator.avatar = avatar;
+                animator.runtimeAnimatorController = null;
+                animator.applyRootMotion = false;
+                // Where each prop stands in the T-pose, in model space (what the Blender motion starts from).
+                var rest = new Dictionary<string, Matrix4x4>();
+                foreach (var p in json.props)
+                {
+                    var t = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name == p.name);
+                    if (t != null) rest[p.name] = t.localToWorldMatrix;
+                }
+                var leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                if (leftHand != null && leftHand.position.x > 0f)
+                    Debug.LogError($"[PlayerAssets] {outfit.name}: the left hand is on +X; the Blender-to-Unity axes are wrong.");
+
+                var props = new List<PlayerBattleKit.Prop>();
+                foreach (var p in json.props)
+                {
+                    if (!rest.ContainsKey(p.name)) continue;
+                    props.Add(new PlayerBattleKit.Prop
+                    {
+                        name = p.name, projectile = p.projectile,
+                        hand = p.hand == "hand.R" ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand,
+                    });
+                }
+                var tracks = props.ToDictionary(p => p.name, p => new List<PlayerBattleKit.Track>());
+                foreach (var clipJson in json.clips)
+                {
+                    var clip = BattleClip(clipJson.take);
+                    if (clip == null || clipJson.tracks == null) continue;
+                    foreach (var trackJson in clipJson.tracks)
+                    {
+                        var prop = props.FirstOrDefault(p => p.name == trackJson.prop);
+                        if (prop == null) continue;
+                        var hand = animator.GetBoneTransform(prop.hand);
+                        int frames = trackJson.matrices.Length / 12;
+                        var track = new PlayerBattleKit.Track
+                        {
+                            clipName = clip.name, fps = fps,
+                            positions = new Vector3[frames], rotations = new Quaternion[frames],
+                        };
+                        for (int f = 0; f < frames; f++)
+                        {
+                            clip.SampleAnimation(go, f / fps); // a PlayableGraph does not pose a humanoid in edit mode
+                            var m = trackJson.matrices;
+                            int i = f * 12;
+                            var motion = new Matrix4x4(
+                                new Vector4(m[i], m[i + 4], m[i + 8], 0f), new Vector4(m[i + 1], m[i + 5], m[i + 9], 0f),
+                                new Vector4(m[i + 2], m[i + 6], m[i + 10], 0f), new Vector4(m[i + 3], m[i + 7], m[i + 11], 1f));
+                            var placed = BlenderToUnity * motion * BlenderToUnity.inverse * rest[prop.name];
+                            var local = hand.worldToLocalMatrix * placed;
+                            track.positions[f] = local.GetColumn(3);
+                            track.rotations[f] = local.rotation;
+                        }
+                        tracks[prop.name].Add(track);
+                    }
+                }
+                foreach (var prop in props)
+                {
+                    prop.tracks = tracks[prop.name].ToArray();
+                    var idle = prop.TrackFor($"{outfit.name}_{PlayerBattleKit.Idle}");
+                    if (idle != null)
+                    {
+                        prop.restPosition = idle.positions[0];
+                        prop.restRotation = idle.rotations[0];
+                    }
+                }
+
+                var kit = KitFor(outfit);
+                bool created = kit == null;
+                if (created) kit = ScriptableObject.CreateInstance<PlayerBattleKit>();
+                kit.outfit = outfit.name;
+                kit.props = props.ToArray();
+                kit.clips = json.clips.Concat(shared)
+                    .Where(c => BattleClip(c.take) != null)
+                    .Select(c => new PlayerBattleKit.Clip
+                    {
+                        kind = c.kind, clipName = c.take, length = c.length, forward = c.forward,
+                        impact = c.impact, release = c.release, nocked = c.nocked, raised = c.raised, down = c.down,
+                    }).ToArray();
+                if (created) AssetDatabase.CreateAsset(kit, KitPath(outfit));
+                EditorUtility.SetDirty(kit);
+                Debug.Log($"[PlayerAssets] {outfit.name} battle kit: clips {string.Join(", ", kit.clips.Select(c => c.clipName))}; " +
+                          string.Join("; ", kit.props.Select(p => $"{p.name} in {p.hand}, {p.restPosition.magnitude:0.00} m from it, {p.tracks.Length} tracks")));
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
         }
     }
 }

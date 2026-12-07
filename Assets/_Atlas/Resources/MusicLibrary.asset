@@ -119,3 +119,19 @@ MonoBehaviour:
       clip: {fileID: 0}
       volume: 0.8
     zones: []
+  - sceneName: AtlasIntro
+    exploration:
+      clip: {fileID: 0}
+      volume: 0.8
+    battle:
+      clip: {fileID: 0}
+      volume: 0.8
+    zones: []
+  - sceneName: AtlasEnding
+    exploration:
+      clip: {fileID: 0}
+      volume: 0.8
+    battle:
+      clip: {fileID: 0}
+      volume: 0.8
+    zones: []

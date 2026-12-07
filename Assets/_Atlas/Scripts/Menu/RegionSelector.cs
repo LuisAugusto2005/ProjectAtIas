@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Atlas.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -14,7 +15,18 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class RegionSelector : MonoBehaviour
 {
-    private enum MenuState { Overview, Focusing, RegionSelected, Returning, Entering }
+    // Title: the title screen (TitleMenu) is up over the turning planet and owns the input.
+    private enum MenuState { Title, Overview, Focusing, RegionSelected, Returning, Entering }
+
+    // Shifts the planet right of centre while the title screen's column sits on the left.
+    private const float TitleSideShift = 0.42f;
+    private const float TitlePullBack = 0.18f;
+
+    // The first time the globe opens in a run it opens on the title; coming back from a level it opens on the regions.
+    private static bool booted;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => booted = false;
 
     // Regions facing away from the camera more than this are hidden and cannot be picked.
     private const float MinFacing = 0.1f;
@@ -56,6 +68,25 @@ public class RegionSelector : MonoBehaviour
     public RegionHotspot[] Regions => regions;
     public bool IsFocused => currentState == MenuState.RegionSelected;
     private bool IsBusy => currentState is MenuState.Focusing or MenuState.Returning or MenuState.Entering;
+    public bool IsTitleShown => currentState == MenuState.Title;
+
+    /// <summary>Every region that can be played is restored (a locked "em breve" region does not count).</summary>
+    public bool AllRegionsCompleted
+    {
+        get
+        {
+            int open = 0;
+            foreach (var region in regions)
+            {
+                if (region.locked || string.IsNullOrEmpty(region.sceneToLoad)) continue;
+                open++;
+                if (!region.Completed) return false;
+            }
+            return open > 0;
+        }
+    }
+
+    private TitleMenu title;
 
     void Start()
     {
@@ -68,10 +99,115 @@ public class RegionSelector : MonoBehaviour
         overviewPosition = mainCamera.transform.position;
         overviewRotation = mainCamera.transform.rotation;
         uiPanel.Init(this);
+
+        // The title screen lives on this planet. GlobeMenuSetup adds it with its font; without the setup it is added here.
+        if (!TryGetComponent(out title)) title = gameObject.AddComponent<TitleMenu>();
+        title.Init(this);
+
+        // A first launch, a "Novo jogo" that came back here, the end of the credits, or a player who has not been
+        // through the intro yet: the title. Back from a region or out of the intro: the regions.
+        bool showTitle = AtlasProgress.TitleRequested || !AtlasProgress.IntroDone ||
+                         !booted && !AtlasProgress.RegionsRequested;
+        booted = true;
+        AtlasProgress.TitleRequested = false;
+        AtlasProgress.RegionsRequested = false;
+        if (showTitle) ShowTitle(true);
+        else EnterOverview();
+    }
+
+    // ---------------------------------------------------------------- title
+
+    /// <summary>Brings the title screen up; the planet slides right and keeps turning behind it.</summary>
+    public void ShowTitle(bool instant = false)
+    {
+        if (IsBusy || currentState == MenuState.Title) return;
+        if (currentState == MenuState.RegionSelected) return; // Esc there means "back to the globe" first
+        overviewPosition = mainCamera.transform.position;
+        overviewRotation = mainCamera.transform.rotation;
+        orbitController.SetOrbitEnabled(false);
+        planetRotator.ResumeRotationSmooth(transitionDuration);
+        currentState = MenuState.Title;
+        HoveredRegion = null;
+        uiPanel.SetGlobeUiVisible(false);
+        title.Show();
+        var pose = TitlePose();
+        if (instant) mainCamera.transform.SetPositionAndRotation(pose.position, pose.rotation);
+        else StartCoroutine(MoveCamera(() => pose, transitionDuration));
+    }
+
+    /// <summary>"Continuar": the title goes away and the regions come back.</summary>
+    public void HideTitle()
+    {
+        if (currentState != MenuState.Title) return;
+        title.Hide();
+        currentState = MenuState.Returning;
+        StartCoroutine(LeaveTitleRoutine());
+    }
+
+    private IEnumerator LeaveTitleRoutine()
+    {
+        var overview = new Pose(overviewPosition, overviewRotation);
+        yield return MoveCamera(() => overview, transitionDuration);
+        EnterOverview();
+    }
+
+    private void EnterOverview()
+    {
+        currentState = MenuState.Overview;
+        CurrentRegion = null;
+        orbitController.SyncAnglesFromCurrentTransform();
+        orbitController.SetOrbitEnabled(true);
+        uiPanel.SetGlobeUiVisible(true);
+        if (AllRegionsCompleted && !AtlasProgress.EndingSeen) StartCoroutine(AllRestoredRoutine());
+    }
+
+    private Pose TitlePose()
+    {
+        float distance = Vector3.Distance(overviewPosition, planetCenter.position);
+        Vector3 position = overviewPosition + overviewRotation * new Vector3(-TitleSideShift * distance, 0f, -TitlePullBack * distance);
+        return new Pose(position, overviewRotation);
+    }
+
+    /// <summary>The last region came back: the globe says so, then the project's ending plays.</summary>
+    private IEnumerator AllRestoredRoutine()
+    {
+        currentState = MenuState.Entering;
+        orbitController.SetOrbitEnabled(false);
+        uiPanel.ShowBanner("AS QUATRO REGIÕES FORAM RESTAURADAS\n<size=60%><color=#9FB8C0>O Projeto Atlas está pronto.</color></size>");
+        yield return new WaitForSecondsRealtime(3.2f);
+        uiPanel.ShowBanner(null);
+        yield return LoadSceneRoutine(AtlasProgress.EndingScene);
+    }
+
+    /// <summary>Fades to black and loads <paramref name="scene"/>; used by the title screen too.</summary>
+    public void LoadScene(string scene)
+    {
+        if (currentState == MenuState.Entering) return;
+        StartCoroutine(LoadSceneRoutine(scene));
+    }
+
+    private IEnumerator LoadSceneRoutine(string scene)
+    {
+        var previous = currentState;
+        if (!Application.CanStreamedLevelBeLoaded(scene))
+        {
+            Debug.LogError($"[Globe] Scene '{scene}' is not in the Build Settings (run its Atlas > Story builder).");
+            currentState = previous == MenuState.Entering ? MenuState.Overview : previous;
+            yield break;
+        }
+        currentState = MenuState.Entering;
+        for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / 0.8f)
+        {
+            uiPanel.SetFade(t);
+            yield return null;
+        }
+        uiPanel.SetFade(1f);
+        SceneManager.LoadScene(scene);
     }
 
     void Update()
     {
+        if (currentState == MenuState.Title) return; // TitleMenu reads the input while it is up
         if (IsBusy)
         {
             HoveredRegion = null;
@@ -105,7 +241,10 @@ public class RegionSelector : MonoBehaviour
             else Cycle(1);
         }
         else if (Pressed(keyboard?.escapeKey, keyboard?.backspaceKey, pad?.buttonEast))
-            GoBackToOverview();
+        {
+            if (currentState == MenuState.Overview) ShowTitle();
+            else GoBackToOverview();
+        }
     }
 
     private static bool Pressed(params ButtonControl[] controls)

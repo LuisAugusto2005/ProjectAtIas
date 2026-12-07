@@ -35,5 +35,8 @@ public class RegionHotspot : MonoBehaviour
     [Tooltip("Distância da câmera até este ponto durante o foco; se 0, usa o valor padrão do RegionSelector")]
     public float customFocusDistance = 0f;
 
-    public bool CanEnter => !locked && !string.IsNullOrEmpty(sceneToLoad);
+    /// <summary>Restored by the player: the story of this region is told, and it does not open again.</summary>
+    public bool Completed => Atlas.Core.AtlasProgress.IsCompleted(sceneToLoad);
+
+    public bool CanEnter => !locked && !Completed && !string.IsNullOrEmpty(sceneToLoad);
 }

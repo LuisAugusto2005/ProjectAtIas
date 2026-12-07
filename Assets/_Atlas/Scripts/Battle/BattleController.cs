@@ -54,6 +54,8 @@ namespace Atlas.Battle
         public Key testStartKey = Key.F9;
         [Tooltip("Editor and development builds only: this key plays every attack of this boss in a row, without a fight. None = off.")]
         public Key testAttacksKey = Key.F10;
+        [Tooltip("Editor and development builds only: this key plays every battle animation of the player in a row (guard, attack, hit, Remember, defeat), without a fight. None = off.")]
+        public Key testPlayerKey = Key.F11;
 
         [Header("Events")]
         public UnityEvent onUnlocked = new UnityEvent();
@@ -77,6 +79,7 @@ namespace Atlas.Battle
         private NavigatorFollower navigator;
         private CharacterController body;
         private PlayerCharacterVisual visual;
+        private PlayerBattleAnimation moves;
         private PlayerDialogueInteractor interactor;
         private ThirdPersonCameraController exploreCamera;
         private WristPose wrist;
@@ -103,6 +106,7 @@ namespace Atlas.Battle
             {
                 body = player.GetComponent<CharacterController>();
                 visual = player.GetComponentInChildren<PlayerCharacterVisual>();
+                moves = player.GetComponentInChildren<PlayerBattleAnimation>();
                 interactor = player.GetComponent<PlayerDialogueInteractor>();
             }
             exploreCamera = FindFirstObjectByType<ThirdPersonCameraController>();
@@ -149,6 +153,7 @@ namespace Atlas.Battle
             if (InBattle || Keyboard.current == null || !(Application.isEditor || Debug.isDebugBuild)) return;
             if (testStartKey != Key.None && Keyboard.current[testStartKey].wasPressedThisFrame) StartNow();
             else if (testAttacksKey != Key.None && Keyboard.current[testAttacksKey].wasPressedThisFrame) ShowAttacks();
+            else if (testPlayerKey != Key.None && Keyboard.current[testPlayerKey].wasPressedThisFrame) ShowPlayerMoves();
         }
 
         private void LateUpdate()
@@ -218,6 +223,85 @@ namespace Atlas.Battle
             }
             End();
             TeleportPlayer(back, facing);
+        }
+
+        /// <summary>
+        /// Test shortcut: the player's battle animations in a row, with this level's outfit and weapon: guard, attack,
+        /// a hit taken from the boss's first move, Remember, and the defeat fall. No fight, no damage, no quest state.
+        /// </summary>
+        [ContextMenu("Show Player Animations")]
+        public void ShowPlayerMoves()
+        {
+            if (!Application.isPlaying || InBattle || definition == null || player == null) return;
+            StartCoroutine(ShowPlayerMovesRoutine());
+        }
+
+        private IEnumerator ShowPlayerMovesRoutine()
+        {
+            InBattle = true; // the arena must not start the real fight when the player lands in it
+            SkipIntro();
+            BattleStatus.Set(true);
+            Vector3 back = player.transform.position;
+            Quaternion facing = player.transform.rotation;
+            EnsureRuntime();
+            LockPlayer();
+            yield return hud.FadeTo(1f, 0.25f);
+            BattleFx.Warm();
+            PlaceActors();
+            if (moves == null) Debug.LogWarning("[Battle] The player has no PlayerBattleAnimation: run Atlas > Player > Set Up Battle Animations In Levels.", this);
+            Vector3 Front() => At(duelSpot, 3.1f, 1.7f, 1.55f);
+            cam.Cut(Front(), At(duelSpot, 0f, 0f, 1f), 45f);
+            yield return hud.FadeTo(0f, 0.4f);
+
+            hud.ShowBanner("Guarda");
+            yield return Wait(2.4f);
+
+            hud.ShowBanner("Ataque");
+            yield return Strike(() =>
+            {
+                vfx.Slash(boss.Chest, cam.Camera, Random.Range(-35f, 35f), BattleVfx.Hdr(new Color(1f, 0.9f, 0.7f), 3f));
+                vfx.Burst(boss.Chest, BattleVfx.Hdr(new Color(1f, 0.75f, 0.4f), 3f), 26, 7f, 0.18f, 0.5f);
+                boss.Hit(player.transform.position, 1f);
+                cam.Shake(0.12f, 0.3f);
+            });
+            if (!RangedAttack) yield return RunTo(duelSpot, SprintSpeed);
+            yield return TurnTo(bossHome, 0.25f);
+            hud.HideBanner();
+            yield return Wait(0.5f);
+
+            var first = Def.phases.Length > 0 && Def.phases[0].moves.Length > 0 ? Def.phases[0].moves[0] : null;
+            IEnumerator Hurt()
+            {
+                vfx.Burst(Chest(duelSpot), BattleVfx.Hdr(new Color(1f, 0.5f, 0.4f), 2.5f), 20, 4.5f, 0.16f, 0.5f);
+                if (moves != null) moves.Hit();
+                cam.Shake(0.2f, 0.35f);
+                yield return Recoil();
+            }
+            if (first != null) yield return ShowMove(first, Hurt);
+            else yield return Hurt();
+            hud.HideBanner();
+            ShotPlayerTurn(0.8f);
+            yield return Wait(1f);
+
+            hud.ShowBanner("Lembrar");
+            yield return RememberCast();
+            vfx.Burst(boss.Chest, BattleVfx.Hdr(new Color(1f, 0.8f, 0.45f), 3f), 44, 8f, 0.22f, 0.8f);
+            boss.Hit(player.transform.position, 1.7f);
+            cam.Shake(0.22f, 0.4f);
+            yield return Wait(1f);
+            hud.HideBanner();
+
+            hud.ShowBanner("Derrota");
+            float fall = moves != null ? moves.Defeat() : 0f;
+            FallShot();
+            yield return Wait(fall + 2.2f);
+            hud.HideBanner();
+
+            yield return hud.FadeTo(1f, 0.5f);
+            boss.ResetPose();
+            End();
+            TeleportPlayer(back, facing);
+            yield return hud.FadeTo(0f, 0.5f);
         }
 
         /// <summary>
@@ -365,11 +449,69 @@ namespace Atlas.Battle
         private IEnumerator DoAttack()
         {
             var hit = Model.Attack();
-            Vector3 strike = Ground(bossHome - forward * (1.1f + boss.Height * 0.22f));
+            yield return Strike(() => LandAttack(hit));
+            if (!firstAttackDone)
+            {
+                firstAttackDone = true;
+                yield return NavinSays(Def.firstAttackNavigatorLine); // empty line = nothing said
+            }
+            if (!RangedAttack) yield return RunTo(duelSpot, SprintSpeed);
+            yield return TurnTo(bossHome, 0.25f);
+        }
+
+        /// <summary>
+        /// The defeat: a cut (a move from behind the player would sweep through the falling body) to the front, then a
+        /// slow push in on where the body lands, a little ahead of the duel spot.
+        /// </summary>
+        private void FallShot()
+        {
+            Vector3 body = At(duelSpot, 0.6f, 0f, 0.4f);
+            cam.Cut(At(duelSpot, 3.5f, 2.7f, 2.1f), body, 42f);
+            cam.Move(At(duelSpot, 2.7f, 2.1f, 1.7f), body, 2.6f, 42f);
+        }
+
+        /// <summary>The bow: the player shoots from the duel spot and does not run back.</summary>
+        private bool RangedAttack => moves != null && moves.CanAttack && moves.AttackIsRanged;
+
+        /// <summary>
+        /// The player's blow, up to the moment it lands (<paramref name="land"/>) and the clip's follow-through: the
+        /// arrow from the duel spot, or the run to the boss and the outfit's own strike. Ends next to the boss for melee.
+        /// </summary>
+        private IEnumerator Strike(Action land)
+        {
+            var clip = moves != null && moves.CanAttack ? moves.AttackClip : null;
+            bool ranged = clip != null && moves.AttackIsRanged;
             Vector3 mid = Vector3.Lerp(duelSpot, bossHome, 0.5f);
             cam.Move(At(mid, -1.5f, 7.2f, 2.3f), mid + Vector3.up * 1.4f, 0.7f, 50f);
-            yield return RunTo(strike, SprintSpeed);
+            if (ranged)
+            {
+                // The bow: shot from the duel spot, the arrow flies the whole way.
+                yield return TurnTo(bossHome, 0.2f);
+                moves.Attack();
+                yield return Wait(clip.release);
+                yield return FlyArrow(moves.Projectile, boss.Chest);
+                land();
+                yield return Wait(Mathf.Max(0.45f, clip.length - clip.release - ArrowFlight));
+            }
+            else if (clip != null)
+            {
+                // The outfit's own blow. The clip lunges forward by itself: stop that much short.
+                yield return RunTo(Ground(bossHome - forward * (1.1f + boss.Height * 0.22f + clip.forward)), SprintSpeed);
+                moves.Attack();
+                yield return Wait(Mathf.Max(0f, clip.impact));
+                land();
+                yield return Wait(Mathf.Max(0.45f, clip.length - clip.impact));
+            }
+            else
+            {
+                yield return RunTo(Ground(bossHome - forward * (1.1f + boss.Height * 0.22f)), SprintSpeed);
+                land();
+                yield return Wait(0.45f);
+            }
+        }
 
+        private void LandAttack(BattleHit hit)
+        {
             vfx.Slash(boss.Chest, cam.Camera, Random.Range(-35f, 35f), BattleVfx.Hdr(new Color(1f, 0.9f, 0.7f), 3f));
             vfx.Burst(boss.Chest, BattleVfx.Hdr(new Color(1f, 0.75f, 0.4f), 3f), 26, 7f, 0.18f, 0.5f);
             boss.Hit(player.transform.position, 1f);
@@ -377,30 +519,67 @@ namespace Atlas.Battle
             hud.PopNumber(boss.Chest + Vector3.up * 0.5f, hit.damage.ToString(), 0);
             if (hit.blocked > 0) hud.PopNumber(boss.Chest - Vector3.up * 0.3f, $"muralha −{hit.blocked}", 4);
             hud.SetBoss(Model.Boss, Model.BossMax);
-            yield return Wait(0.45f);
-            if (!firstAttackDone)
+        }
+
+        private const float ArrowFlight = 0.22f;
+
+        /// <summary>
+        /// A copy of the arrow leaves the string where the animation lets go of it and flies to the target, point first
+        /// (the animator's own arrow is hidden meanwhile and comes back nocked).
+        /// </summary>
+        private IEnumerator FlyArrow(Transform arrow, Vector3 target)
+        {
+            if (arrow == null) yield break;
+            var copy = Instantiate(arrow.gameObject, arrow.position, arrow.rotation);
+            copy.name = "Flying Arrow";
+            copy.transform.localScale = arrow.lossyScale;
+            foreach (var r in copy.GetComponentsInChildren<Renderer>(true)) r.enabled = true;
+            foreach (var c in copy.GetComponentsInChildren<Collider>(true)) Destroy(c);
+            // Point first: the arrow's long axis, turned to whichever end already faces the target.
+            Vector3 start = copy.transform.position, path = target - start;
+            var mesh = copy.GetComponentInChildren<MeshFilter>();
+            Vector3 size = mesh != null && mesh.sharedMesh != null ? mesh.sharedMesh.bounds.size : Vector3.up;
+            Vector3 axis = size.x >= size.y && size.x >= size.z ? Vector3.right : size.y >= size.z ? Vector3.up : Vector3.forward;
+            Vector3 along = (mesh != null ? mesh.transform : copy.transform).TransformDirection(axis);
+            if (Vector3.Dot(along, path) < 0f) along = -along;
+            Quaternion aim = Quaternion.FromToRotation(along, path.normalized) * copy.transform.rotation;
+            Color trail = BattleVfx.Hdr(new Color(1f, 0.85f, 0.6f), 2.2f);
+            for (float t = 0f; t < ArrowFlight; t += Time.deltaTime)
             {
-                firstAttackDone = true;
-                yield return NavinSays(Def.firstAttackNavigatorLine); // empty line = nothing said
+                float k = t / ArrowFlight;
+                copy.transform.position = Vector3.Lerp(start, target, k) + Vector3.up * (0.25f * 4f * k * (1f - k));
+                copy.transform.rotation = Quaternion.Slerp(copy.transform.rotation, aim, 1f - Mathf.Exp(-30f * Time.deltaTime));
+                vfx.Streak(copy.transform.position, -path.normalized * 2f, trail, 0.12f, 0.25f);
+                yield return null;
             }
-            yield return RunTo(duelSpot, SprintSpeed);
-            yield return TurnTo(bossHome, 0.25f);
+            Destroy(copy);
+        }
+
+        /// <summary>
+        /// The bracelet comes up and the memory flies to the boss: the animator's Remember when there is one (raised,
+        /// then let go on the push forward), otherwise the pause menu's arm pose. Ends as the memory reaches the boss.
+        /// </summary>
+        private IEnumerator RememberCast()
+        {
+            cam.Move(At(duelSpot, -2.4f, 1.2f, 1.25f), At(duelSpot, 6f, -0.4f, 2.6f), 0.7f, 48f);
+            var clip = moves != null && moves.CanRemember ? moves.RememberClip : null;
+            if (clip != null) moves.Remember();
+            else if (wrist != null) wrist.Raise(true);
+            yield return Wait(clip != null ? Mathf.Max(0.2f, clip.raised) : 0.5f);
+            vfx.Burst(Bracelet(), BattleVfx.Hdr(FragmentColor, 3f), 18, 1.6f, 0.12f, 0.6f);
+            vfx.Rise(duelSpot, BattleVfx.Hdr(FragmentColor, 2f), 26, 0.7f);
+            vfx.Ring(duelSpot, BattleVfx.Hdr(FragmentColor, 2f), 1.8f, 0.6f);
+            yield return Wait(clip != null ? Mathf.Max(0.2f, clip.release - clip.raised) : 0.35f);
+            Vector3 bracelet = Bracelet();
+            yield return vfx.Projectile(bracelet + (clip != null ? forward * 0.15f : Vector3.up * 0.25f), boss.Chest, FragmentColor, 0.55f, 1.6f);
+            if (wrist != null) wrist.Raise(false);
         }
 
         private IEnumerator DoRemember(BattleMemory memory)
         {
             var hit = Model.Remember(memory);
-            cam.Move(At(duelSpot, -2.4f, 1.2f, 1.25f), At(duelSpot, 6f, -0.4f, 2.6f), 0.7f, 48f);
             hud.ShowBanner(memory.displayName);
-            if (wrist != null) wrist.Raise(true);
-            yield return Wait(0.5f);
-            Vector3 bracelet = wrist != null && wrist.IsReady ? wrist.BraceletTarget : Chest(player.transform.position);
-            vfx.Burst(bracelet, BattleVfx.Hdr(FragmentColor, 3f), 18, 1.6f, 0.12f, 0.6f);
-            vfx.Rise(duelSpot, BattleVfx.Hdr(FragmentColor, 2f), 26, 0.7f);
-            vfx.Ring(duelSpot, BattleVfx.Hdr(FragmentColor, 2f), 1.8f, 0.6f);
-            yield return Wait(0.35f);
-            yield return vfx.Projectile(bracelet + Vector3.up * 0.25f, boss.Chest, FragmentColor, 0.55f, 1.6f);
-            if (wrist != null) wrist.Raise(false);
+            yield return RememberCast();
 
             vfx.Burst(boss.Chest, BattleVfx.Hdr(new Color(1f, 0.8f, 0.45f), 3f), 44, 8f, 0.22f, 0.8f);
             vfx.Ring(bossHome, BattleVfx.Hdr(FragmentColor, 2f), 5f, 0.7f);
@@ -458,6 +637,16 @@ namespace Atlas.Battle
                 while (hurting) yield return null;
             }
             hud.HideLine();
+        }
+
+        /// <summary>The bracelet on the left forearm, wherever the arm is now.</summary>
+        private Vector3 Bracelet()
+        {
+            var rig = moves != null ? moves.Animator : null;
+            if (rig != null && rig.isHuman && rig.GetBoneTransform(HumanBodyBones.LeftLowerArm) is Transform fore
+                && rig.GetBoneTransform(HumanBodyBones.LeftHand) is Transform hand)
+                return Vector3.Lerp(fore.position, hand.position, 0.8f);
+            return wrist != null && wrist.IsReady ? wrist.BraceletTarget : Chest(player.transform.position);
         }
 
         private IEnumerator DoItem(BattleItem item)
@@ -550,6 +739,7 @@ namespace Atlas.Battle
                 yield break;
             }
             vfx.Burst(chest, BattleVfx.Hdr(new Color(1f, 0.5f, 0.4f), 2.5f), 20, 4.5f, 0.16f, 0.5f);
+            if (moves != null) moves.Hit();
             hud.PopNumber(chest + Vector3.up * 0.4f, damage.ToString(), 3);
             hud.SetPlayer(Model.Player, Model.PlayerMax);
             cam.Shake(0.2f, 0.35f);
@@ -560,8 +750,10 @@ namespace Atlas.Battle
         {
             Transform t = player.transform;
             Vector3 start = duelSpot;
-            yield return Animate(0.09f, k => t.position = start - forward * 0.45f * k);
-            yield return Animate(0.45f, k => t.position = start - forward * 0.45f * (1f - k * k * (3f - 2f * k)));
+            // With the animator's Hit the body already flinches: the push is only the blow's weight.
+            float push = moves != null && moves.InBattle ? 0.2f : 0.45f;
+            yield return Animate(0.09f, k => t.position = start - forward * push * k);
+            yield return Animate(0.45f, k => t.position = start - forward * push * (1f - k * k * (3f - 2f * k)));
             t.position = start;
         }
 
@@ -683,7 +875,15 @@ namespace Atlas.Battle
         private IEnumerator Defeat()
         {
             hud.HideMenu();
-            cam.Move(At(duelSpot, 2.6f, 2.2f, 1.3f), Chest(duelSpot), 0.8f, 42f);
+            // The animator's fall when there is one (the weapons drop as the knees give way): the camera looks down
+            // at where the body lands, a little ahead of the duel spot, and the boss speaks once it is on the ground.
+            float fall = moves != null ? moves.Defeat() : 0f;
+            if (fall > 0f)
+            {
+                FallShot();
+                yield return Wait(fall);
+            }
+            else cam.Move(At(duelSpot, 2.6f, 2.2f, 1.3f), Chest(duelSpot), 0.8f, 42f);
             yield return BossSays(Def.defeatLine);
             yield return NavinSays(Def.navigatorDefeatLine);
             hud.HideLine();
@@ -846,6 +1046,7 @@ namespace Atlas.Battle
             if (body != null) body.enabled = false;
             if (!player.TryGetComponent(out wrist)) wrist = player.gameObject.AddComponent<WristPose>();
             SetRunSpeed(0f);
+            if (moves != null) moves.Enter(); // guard stance, weapon in hand
 
             var camera = exploreCamera != null ? exploreCamera.GetComponent<Camera>() : Camera.main;
             savedFov = camera != null ? camera.fieldOfView : 60f;
@@ -862,6 +1063,7 @@ namespace Atlas.Battle
         private void UnlockPlayer()
         {
             if (wrist != null) wrist.Raise(false);
+            if (moves != null) moves.Exit();
             SetRunSpeed(-1f);
             if (body != null) body.enabled = true;
             player.ScriptedControl = false;
