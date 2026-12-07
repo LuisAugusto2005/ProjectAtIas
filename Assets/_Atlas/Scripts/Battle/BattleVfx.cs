@@ -178,6 +178,20 @@ namespace Atlas.Battle
             }
         }
 
+        /// <summary>Motes leaving a line and drifting up (a weapon coming apart into light).</summary>
+        public void Dissolve(Vector3 from, Vector3 to, Color color, int count)
+        {
+            var p = new ParticleSystem.EmitParams { startColor = BattleFx.Pack(color) };
+            for (int i = 0; i < count; i++)
+            {
+                p.position = Vector3.Lerp(from, to, Random.value) + Random.insideUnitSphere * 0.03f;
+                p.velocity = Vector3.up * Random.Range(0.35f, 1.1f) + Random.insideUnitSphere * 0.25f;
+                p.startSize = Random.Range(0.04f, 0.11f);
+                p.startLifetime = Random.Range(0.7f, 1.3f);
+                motes.Emit(p, 1);
+            }
+        }
+
         /// <summary>Motes that drift from one point to another (the lament reaching the player).</summary>
         public void Stream(Vector3 from, Vector3 to, Color color, int count, float seconds)
         {

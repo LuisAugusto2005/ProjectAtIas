@@ -5,7 +5,7 @@
 
 Input: Models/Player/Animations/Battle/Source/*.fbx, the animator's files.
 - <Region><Clip>.fbx (MesoAttack, GreeceIdle, BrazilHit...) belongs to one outfit;
-- <Clip>.fbx with no region (Remember, Defeat) is the same for all four.
+- <Clip>.fbx with no region (Remember, Defeat, Victory) is the same for all four.
 Each file is the shared player skeleton (49 bones, the original source scale: 0.5 x the source units, facing +X),
 plus, for a region, one small armature per weapon: the weapon was rigged in place with Blender's default bone (one
 unit long, standing up from the weapon's own spot, roll 0), so its pose relative to that rest moves the outfit's prop

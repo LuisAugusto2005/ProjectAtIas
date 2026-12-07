@@ -54,7 +54,7 @@ namespace Atlas.Battle
         public Key testStartKey = Key.F9;
         [Tooltip("Editor and development builds only: this key plays every attack of this boss in a row, without a fight. None = off.")]
         public Key testAttacksKey = Key.F10;
-        [Tooltip("Editor and development builds only: this key plays every battle animation of the player in a row (guard, attack, hit, Remember, defeat), without a fight. None = off.")]
+        [Tooltip("Editor and development builds only: this key plays every battle animation of the player in a row (guard, attack, hit, Remember, victory, defeat), without a fight. None = off.")]
         public Key testPlayerKey = Key.F11;
 
         [Header("Events")]
@@ -227,7 +227,8 @@ namespace Atlas.Battle
 
         /// <summary>
         /// Test shortcut: the player's battle animations in a row, with this level's outfit and weapon: guard, attack,
-        /// a hit taken from the boss's first move, Remember, and the defeat fall. No fight, no damage, no quest state.
+        /// a hit taken from the boss's first move, Remember, the victory (the weapon dissolves) and the defeat fall.
+        /// No fight, no damage, no quest state.
         /// </summary>
         [ContextMenu("Show Player Animations")]
         public void ShowPlayerMoves()
@@ -290,6 +291,23 @@ namespace Atlas.Battle
             cam.Shake(0.22f, 0.4f);
             yield return Wait(1f);
             hud.HideBanner();
+
+            if (moves != null && (moves.CanWin || moves.HoldsWeapon))
+            {
+                hud.ShowBanner("Vitória");
+                yield return PlayerVictory();
+                yield return Wait(0.8f);
+                hud.HideBanner();
+                // The weapon back in the hand and the guard back on, behind black, for the fall.
+                yield return hud.FadeTo(1f, 0.35f);
+                moves.Exit();
+                yield return null;
+                yield return null; // the Animator must see Battle off before it is on again
+                moves.Enter();
+                cam.Cut(At(duelSpot, -3.3f, 1.55f, 1.9f), At(duelSpot, 6.5f, -1.1f, 1.7f), 50f);
+                yield return Wait(0.8f);
+                yield return hud.FadeTo(0f, 0.35f);
+            }
 
             hud.ShowBanner("Derrota");
             float fall = moves != null ? moves.Defeat() : 0f;
@@ -855,6 +873,12 @@ namespace Atlas.Battle
             cam.Move(At(bossHome, -6f, 3.4f, 2.2f), boss.Chest, 6f);
             yield return boss.Defeat();
             hud.ShowBars(false);
+            if (moves != null && (moves.CanWin || moves.HoldsWeapon))
+            {
+                yield return PlayerVictory();
+                Vector3 mid = Vector3.Lerp(duelSpot, bossHome, 0.5f);
+                cam.Move(At(mid, -1.5f, 7.2f, 2.3f), mid + Vector3.up * 1.4f, 1.4f, 50f); // both of them for the last words
+            }
             yield return BossSays(Def.victoryLine);
             yield return NavinSays(Def.navigatorVictoryLine);
             hud.HideLine();
@@ -870,6 +894,38 @@ namespace Atlas.Battle
             // and two of him in the world at once is wrong. Defeat keeps him here for the retry.
             boss.gameObject.SetActive(false);
             onVictory?.Invoke();
+        }
+
+        private const float WeaponFade = 0.8f;
+
+        /// <summary>
+        /// The fight is won: the weapon has done what it was for and comes apart into light in the hand, then the
+        /// shared salute plays with empty hands (it was animated without a weapon, the same for every outfit).
+        /// </summary>
+        private IEnumerator PlayerVictory()
+        {
+            bool weapon = moves.HoldsWeapon;
+            Vector3 face = At(duelSpot, 0f, 0f, 1.15f);
+            cam.Cut(At(duelSpot, 2.5f, 1.3f, 1.45f), face, 40f);
+            cam.Move(At(duelSpot, 2.1f, 1.05f, 1.4f), face, 3.2f, 40f);
+            if (weapon) StartCoroutine(DissolveWeapons(WeaponFade));
+            yield return Wait(weapon ? WeaponFade * 0.5f : 0.2f);
+            float salute = moves.Victory();
+            yield return Wait(Mathf.Max(weapon ? WeaponFade * 0.5f : 0f, salute) + 0.6f);
+        }
+
+        private IEnumerator DissolveWeapons(float seconds)
+        {
+            Color light = BattleVfx.Hdr(Color.Lerp(FragmentColor, Color.white, 0.35f), 2.2f);
+            foreach (var (from, to) in moves.HeldSegments())
+                vfx.Burst(Vector3.Lerp(from, to, 0.5f), light, 12, 0.9f, 0.07f, 0.5f);
+            moves.Vanish(seconds);
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                foreach (var (from, to) in moves.HeldSegments())
+                    vfx.Dissolve(from, to, light, 3);
+                yield return null;
+            }
         }
 
         private IEnumerator Defeat()

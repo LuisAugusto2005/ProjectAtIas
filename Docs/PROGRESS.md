@@ -777,7 +777,7 @@ A branch sai de `feature/japan_narrative`, que ainda não está na `main`: os si
   (os ativadores de arma de Grécia e Japão continuam ligados). `UseOutfit` já faz isso para os builders.
 - Visto em jogo nas quatro fases (guarda, golpe, hit, Remember) e no fluxo real do ataque (Japão, Brasil).
   EditMode 139/139, PlayMode 16/16.
-- Falta: Victory, Block e os três itens (Item_Eat/Shield/Boost) ainda não chegaram. No Remember a arma sobe
+- Falta: Block e os três itens (Item_Eat/Shield/Boost) ainda não chegaram. No Remember a arma sobe
   com o braço esquerdo, porque espada, lança e arco ficam nessa mão.
 
 ### Defeat e o atalho F11 (2026-12-06)
@@ -797,3 +797,23 @@ A branch sai de `feature/japan_narrative`, que ainda não está na `main`: os si
 - Lembrete: na Grécia e no Japão a arma só aparece depois da missão dela (QuestNodeActivator); sem ela, o F11 mostra
   os golpes de mão vazia. Visto em captura nas três fases com arma (lança, katana, arco e flecha).
   EditMode 139/139, PlayMode 16/16.
+
+### Victory: a arma se dissipa (2026-12-07)
+
+- `Victory.fbx` (geral): uma saudação, o braço esquerdo varre para fora e o punho vem ao peito (40 quadros, 1,62 s).
+  Estado `Victory` pelo gatilho `BattleVictory`, como o Defeat: segura o último quadro (punho no peito) até o `Battle`
+  desligar, e sai para o Idle em 0,4 s porque o player volta a andar dali. O builder agora faz os dois finais com um
+  helper só (`Ending`).
+- Decisão do usuário: ao vencer, a arma **se dissipa** antes da saudação. A saudação foi animada de mãos vazias e é a
+  mesma para as quatro roupas (uma arma na mão brigaria com ela), e na história a arma já cumpriu o propósito.
+  `PlayerBattleAnimation.Vanish(segundos)` troca os materiais da arma por cópias transparentes (URP Lit em alpha
+  blend, como o inspector faria; o StarsMaterial já mantém essa variante no build) e apaga o alfa; no fim esconde os
+  renderers. `Exit` devolve os materiais originais e a arma às costas, inteira. `HeldSegments()` dá cada arma como
+  uma linha no mundo, e o `BattleController` solta partículas ao longo dela (`BattleVfx.Dissolve`, a cor das memórias
+  clareada) durante os 0,8 s do sumiço.
+- `BattleController.Victory`: depois que o boss cai, corte para a frente do player, a arma se desfaz em luz, a
+  saudação começa na metade do sumiço; depois a câmera abre nos dois para a fala final do boss. Sem arma (Grécia e
+  Japão antes da missão dela), só a saudação.
+- F11: Guarda → Ataque → Dano → Lembrar → **Vitória** → (fade, arma e guarda de volta) → Derrota.
+- Visto em captura na Grécia (lança), no Japão (katana) e no Brasil (arco e flecha juntos). EditMode 139/139,
+  PlayMode 16/16.

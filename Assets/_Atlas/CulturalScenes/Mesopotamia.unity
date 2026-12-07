@@ -16474,6 +16474,7 @@ MonoBehaviour:
   hitParam: BattleHit
   rememberParam: BattleRemember
   defeatParam: BattleDefeat
+  victoryParam: BattleVictory
   dropAt: 0.3
 --- !u!1001 &67842440
 PrefabInstance:
@@ -316150,6 +316151,7 @@ MonoBehaviour:
   grantTestRewards: 0
   testStartKey: 102
   testAttacksKey: 103
+  testPlayerKey: 104
   onUnlocked:
     m_PersistentCalls:
       m_Calls:

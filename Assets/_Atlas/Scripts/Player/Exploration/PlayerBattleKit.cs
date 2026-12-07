@@ -10,12 +10,13 @@ namespace Atlas.Exploration
     /// </summary>
     public sealed class PlayerBattleKit : ScriptableObject
     {
-        public const string Idle = "Idle", Attack = "Attack", Hit = "Hit", Remember = "Remember", Defeat = "Defeat";
+        public const string Idle = "Idle", Attack = "Attack", Hit = "Hit", Remember = "Remember", Defeat = "Defeat",
+            Victory = "Victory";
 
         [Serializable]
         public sealed class Clip
         {
-            [Tooltip("Idle, Attack, Hit, Remember or Defeat.")]
+            [Tooltip("Idle, Attack, Hit, Remember, Defeat or Victory.")]
             public string kind;
             [Tooltip("The AnimationClip's name (Meso_Attack, Remember).")]
             public string clipName;

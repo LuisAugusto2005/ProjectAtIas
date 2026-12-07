@@ -16,7 +16,7 @@ namespace Atlas.EditorTools
     /// <item>PlayerLocomotion.fbx (Tools/Blender/build_player_animations.py): Idle, Walk, Run, Sprint, looping, in place.</item>
     /// <item>PlayerIntro.anim: the placeholder's Mixamo "getting up" intro baked to a humanoid clip (keeps EndIntro).</item>
     /// <item>AtlasPlayer.controller: Intro -> Idle &lt;-> Locomotion (1D blend on MoveSpeed, m/s), and the boss fight's
-    /// states (Battle Idle, Battle Attack, Battle Hit, Remember, Defeat) on the bool Battle and four triggers.</item>
+    /// states (Battle Idle, Battle Attack, Battle Hit, Remember, Defeat, Victory) on the bool Battle and five triggers.</item>
     /// <item>PlayerBattle.fbx (Tools/Blender/build_player_battle.py): the animator's battle clips, Outfit_Clip per outfit
     /// plus the shared ones. The controller's battle states hold the Meso clips; each outfit has an override controller
     /// (Animations/Battle/AtlasPlayer &lt;Outfit&gt;.overrideController) and a PlayerBattleKit (weapon in hand, timings).</item>
@@ -564,6 +564,7 @@ namespace Atlas.EditorTools
             var hit = BattleClip($"{BaseBattleOutfit}_{PlayerBattleKit.Hit}");
             var remember = BattleClip(PlayerBattleKit.Remember);
             var defeat = BattleClip(PlayerBattleKit.Defeat);
+            var victory = BattleClip(PlayerBattleKit.Victory);
             if (guard == null || attack == null || hit == null)
             {
                 Debug.LogWarning("[PlayerAssets] PlayerBattle.fbx has no Meso Idle / Attack / Hit: no battle states.");
@@ -574,6 +575,7 @@ namespace Atlas.EditorTools
             controller.AddParameter("BattleHit", AnimatorControllerParameterType.Trigger);
             controller.AddParameter("BattleRemember", AnimatorControllerParameterType.Trigger);
             controller.AddParameter("BattleDefeat", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("BattleVictory", AnimatorControllerParameterType.Trigger);
 
             var guardState = machine.AddState("Battle Idle", new Vector3(260f, 300f));
             guardState.motion = guard;
@@ -616,22 +618,25 @@ namespace Atlas.EditorTools
             OneShot("Battle Attack", attack, "BattleAttack", 0.1f, new Vector3(560f, 260f));
             OneShot("Battle Hit", hit, "BattleHit", 0.05f, new Vector3(560f, 340f));
             if (remember != null) OneShot("Remember", remember, "BattleRemember", 0.15f, new Vector3(560f, 420f));
-            if (defeat != null)
+            // The endings do not come back to the guard: the body holds the last frame (down on the ground, the fist on
+            // the chest) until the fight is over (Battle off).
+            void Ending(string stateName, Motion clip, string trigger, float fadeIn, float fadeOut, Vector3 at)
             {
-                // The fall does not come back to the guard: the body stays down on the last frame until the fight is
-                // over (Battle off), and the screen is black by then.
-                var down = machine.AddState("Defeat", new Vector3(560f, 500f));
-                down.motion = defeat;
-                var fall = machine.AddAnyStateTransition(down);
-                fall.hasExitTime = false;
-                fall.duration = 0.15f;
-                fall.canTransitionToSelf = false;
-                fall.AddCondition(AnimatorConditionMode.If, 0f, "BattleDefeat");
-                var up = down.AddTransition(idleState);
-                up.hasExitTime = false;
-                up.duration = 0f;
-                up.AddCondition(AnimatorConditionMode.IfNot, 0f, "Battle");
+                if (clip == null) return;
+                var state = machine.AddState(stateName, at);
+                state.motion = clip;
+                var start = machine.AddAnyStateTransition(state);
+                start.hasExitTime = false;
+                start.duration = fadeIn;
+                start.canTransitionToSelf = false;
+                start.AddCondition(AnimatorConditionMode.If, 0f, trigger);
+                var back = state.AddTransition(idleState);
+                back.hasExitTime = false;
+                back.duration = fadeOut;
+                back.AddCondition(AnimatorConditionMode.IfNot, 0f, "Battle");
             }
+            Ending("Defeat", defeat, "BattleDefeat", 0.15f, 0f, new Vector3(560f, 500f));      // the screen is black by then
+            Ending("Victory", victory, "BattleVictory", 0.25f, 0.4f, new Vector3(560f, 580f)); // the player walks off from it
             return true;
         }
 

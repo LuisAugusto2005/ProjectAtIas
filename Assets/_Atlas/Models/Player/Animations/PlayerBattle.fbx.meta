@@ -34,7 +34,10 @@ ModelImporter:
       that will be discarded.\n\nClip 'Armature|Brazil_Hit' has import animation
       warnings that might lower retargeting quality:\nNote: Activate translation
       DOF on avatar to improve retargeting quality.\n\t'foot.R' has scale animation
-      that will be discarded.\n"
+      that will be discarded.\n\nClip 'Armature|Victory' has import animation warnings
+      that might lower retargeting quality:\nNote: Activate translation DOF on avatar
+      to improve retargeting quality.\n\t'thigh.R' has scale animation that will
+      be discarded.\n"
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
@@ -603,7 +606,7 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.005
       internalID: 4243086616242589902
       firstFrame: 0
-      lastFrame: 49
+      lastFrame: 39
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -632,7 +635,7 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.006
       internalID: 4370297983490139279
       firstFrame: 0
-      lastFrame: 29
+      lastFrame: 49
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -661,7 +664,7 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.007
       internalID: -8618633200161016389
       firstFrame: 0
-      lastFrame: 19
+      lastFrame: 29
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -690,7 +693,7 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.008
       internalID: -8589209496930302825
       firstFrame: 0
-      lastFrame: 49
+      lastFrame: 19
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -719,7 +722,7 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.009
       internalID: -4302137573721568501
       firstFrame: 0
-      lastFrame: 29
+      lastFrame: 49
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -748,7 +751,7 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.010
       internalID: -7475268642953150889
       firstFrame: 0
-      lastFrame: 19
+      lastFrame: 29
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -777,7 +780,7 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.011
       internalID: -4959645899884303844
       firstFrame: 0
-      lastFrame: 49
+      lastFrame: 19
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -806,7 +809,7 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.012
       internalID: -4665645276938001240
       firstFrame: 0
-      lastFrame: 29
+      lastFrame: 49
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -835,7 +838,65 @@ ModelImporter:
       takeName: Armature|Armature.001|Scene.013
       internalID: 8912109964955980514
       firstFrame: 0
+      lastFrame: 29
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Scene.014
+      takeName: Armature|Armature.001|Scene.014
+      internalID: 6934230820892137438
+      firstFrame: 0
       lastFrame: 19
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Victory
+      takeName: Armature|Victory
+      internalID: -1228952814471920847
+      firstFrame: 0
+      lastFrame: 39
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

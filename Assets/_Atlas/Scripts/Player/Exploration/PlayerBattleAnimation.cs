@@ -10,7 +10,9 @@ namespace Atlas.Exploration
     /// animator's own motion of it, frame by frame, relative to the hand (<see cref="PlayerBattleKit"/>), so a blade that
     /// slides in the grip during a swing slides here too.
     /// The Animator side is AtlasPlayer.controller (bool Battle, triggers BattleAttack / BattleHit / BattleRemember /
-    /// BattleDefeat), through the outfit's override controller. Added by PlayerVisualSetup.
+    /// BattleDefeat / BattleVictory), through the outfit's override controller. Added by PlayerVisualSetup.
+    /// On <see cref="Vanish"/> (the fight is won: the weapon has done what it was for) the weapons fade out where they
+    /// are, and <see cref="Victory"/> plays the shared salute with empty hands.
     /// On <see cref="Defeat"/> the body falls (the shared clip) and the weapons leave the hand as the knees give way:
     /// they drop to the ground and lie there until <see cref="Exit"/> puts them back on their mounts.
     /// </summary>
@@ -19,7 +21,7 @@ namespace Atlas.Exploration
         public PlayerBattleKit kit;
         [SerializeField] private Animator animator;
         public string battleParam = "Battle", attackParam = "BattleAttack", hitParam = "BattleHit", rememberParam = "BattleRemember";
-        public string defeatParam = "BattleDefeat";
+        public string defeatParam = "BattleDefeat", victoryParam = "BattleVictory";
         [Tooltip("Fraction of the fall (to the clip's 'down') after which the weapons leave the hand.")]
         [Range(0f, 1f)] public float dropAt = 0.3f;
 
@@ -30,13 +32,15 @@ namespace Atlas.Exploration
             public Vector3 localPosition, localScale;
             public Quaternion localRotation;
             public Renderer[] renderers;
-            public bool dropped;
+            public Material[][] materials; // the shared ones, put back by Exit after a Vanish
+            public readonly List<Material> faded = new List<Material>();
+            public bool dropped, vanished;
         }
 
         private readonly List<Held> held = new List<Held>();
-        private int battleHash, attackHash, hitHash, rememberHash, defeatHash;
-        private bool hasParams, hasDefeat;
-        private Coroutine dropping;
+        private int battleHash, attackHash, hitHash, rememberHash, defeatHash, victoryHash;
+        private bool hasParams, hasDefeat, hasVictory;
+        private Coroutine dropping, vanishing;
 
         public bool InBattle { get; private set; }
         public Animator Animator => animator;
@@ -46,6 +50,18 @@ namespace Atlas.Exploration
         public PlayerBattleKit.Clip DefeatClip => kit != null ? kit.Find(PlayerBattleKit.Defeat) : null;
         /// <summary>There is a fall to play (the controller has the state and the kit the clip).</summary>
         public bool CanFall => hasDefeat && DefeatClip != null;
+        public PlayerBattleKit.Clip VictoryClip => kit != null ? kit.Find(PlayerBattleKit.Victory) : null;
+        public bool CanWin => hasVictory && VictoryClip != null;
+        /// <summary>A weapon is in the hand (one the quests have given: Greece's spear waits for its quest).</summary>
+        public bool HoldsWeapon
+        {
+            get
+            {
+                foreach (var h in held)
+                    if (h.item != null && h.item.gameObject.activeInHierarchy && !h.vanished) return true;
+                return false;
+            }
+        }
         public bool CanAttack => hasParams && AttackClip != null;
         public bool CanRemember => hasParams && RememberClip != null;
         /// <summary>The attack shoots (the Brazil bow): the player stays on the duel spot.</summary>
@@ -75,11 +91,13 @@ namespace Atlas.Exploration
             hitHash = Animator.StringToHash(hitParam);
             rememberHash = Animator.StringToHash(rememberParam);
             defeatHash = Animator.StringToHash(defeatParam);
+            victoryHash = Animator.StringToHash(victoryParam);
             if (animator == null) return;
             foreach (var p in animator.parameters)
             {
                 hasParams |= p.nameHash == battleHash;
                 hasDefeat |= p.nameHash == defeatHash;
+                hasVictory |= p.nameHash == victoryHash;
             }
         }
 
@@ -114,7 +132,8 @@ namespace Atlas.Exploration
             if (!InBattle) return;
             InBattle = false;
             if (dropping != null) StopCoroutine(dropping);
-            dropping = null;
+            if (vanishing != null) StopCoroutine(vanishing);
+            dropping = vanishing = null;
             if (animator != null && hasParams)
             {
                 animator.SetBool(battleHash, false);
@@ -122,6 +141,7 @@ namespace Atlas.Exploration
                 animator.ResetTrigger(hitHash);
                 animator.ResetTrigger(rememberHash);
                 if (hasDefeat) animator.ResetTrigger(defeatHash);
+                if (hasVictory) animator.ResetTrigger(victoryHash);
             }
             foreach (var h in held)
             {
@@ -130,6 +150,14 @@ namespace Atlas.Exploration
                 h.item.localPosition = h.localPosition;
                 h.item.localRotation = h.localRotation;
                 h.item.localScale = h.localScale;
+                if (h.materials != null)
+                {
+                    for (int i = 0; i < h.renderers.Length; i++)
+                        if (h.renderers[i] != null && h.materials[i] != null) h.renderers[i].sharedMaterials = h.materials[i];
+                    foreach (var copy in h.faded) Destroy(copy);
+                    h.faded.Clear();
+                    h.materials = null;
+                }
                 Show(h, true);
             }
             held.Clear();
@@ -148,6 +176,110 @@ namespace Atlas.Exploration
         public void Remember()
         {
             if (CanRemember) animator.SetTrigger(rememberHash);
+        }
+
+        /// <summary>The fight is won: the shared salute. Returns its length (0 when there is none to play).</summary>
+        public float Victory()
+        {
+            if (!InBattle || !CanWin) return 0f;
+            animator.ResetTrigger(attackHash);
+            animator.ResetTrigger(hitHash);
+            animator.ResetTrigger(rememberHash);
+            animator.SetTrigger(victoryHash);
+            return VictoryClip.length;
+        }
+
+        /// <summary>
+        /// The weapons fade out in the hand over <paramref name="seconds"/> and are gone for the rest of the fight
+        /// (<see cref="Exit"/> puts them back on their mounts, whole). Each renderer gets transparent copies of its
+        /// materials for the fade; the battle side adds the particles (<see cref="HeldSegments"/>).
+        /// </summary>
+        public void Vanish(float seconds)
+        {
+            if (!InBattle || vanishing != null) return;
+            vanishing = StartCoroutine(VanishAll(Mathf.Max(0.05f, seconds)));
+        }
+
+        /// <summary>Each weapon still in the hand as a line from end to end, in world space (where to put particles).</summary>
+        public List<(Vector3 from, Vector3 to)> HeldSegments()
+        {
+            var lines = new List<(Vector3, Vector3)>();
+            foreach (var h in held)
+            {
+                if (h.item == null || h.vanished || !h.item.gameObject.activeInHierarchy) continue;
+                var b = LocalBounds(h, out bool any);
+                if (!any) continue;
+                Vector3 axis = LongestAxis(b.size);
+                Vector3 half = Vector3.Scale(axis, b.extents);
+                lines.Add((h.item.TransformPoint(b.center - half), h.item.TransformPoint(b.center + half)));
+            }
+            return lines;
+        }
+
+        private IEnumerator VanishAll(float seconds)
+        {
+            var fading = new List<Material>();
+            foreach (var h in held)
+            {
+                if (h.item == null || h.vanished) continue;
+                h.materials = new Material[h.renderers.Length][];
+                for (int i = 0; i < h.renderers.Length; i++)
+                {
+                    var r = h.renderers[i];
+                    if (r == null) continue;
+                    h.materials[i] = r.sharedMaterials;
+                    var copies = r.materials; // instances, so the shared asset never changes
+                    foreach (var m in copies)
+                    {
+                        MakeTransparent(m);
+                        fading.Add(m);
+                        h.faded.Add(m);
+                    }
+                    r.materials = copies;
+                }
+            }
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                float alpha = 1f - Mathf.SmoothStep(0f, 1f, t / seconds);
+                foreach (var m in fading) SetAlpha(m, alpha);
+                yield return null;
+            }
+            foreach (var h in held)
+            {
+                if (h.item == null) continue;
+                h.vanished = true;
+                Show(h, false);
+            }
+            vanishing = null;
+        }
+
+        /// <summary>URP Lit (and Simple Lit) switched to alpha blending, as the material inspector would.</summary>
+        private static void MakeTransparent(Material m)
+        {
+            if (m.HasProperty("_Surface")) m.SetFloat("_Surface", 1f);
+            if (m.HasProperty("_Blend")) m.SetFloat("_Blend", 0f);
+            if (m.HasProperty("_SrcBlend")) m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            if (m.HasProperty("_DstBlend")) m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            if (m.HasProperty("_SrcBlendAlpha")) m.SetFloat("_SrcBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+            if (m.HasProperty("_DstBlendAlpha")) m.SetFloat("_DstBlendAlpha", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            if (m.HasProperty("_ZWrite")) m.SetFloat("_ZWrite", 0f);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetShaderPassEnabled("DepthOnly", false);
+            m.SetShaderPassEnabled("ShadowCaster", false);
+            m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        }
+
+        private static void SetAlpha(Material m, float alpha)
+        {
+            foreach (var name in new[] { "_BaseColor", "_Color" })
+                if (m.HasProperty(name))
+                {
+                    var c = m.GetColor(name);
+                    c.a = alpha;
+                    m.SetColor(name, c);
+                }
         }
 
         /// <summary>
@@ -173,7 +305,7 @@ namespace Atlas.Exploration
             var falls = new List<IEnumerator>();
             foreach (var h in held)
             {
-                if (h.item == null) continue;
+                if (h.item == null || h.vanished) continue;
                 h.dropped = true;
                 Show(h, true); // a nocked arrow falls too
                 h.item.SetParent(null, true);
@@ -240,8 +372,18 @@ namespace Atlas.Exploration
         /// <summary>The prop's longest extent, over all its meshes (a katana's first mesh can be the guard).</summary>
         private static Vector3 LongAxis(Held h)
         {
+            var b = LocalBounds(h, out bool any);
+            return h.item.TransformDirection(any ? LongestAxis(b.size) : Vector3.up).normalized;
+        }
+
+        private static Vector3 LongestAxis(Vector3 size) =>
+            size.x >= size.y && size.x >= size.z ? Vector3.right : size.y >= size.z ? Vector3.up : Vector3.forward;
+
+        /// <summary>Every mesh of the prop, as a box in the prop's own space.</summary>
+        private static Bounds LocalBounds(Held h, out bool any)
+        {
             var bounds = new Bounds();
-            bool any = false;
+            any = false;
             foreach (var mesh in h.item.GetComponentsInChildren<MeshFilter>(true))
             {
                 if (mesh.sharedMesh == null) continue;
@@ -255,9 +397,7 @@ namespace Atlas.Exploration
                     any = true;
                 }
             }
-            Vector3 size = any ? bounds.size : Vector3.up;
-            Vector3 axis = size.x >= size.y && size.x >= size.z ? Vector3.right : size.y >= size.z ? Vector3.up : Vector3.forward;
-            return h.item.TransformDirection(axis).normalized;
+            return bounds;
         }
 
         private static float Lowest(Held h)
@@ -310,7 +450,7 @@ namespace Atlas.Exploration
                     h.item.localPosition = h.data.restPosition;
                     h.item.localRotation = h.data.restRotation;
                 }
-                if (h.data.projectile)
+                if (h.data.projectile && !h.vanished)
                     Show(h, !(attacking && attack.release >= 0f && time >= attack.release && (attack.nocked < 0f || time < attack.nocked)));
             }
         }
