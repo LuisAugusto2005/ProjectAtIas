@@ -37,7 +37,6 @@ namespace Atlas.Core
                 "TextMeshPro · Input System"),
             new Section("Fontes",
                 "Cinzel e EB Garamond (SIL Open Font License)"),
-            // TODO(credits): authors and licences of each track (Assets/_Atlas/Audio/Musics).
             new Section("Trilha sonora",
                 "Land of the Ancients",
                 "Phrygian Reign · Ancestral Cry",
@@ -49,7 +48,7 @@ namespace Atlas.Core
                 "Os mitos foram contados como mitos; as datas são aproximadas."),
         };
 
-        /// <summary>The whole roll as TMP rich text, for a scrolling label.</summary>
+        /// The whole roll as TMP rich text, for a scrolling label
         public static string RichText(string accentHex, string dimHex)
         {
             var sb = new System.Text.StringBuilder();
