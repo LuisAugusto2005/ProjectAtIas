@@ -817,3 +817,19 @@ A branch sai de `feature/japan_narrative`, que ainda não está na `main`: os si
 - F11: Guarda → Ataque → Dano → Lembrar → **Vitória** → (fade, arma e guarda de volta) → Derrota.
 - Visto em captura na Grécia (lança), no Japão (katana) e no Brasil (arco e flecha juntos). EditMode 139/139,
   PlayMode 16/16.
+
+## Globo do menu: marcadores no modelo novo (2026-12-07)
+
+- O `NiceEarth.fbx` pinta com uma textura de paleta (os continentes são geometria), então as UVs não dizem onde fica
+  um lugar e três dos quatro marcadores tinham ido para o outro lado do planeta (a Mesopotâmia no Pacífico).
+  `GlobeMapping` agora põe o marcador pela direção da latitude/longitude real, a partir do centro da esfera do mar
+  (`FitSeaLevelCentre`), no ponto mais externo da malha (`TryCastToSurface`).
+- O polo norte e o meridiano zero do modelo (`GlobeNorth`/`GlobePrimeMeridian` em `GlobeMenuSetup`, no espaço da
+  malha `Object_Planet_0`) foram medidos comparando terra/mar de cada vértice com o `Surperfice.jpeg`: 79% de acerto
+  nesse eixo, queda nítida a 2° dele. Outro modelo de globo precisa medir de novo; o setup avisa quando a malha muda.
+  `FindGlobeMesh` prefere a malha ativa (a esfera antiga continua desligada sob o planeta).
+- **Atlas > Globe Menu > Setup Regions** rodado na SampleScene; o texto da Grécia na cena saiu do antigo para o do
+  código (Zeus).
+- Falta / precisa do usuário: o modelo low-poly não tem Japão, Coreia nem Taiwan, e a Grécia acaba numa costa reta na
+  altura de Tessalônica. Os marcadores do Japão e da Grécia ficam nas coordenadas reais, sobre o mar.
+- Visto em captura nas quatro regiões. EditMode 139/139.

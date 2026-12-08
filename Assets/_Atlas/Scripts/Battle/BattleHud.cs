@@ -252,6 +252,11 @@ namespace Atlas.Battle
             titleMain = Text(panel, "Main", titleFont, 112f, Cream, TextAlignmentOptions.Center, new Vector2(0f, 20f), new Vector2(1600f, 140f));
             titleMain.characterSpacing = 10f;
             titleMain.fontStyle = FontStyles.Bold;
+            // Long titles ("MEMÓRIA RESTAURADA") shrink to one line instead of wrapping out of the card.
+            titleMain.textWrappingMode = TextWrappingModes.NoWrap;
+            titleMain.enableAutoSizing = true;
+            titleMain.fontSizeMin = 56f;
+            titleMain.fontSizeMax = 112f;
             titleSub = Text(panel, "Sub", bodyFont, 40f, Gold, TextAlignmentOptions.Center, new Vector2(0f, -52f), new Vector2(1200f, 50f));
             titleSub.fontStyle = FontStyles.Italic;
         }
@@ -696,8 +701,11 @@ namespace Atlas.Battle
         {
             Color color = kind == 1 ? new Color(1f, 0.83f, 0.45f) : kind == 2 ? new Color(0.6f, 1f, 0.75f) : kind == 3 ? new Color(1f, 0.55f, 0.5f) : Cream;
             float size = kind == 1 ? 96f : kind == 2 ? 54f : kind == 4 ? 36f : 72f;
-            var label = Text(root, "Number", titleFont, size, color, TextAlignmentOptions.Center, Vector2.zero, new Vector2(500f, 140f));
+            var label = Text(root, "Number", titleFont, size, color, TextAlignmentOptions.Center, Vector2.zero, new Vector2(900f, 140f));
             label.fontStyle = FontStyles.Bold;
+            // One line, never broken mid-word: "MEMÓRIA!" at 96 pt bold is wider than a number's box.
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.overflowMode = TextOverflowModes.Overflow;
             label.outlineWidth = 0.28f;
             label.outlineColor = new Color32(24, 14, 10, 255);
             var material = label.fontMaterial; // per-label instance

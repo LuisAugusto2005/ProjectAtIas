@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 namespace Atlas.EditorTools
 {
     /// <summary>
-    /// Places the level-select globe regions where the globe texture shows their real coordinates,
+    /// Places the level-select globe regions on the globe's modelled continents at their real coordinates,
     /// fills their texts and removes the old scene-authored region panel (RegionUIPanel builds its own UI now).
     /// </summary>
     public static class GlobeMenuSetup
@@ -16,6 +16,14 @@ namespace Atlas.EditorTools
         private const string TemplateName = "MesoCollider";
         private const float FocusDistance = 2f;
         private const string TitleFontPath = "Assets/_Atlas/Fonts/Cinzel/Cinzel SDF.asset";
+
+        // Where the globe model (NiceEarth.fbx, mesh Object_Planet_0) keeps its poles, in the mesh's own space. Its
+        // texture is a colour palette, so this was measured: the modelled land/sea of every vertex matched against an
+        // equirectangular Earth map (Surperfice.jpeg) over every axis-aligned frame, 79% agreement at this one and a
+        // sharp drop 2 degrees off it. A different globe model needs these measured again.
+        private const string GlobeMeshName = "Object_Planet_0";
+        private static readonly Vector3 GlobeNorth = Vector3.forward;
+        private static readonly Vector3 GlobePrimeMeridian = Vector3.left;
 
         private struct RegionSpec
         {
@@ -81,9 +89,12 @@ namespace Atlas.EditorTools
             }
             // In the Editor a mesh with Read/Write disabled can still be read; only Player builds forbid it.
             Mesh mesh = globe.sharedMesh;
+            if (mesh.name != GlobeMeshName)
+                Debug.LogWarning($"[GlobeMenu] The globe mesh is '{mesh.name}', not '{GlobeMeshName}': its north and prime meridian were measured on the other model, so check where the regions land.");
             Vector3[] vertices = mesh.vertices;
-            Vector2[] uvs = mesh.uv;
             int[] triangles = mesh.triangles;
+            // The mesh's pivot is not its centre: fit the sea-level sphere instead.
+            Vector3 centre = GlobeMapping.FitSeaLevelCentre(vertices);
 
             // One distance for every region: the whole globe stays in view, left of the info card.
             Undo.RecordObject(selector, "Setup Globe Regions");
@@ -93,10 +104,10 @@ namespace Atlas.EditorTools
             foreach (var spec in Regions)
             {
                 var hotspot = FindOrCreate(planet, spec.objectName);
-                Vector2 uv = GlobeMapping.LatLonToUv(spec.latitude, spec.longitude);
-                if (!GlobeMapping.TryFindPointAtUv(vertices, uvs, triangles, uv, out Vector3 local))
+                Vector3 direction = GlobeMapping.LatLonToDirection(spec.latitude, spec.longitude, GlobeNorth, GlobePrimeMeridian);
+                if (!GlobeMapping.TryCastToSurface(vertices, triangles, centre, direction, out Vector3 local))
                 {
-                    Debug.LogError($"[GlobeMenu] No point on '{mesh.name}' has UV {uv} ({spec.regionName}).");
+                    Debug.LogError($"[GlobeMenu] No surface of '{mesh.name}' along {direction} ({spec.regionName}).");
                     continue;
                 }
 
@@ -118,7 +129,7 @@ namespace Atlas.EditorTools
                 }
 
                 Vector3 world = globe.transform.TransformPoint(local);
-                hotspot.transform.SetPositionAndRotation(world, Quaternion.LookRotation(world - planet.position));
+                hotspot.transform.SetPositionAndRotation(world, Quaternion.LookRotation(world - globe.transform.TransformPoint(centre)));
                 EditorUtility.SetDirty(hotspot);
                 Debug.Log($"[GlobeMenu] {spec.regionName} placed at lat {spec.latitude}, lon {spec.longitude}.");
             }
@@ -137,10 +148,15 @@ namespace Atlas.EditorTools
 
         private static MeshFilter FindGlobeMesh(Transform planet)
         {
+            // Active first: the old placeholder sphere is still under the planet, switched off.
+            MeshFilter inactive = null;
             foreach (var filter in planet.GetComponentsInChildren<MeshFilter>(true))
-                if (filter.GetComponentInParent<RegionHotspot>(true) == null && filter.sharedMesh != null)
-                    return filter;
-            return null;
+            {
+                if (filter.GetComponentInParent<RegionHotspot>(true) != null || filter.sharedMesh == null) continue;
+                if (filter.gameObject.activeInHierarchy) return filter;
+                if (inactive == null) inactive = filter;
+            }
+            return inactive;
         }
 
         private static RegionHotspot FindOrCreate(Transform planet, string objectName)

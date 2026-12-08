@@ -26,6 +26,10 @@ public sealed class LevelExitPortal : MonoBehaviour
     private void Start()
     {
         session = LevelSession.Current;
+        // The setups build a plain glowing panel; the visual turns it into the portal (same object, same toggling).
+        foreach (var go in showWhenOpen)
+            if (go != null && go.TryGetComponent(out MeshRenderer _) && !go.TryGetComponent(out LevelExitPortalVisual _))
+                go.AddComponent<LevelExitPortalVisual>();
         SetOpen(session != null && session.State.HasReached(enabledOnNode));
         if (session != null && !IsOpen) session.State.NodeReached += OnNodeReached;
     }

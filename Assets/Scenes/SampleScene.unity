@@ -10421,8 +10421,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 790100742}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.39981225, y: 0.2785753, z: -0.863664, w: -0.12895961}
-  m_LocalPosition: {x: 0.07544034, y: -0.07124051, z: 0.06402048}
+  m_LocalRotation: {x: -0.8638138, y: -0.12872171, z: 0.39996162, w: -0.27800554}
+  m_LocalPosition: {x: -0.07464928, y: -0.07183659, z: -0.06335246}
   m_LocalScale: {x: 0.010000008, y: 0.010000004, z: 0.010000004}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -10684,8 +10684,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1173495642}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.84277076, y: 0.050284017, z: 0.52991855, w: 0.079970695}
-  m_LocalPosition: {x: 0.0754, y: 0.021900002, z: 0.09289999}
+  m_LocalRotation: {x: -0.31672025, y: -0.08921887, z: -0.94383895, w: 0.029938865}
+  m_LocalPosition: {x: 0.07610748, y: 0.022527073, z: 0.10060668}
   m_LocalScale: {x: 0.010000008, y: 0.010000004, z: 0.010000004}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -10821,8 +10821,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1428204904}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.36302167, y: 0.250494, z: -0.89166564, w: 0.10198296}
-  m_LocalPosition: {x: -0.07272918, y: -0.06351596, z: 0.07451486}
+  m_LocalRotation: {x: -0.8916297, y: 0.10190266, z: -0.36350417, w: -0.24995418}
+  m_LocalPosition: {x: 0.07670539, y: -0.068292096, z: -0.07845112}
   m_LocalScale: {x: 0.010000008, y: 0.010000004, z: 0.010000004}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -10957,8 +10957,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1841032407}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.5216445, y: -0.26930276, z: 0.7897613, w: -0.17787685}
-  m_LocalPosition: {x: -0.088782735, y: -0.074492864, z: 0.037886895}
+  m_LocalRotation: {x: -0.79008746, y: 0.17718036, z: -0.52195644, w: -0.26819846}
+  m_LocalPosition: {x: 0.0880504, y: -0.07498782, z: -0.03757259}
   m_LocalScale: {x: 0.010000008, y: 0.010000004, z: 0.010000004}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10978,8 +10978,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionHotspot
   regionName: "Gr\xE9cia Antiga"
   subtitle: "Atenas e Esparta  \u2022  por volta do s\xE9culo V a.C."
-  description: "Explore Atenas, com a Acr\xF3pole e o Partenon, e Esparta, no vale
-    do rio Eurotas, e compare como atenienses e espartanos viviam."
+  description: "A IA da regi\xE3o assumiu a forma de Zeus: quebrou a coroa de oliveira
+    dos Jogos em tr\xEAs ramos, suspendeu a tr\xE9gua sagrada e lan\xE7a raios nas
+    estradas. Recupere os ramos em Atenas, em Esparta e com os deuses de todos."
   sceneToLoad: Greece
   regionIcon: {fileID: 21300000, guid: bdb24df30bc43f742a8853e60f432225, type: 3}
   locked: 0
